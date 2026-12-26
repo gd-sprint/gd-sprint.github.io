@@ -1,7 +1,8 @@
 /* wide.css — bilgisayar düzeni. index.html bu dosyayı yalnızca 1100 pikselden geniş ekranda uygular, telefon ve tablet style.css ile kalır.
    Buraya yalnızca yerleşim yazılır: renkler, düğmeler ve yazılar iki görünümde aynıdır. Ekranda farklı bir parça gerekiyorsa script'ler PX.genis.matches'e bakar. */
 :root{--pad:32px;--yan:0px}body:not(.ders){--yan:236px;padding-left:var(--yan)}
-html{scroll-padding-top:20px}
+/* Kaydırma çubuğunun yeri hep ayrılır. Yoksa çubuk çıkınca sahne daralıp kısalır, çubuk kaybolur, sahne yine büyür ve ekran titrer. */
+html{scroll-padding-top:20px;scrollbar-gutter:stable}.genis .yd-yan,.genis .yd-gor{scrollbar-gutter:stable}
 
 /* sol menü: üst çubuk ile sekmeler tek bir sütun olur */
 #top,.ev #top,body:not(.ders):has(.yd-ust) #top{display:flex;position:fixed;inset:0 auto auto 0;z-index:26;width:var(--yan);height:auto;flex-direction:column;align-items:stretch;gap:6px;padding:22px 20px 16px;background:none}
