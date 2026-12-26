@@ -31,7 +31,7 @@ function katil(m, yeniMi) {
   for (const id in o.code) if (P.code[id] === t[id]) r.code[id] = o.code[id]; else if (P.code[id] !== undefined) r.code[id] = P.code[id];
   yerlestir(r); taban = m; return true;
 }
-window.addEventListener('storage', e => { if (e.key !== KEY || !e.newValue || e.newValue === taban || !katil(e.newValue, false)) return; const ders = /^#(ders|zor|ekstra|bonus|pratik|oyunum|oda|gunluk|tekrar|serbest|dosya)/.test(location.hash); if (ders) updateTop(); else { const y = scrollY; route(); scrollTo(0, y); } });
+window.addEventListener('storage', e => { if (e.key !== KEY || !e.newValue || e.newValue === taban || !katil(e.newValue, false)) return; const ders = /^(ders|zor|ekstra|bonus|pratik|oyunum|oda|gunluk|tekrar|serbest|dosya)/.test(window.YOL.simdi()); if (ders) updateTop(); else { const y = scrollY; route(); scrollTo(0, y); } });
 function yerelYaz() { try { const s = localStorage.getItem(KEY); if (s && s !== taban) katil(s, true); const y = JSON.stringify(P); localStorage.setItem(KEY, y); taban = y; /* yazılamadıysa taban eski kalır, yoksa depodaki eski kayıt başka sekmeden gelmiş sanılır */ KAYIT.yerel = Date.now(); } catch (e) { KAYIT.yerel = false; } kayitUyari(); }
 function kayitUyari() {
   let u = $('#kayituyari'); const kotu = KAYIT.yerel === false;
@@ -281,10 +281,11 @@ const dosyaCtx = () => ({ P: () => P, save, main, V, updateTop, setStop: f => { 
 let kartlar = [];
 function kartGoster() { const k = kartlar; kartlar = []; if (k.length) V.cele(k); }
 function route() {
+  window.YOL.duzelt();
   if (stopVis) { stopVis(); stopVis = null; }
   document.querySelectorAll('dialog[open]').forEach(d => { d.close(); if (d.classList.contains('bolsec')) d.remove(); }); V.celeKapat();
-  if (kartlar.length && !/^(ders|zor|ekstra)-/.test(location.hash.slice(1))) setTimeout(kartGoster, 400); document.body.classList.remove('yaz', 'sek', 'yd', 'yd-bitti'); sekAc = null;
-  const h = location.hash.slice(1);
+  if (kartlar.length && !/^(ders|zor|ekstra)-/.test(window.YOL.simdi())) setTimeout(kartGoster, 400); document.body.classList.remove('yaz', 'sek', 'yd', 'yd-bitti'); sekAc = null;
+  const h = window.YOL.simdi();
   if (!/^((ders|zor|ekstra|bonus|pratik|proje|dosya)-|godot$|serbest$|bildir$|gizlilik$)/.test(h)) geriYer = h;
   if (h.startsWith('ders-')) { const L = LESSONS.find(l => l.id === h.slice(5)); if (L) return renderLesson(L); }
   if (h.startsWith('ekstra-')) { const L = findExtra(h.slice(7)); if (L) return renderLesson(L); }
@@ -316,7 +317,7 @@ const editor = window.Editor;
 let sekAc = null;
 /* geniş ekranda kod solda, görev ve sahne sağda durur, sekme olmaz. Pencere sınırı geçince ders yeniden çizilir, kod kayıtlı olduğu için kaybolmaz. */
 const GENIS = window.PX.genis;
-for (const m of [GENIS, window.PX.uc]) m.addEventListener('change', () => { if ($('.ye-ilk') || /^#(harita|oyunum|koleksiyon|istatistik|kavramlar|projeler|godot|proje-.*)$/.test(location.hash) || /^#(ders|zor|ekstra)-/.test(location.hash) && $('.yd-ders') && $('#win').hidden) { route(); scrollTo(0, 0); } });
+for (const m of [GENIS, window.PX.uc]) m.addEventListener('change', () => { if ($('.ye-ilk') || /^(harita|oyunum|koleksiyon|istatistik|kavramlar|projeler|godot|proje-.*)$/.test(window.YOL.simdi()) || /^(ders|zor|ekstra)-/.test(window.YOL.simdi()) && $('.yd-ders') && $('#win').hidden) { route(); scrollTo(0, 0); } });
 function yanKur(L) {
   const kap = $('#gerisi'), yan = document.createElement('div'), son = $('.yd-alt'); yan.className = 'yd-yan'; $('.yd-ders').classList.add('genis');
   const boss = $('.yd-ders>.vis'); for (const x of [boss, ...kap.children]) if (x && x !== son && !x.classList.contains('edwrap')) yan.append(x);

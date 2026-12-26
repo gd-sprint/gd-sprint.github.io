@@ -9,11 +9,11 @@ const kisa = (s, n) => String(s).replace(/\s+/g, ' ').slice(0, n);
 const ekle = (m, y) => { const s = kisa(m, 200) + (y ? ' (' + y + ')' : ''); if (!hatalar.includes(s)) hatalar.push(s); if (hatalar.length > 5) hatalar.shift(); };
 addEventListener('error', e => { if (e.message) ekle(e.message, kisa(e.filename || '', 200).split('/').pop() + ':' + (e.lineno || 0)); });
 addEventListener('unhandledrejection', e => ekle((e.reason && e.reason.message) || e.reason, ''));
-const bak = () => { const m = location.hash.match(/^#((?:ders|zor|ekstra|bonus|pratik|proje|dosya)-[\w-]+|oyunum|oda|serbest|gunluk|tekrar)$/); if (m) sonDers = m[1]; };
+const bak = () => { const m = root.YOL.simdi().match(/^((?:ders|zor|ekstra|bonus|pratik|proje|dosya)-[\w-]+|oyunum|oda|serbest|gunluk|tekrar)$/); if (m) sonDers = m[1]; };
 addEventListener('hashchange', bak); bak();
 const nerede = () => (root.claude && root.claude.use ? 'Claude' : matchMedia('(display-mode: standalone)').matches || navigator.standalone === true ? 'ana ekran' : 'tarayıcı');
 /* öğrencinin kodu ve ilerlemesi nota girmez */
-const not_ = ne => [ne.trim(), '', '---', 'Son açık sayfa: ' + (sonDers || 'yok'), 'Açıldığı yer: ' + nerede(), 'Ekran: ' + innerWidth + 'x' + innerHeight, 'Tarayıcı: ' + navigator.userAgent, ...hatalar.map(h => 'Hata: ' + h)].join('\n');
+const not_ = ne => [ne.trim(), '', '---', 'Son açık sayfa: ' + (sonDers ? '#' + root.YOL.dis(sonDers) : 'yok'), 'Açıldığı yer: ' + nerede(), 'Ekran: ' + innerWidth + 'x' + innerHeight, 'Tarayıcı: ' + navigator.userAgent, ...hatalar.map(h => 'Hata: ' + h)].join('\n');
 
 root.Hakkinda = o => {
   const sayfa = (ad, geri, html) => { o.updateTop(); o.chrome('istatistik'); o.main.innerHTML = root.YeniGorunum.ust(ad, geri, { alt: 1 }) + `<section class="band yazi"><h1 class="sr">${ad}</h1>${html}</section>`; };
