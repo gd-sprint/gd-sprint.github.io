@@ -1,0 +1,181 @@
+/* new_look.js — ekranların ortak kabuğu: ana sayfa, ders ekranı, sonuç kartı ve bitiş ekranları.
+   FİKİR: çalışırken ekran sakin, tek iş ve tek büyük düğme. Hareket, ses ve renk başarıya saklanır.
+   Ders mantığı app.js'te, öbür sayfalar views.js'te. */
+(function (root) {
+  'use strict';
+  const T = root.T, PX = root.PX, K = root.KOC;
+  const $ = (s, r) => (r || document).querySelector(s), bekle = ms => new Promise(f => setTimeout(f, K.calm() ? 0 : ms));
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const Y = {};
+  try { localStorage.removeItem('gdkoc.yeni'); } catch (e) { /* kayıt kapalı */ }
+
+  /* Canlı sahne: 1 birim = 3 CSS pikseli. Sayfadan çıkınca kendisi durur. */
+  function sahne(cv, H, ciz) {
+    const c = cv.getContext('2d'); let W = 0, t = 0;
+    const boy = () => { const w = Math.ceil((cv.parentNode.clientWidth || 300) / 3); if (w === W) return; W = w; cv.width = W * 3; cv.height = H * 3; c.imageSmoothingEnabled = false; };
+    const dur = root.AppVis.loop(() => { t++; }, () => { if (!cv.isConnected) return dur(); boy(); c.setTransform(3, 0, 0, 3, 0, 0); ciz(c, W, H, t); });
+  }
+  function yer(c, ch, W, H) {
+    const [z, gok, sus] = PX.BOLUM[ch], koyu = PX.koyu(); PX.gok(c, W, H, gok, H - 18 - 48, 48, 0, koyu ? PX.KOYU[gok] : undefined);
+    for (let x = 0; x < W; x += 18) PX.zemin(c, z, x, H - 18, 18, false, true, true, true, koyu ? { carp: PX.KARO } : undefined);
+    return sus;
+  }
+  const kisi = (c, k, x, y, t, yuru) => PX.kahraman(c, k, x, y, k[0] === 'd' ? 16 : 24, { yon: 1, adim: yuru && t % 16 < 8 });
+
+  /* Kutlama sahnesi: karakter zıplar, paralar saçılır. bayrak: bölüm sonu */
+  Y.kutla = (cv, ch, o) => PX.hazir(() => {
+    const k = K.skin(o.P).renk.k, para = []; let t0 = 0;
+    sahne(cv, 84, (c, W, H, t) => {
+      if (!t0) t0 = t; yer(c, ch, W, H); const g = H - 18, d = K.calm(), z = d ? 0 : Math.abs(Math.sin((t - t0) / 13)) * (o.zip || 14), en = o.para || 9;
+      if (o.bayrak) [0.16, 0.84].forEach(u => { const x = u * W - 9 | 0; PX.ciz(c, 't', 131, x, g - 18, 18, 18); PX.ciz(c, 't', 111 + (d ? 0 : (t / 12 | 0) % 2), x, g - 36, 18, 18); });
+      if (!d && o.para !== 0 && para.length < en && (t - t0) % (en > 9 ? 4 : 7) === 0) para.push({ x: W / 2, y: g - 20, vx: (para.length % 9 - 4) * 0.42, vy: -2.7 - para.length % 3 * 0.35 });
+      for (const p of para) { p.x += p.vx; p.y += p.vy; p.vy += 0.11; if (p.y > g - 10) { p.y = g - 10; p.vy *= -0.45; p.vx *= 0.8; } PX.ciz(c, 't', t % 30 < 15 ? 151 : 152, p.x - 9, p.y - 9, 18, 18); }
+      kisi(c, k, W / 2, g - z, t, false);
+    });
+  });
+  const CARPI = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>', GERI = CARPI.replace(/<path.*\/>/, '<path d="M15 5l-7 7 7 7"/>');
+  /* Üst çubuk. oran verilirse ortada ilerleme, verilmezse başlık. alt: sekmeli bir sayfanın alt sayfası, geri oku çizilir. */
+  Y.ust = (ad, geri, o) => { o = o || {}; return `<header class="yd-ust"><a href="#${geri || ''}" aria-label="${o.alt ? T('Geri') : T('Kapat')}">${o.alt ? GERI : CARPI}</a>${o.oran === undefined ? `<b>${ad}</b>` : `<span class="kareler" role="img" aria-label="${T('İlerleyiş')}"><b id="ydyol" style="width:${o.oran}%"></b></span>`}${o.sag || ''}</header>`; };
+
+  /* ---------- ana sayfa ---------- */
+  const bugunBitti = (P, L_) => K.G(P).bitir === K.today() || L_.some(l => P.done[l.id] > 1e6 && K.dstr(new Date(P.done[l.id])) === K.today());
+  Y.hedef = P => {
+    const L_ = root.LESSONS, d = K.daily(P), du = K.due(P).length, h = [{ ad: L_.every(l => P.done[l.id]) ? T('Bir dersi yeniden çöz') : T('Bir ders bitir'), ok: bugunBitti(P, L_) }];
+    if (d) h.push({ ad: T('Günün 3 sorusu'), not: d.ok.length && d.ok.length < 3 ? d.ok.length + '/3' : '', ok: d.ok.length === 3, git: 'gunluk' });
+    if (du) h.push({ ad: T('Eskilere dön'), not: T`${du} konu`, ok: false, git: 'tekrar' });
+    return h;
+  };
+  Y.ev = o => {
+    const P = o.P(), L_ = root.LESSONS, next = o.V.sirada(), son = L_.find(l => l.id === P.last && !P.done[l.id]), L = son || next || L_[L_.length - 1], biten = L_.some(l => P.done[l.id]);
+    const ch = root.CHAPTERS.find(x => x.id === L.ch), ls = L_.filter(l => l.ch === L.ch && !l.secmeli === !L.secmeli), h = Y.hedef(P), hn = h.filter(x => x.ok).length, k = K.skin(P).renk.k, tamam = hn === h.length, gor = son ? null : root.Atolye.oneri(P);
+    h[0].git = 'ders-' + L.id;
+    o.updateTop(1);
+    o.main.innerHTML = `<section class="ye-ilk" style="--cc:${o.CH_COL[L.ch]}"><div class="ye-sahne"><canvas aria-hidden="true"></canvas></div>
+      <div class="ye-kart">${biten ? `<p class="ye-bol">${esc(ch.title)}</p><h1>${esc(L.title)}</h1>` : `<h1>${T('Telefonda oyun yapmayı öğren')}</h1><p>${T('Kısa derslerde bir platform oyununun kodunu yazar, karakteri hemen oynatırsın. Hiç kod yazmamış olabilirsin, sıfırdan başlıyoruz.')}</p><p>${T('Dilin adı GDScript. Yazdığın kod gerçek oyun motoru Godot\'da da çalışır.')}</p>`}
+      ${biten ? `<span class="sira" role="img" aria-label="${T`Bölümde ${ls.length} dersten ${ls.filter(l => P.done[l.id]).length} tanesi bitti`}">${ls.map(l => `<i class="${P.done[l.id] ? 'done' : ''} ${l === L ? 'bu' : ''}"></i>`).join('')}</span>` : ''}
+      <a class="btn big ye-git" href="#ders-${L.id}">${biten ? (next ? T('Devam et') : T('Dönüp bak')) : T('İlk derse başla')}</a>${biten ? '' : `<a class="btn ghost" href="#oyunum">${T('Önce oyunu dene')}</a>${root.DIL.diller().filter(x => x !== root.DIL.kod).map(x => `<button type="button" class="btn ghost" data-dil="yok" data-kod="${x}" lang="${x}">${root.DIL.ad[x]}</button>`).join('')}`}</div></section>${gor ? `<section class="band ye-gor"><p>${T('Bilgisayarın yanında mı? Sırada yarım saatlik bir Godot görevi var:')} <b>${esc(gor.ad)}</b></p><div class="pad"><a class="btn" href="#proje-${gor.id}">${T('Göreve git')}</a><button type="button" class="btn ghost" id="sonra">${T('Şimdi değil')}</button></div></section>` : ''}
+      <section class="band ye-bugun"><h2>${tamam ? T('Bugünlük tamam') : T('Bugün')}</h2><ul>${h.map(x => `<li class="${x.ok ? 'ok' : ''}"><a href="#${x.git}">${PX.simge(x.ok ? 't11' : 't10')}<b>${x.ad}</b><span>${x.ok ? `<span class="sr">${T('bitti')}</span>${o.V.IC.tik}` : x.not || ''}</span></a></li>`).join('')}</ul></section>${root.Kurulum ? root.Kurulum.uyari(Object.keys(P.done).length) : ''}${o.V.surenler(L)}<p class="band ye-ser"><a href="#serbest">${T('Serbest alan')}</a> <span class="muted">${T('aklındakini boş sayfada dene')}</span></p>`;
+    if (gor) $('#sonra').onclick = () => { root.Atolye.ertele(P, gor.id); o.save(); Y.ev(o); };
+    o.main.querySelectorAll('.ye-kart [data-kod]').forEach(b => { b.onclick = () => { if (root.DIL.sec(b.dataset.kod)) location.reload(); }; });
+    o.V.chrome(''); PX.simgeler(o.main); if (root.Kurulum) root.Kurulum.uyariBagla(o.main);
+    let var_ = -30;
+    PX.hazir(() => { const cv = $('.ye-sahne canvas'); if (cv) sahne(cv, 78, (c, W, H, t) => {
+      const s = yer(c, L.ch, W, H), g = H - 18, hx = W * 0.36 | 0, bx = W * 0.72 | 0, dur = K.calm(); [0.02, 0.9].forEach((u, i) => PX.ciz(c, s[i][0], +s[i].slice(1), u * W | 0, g - 18, 18, 18));
+      if (dur) var_ = hx; else if (var_ < hx) var_ = Math.min(hx, var_ + 0.9);
+      const z = dur ? 0 : Math.max(0, Math.sin(t / 22)) * 2; PX.ciz(c, 't', next || son ? 10 : 11, bx, g - 46 - z, 18, 18);
+      const zip = !dur && var_ === hx && t % 260 < 26 ? Math.sin(t % 260 / 26 * Math.PI) * 9 : 0; kisi(c, k, var_, g - zip, t, var_ < hx);
+    }); });
+    if (tamam) { const gun = K.today(); let e = ''; try { e = localStorage.getItem('gdkoc.hedef'); localStorage.setItem('gdkoc.hedef', gun); } catch (x) { e = gun; } if (e !== gun) { K.confetti(110); K.snd('seviye'); } }
+  };
+
+  /* ---------- ders ---------- */
+  /* p: app.js'in hazırladığı parçalar. Kimlikler eski ekranla aynıdır, düğmeleri app.js bağlar. */
+  Y.dersHtml = p => `<div class="lesson yd-ders" style="--cc:${p.renk}">
+    ${Y.ust('', p.geri, { oran: p.soru ? 6 : 38, sag: `<button type="button" id="ydac" aria-expanded="false" aria-controls="ydmenu">${T('Yardım')}</button>` })}
+    <h1 id="ydbas">${esc(p.baslik)}</h1>${p.not ? `<div class="band yd-not">${p.not}</div>` : ''}${p.ustte}
+    ${p.soru ? `<section class="band bil" id="bil">${p.soru}</section>` : ''}
+    <div id="gerisi" ${p.soru ? 'hidden' : ''}>${p.govde}
+      <div id="ydson" ${p.bitti ? '' : 'hidden'}>${p.son}</div>
+      <div class="yd-alt"><button class="btn ghost" id="hint" type="button"></button><button class="btn ghost" id="ydsonra" type="button" hidden></button><button class="btn big" id="run" type="button">${p.calis}</button></div>
+    </div>
+    <section class="yd-sayfa" id="hintsec" hidden><header><h2 id="hinth"></h2><button type="button" class="btn ghost small" data-kapat>${T('Kapat')}</button></header>${p.ipucu}</section>
+    <section class="yd-sayfa ust" id="ressec" role="status" hidden><div id="res"></div></section>
+    <section class="yd-sayfa ust" id="ydmenu" hidden><header><h2>${T('Yardım')}</h2><button type="button" class="btn ghost small" data-kapat>${T('Kapat')}</button></header>${p.menu}</section>
+    <section class="yd-son" id="win" hidden></section>
+  </div>`;
+  const yol = n => { const e = $('#ydyol'); if (e) e.style.width = n + '%'; };
+  let taban = 38;
+  Y.ilerle = (cur, N) => { taban = 38 + cur / N * 62; if (!$('#gerisi').hidden) yol(taban); };
+  Y.menu = () => { Y.kapat(); $('#ydmenu').hidden = false; $('#ydac').setAttribute('aria-expanded', 'true'); };
+  /* kart kapatılınca alttaki çubukta kalan ikinci düğme: sonraki adım ya da ders */
+  Y.sonra = (ad, git) => { const b = $('#ydsonra'); b.hidden = !ad; $('#hint').hidden = !!ad; b.textContent = ad || ''; b.onclick = git; b.className = 'btn ghost'; $('#run').className = 'btn big'; const h = $('#oynah'); if (h) h.remove(); };
+  Y.dersKur = () => {
+    const kok = $('.yd-ders'), menu = $('#ydmenu'), ac = $('#ydac');
+    const kapat = () => { kok.querySelectorAll('.yd-sayfa').forEach(s => { s.hidden = true; }); ac.setAttribute('aria-expanded', 'false'); };
+    ac.onclick = () => { const a = menu.hidden; kapat(); menu.hidden = !a; if (a) $('[data-kapat]', menu).focus({ preventScroll: true }); ac.classList.remove('bak'); ac.setAttribute('aria-expanded', String(a)); };
+    kok.addEventListener('click', e => { if (e.target.closest('[data-kapat]')) kapat(); });
+    $('#cf').addEventListener('click', e => { if (e.target === $('#cf button')) { kapat(); } });
+    $('#onceki').addEventListener('click', kapat);
+    $('#run').addEventListener('click', () => { kapat(); }, true);
+    kok.addEventListener('keydown', e => { if (e.key !== 'Escape' || $('#win').hidden === false) return; const a = kok.querySelector('.yd-sayfa:not([hidden])'); if (!a) return; e.preventDefault(); kapat(); (a.id === 'ydmenu' ? ac : a.id === 'hintsec' ? $('#hint') : $('#run')).focus({ preventScroll: true }); });
+    /* bitiş ekranı açıkken arkadaki ders sekme tuşuyla gezilmez */
+    const win = $('#win'), arka = $('#gerisi'); new MutationObserver(() => { arka.inert = !win.hidden; ac.parentElement.inert = !win.hidden; }).observe(win, { attributes: true, attributeFilter: ['hidden'] });
+    Y.kapat = kapat;
+  };
+  /* tahmin sorusu cevaplandı: açıklama altta, tek düğme */
+  Y.bildi = h => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn big yd-devam'; b.textContent = T('Devam'); h.append(b); yol(24);
+    b.onclick = () => { h.remove(); const bas = $('#ydbas'); bas.className = 'sr'; $('#gerisi').hidden = false; yol(taban); scrollTo(0, 0); bas.tabIndex = -1; bas.focus({ preventScroll: true }); K.snd('tik'); };
+    b.focus({ preventScroll: true }); b.scrollIntoView({ behavior: K.calm() ? 'auto' : 'smooth', block: 'end' });
+  };
+
+  /* ---------- sonuç: testler sırayla yanar, karakter her birinde zıplar ---------- */
+  Y.sonuc = async (res, src, ed, P, o) => {
+    const box = $('#res'), kart = $('#ressec'), ce = res.compileError, hepsi = res.results || [], son = hepsi.some(x => x.step), eski = x => son && x.step < o.cur, r = hepsi.filter(x => !eski(x) || !x.ok), kotu = r.find(x => !x.ok), k = K.skin(P).renk.k; let zip = 99;
+    kart.className = 'yd-sayfa ust'; kart.hidden = false;
+    const satir = ce ? ce.line : (r.find(x => x.line > 0) || {}).line || 0, git = satir && !(o.kur && !ce); ed.mark(satir);
+    const duzelt = (bas, metin, kod) => {
+      kart.classList.add('kotu'); const n = r.filter(x => x.ok).length;
+      box.querySelector('.yd-metin').innerHTML = `<h2>${bas}</h2><p>${metin}</p>${kod ? `<pre>${kod}</pre>` : ''}${r.length > 1 ? `<details><summary>${T`Bütün testler ${n}/${r.length}`}</summary><ul>${r.map(x => `<li class="${x.ok ? 'ok' : 'no'}">${x.ok ? '✓' : '✗'} ${esc(x.label)}</li>`).join('')}</ul></details>` : ''}${res.out && res.out.length ? `<details><summary>${T('Çıktı')}</summary><pre class="console">${esc(res.out.slice(0, 200).join('\n'))}</pre></details>` : ''}<button type="button" class="btn big">${git ? T`${satir}. satıra git` : o.kur ? T('Odaya dön') : T('Koda dön')}</button>`;
+      $('.btn', box).onclick = () => { kart.hidden = true; if (git) { const d = $('#kurkod'); if (d) d.open = true; ed.goto(satir); } else if (!o.kur) ed.odak(); };
+    };
+    box.innerHTML = `<div class="yd-isik"><canvas aria-hidden="true"></canvas><ol>${r.map(() => '<li></li>').join('')}</ol></div><div class="yd-metin"></div>`;
+    const cv = $('canvas', box); cv.style.width = '84px'; cv.style.height = '84px'; cv.width = cv.height = 84;
+    PX.hazir(() => { const c = cv.getContext('2d'), dur = root.AppVis.loop(() => { zip++; }, () => { if (!cv.isConnected) return dur(); c.imageSmoothingEnabled = false; c.setTransform(3, 0, 0, 3, 0, 0); c.clearRect(0, 0, 28, 28); kisi(c, k, 14, 28 - (zip < 14 ? Math.sin(zip / 14 * Math.PI) * 5 : 0), zip, false); }); });
+    if (ce) { K.snd('no'); $('.yd-isik', box).hidden = true; return duzelt(satir ? T`${satir}. satırda bir sorun var` : T('Kodda bir sorun var'), esc(ce.msg), satir ? root.Editor.hl(src.split('\n')[satir - 1] || '') : ''); }
+    const li = [...box.querySelectorAll('ol li')], m = $('.yd-metin', box), hiz = Math.min(420, 2200 / li.length);
+    for (let i = 0; i < li.length; i++) {
+      if (!r[i].ok && r[i] !== kotu) continue; /* yalnızca ilk takılan işaretlenir, gerisi boş kare kalır */
+      m.innerHTML = `<h2>${esc(r[i].label)}</h2>`; await bekle(hiz * 0.6); if (o.bosa()) return;
+      li[i].className = r[i].ok ? 'ok' : 'no'; if (r[i].ok) { zip = 0; if (o.hit) o.hit(true); else K.snd('ok', Math.round(i * 12 / Math.max(4, li.length))); } await bekle(hiz * 0.4);
+      if (o.bosa()) return;
+    }
+    if (kart.hidden) { Y.kapat(); kart.hidden = false; } /* bu arada Yardım açıldıysa sonuç onun yerine gelir */
+    if (kotu) { K.snd('no'); const n = r.filter(x => x.ok).length; return duzelt(n ? T`${n} test tamam, ${r.length - n} kaldı` : T('Henüz olmadı'), `<b>${eski(kotu) ? T`${kotu.step + 1}. adımdan:` + ' ' : ''}${esc(kotu.label)}</b><br>` + (kotu.err ? esc(kotu.err) : kotu.ipucu ? esc(kotu.ipucu) : kotu.msg ? esc(kotu.msg) : kotu.exp !== undefined ? T`${'<code>' + esc(kotu.exp) + '</code>'} olmalıydı, ${'<code>' + esc(kotu.got) + '</code>'} çıktı` : '')); }
+    kart.classList.add('iyi'); m.innerHTML = `<h2>${T('Hepsi geçti')}</h2>`; await bekle(650);
+  };
+  /* Bir adım bitti: aynı kartta sıradaki adım */
+  Y.adim = o => {
+    Y.kapat(); const kart = $('#ressec'), ileri = T`${o.no + 1}. adıma geç`, git = () => { kart.hidden = true; o.git(); }; kart.className = 'yd-sayfa ust iyi'; kart.hidden = false;
+    $('#res .yd-metin').innerHTML = `<h2>${T`${o.no}. adım tamam`}${o.xp ? ` <span class="yd-art">+${o.xp} XP</span>` : ''}</h2><p>${o.metin}</p><button type="button" class="btn big" data-ileri>${ileri}</button>${o.dene ? `<button type="button" class="btn ghost" data-bak>${T('Önce sahnede dene')}</button>` : ''}`;
+    $('#res [data-ileri]').onclick = git; const b = $('#res [data-bak]'); if (b) b.onclick = () => { kart.hidden = true; Y.sonra(ileri, git); o.bak(); };
+  };
+
+  /* Kod geçti, kutlamadan önce oyuncu karakteri kendisi oynatır. Hedefler bitince alttaki düğme öne çıkar; istemeyen geçer. */
+  Y.oyna = (api, ayar, git) => {
+    Y.kapat(); Y.sonra(T('Oynamadan geç'), () => { Y.sonra(null); git(); });
+    const b = $('#ydsonra'), k = document.createElement('div'); k.id = 'oynah'; k.setAttribute('role', 'status'); $('#run').className = 'btn ghost';
+    const para = api.oyna(s => ciz(s)), H = [para ? [T('Bir para topla'), s => s.para > 0 || s.cikis] : [T('Biraz dolaş'), s => s.yol > 250 || s.cikis]];
+    if (ayar) H.push([T('Hızı kaydır, bir daha yürü'), s => s.ayar > 150]);
+    let eski = -1;
+    const ciz = s => {
+      const ok = H.map(h => !!h[1](s)), n = ok.filter(Boolean).length; if (n === eski) return;
+      if (eski >= 0) K.snd('ok', 4 + n * 4); eski = n; const bitti = n === H.length;
+      k.innerHTML = `<h2>${bitti ? T('Oldu, istediğin kadar oyna') : T('Şimdi sen oyna')}</h2><ul>${H.map((h, i) => `<li class="${ok[i] ? 'ok' : ''}">${ok[i] ? `<span class="sr">${T('bitti')}</span>` : ''}${h[0]}</li>`).join('')}</ul>`;
+      if (bitti) { b.textContent = T('Dersi bitir'); b.className = 'btn big'; }
+    };
+    ciz({ yol: 0, para: 0, ayar: 0, cikis: 0 }); $('#vissec').prepend(k);
+  };
+
+  /* ---------- bitiş ekranı ---------- */
+  Y.kazan = async (L, r, o) => {
+    const w = $('#win'), P = o.P, st = r.st, h = Y.hedef(P), hn = h.filter(x => x.ok).length, B = o.bolum; $('#ressec').hidden = true; yol(100);
+    const git = o.isX ? 'ders-' + L.parent : o.nx ? 'ders-' + o.nx.id : '', gitAd = o.isX ? T('Derse dön') : o.nx ? B ? T('Sonraki bölüm') : T('Sonraki ders') : T('Ana sayfa');
+    w.hidden = false; w.scrollTop = 0; document.body.classList.add('yd-bitti');
+    w.innerHTML = `<div class="yd-sahne"><canvas aria-hidden="true"></canvas></div><div class="yd-odul"><h2 tabindex="-1">${B ? T`${esc(B.ad)} bitti` : r.first ? (L.boss ? T`${esc(L.boss.ad)} yenildi` : L.zor ? T('Zor hâli de tamam') : o.isX ? T('Alıştırma tamam') : T('Ders tamam')) : r.xp ? T('Bir yıldız daha') : T('Yine oldu')}</h2>
+      ${B ? `<p class="yd-bolum">${T`${B.ders} ders, ${B.yildiz} yıldız`}</p>` : ''}
+      ${o.isX && !L.zor ? '' : `<div class="yd-yildiz" role="img" aria-label="${T`${K.stars(P, L.zor ? L.parent : L.id)} yıldız`}">${[0, 1, 2].map(i => `<i>${o.V.IC.star}</i>`).join('')}</div>`}
+      ${r.xp ? `<p class="yd-xp">+<b>0</b> XP</p><p class="muted yd-neden">${r.why.map(([t, n]) => `${esc(t)} +${n}`).join(' · ')}</p>` : ''}
+      ${o.eklendi ? `<p class="yd-ek">${o.eklendi}</p>` : ''}${o.isX ? '' : `<p class="yd-gun">${hn === h.length ? T('Bugünlük tamam') : T`Bugün ${hn}/${h.length}`}</p>`}
+      <a class="btn big" href="#${git}">${gitAd}</a>${o.dug.join('')}${o.son.map(([t], i) => `<button type="button" class="btn ghost" data-son="${i}">${T(t)}</button>`).join('')}
+      <details><summary>${T('Bu derste')}</summary>${o.ek}</details></div>`;
+    w.querySelectorAll('[data-son]').forEach(b => { b.onclick = () => { w.hidden = true; document.body.classList.remove('yd-bitti'); Y.sonra(gitAd, () => { location.hash = git; }); o.git(o.son[+b.dataset.son][1]); }; });
+    const buyuk = B || (L.boss && r.first); Y.kutla($('.yd-sahne canvas', w), L.ch, { P, zip: r.first ? 14 : 7, para: r.xp ? buyuk ? 22 : 9 : 0, bayrak: !!B });
+    if (buyuk) { K.snd('seviye'); [700, 1500].forEach(ms => setTimeout(() => { if (w.isConnected && !w.hidden) K.confetti(110); }, ms)); }
+    $('h2', w).focus({ preventScroll: true });
+    const ys = [...w.querySelectorAll('.yd-yildiz i')]; await bekle(350);
+    for (let i = 0; i < ys.length; i++) if (st >> i & 1) { if (!w.isConnected) return; ys[i].className = 'on'; K.snd('ok', 5 + i * 3); await bekle(260); }
+    const x = $('.yd-xp b', w); if (x) for (let i = 1; i <= 14; i++) { x.textContent = Math.round(r.xp * i / 14); if (i % 3 === 0) K.snd('tik'); await bekle(32); }
+  };
+  root.YeniGorunum = Y;
+})(window);

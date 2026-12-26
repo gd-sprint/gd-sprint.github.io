@@ -1,0 +1,44 @@
+/* about.js — uygulamanın kendisiyle ilgili sayfalar: gizlilik (#gizlilik) ve hata bildirme (#bildir).
+   Hata notu bu cihazda hazırlanır, kendiliğinden hiçbir yere gitmez. views.js'ten önce yüklenir. */
+(function (root) {
+'use strict';
+/* Boş bırakılırsa not GitHub'da açılmaz, yalnızca kopyalanır. */
+const ADRES = 'https://github.com/gd-sprint/gd-sprint.github.io/issues/new';
+const T = root.T, hatalar = []; let sonDers = '';
+const kisa = (s, n) => String(s).replace(/\s+/g, ' ').slice(0, n);
+const ekle = (m, y) => { const s = kisa(m, 200) + (y ? ' (' + y + ')' : ''); if (!hatalar.includes(s)) hatalar.push(s); if (hatalar.length > 5) hatalar.shift(); };
+addEventListener('error', e => { if (e.message) ekle(e.message, kisa(e.filename || '', 200).split('/').pop() + ':' + (e.lineno || 0)); });
+addEventListener('unhandledrejection', e => ekle((e.reason && e.reason.message) || e.reason, ''));
+const bak = () => { const m = location.hash.match(/^#((?:ders|zor|ekstra|bonus|pratik|proje|dosya)-[\w-]+|oyunum|oda|serbest|gunluk|tekrar)$/); if (m) sonDers = m[1]; };
+addEventListener('hashchange', bak); bak();
+const nerede = () => (root.claude && root.claude.use ? 'Claude' : matchMedia('(display-mode: standalone)').matches || navigator.standalone === true ? 'ana ekran' : 'tarayıcı');
+/* öğrencinin kodu ve ilerlemesi nota girmez */
+const not_ = ne => [ne.trim(), '', '---', 'Son açık sayfa: ' + (sonDers || 'yok'), 'Açıldığı yer: ' + nerede(), 'Ekran: ' + innerWidth + 'x' + innerHeight, 'Tarayıcı: ' + navigator.userAgent, ...hatalar.map(h => 'Hata: ' + h)].join('\n');
+
+root.Hakkinda = o => {
+  const sayfa = (ad, geri, html) => { o.updateTop(); o.chrome('istatistik'); o.main.innerHTML = root.YeniGorunum.ust(ad, geri, { alt: 1 }) + `<section class="band yazi"><h1 class="sr">${ad}</h1>${html}</section>`; };
+  const Y = {
+    gizlilik() {
+      const ic = !!(root.claude && root.claude.use);
+      sayfa(T('Gizlilik'), 'istatistik', `<p>${T('Bu uygulamada reklam ve takip kodu yok. Senden ad ya da e-posta istemez.')}</p>
+        <h2>${T('İlerlemen')}</h2><p>${ic ? T('Bitirdiğin dersler ve kodların bu cihazda ve kendi Claude hesabında durur.') : T('Bitirdiğin dersler ve kodların sadece bu tarayıcıda durur. Tarayıcının site verilerini silersen ilerlemen de silinir.')}</p>
+        <h2>${T('Yapay zeka')}</h2><p>${ic ? T('Bir şey sorduğunda sorun, o dersin görevi ve yazdığın kod Claude\'a gider.') : T('Bu uygulama hiçbir yapay zekaya bağlanmaz. "Soruyu kopyala"ya basarsan sorun, dersin görevi ve kodun panoya kopyalanır. Nereye yapıştıracağına sen karar verirsin.')}</p>
+        ${ic ? '' : `<h2>${T('Siteyi açarken')}</h2><p>${T('Uygulamanın dosyaları tek bir sunucudan gelir. Sunucuyu işleten şirket, her sitede olduğu gibi IP adresini görebilir.')}</p>`}
+        <h2>${T('Hata notu')}</h2><p>${T('Hata bildirirken hazırlanan notu göndermeden önce okursun. Kodun ve ilerlemen o notta yer almaz.')}</p>`);
+    },
+    bildir() {
+      sayfa(T('Hata bildir'), sonDers || 'istatistik', `<p>${T('Ne yaptın, ne oldu? Birkaç cümle yeter.')}</p><textarea id="bne" rows="4" maxlength="1500" aria-label="${T('Ne oldu?')}" placeholder="${T('Mesela: Zıplama dersinde Çalıştır\'a bastım, ekran boş kaldı.')}"></textarea>
+        <details><summary>${T('Notun tamamı')}</summary><pre id="bnot" class="hnot"></pre></details>
+        <div class="acts"><button type="button" class="btn" id="bgit">${ADRES ? T('GitHub\'da aç') : T('Notu kopyala')}</button></div><p id="bson" role="status"></p>${ADRES ? `<p class="muted">${T('GitHub hesabı gerekir. Yazdıkların orada herkese görünür.')}</p>` : `<p class="muted">${T('Kopyaladığın notu, uygulamayı sana veren kişiye gönder.')}</p>`}`);
+      const $ = s => o.main.querySelector(s), ne = $('#bne'), yaz = () => { $('#bson').textContent = ''; $('#bnot').textContent = not_(ne.value); }; ne.oninput = yaz; yaz();
+      $('#bgit').onclick = async () => {
+        if (!ne.value.trim()) { $('#bson').textContent = T('Önce ne olduğunu yaz.'); ne.focus(); return; }
+        const m = not_(ne.value);
+        if (ADRES) { const a = document.createElement('a'); a.href = ADRES + '?title=' + encodeURIComponent(kisa(ne.value, 70)) + '&body=' + encodeURIComponent(m); a.target = '_blank'; a.rel = 'noopener'; a.click(); return; }
+        try { await navigator.clipboard.writeText(m); $('#bson').textContent = T('Not kopyalandı.'); } catch (e) { const d = $('details'); d.open = true; getSelection().selectAllChildren($('#bnot')); $('#bson').textContent = T('Buradan kopyalayamadım. Seçili metni kendin kopyala.'); }
+      };
+    },
+  };
+  return Y;
+};
+})(window);
