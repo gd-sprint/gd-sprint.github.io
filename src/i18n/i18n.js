@@ -182,6 +182,8 @@
   root.DIL = DIL; root.T = T;
   if (DIL.kod !== 'tr' && root.document) {
     document.documentElement.lang = DIL.kod;
+    /* ayrı sitede dil dosyaları sırayla değil birlikte insin (neden: tools/build_site.js) */
+    if ((document.documentElement.dataset || {}).site) for (const f of DIL.dosyalar[DIL.kod]) document.head.append(Object.assign(document.createElement('link'), { rel: 'preload', as: 'script', href: f }));
     for (const f of DIL.dosyalar[DIL.kod]) document.write('<script src="' + f + '"><\/script>');
     if (root.MutationObserver) izle();
   }
