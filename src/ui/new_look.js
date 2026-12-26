@@ -177,14 +177,14 @@
   /* ---------- bitiş ekranı ---------- */
   Y.kazan = async (L, r, o) => {
     const w = $('#win'), P = o.P, st = r.st, h = Y.hedef(P), hn = h.filter(x => x.ok).length, B = o.bolum; $('#ressec').hidden = true; yol(100);
-    const git = o.isX ? 'ders-' + L.parent : o.nx ? 'ders-' + o.nx.id : '', gitAd = o.isX ? T('Derse dön') : o.nx ? B ? T('Sonraki bölüm') : T('Sonraki ders') : T('Ana sayfa');
+    const git = o.nx ? 'ders-' + o.nx.id : '', gitAd = o.nx ? B ? T('Sonraki bölüm') : T('Sonraki ders') : T('Ana sayfa');
     w.hidden = false; w.scrollTop = 0; document.body.classList.add('yd-bitti');
     w.innerHTML = `<div class="yd-sahne"><canvas aria-hidden="true"></canvas></div><div class="yd-odul"><h2 tabindex="-1">${B ? T`${esc(B.ad)} bitti` : r.first ? (L.boss ? T`${esc(L.boss.ad)} yenildi` : L.zor ? T('Zor hâli de tamam') : o.isX ? T('Alıştırma tamam') : T('Ders tamam')) : r.xp ? T('Bir yıldız daha') : T('Yine oldu')}</h2>
       ${B ? `<p class="yd-bolum">${T`${B.ders} ders, ${B.yildiz} yıldız`}</p>` : ''}
       ${o.isX && !L.zor ? '' : `<div class="yd-yildiz" role="img" aria-label="${T`${K.stars(P, L.zor ? L.parent : L.id)} yıldız`}">${[0, 1, 2].map(i => `<i>${o.V.IC.star}</i>`).join('')}</div>`}
-      ${r.xp ? `<p class="yd-xp">+<b>0</b> XP</p><p class="muted yd-neden">${r.why.map(([t, n]) => `${esc(t)} +${n}`).join(' · ')}</p>` : ''}
+      ${r.xp ? `<p class="yd-xp">+<b>0</b> XP</p><p class="muted yd-neden">${r.why.map(([t, n]) => `${esc(T(t))} +${n}`).join(' · ')}</p>` : ''}
       ${o.eklendi ? `<p class="yd-ek">${o.eklendi}</p>` : ''}${o.isX ? '' : `<p class="yd-gun">${hn === h.length ? T('Bugünlük tamam') : T`Bugün ${hn}/${h.length}`}</p>`}
-      <a class="btn big" href="#${git}">${gitAd}</a>${o.dug.join('')}${o.son.map(([t], i) => `<button type="button" class="btn ghost" data-son="${i}">${T(t)}</button>`).join('')}
+      ${o.nx ? `<p class="yd-ek">${T('Sırada')} <b>${esc(o.nx.title)}</b></p>` : ''}<a class="btn big" href="#${git}">${gitAd}</a>${o.dug.join('')}${o.son.map(([t], i) => `<button type="button" class="btn ghost" data-son="${i}">${T(t)}</button>`).join('')}
       <details><summary>${T('Bu derste')}</summary>${o.ek}</details></div>`;
     w.querySelectorAll('[data-son]').forEach(b => { b.onclick = () => { w.hidden = true; document.body.classList.remove('yd-bitti'); Y.sonra(gitAd, () => { location.hash = git; }); o.git(o.son[+b.dataset.son][1]); }; });
     const buyuk = B || (L.boss && r.first); Y.kutla($('.yd-sahne canvas', w), L.ch, { P, zip: r.first ? 14 : 7, para: r.xp ? buyuk ? 22 : 9 : 0, bayrak: !!B });

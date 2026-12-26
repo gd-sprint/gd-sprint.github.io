@@ -97,7 +97,7 @@ DIL.ekle({ 'Satır {0}: {1}': 'Line {0}: {1}', '{0} Zıpla': '{0} Jump', 'Bu ad�
 DIL.ekle({ 'Oyununa devam et': 'Continue your game', 'İz': 'Trail', 'Son açık sayfa: {0}': 'Last open page: {0}', 'Açıldığı yer: {0}': 'Opened in: {0}', 'Ekran: {0}': 'Screen: {0}', 'Tarayıcı: {0}': 'Browser: {0}', 'tarayıcı': 'browser' });
 DIL.ekle({ '1 gün': '1 day', '1 günlük seri': '1-day streak', '1 yıldız': '1 star', '1 test tamam, {0} kaldı': '1 test passed, {0} to go', '{0} test tamam, 1 kaldı': '{0} tests passed, 1 to go', 'Karakterinin yapabildikleri': 'What your character can do' });
 DIL.ekle({ 'bitti': 'done', 'Oyununa eklenenler': 'Added to your game', 'Fenerler': 'Lanterns', 'Zor mod': 'Hard mode', 'Sorun': 'Your question', 'Biraz daha pratik': 'A bit more practice', 'Yapay zekaya sor': 'Ask the AI', 'Oyunlarda': 'In games', 'Hasar ver (15)': 'Deal damage (15)', 'can {0}': 'health {0}' });
-DIL.ekle({ 'Labirent Golemi\'ni yen': 'Beat the Maze Golem', 'geldi!': 'is here!' });
+DIL.ekle({ 'Zor hâl tamam': 'Hard mode done', 'Labirent Golemi\'ni yen': 'Beat the Maze Golem', 'geldi!': 'is here!' });
 /* yalnızca bilgisayar düzeninde çıkan yazılar */
 DIL.ekle({ 'Bu hafta': 'This week', 'Oyun yapmayı öğren': 'Learn to make games', 'Sırada yarım saatlik bir Godot görevi var:': 'There\'s a half-hour Godot task next:', 'Klavye': 'Keyboard', 'Kodu çalıştır': 'Run the code', 'Sorunun cevabını seç': 'Pick an answer', 'Açık kartı kapat': 'Close the open card' });
 DIL.ekle({ 'Hangisi daha iyi?': 'Which one feels better?', 'Bunu kim sevmez?': 'Who won\'t like this?', 'Madenin kesiti': 'Cross-section of the mine' });

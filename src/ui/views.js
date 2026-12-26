@@ -98,6 +98,9 @@ function Views(ctx) {
     });
   }
   const sirada = () => L_.find(l => !P().done[l.id] && !l.secmeli) || L_.find(l => !P().done[l.id]);
+  /* Bir şey doğru çözülünce gidilecek yer: o dersten sonraki ilk bitmemiş ders. Sonrası bittiyse geride kalan. Bitmiş derse geri dönülmez. */
+  const ileri = id => { const y = L_.filter(l => !l.secmeli), i = y.findIndex(l => l.id === id), acik = l => !P().done[l.id] && l.id !== id; return i >= 0 && y.slice(i + 1).find(acik) || y.find(acik) || L_.find(acik) || null; };
+  const ileriDugme = (f, id) => { const n = ileri(id); btn(f, n ? 'Sonraki ders' : 'Ana sayfa', () => { location.hash = n ? 'ders-' + n.id : ''; }); };
   const hepsiniCiz = () => document.querySelectorAll('.yolw>canvas').forEach(haritaCiz);
   addEventListener('resize', hepsiniCiz); try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => setTimeout(hepsiniCiz, 60)); } catch (e) { /* yok */ }
   /* bölüm başlığına ya da büyütece dokununca açılır: bölümler, arama ve süzgeç */
@@ -243,8 +246,8 @@ function Views(ctx) {
   }
   function bonus(id) {
     const L = L_.find(l => l.id === id); ctx.updateTop(); chrome(null);
-    main.innerHTML = `${YG.ust('Bonus görev', 'ders-' + id)}<section class="band"><h1>Üçüncü yıldız</h1><div id="kart"></div></section>`;
-    card($('#kart'), id, 'k', (first, f) => { const r = reward(() => K.bonus(P(), id)); if (r.first) { K.confetti(70); K.snd('win'); } const y = document.createElement('p'); y.innerHTML = yildiz(id); f.appendChild(y); btn(f, 'Ana sayfaya dön', () => { location.hash = ''; }); }, 0);
+    main.innerHTML = `${YG.ust('Bonus görev', ctx.geri())}<section class="band"><h1>Üçüncü yıldız</h1><div id="kart"></div></section>`;
+    card($('#kart'), id, 'k', (first, f) => { const r = reward(() => K.bonus(P(), id)); if (r.first) { K.confetti(70); K.snd('win'); } const y = document.createElement('p'); y.innerHTML = yildiz(id); f.appendChild(y); ileriDugme(f, id); }, 0);
   }
   /* ---------- konuya özel kısa alıştırmalar ---------- */
   const prn = id => K.cesit(id, 'k').length - 1, prok = (id, i) => ((g().pr || {})[id] || 0) >> i & 1;
@@ -255,10 +258,10 @@ function Views(ctx) {
   function pratik(h) {
     const m = /^([\w-]+?)-(\d+)$/.exec(h), L = m && L_.find(l => l.id === m[1]), i = m && +m[2]; if (!L || !Q[L.id] || i < 1 || i > prn(L.id)) return false;
     ctx.updateTop(); chrome(null); const n = prn(L.id);
-    main.innerHTML = `${YG.ust(`Alıştırma ${i}/${n}`, 'ders-' + L.id)}<section class="band"><h1 class="sr">Kısa alıştırma</h1><div id="kart"></div></section>`;
+    main.innerHTML = `${YG.ust(`Alıştırma ${i}/${n}`, ctx.geri())}<section class="band"><h1 class="sr">Kısa alıştırma</h1><div id="kart"></div></section>`;
     card($('#kart'), L.id, 'k', (first, f) => {
       const yeni = !prok(L.id, i); reward(() => { const G = g(); G.pr = G.pr || {}; G.pr[L.id] = (G.pr[L.id] || 0) | 1 << i; return yeni ? K.addXp(P(), first ? 10 : 3) : { n: 0, up: 0 }; });
-      const s = Array.from({ length: n }, (_, j) => (i + j) % n + 1).find(j => !prok(L.id, j)); btn(f, s ? 'Sıradaki alıştırma' : 'Derse dön', () => { location.hash = s ? 'pratik-' + L.id + '-' + s : 'ders-' + L.id; });
+      const s = Array.from({ length: n }, (_, j) => (i + j) % n + 1).find(j => !prok(L.id, j)); if (s) btn(f, 'Sıradaki alıştırma', () => { location.hash = 'pratik-' + L.id + '-' + s; }); else ileriDugme(f, L.id);
     }, i);
     return true;
   }
@@ -447,7 +450,7 @@ function Views(ctx) {
     C.redraw = draw; const stop = A.loop(tick, draw);
     return { stop, reset: () => { hp = N; dead = 0; shots = []; }, hit: ok => { if (ok) shots.push({ x: 140, y: gy - 50 - Math.random() * 30, d: 1 }); }, end: res => { const n = res.results ? res.results.filter(r => !r.ok).length : N; if (n) { ofke = 60; shots.push({ x: 380, y: gy - 40, d: -1 }); say(res.compileError ? B.ad + ': kodda hata var, çalışmadı.' : B.ad + ' hâlâ ayakta, ' + n + ' canı kaldı.'); } else say(B.ad + ' yenildi!'); } };
   }
-  return { zorSoz, hafta, sirada, surenler, tur: tour, celeKapat, pratik, pratikHtml, home, daily, review, bonus, game, oda, coll, stats, kavramlar, kavramHtml, chrome, boss, cele, celeOf, xpFly, yildiz, reward, IC };
+  return { zorSoz, hafta, sirada, ileri, surenler, tur: tour, celeKapat, pratik, pratikHtml, home, daily, review, bonus, game, oda, coll, stats, kavramlar, kavramHtml, chrome, boss, cele, celeOf, xpFly, yildiz, reward, IC };
 }
 root.Views = Views;
 })(window);

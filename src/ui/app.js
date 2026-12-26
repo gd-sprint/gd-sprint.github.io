@@ -274,7 +274,7 @@ let stopVis = null;
 /* dersten çıkınca dönülecek sayfa: ders ve alıştırma dışındaki son yer */
 let geriYer = '';
 K.setMuted(() => !!K.G(P).mute);
-const V = window.Views({ P: () => P, save, main, esc, codeify, CH_COL, updateTop: ev => updateTop(ev), reroute: () => { const y = scrollY; route(); scrollTo(0, y); }, setStop: f => { stopVis = f; }, sync: setSync, yedek: { al: yedekAl, oku: yedekOku, koy: yedekKoy } });
+const V = window.Views({ geri: () => geriYer, P: () => P, save, main, esc, codeify, CH_COL, updateTop: ev => updateTop(ev), reroute: () => { const y = scrollY; route(); scrollTo(0, y); }, setStop: f => { stopVis = f; }, sync: setSync, yedek: { al: yedekAl, oku: yedekOku, koy: yedekKoy } });
 function findExtra(id) { for (const k in P.extra) { const e = (P.extra[k] || []).find(x => x.id === id); if (e) return e; } return null; }
 const dosyaCtx = () => ({ P: () => P, save, main, V, updateTop, setStop: f => { stopVis = f; } });
 /* seviye ve koleksiyon kartları: bitiş ekranında gösterilemediyse ders dışındaki ilk sayfada çıkar */
@@ -400,7 +400,7 @@ function renderLesson(L) {
       </div></section>` : ''}`;
   const not = [L.bos && (L.bos.ara || 'Boş sayfa görevi. Hazır kod yok, nasıl kuracağın sana kalmış.'), L.secmeli && 'Yan yolda bir ders. Atlarsan sonraki derslerde eksikliğini çekmezsin.', L.uzun && !GENIS.matches && 'Kodu uzun bir ders. Telefonda da olur ama bilgisayarda daha rahat edersin.'].filter(Boolean).map(x => `<p class="nott">${x}</p>`).join('') + (L.id === 'final' ? window.sozHtml(P) : '');
   main.innerHTML = YG.dersHtml({
-    baslik: L.title, renk: CH_COL[L.ch] || 'var(--c-t)', geri: isX ? 'ders-' + parent.id : geriYer, calis, not, bitti: !!P.done[L.id],
+    baslik: L.title, renk: CH_COL[L.ch] || 'var(--c-t)', geri: isX && !P.done[parent.id] ? 'ders-' + parent.id : geriYer, calis, not, bitti: !!P.done[L.id],
     ustte: L.boss ? '<section class="band vis" id="vissec"><div id="vis"></div></section>' : '', soru: bil && !bilOk ? bilHtml(L) : '', ipucu: ipB, son: sonB,
     menu: `${adimB}${defterB}${qaB}${bil && bilOk ? `<details class="konu band"><summary>Sence? <small>cevapladın, yine bak</small></summary><div class="bil" id="bil">${bilHtml(L)}</div></details>` : ''}<div class="acts"><button class="btn ghost" id="reset" type="button">${P.done[L.id] && !isX && !(K.G(P).st[L.id] & 2) ? 'Yıldız için baştan' : 'Baştan'}</button><button class="btn ghost" id="onceki" type="button" hidden>Önceki kodum</button></div><div class="confirm" id="cf" hidden></div><p class="bildirl"><a href="#bildir">${T('Bir şey bozuksa bildir')}</a></p>`,
     govde: sek ? `<div class="sekme" role="tablist">${sekB('g', 'Görev')}${sekB('k', 'Kod')}${!L.ust && visHtml ? sekB('d', 'Dene') : ''}</div>
@@ -619,7 +619,7 @@ function kiyasBagla(L, getSrc, anaDur) {
 
 function showWin(L, r) {
   const isX = !!L.extra, st = r.st, ek = L.zor && !(st & 4) ? [`<p>${T('Çözüme baktığın için üçüncü yıldız gelmedi. Yardım\'dan "Baştan"a bas ve kendin çöz.')}</p>`] : [];
-  const nx = isX ? null : (L.secmeli ? ANA.find(l => !P.done[l.id]) : ANA[ANA.indexOf(L) + 1]) || null;
+  const nx = V.ileri(isX ? L.parent : L.id);
   if (L.plan) { const p = ((P.plan || {})[L.id] || '').trim(); ek.push(`${p ? `<h3>${L.planSoru ? 'Teşhisin' : 'Planın'}</h3><ul>${p.split('\n').filter(x => x.trim()).map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}<h3>${L.planSoru ? 'Böyle de düzeltilebilirdi' : 'Böyle de bölünebilirdi'}</h3><ol class="ornekplan">${L.plan.map(x => `<li>${x}</li>`).join('')}</ol>`); }
   ek.push(isX && !L.zor ? `<p>${codeify(L.ozetText || '')}</p>` : `<h3>Oyunlarda</h3><p>${L.ozet.oyun}</p>`);
   if (L.tasarim) ek.push(window.MadenSahne.fikirHtml(L));
