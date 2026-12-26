@@ -176,7 +176,7 @@ function Stage(L, host, getSrc) {
     stop = A.loop(tick, draw);
   }
   function help() {
-    const parts2 = ['Tuşlar: ' + btns.map(b => LABELS[b]).join(' ') + (root.matchMedia && matchMedia('(hover: hover)').matches ? ' (klavye: oklar, boşluk, Shift/X dash, Z ateş).' : '.')];
+    const parts2 = ['Tuşlar: ' + btns.map(b => root.T(LABELS[b])).join(' ') + (root.matchMedia && matchMedia('(hover: hover)').matches ? ' (klavye: oklar, boşluk, Shift/X dash, Z ateş).' : '.')];
     if (ornekMod) parts2.unshift('Şu an bitmiş kod çalışıyor.');
     if (kisitli && (sim.has('shake') || sim.has('camera_shake_offset'))) parts2.push('Cihazında "hareketi azalt" açık, bu yüzden ekranı sallamıyorum; sayılar yine hesaplanıyor.');
     if (coins.length && !O.yenile) parts2.push('Paraları topla.');

@@ -292,6 +292,7 @@ function route() {
   if (h.startsWith('bonus-') && Object.hasOwn(window.QUIZ, h.slice(6)) && P.done[h.slice(6)]) return V.bonus(h.slice(6));
   if (h.startsWith('pratik-') && V.pratik(h.slice(7))) return;
   if (h.startsWith('proje-') && window.Atolye.proje(h.slice(6), { P: () => P, save, main, V, updateTop })) return;
+  if (h === 'projeler') return window.Atolye.liste({ P: () => P, main, V, updateTop });
   if (h === 'godot') return window.GodotRehber.sayfa({ main, V, updateTop });
   if (h.startsWith('dosya-') && window.Dosyalar.ac(h.slice(6), dosyaCtx())) return;
   if (h === 'dosyalar') return window.Dosyalar.liste(dosyaCtx());
@@ -315,7 +316,7 @@ const editor = window.Editor;
 let sekAc = null;
 /* geniş ekranda kod solda, görev ve sahne sağda durur, sekme olmaz. Pencere sınırı geçince ders yeniden çizilir, kod kayıtlı olduğu için kaybolmaz. */
 const GENIS = window.PX.genis;
-for (const m of [GENIS, window.PX.uc]) m.addEventListener('change', () => { if ($('.ye-ilk') || /^#(ders|zor|ekstra)-/.test(location.hash) && $('.yd-ders') && $('#win').hidden) { route(); scrollTo(0, 0); } });
+for (const m of [GENIS, window.PX.uc]) m.addEventListener('change', () => { if ($('.ye-ilk') || /^#(harita|oyunum|koleksiyon|istatistik|kavramlar|projeler|godot|proje-.*)$/.test(location.hash) || /^#(ders|zor|ekstra)-/.test(location.hash) && $('.yd-ders') && $('#win').hidden) { route(); scrollTo(0, 0); } });
 function yanKur(L) {
   const kap = $('#gerisi'), yan = document.createElement('div'), son = $('.yd-alt'); yan.className = 'yd-yan'; $('.yd-ders').classList.add('genis');
   const boss = $('.yd-ders>.vis'); for (const x of [boss, ...kap.children]) if (x && x !== son && !x.classList.contains('edwrap')) yan.append(x);

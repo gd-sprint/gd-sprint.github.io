@@ -58,13 +58,14 @@ function bagla(el, p) {
   });
 }
 function sayfa(x) {
-  const { main, V } = x; x.updateTop(); V.chrome(null, 'godot');
-  main.innerHTML = `<div class="lesson rehber" style="--cc:var(--c-t);--cb:var(--b-t)">${root.YeniGorunum.ust(T('Bilgisayarda'), 'harita')}
+  const { main, V } = x; x.updateTop(); V.chrome(null, 'projeler');
+  main.innerHTML = `<div class="lesson rehber" style="--cc:var(--c-t);--cb:var(--b-t)">${root.YeniGorunum.ust(T('Bilgisayarda'), root.PX.genis.matches ? 'projeler' : 'harita')}
     <header class="lh band"><h1>${T('Godot\'da ilk 5 dakika')}</h1></header>
     <section class="band prose"><p>${T('Bütün Godot\'yu öğrenmen gerekmiyor. Projelerimizi yapmak için bunlar yetiyor.')}</p><p class="muted">${T('Görüntüler Godot 4.7.2\'nin Türkçe editöründen. Editör sende İngilizceyse parantez içindeki adlara bak.')}</p></section>
     ${O.ILK5.map((a, i) => `<section class="band adim"><h2><span>${i + 1}</span>${esc(a[0])}</h2><div class="prose">${md(a[1])}</div>${sekiller(a[2])}</section>`).join('')}
     <section class="band"><a class="btn big" href="#proje-g-ilk">${T('İlk projeye geç')}</a></section></div>`;
   bagla(main.firstElementChild);
 }
-root.GodotRehber = { kapak, indirHtml, adimHtml, takilHtml, bagla, sayfa };
+const resim = p => { const r = R[p.id], g = r && r.bas && bul(r.bas); return g ? `<img src="${g[3]}" width="${g[0]}" height="${g[1]}" alt="" loading="lazy" decoding="async">` : ''; };
+root.GodotRehber = { resim, kapak, indirHtml, adimHtml, takilHtml, bagla, sayfa };
 })(window);

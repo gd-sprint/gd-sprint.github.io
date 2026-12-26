@@ -44,3 +44,28 @@ a.btn+h2{margin-top:34px}
 .yd-sahne canvas{height:252px}
 .genis #gerisi>.edwrap .ed textarea{min-height:max(240px,calc(100dvh - 348px))}.genis .ed{border-radius:0 0 14px 14px}
 @media(hover:hover) and (pointer:fine){.genis .syms{display:none}.genis #gerisi>.edwrap .ed textarea{min-height:max(240px,calc(100dvh - 294px))}}
+
+/* harita, oyunum, koleksiyon, gelişim: solda sayfanın asıl işi, sağda yanında duran bilgi (views.js sut) */
+main>.sut{max-width:1320px;margin:0 auto;padding:32px 40px 20px;display:grid;grid-template-columns:minmax(0,1fr) 340px;column-gap:44px;align-items:start}
+.s1,.s2{min-width:0}.s2 h2{font-size:22px;margin:0 0 12px}.s2 h2:not(:first-child){margin-top:34px}.s3{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;column-gap:44px;margin-top:30px}.sut h1{font-size:38px;margin-bottom:14px}
+
+main>.sut.harita{max-width:1240px;padding-block:0;grid-template-columns:minmax(0,1fr) 330px}.ev main:has(>.harita){max-width:none;margin:0;padding-bottom:40px}
+.harita .s2{position:sticky;top:0;height:100dvh;display:flex;flex-direction:column;gap:16px;padding:26px 0 20px}.harita .s1>.foot{max-width:720px;margin-inline:auto}
+.harita .devam{position:static;padding:0;border:0;flex:none;background:none}.harita .devam.gor p{font-size:16px}
+.hbol{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;scrollbar-gutter:stable;position:relative}.hbol h3{font:600 14px var(--el);color:var(--muted);margin:18px 0 4px 12px}.hbol h3:first-child{margin-top:0}
+.hbol button{display:grid;grid-template-columns:8px 1fr auto;gap:12px;align-items:center;width:100%;min-height:44px;padding:4px 12px;border:0;border-radius:12px;background:none;color:var(--ink);text-align:left;font:550 16px/1.25 var(--el);cursor:pointer}.hbol button:hover{background:var(--soft)}.hbol [aria-current]{background:var(--yuz)}.hbol .sira-bu b{font-weight:700}
+.hbol span{height:22px;border-radius:4px;background:var(--cc)}.hbol b{font-weight:inherit}.hbol em{font:500 14px var(--el);color:var(--muted);font-variant-numeric:tabular-nums}
+
+.oyunum .s1>#vis{max-width:max(480px,calc((100dvh - 300px)*16/9))}.sut .bolumler{display:grid;grid-template-columns:1fr 1fr;overflow:visible;margin:0 0 18px;padding:0}.sut .bolumler button{width:auto;min-height:92px}.sut .bolumler button:hover:not(:disabled){filter:brightness(1.07)}
+.kolek{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important}.kolek .s1{position:sticky;top:32px}.kolek .s2{padding-top:6px}.kolek .parca{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}.parca button:hover:not(:disabled) canvas{filter:brightness(1.12)}
+main>.sut.gelisim{grid-template-columns:minmax(0,1.5fr) minmax(340px,1fr)}@media(max-width:1399px){.gelisim .sayi{grid-template-columns:1fr 1fr}.gelisim .bars li{grid-template-columns:170px 1fr 54px!important}}.kutu{padding:20px 22px 18px;margin:0 0 20px;border-radius:20px;box-shadow:inset 0 0 0 2px var(--line)}.kutu .week{flex-wrap:wrap}.kutu .week li,.kutu .week li i{width:36px}.kutu p:last-child{margin-bottom:0}.kutu .takvim{max-width:none}.gelisim .s2 .acts{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 6px}.gelisim .bars li{grid-template-columns:200px 1fr 54px}
+
+/* alt sayfalar: kavramlar, oyun dosyaları, oda kurma */
+main:has(.kk,.band>.dlist)>.yd-ust{max-width:1240px;padding-inline:34px}main>.band:has(>.kk),main>.band:has(>.dlist),main>.band:has(>#odakur){max-width:1240px;padding-inline:40px}.kk{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}.kk>div{display:flex;flex-direction:column}.kk .kavram{flex:1;margin-top:0}
+.band>.dlist{display:grid;grid-template-columns:1fr 1fr;column-gap:44px}
+#odakur>.kur:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr) 350px;grid-template-rows:auto auto auto auto 1fr auto;column-gap:32px;align-items:start}#odakur .kur>*{grid-column:2}#odakur .kur>.oda{grid-area:1/1/6/2;width:100%;max-width:calc((100dvh - 290px)*16/11);min-width:480px}#odakur .kur>.hukum{grid-area:6/1}#odakur .tepsi{grid-template-columns:repeat(4,1fr)}#odakur #odasahne{max-width:max(480px,calc((100dvh - 320px)*16/9))}
+
+/* Godot projeleri */
+main>.pliste{max-width:1320px;padding:32px 40px 20px}.pliste h1{font-size:38px}.pliste>p{font-size:18px;max-width:62ch}.pliste>h2{margin:38px 0 14px}
+.psira{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:34px;align-items:center;margin-top:24px;padding:22px;border-radius:22px;background:var(--yuz)}.psira img{width:100%;max-height:340px;object-fit:cover}.psira h2{font-size:30px;margin:2px 0 10px}.psira small{font:600 16px var(--el);color:var(--muted)}.psira .acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:20px 0 0}
+.pks{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}

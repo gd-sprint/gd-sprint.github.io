@@ -118,9 +118,9 @@ function agacSatir(spec) {
   gez(spec, '', true, true); return out.join('');
 }
 function proje(id, x) {
-  const p = PR.find(q => q.id === id); if (!p) return false; const { P, save, main, V } = x, i = PR.indexOf(p); x.updateTop(); V.chrome(null, 'godot');
+  const p = PR.find(q => q.id === id); if (!p) return false; const { P, save, main, V } = x, i = PR.indexOf(p); x.updateTop(); V.chrome(null, 'projeler'); const genis = root.PX.genis.matches;
   const ozellik = v => (v && v.ham ? v.ham : JSON.stringify(v));
-  main.innerHTML = `<div class="lesson rehber" style="--cc:var(--c-${p.bolum});--cb:var(--b-${p.bolum})">${root.YeniGorunum.ust((p.kisa ? 'Kısa görev' : 'Proje') + ', bilgisayarda', 'harita')}
+  main.innerHTML = `<div class="lesson rehber" style="--cc:var(--c-${p.bolum});--cb:var(--b-${p.bolum})">${root.YeniGorunum.ust((p.kisa ? 'Kısa görev' : 'Proje') + ', bilgisayarda', genis ? 'projeler' : 'harita')}
     <header class="lh band"><h1>${esc(p.ad)}</h1></header>
     <section class="band prose"><p>${esc(p.ozet)}</p>${GR.kapak(p)}<p><b>Bitirince şunları biliyor olacaksın:</b></p><ul>${p.ogren.map(o => `<li>${esc(o)}</li>`).join('')}</ul>
       ${p.bolum === 'o' ? root.sozHtml(P()) : ''}${p.sahne ? '<p>Bunu bilgisayarda Godot 4 ile yapacaksın, bu sayfayı orada da açabilirsin. Hedefleri önce kendi kodunla dene, örneğe sonra bak. Örnekleri gerçek Godot 4.7\'de çalıştırıp denedik.</p>' : ''}
@@ -131,11 +131,21 @@ function proje(id, x) {
       ${(a.kod || []).map(f => `<details class="sahne kodd"><summary>Örnek: ${esc(root.GodotFiles.yol(f))}</summary><button type="button" class="btn ghost small" data-kop="${esc(f)}">Kopyala</button>${satirli(p.kod[f])}</details>`).join('')}</section>`).join('')}
     ${GR.takilHtml(p)}
     ${p.ek.length ? `<section class="band prose"><h2>Kendin geliştir</h2><p>Bunların hazır örneği yok. Takılırsan ilgili derse dön ya da derslerin Yardım'ındaki "Soru sor" kısmına yaz.</p><ul>${p.ek.map(e => `<li>${esc(e)}</li>`).join('')}</ul></section>` : ''}
-    <section class="band"><a class="btn big" href="#harita">Haritaya dön</a></section></div>`;
+    <section class="band">${genis ? `<a class="btn big" href="#projeler">${root.T('Projelere dön')}</a>` : '<a class="btn big" href="#harita">Haritaya dön</a>'}</section></div>`;
   GR.bagla(main.firstElementChild, p);
   main.firstElementChild.addEventListener('change', e => { const k = e.target.dataset.key; if (!k) return; const s = P(); s.proje = s.proje || {}; s.proje[k] = [e.target.checked ? 1 : 0, Date.now()]; save(); K.unlockAudio(); K.snd(e.target.checked ? 'ok' : 'tik', 5); const [n, t] = sayim(s, p); if (n === t && e.target.checked) { K.confetti(130); K.snd('win'); } });
   main.firstElementChild.addEventListener('click', async e => { const b = e.target.closest('[data-kop]'); if (!b) return; const kod = p.kod[b.dataset.kop]; let ok = false; try { await navigator.clipboard.writeText(kod); ok = true; } catch (er) { const t = document.createElement('textarea'); t.value = kod; document.body.appendChild(t); t.select(); try { ok = document.execCommand('copy'); } catch (e2) { /* yok */ } t.remove(); } b.textContent = ok ? 'Kopyalandı' : 'Olmadı, elle seçip kopyala'; });
   return true;
 }
-root.Atolye = { visYangin, visAgac, okuHtml, okuBagla, bolumHtml, proje, oneri, ertele };
+/* Bütün Godot projeleri tek sayfada. Bilgisayarda sol menüdeki "Godot" burayı açar, telefonda aynı projeler haritada bölümlerin sonunda durur. */
+function liste(x) {
+  const { P, main, V } = x, T = root.T, p = P(); x.updateTop(); V.chrome(null, 'projeler');
+  const tamam = q => { const [n, t] = sayim(p, q); return n === t; }, hazir = q => root.LESSONS.filter(l => l.ch === q.bolum && !l.secmeli).every(l => p.done[l.id]);
+  const kisa = PR.filter(q => q.kisa), buyuk = PR.filter(q => !q.kisa), sira = kisa.find(q => sayim(p, q)[0] && !tamam(q)) || oneri(p) || kisa.find(q => !tamam(q)) || buyuk.find(q => !tamam(q)), bol = q => root.CHAPTERS.find(c => c.id === q.bolum);
+  const kart = q => { const [n, t] = sayim(p, q), b = bol(q); return `<a class="pk" href="#proje-${q.id}" style="--cb:var(--b-${q.bolum})">${GR.resim(q)}<b>${esc(q.ad)}</b><span>${esc(q.ozet)}</span><i class="kareler"><u style="width:${n / t * 100}%"></u></i><small>${n === t ? T('Bitti') : n ? T`${n}/${t} hedef tamam` : b && !hazir(q) ? T`Önce "${esc(T(b.title))}" bölümünü bitirmen iyi olur` : T('Hazırsın')}</small></a>`; };
+  main.innerHTML = `${root.PX.genis.matches ? '' : root.YeniGorunum.ust(T('Bilgisayarda'), 'harita')}<div class="pliste"><h1>${T('Godot projeleri')}</h1><p>${T('Burada öğrendiklerini gerçek Godot\'da kurarsın. Her projenin başlangıç dosyası ve adım adım anlatımı var.')}</p>
+    ${sira ? `<section class="psira" style="--cb:var(--b-${sira.bolum})">${GR.resim(sira)}<div><small>${T(sayim(p, sira)[0] ? 'Kaldığın proje' : 'Buradan devam et')}</small><h2>${esc(sira.ad)}</h2><p>${esc(sira.ozet)}</p><p class="acts"><a class="btn big" href="#proje-${sira.id}">${T(sayim(p, sira)[0] ? 'Devam et' : 'Projeyi aç')}</a><a class="btn ghost" href="#godot">${T('Godot\'da ilk 5 dakika')}</a></p></div></section>` : `<p><a class="btn ghost" href="#godot">${T('Godot\'da ilk 5 dakika')}</a></p>`}
+    <h2>${T('Yarım saatlik görevler')}</h2><div class="pks">${kisa.map(kart).join('')}</div><h2>${T('Büyük projeler')}</h2><div class="pks">${buyuk.map(kart).join('')}</div></div>`;
+}
+root.Atolye = { liste, visYangin, visAgac, okuHtml, okuBagla, bolumHtml, proje, oneri, ertele };
 })(window);

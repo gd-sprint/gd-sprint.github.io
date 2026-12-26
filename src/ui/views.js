@@ -64,7 +64,9 @@ function Views(ctx) {
   /* ---------- üst çubuk ve sekmeler ---------- */
   const TABS = [['', 'c0', 'Bugün'], ['harita', 't88', 'Harita'], ['oyunum', 't65', 'Oyunum'], ['koleksiyon', 't67', 'Koleksiyon'], ['istatistik', 't111', 'Gelişim']];
   /* gtab: bilgisayarda sol menüde yeri olan ama telefonda sekmesiz açılan sayfa */
-  const GTAB = ['godot', 'i85', 'Godot']; let sonTab = null;
+  const GTAB = ['projeler', 'i85', 'Godot']; let sonTab = null;
+  /* bilgisayarda iki sütun: solda sayfanın asıl işi, sağda yanında duran bilgi. Telefon aynı parçaları kendi sırasıyla alt alta basar. */
+  const sut = (ad, sol, yan, alt) => `<div class="sut ${ad}"><div class="s1">${sol}</div><aside class="s2">${yan}</aside>${alt ? `<div class="s3">${alt}</div>` : ''}</div>`;
   PX.genis.addEventListener('change', () => { if (sonTab) chrome(...sonTab); });
   function chrome(tab, gtab) {
     sonTab = [tab, gtab]; const genis = PX.genis.matches; if (genis && gtab) tab = gtab;
@@ -144,7 +146,8 @@ function Views(ctx) {
   function home() {
     ctx.updateTop(1); const p = P(), G = g();
     const next = sirada(), last = L_.find(l => l.id === p.last && !p.done[l.id]), cont = last || next || L_[L_.length - 1], done = L_.filter(l => p.done[l.id]).length, gor = last ? null : root.Atolye.oneri(p);
-    main.innerHTML = `<h1 class="sr">Harita</h1>
+    const genis = PX.genis.matches, bolumler = () => `<nav class="hbol" aria-label="${T('Dersin bölümleri')}">${kisimlar.filter(k => k.ch.length).map(k => `<h3>${k.no}. ${esc(T(k.ad))}</h3>${k.ch.map(ch => { const ls = ana(ch.id).length ? ana(ch.id) : yan(ch.id), dn = bitenler(ls); return `<button type="button" data-i="${CH.indexOf(ch)}" style="--cc:${CH_COL[ch.id]}" ${ch.id === cont.ch ? 'class="sira-bu"' : ''}><span></span><b>${esc(ch.title)}</b><em>${dn === ls.length ? '✓' : dn + '/' + ls.length}</em></button>`; }).join('')}`).join('')}</nav>`;
+    main.innerHTML = `<h1 class="sr">Harita</h1>${genis ? '<div class="sut harita"><div class="s1">' : ''}
     ${kisimlar.map(k => { const kl = L_.filter(l => !l.secmeli && k.ch.some(c => c.id === l.ch)), kb = bitenler(kl), acik = k.ch.some(c => c.id === cont.ch); return `<details class="kis" ${acik ? 'open' : ''}><summary class="kisim"><p>${k.no}. kısım: ${esc(k.ad)}</p><h2>${esc(k.soru)}</h2>${k.bos ? `<p>${esc(k.bos)}</p>` : ''}${kl.length ? `<span class="kareler"><b style="width:${kb / kl.length * 100}%"></b></span><p>${kb === kl.length ? 'Hepsi bitti' : kb + '/' + kl.length + ' ders bitti'}</p>` : ''}</summary>` + k.ch.map(ch => {
       const no = CH.indexOf(ch), ls = ana(ch.id), yl = yan(ch.id), say = ls.length ? ls : yl, dn = bitenler(say), m = ls.concat(yl).filter(l => K.MODS.includes(l.id));
       const kapali = dn === say.length && cont.ch !== ch.id;
@@ -153,12 +156,18 @@ function Views(ctx) {
       ${ls.length ? `<div class="yolw"><canvas class="px" data-ch="${ch.id}" aria-hidden="true"></canvas><ol class="yol" style="padding-bottom:${SON * 3}px">${ls.map((l, i) => { const ok = p.done[l.id], st = ok ? 'done' : l === next ? 'now' : '', ex = (p.extra[l.id] || []).length, tur = l.boss ? 'Boss' : l.bos ? (l.bos.ara ? 'Ara görev' : 'Boş sayfa') : l.oda ? (l.oda.ariza ? 'Bozuk kod' : 'Robot odası') : '';
         return `<li class="${st} ${i % 2 ? 'sagda' : ''}"><a href="#ders-${l.id}"><span class="nt"><b>${esc(l.title)}</b>${ok ? yildiz(l.id) : ''}${st === 'now' ? `<em>Sıra bunda${tur ? ' · ' + tur : ''}</em>` : !ok && tur ? `<em>${tur}</em>` : ''}${ex ? '<em>+' + ex + ' pratik</em>' : ''}</span></a></li>`; }).join('')}</ol></div>` : ''}${yanHtml(yl, next, !ls.length)}${root.Dosyalar.bolumHtml(p, ch.id)}${root.Atolye.bolumHtml(p, ch.id)}${kapali ? '<button type="button" class="btn ghost acil">Dersleri göster</button>' : ''}</section>`;
     }).join('') + '</details>'; }).join('')}
-    <footer class="band foot"><p id="sync"></p>Kodlar tarayıcıda, sadeleştirilmiş bir GDScript ile çalışır. Çözümler gerçek Godot 4.7'de denendi. Piksel görseller: Kenney (kenney.nl), CC0. Bu uygulamanın Godot Foundation ile bağı yoktur ve onun onayını taşımaz.<br><a href="#gizlilik">Gizlilik</a> · <a href="#bildir">Hata bildir</a></footer>
-    <div class="devam${gor ? ' gor' : ''}">${gor ? `<p>${T('Bilgisayarın yanında mı? Sırada yarım saatlik bir Godot görevi var:')} <b>${esc(gor.ad)}</b></p>` : ''}<button type="button" class="btn ghost" id="arac" aria-label="Ders ara">${IC.ara}</button>${gor ? `<button type="button" class="btn ghost" id="sonra">${T('Şimdi değil')}</button><a class="btn big go" href="#proje-${gor.id}">${T('Göreve git')}</a>` : `<a class="btn big go" href="#ders-${cont.id}">${done ? (next ? 'Devam et' : 'Dönüp bak') : 'Başla'}</a>`}</div>`;
+    <footer class="band foot"><p id="sync"></p>Kodlar tarayıcıda, sadeleştirilmiş bir GDScript ile çalışır. Çözümler gerçek Godot 4.7'de denendi. Piksel görseller: Kenney (kenney.nl), CC0. Bu uygulamanın Godot Foundation ile bağı yoktur ve onun onayını taşımaz.<br><a href="#gizlilik">Gizlilik</a> · <a href="#bildir">Hata bildir</a></footer>${genis ? '</div><aside class="s2">' : ''}
+    <div class="devam${gor ? ' gor' : ''}">${gor ? `<p>${T('Bilgisayarın yanında mı? Sırada yarım saatlik bir Godot görevi var:')} <b>${esc(gor.ad)}</b></p>` : ''}<button type="button" class="btn ghost" id="arac" aria-label="Ders ara">${IC.ara}</button>${gor ? `<button type="button" class="btn ghost" id="sonra">${T('Şimdi değil')}</button><a class="btn big go" href="#proje-${gor.id}">${T('Göreve git')}</a>` : `<a class="btn big go" href="#ders-${cont.id}">${done ? (next ? 'Devam et' : 'Dönüp bak') : 'Başla'}</a>`}</div>${genis ? bolumler() + '</aside></div>' : ''}`;
     if (gor) $('#sonra').onclick = () => { root.Atolye.ertele(P(), gor.id); ctx.save(); const y = scrollY; home(); scrollTo(0, y); };
     main.querySelectorAll('.sec').forEach(b => { b.onclick = () => bolumSec(); });
     $('#arac').onclick = () => bolumSec(true); main.querySelectorAll('.acil').forEach(b => { b.onclick = () => ac(b.closest('.chap')); }); main.querySelectorAll('details.kis').forEach(k => k.addEventListener('toggle', hepsiniCiz));
     ctx.sync(); chrome('harita'); PX.hazir(hepsiniCiz);
+    if (genis) { /* listeden bölüme gidilir, kaydırdıkça hangi bölümde olduğun listede görünür */
+      const n = $('.hbol'), cl = [...main.querySelectorAll('.chap')], dg = [...n.querySelectorAll('[data-i]')];
+      n.onclick = e => { const b = e.target.closest('[data-i]'); if (!b) return; const c = cl[+b.dataset.i]; ac(c); c.scrollIntoView({ block: 'start' }); };
+      const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) dg.forEach(b => { const bu = cl[+b.dataset.i] === x.target; b.toggleAttribute('aria-current', bu); if (bu) n.scrollTop = Math.max(0, b.offsetTop - n.offsetTop - n.clientHeight / 2); }); }), { rootMargin: '-15% 0px -80% 0px' });
+      cl.forEach(c => io.observe(c));
+    }
     if (done && next) requestAnimationFrame(() => { const e = $('.yol .now'); if (e && e.getBoundingClientRect().bottom > innerHeight - 160) e.scrollIntoView({ block: 'center' }); });
   }
 
@@ -285,9 +294,10 @@ function Views(ctx) {
     const k = bitmis.find(id => p.code[id] && EN.runTests(ders(id), p.code[id]).passed) || bitmis[0], hazir = onsel === 'cayir' || !k; /* bozulmuş kod yerine dersin çözümü */
     const src = hazir ? ders('zipla').cozum : p.code[k] && EN.runTests(ders(k), p.code[k]).passed ? p.code[k] : ders(k).cozum, C = K.LEVELS[0];
     const tas = (id, no, ad, alt, on) => `<button type="button" data-b="${id}" ${no ? '' : 'disabled'} class="${on ? 'on' : ''}"><b>${no || IC.kilit}</b>${ad}<small>${alt}</small></button>`;
-    main.innerHTML = `<section class="band"><h1>${T('Oyunum')}</h1>${root.sozHtml(p)}<div class="bolumler">${tas('ilk', k ? 1 : 0, T('İlk sahne'), k ? T('senin kodun') : T('ilk dersle açılır'), !hazir)}${tas('cayir', 2, C.ad, T('hazır kodla'), hazir)}${K.LEVELS.slice(1).map(l => tas(l.id, 0, l.ad, l.ders.map(d => root.T(MAD[d])).slice(0, 2).join(', ') + (l.ders.length > 2 ? '…' : ''))).join('')}</div>
-      <p>${hazir ? T('Bu bölüm şimdilik hazır kodla çalışıyor. Zıplama dersinde aynı kodu sen yazacaksın.') : T`Karakterin "${esc(ders(k).title)}" dersindeki kodunla oynuyor.`}</p><div id="vis"></div>
-      <p class="pad"><a class="btn ghost" href="#ders-${sirada().id}">${k ? T('Sıradaki derse geç') : T('İlk derse başla')}</a> <a class="btn ghost" href="#oda">${T('Kendi odanı kur')}</a></p></section>`;
+    const bas = `<h1>${T('Oyunum')}</h1>${root.sozHtml(p)}`, bol = `<div class="bolumler">${tas('ilk', k ? 1 : 0, T('İlk sahne'), k ? T('senin kodun') : T('ilk dersle açılır'), !hazir)}${tas('cayir', 2, C.ad, T('hazır kodla'), hazir)}${K.LEVELS.slice(1).map(l => tas(l.id, 0, l.ad, l.ders.map(d => root.T(MAD[d])).slice(0, 2).join(', ') + (l.ders.length > 2 ? '…' : ''))).join('')}</div>`, acik = `<p>${hazir ? T('Bu bölüm şimdilik hazır kodla çalışıyor. Zıplama dersinde aynı kodu sen yazacaksın.') : T`Karakterin "${esc(ders(k).title)}" dersindeki kodunla oynuyor.`}</p>`, dug = `<p class="pad"><a class="btn ghost" href="#ders-${sirada().id}">${k ? T('Sıradaki derse geç') : T('İlk derse başla')}</a> <a class="btn ghost" href="#oda">${T('Kendi odanı kur')}</a></p>`;
+    main.innerHTML = PX.genis.matches ? sut('oyunum', bas + acik + '<div id="vis"></div>', `<h2>${T('Oyunun bölümleri')}</h2>` + bol + dug) : `<section class="band">${bas}${bol}
+      ${acik}<div id="vis"></div>
+      ${dug}</section>`;
     const tus = ['ui_left', 'ui_right', ...(hazir || k === 'yerde' || k === 'firlat' ? ['jump'] : [])], vis = { kind: 'stage', startText: T('Başlat'), buttons: tus };
     if (hazir) Object.assign(vis, { sade: true, enumName: 'State', make: () => new K.Koca({ zipla: src }, C.rows, { bolum: Object.assign({}, C, { ek: {} }), zor: false, kat: 1, g: {}, kaydet: () => {} }) }); else vis.level = K.ILK_SAHNE;
     const api = root.Stage({ vis }, $('#vis'), () => src); ctx.setStop(api.stop);
@@ -296,7 +306,7 @@ function Views(ctx) {
   function game() {
     ctx.updateTop(); chrome('oyunum'); const p = P(), G = g(), M = mods();
     G.kapali = G.kapali || {}; G.rek = G.rek || {}; G.iz = G.iz || {};
-    const row = k => `<li class="${M[k] ? 'on' : ''}"><i>${M[k] ? IC.tik : IC.kilit}</i><a href="#ders-${k}">${MAD[k]}</a>${M[k] && K.KAPANIR.includes(k) ? `<button type="button" class="ac" data-ac="${k}" aria-label="${MAD[k]}" aria-pressed="${!G.kapali[k]}">${G.kapali[k] ? 'Kapalı' : 'Açık'}</button>` : ''}${p.done[k] && !M[k] ? '<small>Kodun şu an testlerden geçmiyor. Derse dönüp yeniden çalıştır.</small>' : K.CEKIRDEK.includes(k) ? '' : `<small class="bilgi">${M[k] ? K.EKLER[k] : '"' + esc(L_.find(l => l.id === k).title) + '" dersiyle gelir.'}</small>`}</li>`;
+    const row = k => `<li class="${M[k] ? 'on' : ''}"><i>${M[k] ? IC.tik : IC.kilit}</i><a href="#ders-${k}">${MAD[k]}</a>${M[k] && K.KAPANIR.includes(k) ? `<button type="button" class="ac" data-ac="${k}" aria-label="${MAD[k]}" aria-pressed="${!G.kapali[k]}">${G.kapali[k] ? 'Kapalı' : 'Açık'}</button>` : ''}${p.done[k] && !M[k] ? '<small>Kodun şu an testlerden geçmiyor. Derse dönüp yeniden çalıştır.</small>' : K.CEKIRDEK.includes(k) ? '' : `<small class="bilgi">${M[k] ? K.EKLER[k] : T`"${esc(T(L_.find(l => l.id === k).title))}" dersiyle gelir.`}</small>`}</li>`;
     if (!M.zipla && !p.done.zipla) return ilkOyun();
     if (!M.zipla) { main.innerHTML = `<section class="band"><h1>Oyunum</h1>${root.sozHtml(P())}<p>Zıplama dersindeki kodun şu an testlerden geçmiyor. Derse dönüp yeniden çalıştır.</p><a class="btn big" href="#ders-zipla">Zıplama dersine git</a></section>`; return; }
     if (!M['boss-r']) zor = false;
@@ -304,14 +314,15 @@ function Views(ctx) {
     const puan = l => (l.tur === 'magara' ? (G.rek[key(l)] ? 'Kat ' + G.rek[key(l)] : 'Yeni') : l.tur === 'arena' ? (G.rek[key(l)] ? G.rek[key(l)] + ' düşman' : 'Yeni') : G.best[key(l)] ? sn(G.best[key(l)]) : 'Yeni');
     if (!sel || !open(K.LEVELS.find(l => l.id === sel))) sel = (K.LEVELS.find(l => open(l) && puan(l) === 'Yeni') || K.LEVELS[0]).id;
     const ekler = K.MODS.filter(k => !K.CEKIRDEK.includes(k)), acik = ekler.filter(k => p.done[k]), kapa = ekler.filter(k => !p.done[k]), ul = a => `<ul class="modlar">${a.map(row).join('')}</ul>`, sureli = K.LEVELS.filter(l => open(l) && l.tur !== 'magara' && l.tur !== 'arena'), his = K.HIS.some(k => M[k]);
-    main.innerHTML = `<section class="band"><h1>Oyunum</h1>${root.sozHtml(P())}
-      <div class="bolumler">${K.LEVELS.map((l, i) => `<button type="button" data-b="${l.id}" ${open(l) ? '' : 'disabled'} class="${l.id === sel ? 'on' : ''}"><b>${open(l) ? i + 1 : IC.kilit}</b>${l.ad}<small>${open(l) ? puan(l) : l.ders.filter(d => !M[d]).map(d => root.T(MAD[d])).slice(0, 2).join(', ') + (l.ders.filter(d => !M[d]).length > 2 ? '…' : '')}</small></button>`).join('')}</div>
-      ${M['boss-r'] ? `<div class="pad"><button type="button" class="btn ghost" id="zor" aria-pressed="${zor}">Zor mod: ${zor ? 'açık' : 'kapalı'}</button></div>` : ''}
-      <div id="vis"></div><p id="rekor" class="rekor" role="status"></p>
-      <p class="pad"><a class="btn ghost" href="#oda">Kendi odanı kur</a></p>
-      ${M['boss-r'] ? `<h2>Sürelerin</h2><table class="sureler"><thead><tr><th>Bölüm</th><th>Normal</th><th>Zor</th></tr></thead><tbody>${sureli.map(l => `<tr><th scope="row">${l.ad}</th><td>${G.best[l.id] ? sn(G.best[l.id]) : '-'}</td><td>${G.best[l.id + '!'] ? sn(G.best[l.id + '!']) : '-'}</td></tr>`).join('')}</tbody></table>` : ''}
-      <h2>Karakterinin yapabildikleri</h2>${ul(K.CEKIRDEK)}
-      <h2>Oyununa eklenenler</h2>${acik.length ? ul(acik) : ''}${kapa.length ? `<p class="muted">Sıradakiler</p>${ul(kapa.slice(0, 3))}` : ''}${kapa.length > 3 ? `<details class="kalan"><summary>${kapa.length - 3} ek daha var</summary>${ul(kapa.slice(3))}</details>` : ''}</section>`;
+    const bas = `<h1>Oyunum</h1>${root.sozHtml(P())}`, bol = `<div class="bolumler">${K.LEVELS.map((l, i) => `<button type="button" data-b="${l.id}" ${open(l) ? '' : 'disabled'} class="${l.id === sel ? 'on' : ''}"><b>${open(l) ? i + 1 : IC.kilit}</b>${l.ad}<small>${open(l) ? puan(l) : l.ders.filter(d => !M[d]).map(d => root.T(MAD[d])).slice(0, 2).join(', ') + (l.ders.filter(d => !M[d]).length > 2 ? '…' : '')}</small></button>`).join('')}</div>`, zorb = `${M['boss-r'] ? `<div class="pad"><button type="button" class="btn ghost" id="zor" aria-pressed="${zor}">Zor mod: ${zor ? 'açık' : 'kapalı'}</button></div>` : ''}`, sah = '<div id="vis"></div><p id="rekor" class="rekor" role="status"></p>', odal = '<p class="pad"><a class="btn ghost" href="#oda">Kendi odanı kur</a></p>', sur = `${M['boss-r'] ? `<h2>Sürelerin</h2><table class="sureler"><thead><tr><th>Bölüm</th><th>Normal</th><th>Zor</th></tr></thead><tbody>${sureli.map(l => `<tr><th scope="row">${l.ad}</th><td>${G.best[l.id] ? sn(G.best[l.id]) : '-'}</td><td>${G.best[l.id + '!'] ? sn(G.best[l.id + '!']) : '-'}</td></tr>`).join('')}</tbody></table>` : ''}`, yap = `<h2>Karakterinin yapabildikleri</h2>${ul(K.CEKIRDEK)}`, ekl = `<h2>Oyununa eklenenler</h2>${acik.length ? ul(acik) : ''}${kapa.length ? `<p class="muted">Sıradakiler</p>${ul(kapa.slice(0, 3))}` : ''}${kapa.length > 3 ? `<details class="kalan"><summary>${kapa.length - 3} ek daha var</summary>${ul(kapa.slice(3))}</details>` : ''}`;
+    main.innerHTML = PX.genis.matches ? sut('oyunum', bas + sah, `<h2>${T('Oyunun bölümleri')}</h2>` + bol + zorb + odal, `<div>${yap}${sur}</div><div>${ekl}</div>`) : `<section class="band">${bas}
+      ${bol}
+      ${zorb}
+      ${sah}
+      ${odal}
+      ${sur}
+      ${yap}
+      ${ekl}</section>`;
     const lv = K.LEVELS.find(l => l.id === sel), bk = key(lv), E = root.OyunEk; let kat = 1, surer = false, mesaj = '';
     const yaz = t => { const r = $('#rekor'); if (r) r.textContent = t; }, kart = () => { const b = $(`[data-b="${lv.id}"] small`); if (b) b.textContent = puan(lv); };
     const rekor = n => { const eski = G.rek[bk] || 0; if (n > eski) { G.rek[bk] = n; ctx.save(); kart(); } return n > eski; };
@@ -355,7 +366,8 @@ function Views(ctx) {
   /* ---------- koleksiyon ---------- */
   function coll() {
     ctx.updateTop(); chrome('koleksiyon'); const un = new Set(K.unlocked(P()).map(i => i.id));
-    main.innerHTML = `<section class="band"><h1>Koleksiyon</h1><p class="muted">${un.size}/${K.ITEMS.length} parça</p><div class="fig onizle"><canvas id="onz"></canvas></div><div id="slots"></div></section>`;
+    const bas = `<h1>Koleksiyon</h1><p class="muted">${un.size}/${K.ITEMS.length} parça</p><div class="fig onizle"><canvas id="onz"></canvas></div>`;
+    main.innerHTML = PX.genis.matches ? sut('kolek', bas, '<div id="slots"></div>') : `<section class="band">${bas}<div id="slots"></div></section>`;
     const paint = () => { const sk = K.skin(P()); $('#slots').innerHTML = Object.entries(K.SLOTS).map(([s, ad]) => `<h2>${ad}</h2><div class="parca">${K.ITEMS.filter(i => i.slot === s).map(i => `<button type="button" data-it="${i.id}" class="${sk[s].id === i.id ? 'on' : ''}" ${un.has(i.id) ? `aria-pressed="${sk[s].id === i.id}"` : 'disabled'}><canvas width="200" height="140"></canvas><b>${i.ad}</b>${un.has(i.id) ? '' : `<small>${i.nasil}</small>`}</button>`).join('')}</div>`).join(''); document.querySelectorAll('[data-it]').forEach(b => itemCanvas($('canvas', b), K.ITEMS.find(i => i.id === b.dataset.it))); };
     paint();
     $('#slots').onclick = e => { const b = e.target.closest('[data-it]'); if (!b || b.disabled) return; const it = K.ITEMS.find(i => i.id === b.dataset.it); g().skin[it.slot] = it.id; ctx.save(); K.snd('ok', 3); const y = scrollY; paint(); scrollTo(0, y); };
@@ -370,8 +382,8 @@ function Views(ctx) {
   const acikKavram = () => L_.filter(l => root.KAVRAM[l.id] && P().done[l.id]);
   const kavramHtml = (id, h) => { const k = root.KAVRAM[id]; return `<div class="kavram"><${h}>${esc(k.ad)}</${h}><p>${esc(k.ne)}</p><p><b>Oynarken bak:</b> ${esc(k.ara)}</p></div>`; };
   function kavramlar() {
-    ctx.updateTop(); chrome('istatistik'); const a = acikKavram(), kalan = Object.keys(root.KAVRAM).length - a.length;
-    main.innerHTML = `${YG.ust('Kavramlar', 'istatistik', { alt: 1 })}<section class="band"><h1 class="sr">Kavramlar</h1>${a.map(l => kavramHtml(l.id, 'h2') + `<p class="muted"><a href="#ders-${l.id}">${esc(l.title)}</a> dersinden</p>`).join('')}${kalan ? `<p class="muted">${a.length ? `${kalan} kavram daha var.` : `Burada ${kalan} kavram birikecek.`} Dersini bitirdikçe açılır.</p>` : ''}</section>`;
+    ctx.updateTop(); chrome('istatistik'); const genis = PX.genis.matches, a = acikKavram(), kalan = Object.keys(root.KAVRAM).length - a.length;
+    main.innerHTML = `${YG.ust('Kavramlar', 'istatistik', { alt: 1 })}<section class="band"><h1 class="sr">Kavramlar</h1>${genis ? '<div class="kk">' : ''}${a.map(l => (genis ? '<div>' : '') + kavramHtml(l.id, 'h2') + `<p class="muted"><a href="#ders-${l.id}">${esc(l.title)}</a> dersinden</p>` + (genis ? '</div>' : '')).join('')}${genis ? '</div>' : ''}${kalan ? `<p class="muted">${a.length ? `${kalan} kavram daha var.` : `Burada ${kalan} kavram birikecek.`} Dersini bitirdikçe açılır.</p>` : ''}</section>`;
   }
 
   /* bu haftanın günleri ve serinin durumu: Gelişim'de ve bilgisayarda Bugün sayfasında */
@@ -386,20 +398,21 @@ function Views(ctx) {
     const lvl = v => (!v ? 0 : v < 20 ? 1 : v < 50 ? 2 : v < 100 ? 3 : 4);
     const zor = dn.filter(l => !l.boss && (G.zor[l.id] || 0) > 0).sort((a, b) => G.zor[b.id] - G.zor[a.id]).slice(0, 4), guc = dn.filter(l => G.srs[l.id] && G.srs[l.id].b >= 2).sort((a, b) => G.srs[b.id].b - G.srs[a.id].b).slice(0, 4);
     const li = (a, bos) => a.length ? `<ul class="konular">${a.map(l => `<li style="--cc:${CH_COL[l.ch]}"><a href="#ders-${l.id}">${esc(l.title)}</a></li>`).join('')}</ul>` : `<p class="muted">${bos}</p>`;
-    main.innerHTML = `<section class="band"><h1>Gelişim</h1>
-      <div class="me"><p><strong>${K.rank(lv.l)}</strong><span>Seviye ${lv.l}</span></p><span class="kareler"><b style="width:${lv.p * 100}%"></b></span><p class="muted"><span>Sonraki seviyeye ${lv.to - G.xp} XP kaldı</span></p></div>
-      ${hafta()}
-      <dl class="sayi"><div><dt>Ana yol</dt><dd>${dn.filter(l => !l.secmeli).length}/${L_.filter(l => !l.secmeli).length}</dd></div><div><dt>Yan yol</dt><dd>${dn.filter(l => l.secmeli).length}/${L_.filter(l => l.secmeli).length}</dd></div><div><dt>Toplam XP</dt><dd>${G.xp}</dd></div><div><dt>Yıldız</dt><dd>${st}/${L_.length * 3}</dd></div></dl>
-      <h2>Becerilerin</h2><ul class="bars">${root.BECERILER.map(([b, ad], i) => { const ls = L_.filter(l => l.beceri === b && !l.secmeli), n = bitenler(ls); return `<li style="--cc:${CH_COL['nhtsk'[i]]}"><span>${ad}</span><i class="kareler"><b style="width:${n / ls.length * 100}%"></b></i><small>${n}/${ls.length}</small></li>`; }).join('')}</ul>
-      <a class="btn" href="#kavramlar">Kavramlar ${acikKavram().length}/${Object.keys(root.KAVRAM).length}</a> <a class="btn" href="#dosyalar">Oyun dosyaları ${root.Dosyalar.biten(p)}/${root.DOSYA.length}</a>
-      <h2>Son 12 hafta</h2><div class="takvim" role="img" aria-label="Son 12 haftada ${Array.from({ length: 84 }, (_, i) => G.days[K.nstr(start + i)]).filter(v => v > 0).length} gün çalışıldı">${Array.from({ length: 84 }, (_, i) => { const n = start + i, v = G.days[K.nstr(n)] || 0; return `<i class="k${n > t ? 'x' : lvl(v)} ${n === t ? 'bu' : ''}" title="${tarih(n)}: ${v} XP"></i>`; }).join('')}</div><p class="muted">Kare ne kadar koyuysa o gün o kadar çok XP kazandın.</p>
-      <h2>Kısımlar</h2><ul class="bars">${kisimlar.filter(k => k.ch.length).map(k => { const ls = k.ch.flatMap(ch => ana(ch.id)), n = bitenler(ls); return `<li style="--cc:${CH_COL[k.ch[0].id]}"><span>${esc(k.ad)}</span><i class="kareler"><b style="width:${n / ls.length * 100}%"></b></i><small>${n}/${ls.length}</small></li>`; }).join('')}</ul>
-      <div class="wcols"><div><h2>Biraz daha çalış</h2>${li(zor, 'Şimdilik zorlandığın bir konu görünmüyor.')}</div><div><h2>Oturan konular</h2>${li(guc, 'Tekrarlarda bildiğin konular burada birikir.')}</div></div>
-      <h2>Ayarlar</h2><label class="chk"><input type="checkbox" id="sesac" ${G.mute ? '' : 'checked'}> Sesler açık</label><p class="muted">iPhone sessizdeyse sesi duymayabilirsin.</p><button class="btn ghost" id="turac" type="button">Tanıtımı yeniden göster</button>
+    const bas = `<h1>Gelişim</h1>
+      <div class="me"><p><strong>${K.rank(lv.l)}</strong><span>Seviye ${lv.l}</span></p><span class="kareler"><b style="width:${lv.p * 100}%"></b></span><p class="muted"><span>Sonraki seviyeye ${lv.to - G.xp} XP kaldı</span></p></div>`, say = `<dl class="sayi"><div><dt>Ana yol</dt><dd>${dn.filter(l => !l.secmeli).length}/${L_.filter(l => !l.secmeli).length}</dd></div><div><dt>Yan yol</dt><dd>${dn.filter(l => l.secmeli).length}/${L_.filter(l => l.secmeli).length}</dd></div><div><dt>Toplam XP</dt><dd>${G.xp}</dd></div><div><dt>Yıldız</dt><dd>${st}/${L_.length * 3}</dd></div></dl>
+      <h2>Becerilerin</h2><ul class="bars">${root.BECERILER.map(([b, ad], i) => { const ls = L_.filter(l => l.beceri === b && !l.secmeli), n = bitenler(ls); return `<li style="--cc:${CH_COL['nhtsk'[i]]}"><span>${ad}</span><i class="kareler"><b style="width:${n / ls.length * 100}%"></b></i><small>${n}/${ls.length}</small></li>`; }).join('')}</ul>`, kav = `<a class="btn" href="#kavramlar">Kavramlar ${acikKavram().length}/${Object.keys(root.KAVRAM).length}</a> <a class="btn" href="#dosyalar">Oyun dosyaları ${root.Dosyalar.biten(p)}/${root.DOSYA.length}</a>`, tak = `<h2>Son 12 hafta</h2><div class="takvim" role="img" aria-label="Son 12 haftada ${Array.from({ length: 84 }, (_, i) => G.days[K.nstr(start + i)]).filter(v => v > 0).length} gün çalışıldı">${Array.from({ length: 84 }, (_, i) => { const n = start + i, v = G.days[K.nstr(n)] || 0; return `<i class="k${n > t ? 'x' : lvl(v)} ${n === t ? 'bu' : ''}" title="${tarih(n)}: ${v} XP"></i>`; }).join('')}</div><p class="muted">Kare ne kadar koyuysa o gün o kadar çok XP kazandın.</p>`, kis = `<h2>Kısımlar</h2><ul class="bars">${kisimlar.filter(k => k.ch.length).map(k => { const ls = k.ch.flatMap(ch => ana(ch.id)), n = bitenler(ls); return `<li style="--cc:${CH_COL[k.ch[0].id]}"><span>${esc(k.ad)}</span><i class="kareler"><b style="width:${n / ls.length * 100}%"></b></i><small>${n}/${ls.length}</small></li>`; }).join('')}</ul>
+      <div class="wcols"><div><h2>Biraz daha çalış</h2>${li(zor, 'Şimdilik zorlandığın bir konu görünmüyor.')}</div><div><h2>Oturan konular</h2>${li(guc, 'Tekrarlarda bildiğin konular burada birikir.')}</div></div>`, ayar = `<h2>Ayarlar</h2><label class="chk"><input type="checkbox" id="sesac" ${G.mute ? '' : 'checked'}> Sesler açık</label><p class="muted">iPhone sessizdeyse sesi duymayabilirsin.</p><button class="btn ghost" id="turac" type="button">Tanıtımı yeniden göster</button>
       ${dilHtml()}<h2>Yedek</h2><p class="muted" id="sync"></p><p>Yedekte bitirdiğin dersler, kodların ve oyunun var. Dosyayı saklarsan başka bir cihazda ya da ilerlemen silinirse geri yükleyebilirsin.</p>
       <div class="acts"><button class="btn" id="yindir" type="button">Yedeği indir</button><button class="btn ghost" id="ykopya" type="button">Kopyala</button><button class="btn ghost" id="yyukle" type="button">Geri yükle</button></div>
       <div id="ykutu" hidden><label class="btn ghost" id="ydosyal">Dosya seç<input type="file" id="ydosya" class="sr" accept=".json,application/json,text/plain"></label><textarea id="ymetin" rows="3" aria-label="Yedek metni" placeholder="Ya da kopyaladığın yedeği buraya yapıştır"></textarea><button class="btn" id="ybak" type="button">Yedeğe bak</button></div>
-      <div id="ysonuc" role="status"></div><div id="kurulum"></div><h2>Uygulama hakkında</h2><p class="acts"><a class="btn ghost" href="#bildir">Hata bildir</a> <a class="btn ghost" href="#gizlilik">Gizlilik</a></p></section>`;
+      <div id="ysonuc" role="status"></div><div id="kurulum"></div><h2>Uygulama hakkında</h2><p class="acts"><a class="btn ghost" href="#bildir">Hata bildir</a> <a class="btn ghost" href="#gizlilik">Gizlilik</a></p>`;
+    main.innerHTML = PX.genis.matches ? sut('gelisim', bas + say + kis, `<div class="kutu"><h2>${T('Bu hafta')}</h2>${hafta()}</div><div class="kutu">${tak}</div><p class="acts">${kav}</p>${ayar}`) : `<section class="band">${bas}
+      ${hafta()}
+      ${say}
+      ${kav}
+      ${tak}
+      ${kis}
+      ${ayar}</section>`;
     if (root.Kurulum) root.Kurulum.koy($('#kurulum'));
     PX.simgeler(main); ctx.sync(); $('#sesac').onchange = e => { G.mute = !e.target.checked; ctx.save(); K.snd('ok', 4); }; $('#turac').onclick = tour; if ($('#dilsec')) $('#dilsec').onclick = e => { const b = e.target.closest('[data-kod]'); if (b && b.dataset.kod !== root.DIL.kod && root.DIL.sec(b.dataset.kod)) { ctx.save(); location.reload(); } };
     yedekBagla();
