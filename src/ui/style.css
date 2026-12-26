@@ -83,6 +83,7 @@ dialog.bolsec{max-height:82vh;overflow:auto}.bolsec h2{margin:18px 18px 6px}.bol
 .siklar pre{margin:0;padding:0;background:none;color:inherit;white-space:pre-wrap;font-size:15.5px}
 .siklar .ok{background:var(--okz);box-shadow:inset 0 0 0 2px var(--okc),inset 0 -5px 0 var(--okc);color:light-dark(#175c43,#b5f2d8);font-weight:600}.siklar .no{background:var(--badz);box-shadow:inset 0 0 0 2px #e0806f,inset 0 -5px 0 #e0806f;color:light-dark(#8a2415,#ffc3b8);animation:titre .3s}@keyframes titre{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
 .siklar .ok::after{content:"Doğru cevap";display:block;font:600 14px var(--el);margin-top:3px}.siklar .no::after{content:"Bu değil";display:block;font:500 14px var(--el);margin-top:3px}
+:lang(en) .siklar .ok::after{content:"Right answer"}:lang(en) .siklar .no::after{content:"Not this one"}
 .siklar button:disabled:not(.ok,.no){color:var(--muted)}
 pre.bek{background:var(--soft);color:var(--ink);font-size:17px;margin:0 0 16px}
 .satirlar{list-style:none;margin:0;padding:8px 0;background:var(--code);border-radius:12px;overflow-x:auto}.satirlar button{display:flex;gap:12px;width:100%;min-height:44px;align-items:center;border:0;background:none;color:var(--codeink);padding:4px 12px;text-align:left;cursor:pointer}.satirlar span{color:var(--gut);font:14px var(--mono);min-width:1.4em;text-align:right}.satirlar code{background:none;padding:0;font-size:15px;white-space:pre;tab-size:3;overflow-wrap:normal}.satirlar .ok{background:#24624f}.satirlar .no{background:#6b3038;animation:titre .3s}.satirlar s{opacity:.75;text-decoration:line-through 2px #ff9d92}
@@ -238,7 +239,7 @@ details.derin{padding-top:0}details.derin>summary{font:600 17px var(--el);min-he
 .pane:not(.ac){position:absolute;left:0;right:0;top:0;height:0;overflow:hidden;visibility:hidden}.pane{padding-top:10px}
 html:has(.sek){scroll-padding-top:calc(124px + var(--ust))}.sek .edwrap{padding-top:4px}
 @media(max-width:700px){.yaz .sekme{visibility:hidden}}
-.ozgorev.band{padding-block:0 8px}.ozgorev summary{min-height:46px;display:flex;align-items:center;gap:8px;font:600 16px/1.3 var(--el);cursor:pointer}.ozgorev summary::after{content:"Göster";margin-left:auto;font:500 15px var(--el);color:var(--muted)}.ozgorev[open] summary::after{content:"Gizle"}
+.ozgorev.band{padding-block:0 8px}.ozgorev summary{min-height:46px;display:flex;align-items:center;gap:8px;font:600 16px/1.3 var(--el);cursor:pointer}.ozgorev summary::after{content:"Göster";margin-left:auto;font:500 15px var(--el);color:var(--muted)}.ozgorev[open] summary::after{content:"Gizle"}:lang(en) .ozgorev summary::after{content:"Show"}:lang(en) .ozgorev[open] summary::after{content:"Hide"}
 .fgit select{width:100%;min-height:46px;margin-bottom:8px;padding:0 14px;border:2px solid var(--line);border-radius:12px;background:var(--yuz);color:var(--ink);font:500 16px var(--el)}
 #kodadon{margin-top:14px}
 #kayituyari{margin:0;padding:11px var(--pad);background:var(--badz);color:var(--bad);font:550 16px/1.4 var(--el)}

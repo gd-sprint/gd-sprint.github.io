@@ -118,7 +118,7 @@ function agacSatir(spec) {
   gez(spec, '', true, true); return out.join('');
 }
 function proje(id, x) {
-  const p = PR.find(q => q.id === id); if (!p) return false; const { P, save, main, V } = x, i = PR.indexOf(p); x.updateTop(); V.chrome(null);
+  const p = PR.find(q => q.id === id); if (!p) return false; const { P, save, main, V } = x, i = PR.indexOf(p); x.updateTop(); V.chrome(null, 'godot');
   const ozellik = v => (v && v.ham ? v.ham : JSON.stringify(v));
   main.innerHTML = `<div class="lesson rehber" style="--cc:var(--c-${p.bolum});--cb:var(--b-${p.bolum})">${root.YeniGorunum.ust((p.kisa ? 'Kısa görev' : 'Proje') + ', bilgisayarda', 'harita')}
     <header class="lh band"><h1>${esc(p.ad)}</h1></header>

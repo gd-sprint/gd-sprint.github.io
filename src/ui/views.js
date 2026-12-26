@@ -63,10 +63,14 @@ function Views(ctx) {
 
   /* ---------- üst çubuk ve sekmeler ---------- */
   const TABS = [['', 'c0', 'Bugün'], ['harita', 't88', 'Harita'], ['oyunum', 't65', 'Oyunum'], ['koleksiyon', 't67', 'Koleksiyon'], ['istatistik', 't111', 'Gelişim']];
-  function chrome(tab) {
+  /* gtab: bilgisayarda sol menüde yeri olan ama telefonda sekmesiz açılan sayfa */
+  const GTAB = ['godot', 'i85', 'Godot']; let sonTab = null;
+  PX.genis.addEventListener('change', () => { if (sonTab) chrome(...sonTab); });
+  function chrome(tab, gtab) {
+    sonTab = [tab, gtab]; const genis = PX.genis.matches; if (genis && gtab) tab = gtab;
     document.body.classList.toggle('ders', tab === null); document.body.classList.toggle('ev', tab === '' || tab === 'harita');
     let n = $('#tabs'); if (!n) { n = document.createElement('nav'); n.id = 'tabs'; n.setAttribute('aria-label', 'Bölümler'); document.body.appendChild(n); }
-    n.innerHTML = TABS.map(t => `<a href="#${t[0]}" ${t[0] === tab ? 'aria-current="page"' : ''}>${PX.simge(t[1])}<span>${t[2]}</span></a>`).join(''); PX.simgeler(n);
+    n.innerHTML = (genis ? [...TABS, GTAB] : TABS).map(t => `<a href="#${t[0]}" ${t[0] === tab ? 'aria-current="page"' : ''}>${PX.simge(t[1])}<span>${t[2]}</span></a>`).join(''); PX.simgeler(n);
   }
 
   /* ---------- harita ----------
@@ -367,6 +371,12 @@ function Views(ctx) {
     main.innerHTML = `${YG.ust('Kavramlar', 'istatistik', { alt: 1 })}<section class="band"><h1 class="sr">Kavramlar</h1>${a.map(l => kavramHtml(l.id, 'h2') + `<p class="muted"><a href="#ders-${l.id}">${esc(l.title)}</a> dersinden</p>`).join('')}${kalan ? `<p class="muted">${a.length ? `${kalan} kavram daha var.` : `Burada ${kalan} kavram birikecek.`} Dersini bitirdikçe açılır.</p>` : ''}</section>`;
   }
 
+  /* bu haftanın günleri ve serinin durumu: Gelişim'de ve bilgisayarda Bugün sayfasında */
+  function hafta() {
+    const G = g(), s = K.streak(G.days), t = K.dnum(K.today()), wd = (t + 3) % 7;
+    return `<div class="week"><span class="fl"><b>${s.n}</b>gün seri</span><ol>${GUN.map((n, i) => { const dn = t - wd + i, on = G.days[K.nstr(dn)] > 0; return `<li class="${on ? 'on' : ''} ${i === wd ? 'bu' : ''}"><i>${on ? PX.simge('y80') : ''}</i>${n}</li>`; }).join('')}</ol></div>
+      <p class="muted">${s.n ? (s.today ? 'Bugün tamam.' : 'Seri bozulmasın, bugün bir şey bitir.') + (s.hak ? ' Bu hafta bir gün kaçırabilirsin.' : ' Bu haftaki boş gününü kullandın.') : 'Bir ders ya da günlük görev bitir, serin başlasın.'}</p>`;
+  }
   function stats() {
     ctx.updateTop(); chrome('istatistik'); const p = P(), G = g(), lv = K.level(G.xp), s = K.streak(G.days), t = K.dnum(K.today()), wd = (t + 3) % 7;
     const st = L_.reduce((n, l) => n + K.stars(p, l.id), 0), start = t - wd - 77, dn = L_.filter(l => p.done[l.id]);
@@ -375,8 +385,7 @@ function Views(ctx) {
     const li = (a, bos) => a.length ? `<ul class="konular">${a.map(l => `<li style="--cc:${CH_COL[l.ch]}"><a href="#ders-${l.id}">${esc(l.title)}</a></li>`).join('')}</ul>` : `<p class="muted">${bos}</p>`;
     main.innerHTML = `<section class="band"><h1>Gelişim</h1>
       <div class="me"><p><strong>${K.rank(lv.l)}</strong><span>Seviye ${lv.l}</span></p><span class="kareler"><b style="width:${lv.p * 100}%"></b></span><p class="muted"><span>Sonraki seviyeye ${lv.to - G.xp} XP kaldı</span></p></div>
-      <div class="week"><span class="fl"><b>${s.n}</b>gün seri</span><ol>${GUN.map((n, i) => { const dn = t - wd + i, on = G.days[K.nstr(dn)] > 0; return `<li class="${on ? 'on' : ''} ${i === wd ? 'bu' : ''}"><i>${on ? PX.simge('y80') : ''}</i>${n}</li>`; }).join('')}</ol></div>
-      <p class="muted">${s.n ? (s.today ? 'Bugün tamam.' : 'Seri bozulmasın, bugün bir şey bitir.') + (s.hak ? ' Bu hafta bir gün kaçırabilirsin.' : ' Bu haftaki boş gününü kullandın.') : 'Bir ders ya da günlük görev bitir, serin başlasın.'}</p>
+      ${hafta()}
       <dl class="sayi"><div><dt>Ana yol</dt><dd>${dn.filter(l => !l.secmeli).length}/${L_.filter(l => !l.secmeli).length}</dd></div><div><dt>Yan yol</dt><dd>${dn.filter(l => l.secmeli).length}/${L_.filter(l => l.secmeli).length}</dd></div><div><dt>Toplam XP</dt><dd>${G.xp}</dd></div><div><dt>Yıldız</dt><dd>${st}/${L_.length * 3}</dd></div></dl>
       <h2>Becerilerin</h2><ul class="bars">${root.BECERILER.map(([b, ad], i) => { const ls = L_.filter(l => l.beceri === b && !l.secmeli), n = bitenler(ls); return `<li style="--cc:${CH_COL['nhtsk'[i]]}"><span>${ad}</span><i class="kareler"><b style="width:${n / ls.length * 100}%"></b></i><small>${n}/${ls.length}</small></li>`; }).join('')}</ul>
       <a class="btn" href="#kavramlar">Kavramlar ${acikKavram().length}/${Object.keys(root.KAVRAM).length}</a> <a class="btn" href="#dosyalar">Oyun dosyaları ${root.Dosyalar.biten(p)}/${root.DOSYA.length}</a>
@@ -438,7 +447,7 @@ function Views(ctx) {
     C.redraw = draw; const stop = A.loop(tick, draw);
     return { stop, reset: () => { hp = N; dead = 0; shots = []; }, hit: ok => { if (ok) shots.push({ x: 140, y: gy - 50 - Math.random() * 30, d: 1 }); }, end: res => { const n = res.results ? res.results.filter(r => !r.ok).length : N; if (n) { ofke = 60; shots.push({ x: 380, y: gy - 40, d: -1 }); say(res.compileError ? B.ad + ': kodda hata var, çalışmadı.' : B.ad + ' hâlâ ayakta, ' + n + ' canı kaldı.'); } else say(B.ad + ' yenildi!'); } };
   }
-  return { zorSoz, sirada, surenler, tur: tour, celeKapat, pratik, pratikHtml, home, daily, review, bonus, game, oda, coll, stats, kavramlar, kavramHtml, chrome, boss, cele, celeOf, xpFly, yildiz, reward, IC };
+  return { zorSoz, hafta, sirada, surenler, tur: tour, celeKapat, pratik, pratikHtml, home, daily, review, bonus, game, oda, coll, stats, kavramlar, kavramHtml, chrome, boss, cele, celeOf, xpFly, yildiz, reward, IC };
 }
 root.Views = Views;
 })(window);

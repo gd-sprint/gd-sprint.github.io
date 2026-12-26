@@ -78,5 +78,7 @@ function kahraman(c, k, x, by, g, o) {
 const simge = n => `<canvas data-px="${n}" width="72" height="72" aria-hidden="true"></canvas>`;
 function simgeler(kok) { bekleyen(() => (kok || document).querySelectorAll('[data-px]').forEach(e => { if (e.dataset.ok) return; e.dataset.ok = 1; const c = e.getContext('2d'), n = e.dataset.px; c.imageSmoothingEnabled = false; ciz(c, n[0], +n.slice(1), 0, 0, e.width, e.height); })); }
 const bekleyen = f => { if (hazir) f(); else bekle.push(f); };
-root.PX = { VERI, ciz, kare, zemin, gok, kahraman, tema, koyu, KOYU, KARO, TEMA, BOLUM, GOK, ZEMIN, simge, simgeler, hazir: bekleyen };
+/* bilgisayar düzeni açık mı? Sınır index.html'deki wide.css satırıyla aynı olmalı. uc: ders ekranı üç sütun */
+const mq = n => (root.matchMedia ? root.matchMedia('(min-width:' + n + 'px)') : { matches: false, addEventListener() {} });
+root.PX = { genis: mq(1100), uc: mq(1400), VERI, ciz, kare, zemin, gok, kahraman, tema, koyu, KOYU, KARO, TEMA, BOLUM, GOK, ZEMIN, simge, simgeler, hazir: bekleyen };
 })(window);

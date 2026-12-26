@@ -1,0 +1,45 @@
+/* wide.css — bilgisayar düzeni. index.html bu dosyayı yalnızca 1100 pikselden geniş ekranda uygular, telefon ve tablet style.css ile kalır.
+   Buraya yalnızca yerleşim yazılır: renkler, düğmeler ve yazılar iki görünümde aynıdır. Ekranda farklı bir parça gerekiyorsa script'ler PX.genis.matches'e bakar. */
+:root{--pad:32px;--yan:0px}body:not(.ders){--yan:236px;padding-left:var(--yan)}
+html{scroll-padding-top:20px}
+
+/* sol menü: üst çubuk ile sekmeler tek bir sütun olur */
+#top,.ev #top,body:not(.ders):has(.yd-ust) #top{display:flex;position:fixed;inset:0 auto auto 0;z-index:26;width:var(--yan);height:auto;flex-direction:column;align-items:stretch;gap:6px;padding:22px 20px 16px;background:none}
+body.ders #top{display:none}#top>a,.ev #top>a{display:flex;font-size:24px;font-weight:700;padding-left:8px}
+#topin,.ev #topin{flex:none;justify-content:flex-start;gap:4px 16px;flex-wrap:wrap;padding-left:6px}#topin .cip,.ev #topin .cip{min-height:34px;padding:0;font-size:15px;gap:4px}#topin .cip canvas{width:22px;height:22px}
+#tabs{inset:0 auto 0 0;width:var(--yan);flex-direction:column;justify-content:flex-start;gap:4px;padding:156px 14px 20px;background:var(--yuz);border:0;border-right:2px solid var(--line);overflow:auto}
+#tabs a{flex:none;max-width:none;grid-template-columns:32px 1fr;justify-items:start;align-items:center;gap:14px;min-height:52px;padding:0 12px;border-radius:12px;font-size:17px}#tabs canvas{width:32px;height:32px}
+#tabs a:hover{background:var(--soft);color:var(--ink)}#tabs a[aria-current]{background:var(--soft)}#tabs a[aria-current] canvas{outline:0}#tabs a[aria-current]::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:5px;border-radius:0 5px 5px 0;background:var(--acc)}
+main,.ev main{padding-bottom:60px}body:not(.ders) .yd-ust{left:var(--yan)}
+.devam{inset:auto 0 0 var(--yan)}.ev main:has(.devam){padding-bottom:110px}.chap-h,#yenisurum{top:0}
+a.btn:hover,button.btn:hover:not(:disabled),.siklar button:hover:not(:disabled){filter:brightness(1.07)}
+
+/* Bugün: solda oyun sahnesi ve sıradaki ders, sağda günün işleri */
+.ev main:has(>.ye-ilk){max-width:1320px;margin:0 auto;padding:32px 40px 40px;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);grid-template-rows:repeat(8,auto) 1fr;column-gap:40px}
+main:has(>.ye-ilk)>.band{grid-column:2;width:100%;max-width:none;margin:0;padding:0 0 26px}
+main>.ye-ilk{grid-area:1/1/-1/2;align-self:start;width:100%;max-width:none;margin:0;border-radius:22px;overflow:hidden;background:var(--yuz);box-shadow:inset 0 0 0 2px var(--line)}
+.ye-sahne,.ye-sahne canvas{height:auto;margin:0}.ye-kart{grid-template-columns:1fr 1fr;gap:14px;padding:26px 32px 32px}.ye-kart>*{grid-column:1/-1}.ye-kart>.btn.ghost{grid-column:auto}.ye-kart h1{font-size:38px}.ye-kart p{font-size:18px;max-width:62ch}
+.ye-bugun h2,.ye-seri h2{font-size:22px;margin:0 0 8px}.ye-bugun a{border-radius:12px}.ye-bugun a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.ye-seri .week{margin:0}.ye-seri .muted{margin:10px 0 0}
+@media(max-height:820px){.ev main:has(>.ye-ilk){padding-top:22px}.ye-kart{padding:20px 28px 24px}}
+
+/* ders: tahmin sorusu oyun dünyasının üstünde duran bir kart */
+.yd-ust{padding-inline:24px}.yd-fon{position:fixed;inset:56px 0 0;overflow:hidden}.yd-fon canvas{position:absolute;left:0;bottom:0;width:100%;image-rendering:pixelated}
+.genis:has(>#bil){position:relative;min-height:calc(100dvh - 60px);display:flex;flex-direction:column;align-items:center;max-width:none;padding:clamp(20px,7vh,84px) 32px 150px}
+.genis:has(>#bil)>:not(.yd-ust,.yd-fon,.yd-sayfa,.yd-son){position:relative;z-index:1;width:100%;max-width:820px;margin:0}
+.genis:has(>#bil)>h1{background:var(--cb);color:#fff;border-radius:20px 20px 0 0;padding:16px 32px 18px;font-size:28px}.genis:has(>#bil)>.yd-not{background:var(--yuz);padding:12px 32px 0}
+.genis>#bil.band{background:var(--yuz);border-radius:0 0 20px 20px;padding:24px 32px 30px;box-shadow:inset 0 -6px 0 var(--line)}.genis>#bil .prose{font-size:19px}
+.genis>#bil .siklar{counter-reset:sik}.genis>#bil .siklar button{display:flex;align-items:center;gap:14px}.genis>#bil .siklar button::before{counter-increment:sik;content:counter(sik);flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--muted);font:600 15px/1 var(--el)}
+
+/* ders: üç sütun. Görev solda, kod ortada, oyun sağda (1400 pikselden darda görev sağda kalır, app.js yanKur) */
+main>.genis.uc,.uc>*,.uc>h1{max-width:1840px}.genis.uc>h1{padding-inline:32px}
+.genis.uc #gerisi:not([hidden],.kodtam){grid-template-columns:320px 28px minmax(0,calc((100% - 376px)*var(--solk,.53))) 28px minmax(0,1fr)}
+.uc #gerisi>.yd-gor{grid-area:1/1;position:sticky;top:64px;max-height:calc(100dvh - 164px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;padding:4px 0 12px}.uc .yd-gor>.band{padding-inline:4px}
+.genis.uc #gerisi>.edwrap{grid-area:1/3}.uc .yd-cizgi{grid-area:1/4}.genis.uc .yd-yan{grid-area:1/5}.uc .kodtam>.yd-gor{display:none}.genis.uc #gerisi.kodtam>.edwrap{grid-area:1/1}
+.genis.uc .yd-sayfa{width:min(40vw,640px)}
+.yd-alt{justify-content:flex-end;padding-inline:32px}#ydsonra{flex:0 1 420px}.yd-alt .btn{min-height:54px}.yd-alt #run{flex:0 1 420px}.yd-alt #run::after,.acts #run::after{content:"Ctrl + Enter";font:500 13px/1 var(--el);padding:5px 8px;border-radius:7px;background:rgba(0,0,0,.22);margin-left:6px}
+a.btn+h2{margin-top:34px}
+.kisayol{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0 0 18px;font-size:16px}.kisayol dt{font:600 15px var(--el)}.kisayol dd{margin:0;color:var(--muted)}
+.yd-sahne canvas{height:252px}
+.genis #gerisi>.edwrap .ed textarea{min-height:max(240px,calc(100dvh - 348px))}.genis .ed{border-radius:0 0 14px 14px}
+@media(hover:hover) and (pointer:fine){.genis .syms{display:none}.genis #gerisi>.edwrap .ed textarea{min-height:max(240px,calc(100dvh - 294px))}}

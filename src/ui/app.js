@@ -314,12 +314,15 @@ const editor = window.Editor;
 /* Uzun derslerde ekran üç sekmeye bölünür: Görev, Kod, Dene. Kapalı sekme sayfada kalır ama yer kaplamaz, böylece sahneler ölçüsünü bilir. */
 let sekAc = null;
 /* geniş ekranda kod solda, görev ve sahne sağda durur, sekme olmaz. Pencere sınırı geçince ders yeniden çizilir, kod kayıtlı olduğu için kaybolmaz. */
-const GENIS = matchMedia('(min-width:1100px)');
-GENIS.addEventListener('change', () => { if (/^#(ders|zor|ekstra)-/.test(location.hash) && $('.yd-ders') && $('#win').hidden) { route(); scrollTo(0, 0); } });
+const GENIS = window.PX.genis;
+for (const m of [GENIS, window.PX.uc]) m.addEventListener('change', () => { if ($('.ye-ilk') || /^#(ders|zor|ekstra)-/.test(location.hash) && $('.yd-ders') && $('#win').hidden) { route(); scrollTo(0, 0); } });
 function yanKur(L) {
   const kap = $('#gerisi'), yan = document.createElement('div'), son = $('.yd-alt'); yan.className = 'yd-yan'; $('.yd-ders').classList.add('genis');
   const boss = $('.yd-ders>.vis'); for (const x of [boss, ...kap.children]) if (x && x !== son && !x.classList.contains('edwrap')) yan.append(x);
   kap.insertBefore(yan, son);
+  /* yer varsa görev kendi sütununa çıkar, Defter de yanında durur */
+  const uc = window.PX.uc.matches && !L.kur && !!(L.vis || L.vis2);
+  if (uc) { const g = document.createElement('div'), d = $('#defter'); g.className = 'yd-gor'; g.append(...['#okusec', '.gorev', '#plan'].map(q => $(q, yan)).filter(Boolean)); if (d) g.append(d); kap.prepend(g); $('.yd-ders').classList.add('uc'); }
   /* seviye kurma derslerinde asıl iş odada: oda sola geçer */
   if (L.kur) { const sol = document.createElement('div'), ed = $('.edwrap'); sol.className = 'yd-sol'; kap.insertBefore(sol, yan); sol.append($(L.vis2 ? '#dene2' : '#vissec'), ed); }
   /* kod alanını genişletme: düğme sağ tarafı gizler, aradaki çizgi sürüklenir. Çizginin yeri bu cihazda kalır. */
@@ -327,19 +330,19 @@ function yanKur(L) {
     const u = document.createElement('div'), b = document.createElement('button'), f = $('.fgit'); u.className = 'yd-gen'; b.type = 'button'; b.id = 'kodgen'; b.className = 'btn ghost small'; b.onclick = () => kodGenis(!kap.classList.contains('kodtam'));
     if (f) u.append(f); u.append(b); $('.edwrap').prepend(u);
   }
-  const c = document.createElement('div'), koy = o => { o = Math.min(72, Math.max(35, Math.round(o))); kap.style.setProperty('--sol', o + '%'); c.setAttribute('aria-valuenow', o); return o; };
+  const c = document.createElement('div'), koy = o => { o = Math.min(72, Math.max(35, Math.round(o))); kap.style.setProperty('--sol', o + '%'); kap.style.setProperty('--solk', o / 100); c.setAttribute('aria-valuenow', o); return o; };
   let oran = 53; try { oran = +localStorage.getItem('gdkoc.oran') || 53; } catch (e) { /* kayıt kapalı */ }
   const yaz = () => { try { localStorage.setItem('gdkoc.oran', oran); } catch (e) { /* kayıt kapalı */ } };
   c.className = 'yd-cizgi'; c.tabIndex = 0; for (const [k, v] of [['role', 'separator'], ['aria-orientation', 'vertical'], ['aria-valuemin', 35], ['aria-valuemax', 72], ['aria-label', T('Kod alanının genişliği')]]) c.setAttribute(k, v);
   c.onpointerdown = e => { e.preventDefault(); c.setPointerCapture(e.pointerId); c.classList.add('tut'); };
-  c.onpointermove = e => { if (!c.classList.contains('tut')) return; const r = kap.getBoundingClientRect(), p = parseFloat(getComputedStyle(kap).paddingLeft); oran = koy((e.clientX - r.left - p) / (r.width - 2 * p) * 100); };
+  c.onpointermove = e => { if (!c.classList.contains('tut')) return; const r = kap.getBoundingClientRect(), p = parseFloat(getComputedStyle(kap).paddingLeft), s = uc ? $('.edwrap').getBoundingClientRect().left - r.left - p : 0; oran = koy((e.clientX - r.left - p - s) / (r.width - 2 * p - s - (uc ? 28 : 0)) * 100); };
   c.onpointerup = c.onpointercancel = () => { c.classList.remove('tut'); yaz(); };
   c.onkeydown = e => { const y = { ArrowLeft: -3, ArrowRight: 3 }[e.key]; if (!y) return; e.preventDefault(); oran = koy(oran + y); yaz(); };
   c.ondblclick = () => { oran = koy(53); yaz(); };
   kap.insertBefore(c, yan); oran = koy(oran); kodGenis(false);
 }
 function kodGenis(a) { const b = $('#kodgen'); if (!b) return; $('#gerisi').classList.toggle('kodtam', a); b.textContent = a ? T('Görevi göster') : T('Kodu genişlet'); }
-function gor(el, o) { if (el.closest('.yd-yan')) kodGenis(false); const p = el.closest('.pane'); if (p && sekAc) sekAc(p.dataset.p); el.scrollIntoView(o || { behavior: 'smooth', block: 'start' }); }
+function gor(el, o) { if (el.closest('.yd-yan,.yd-gor')) kodGenis(false); const p = el.closest('.pane'); if (p && sekAc) sekAc(p.dataset.p); el.scrollIntoView(o || { behavior: 'smooth', block: 'start' }); }
 const sekmeli = L => (!L.extra || L.zor) && !L.oda && !L.kur && !L.boss && (!!L.steps || (L.cozum || '').trim().split('\n').length >= 20);
 function sekmeKur() {
   const yer = {}, bar = $('.sekme'), kap = $('#gerisi'); let ac = 'g';
@@ -395,7 +398,7 @@ function renderLesson(L) {
       <ul class="xl">${(P.extra[L.id] || []).map(x => `<li><a href="#ekstra-${esc(x.id)}">${esc(x.title)}</a>${P.done[x.id] ? ' <span class="pill ok">Bitti</span>' : ''}</li>`).join('')}</ul>
       <button class="btn ghost ai-only" id="mkx" type="button">Yeni alıştırma iste</button> <span class="muted" id="xst"></span>
       </div></section>` : ''}`;
-  const not = [L.bos && (L.bos.ara || 'Boş sayfa görevi. Hazır kod yok, nasıl kuracağın sana kalmış.'), L.secmeli && 'Yan yolda bir ders. Atlarsan sonraki derslerde eksikliğini çekmezsin.', L.uzun && 'Kodu uzun bir ders. Telefonda da olur ama bilgisayarda daha rahat edersin.'].filter(Boolean).map(x => `<p class="nott">${x}</p>`).join('') + (L.id === 'final' ? window.sozHtml(P) : '');
+  const not = [L.bos && (L.bos.ara || 'Boş sayfa görevi. Hazır kod yok, nasıl kuracağın sana kalmış.'), L.secmeli && 'Yan yolda bir ders. Atlarsan sonraki derslerde eksikliğini çekmezsin.', L.uzun && !GENIS.matches && 'Kodu uzun bir ders. Telefonda da olur ama bilgisayarda daha rahat edersin.'].filter(Boolean).map(x => `<p class="nott">${x}</p>`).join('') + (L.id === 'final' ? window.sozHtml(P) : '');
   main.innerHTML = YG.dersHtml({
     baslik: L.title, renk: CH_COL[L.ch] || 'var(--c-t)', geri: isX ? 'ders-' + parent.id : geriYer, calis, not, bitti: !!P.done[L.id],
     ustte: L.boss ? '<section class="band vis" id="vissec"><div id="vis"></div></section>' : '', soru: bil && !bilOk ? bilHtml(L) : '', ipucu: ipB, son: sonB,
@@ -404,7 +407,7 @@ function renderLesson(L) {
       ${pane('g', okuB + gorevB + (L.ust ? visHtml : '') + dene2 + planB)}${pane('k', '<details class="ozgorev band" id="ozgorev"><summary></summary><div class="prose"></div></details>' + edB)}${visHtml && !L.ust ? pane('d', visHtml) : ''}`
       : `${okuB}${gorevB}${L.kur ? '' : dene2}${planB}${L.kur ? visHtml + dene2 : ''}${L.ust ? visHtml : ''}${edB}${L.ust || L.kur ? '' : visHtml}` });
 
-  if (genis) yanKur(L);
+  if (genis) { yanKur(L); if (bil && !bilOk) YG.fon(L.ch, P); }
   YG.dersKur();
   window.Atolye.okuBagla(); let kurApi = null; if (sek) sekmeKur();
   const ed = editor($('#ed'), P.code[L.id] || L.starter, v => { P.code[L.id] = v; save(); if (kurApi) kurApi.oku(v); fonk(v); }, () => $('#run').click(), L);
@@ -526,7 +529,7 @@ function renderLesson(L) {
       btn.firstChild.textContent = calis; showHints(hn); $('#win').hidden = true;
       if (vis2) vis2.onRun(res);
       if (L.oda) { /* sahnesi yukarıda oynadı */ } else if (visApi && visApi.reset) visApi.reset(); else if (visApi && visApi.onRun) visApi.onRun(res);
-      if (!res.passed && !L.oda && g.tries[L.id] >= 2 && !hn && $('#defter')) $('#ydac').classList.add('bak');
+      if (!res.passed && !L.oda && g.tries[L.id] >= 2 && !hn && $('#ydmenu #defter')) $('#ydac').classList.add('bak');
       const hedef = !res.compileError && (L.boss || L.ust || sek) ? $('#vissec') : null; if (hedef) gor(hedef, { behavior: 'instant', block: 'start' });
       const bekle = L.oda && !res.compileError ? odaSonuc(res, ed) : YG.sonuc(res, src, ed, P, { cur, kur: L.kur, hit: L.boss && visApi ? visApi.hit : null, bosa });
       await bekle;
@@ -635,13 +638,13 @@ function showWin(L, r) {
   { const g = bol.length && bol.every(l => P.done[l.id]) ? window.Atolye.oneri(P) : null; if (g && g.bolum === L.ch) dug.push(`<a class="btn ghost" href="#proje-${g.id}">${T('Bilgisayarda yap:')} ${esc(g.ad)}</a>`); }
   if (!isX && K.ILK[L.id] && !P.done.zipla) dug.push(`<a class="btn ghost" href="#oyunum">${T('Oyunum\'da dene')}</a>`);
   YG.kazan(L, r, { P, V, nx, isX, ek: ek.join(''), dug, son, eklendi: !isX && (K.EKLER[L.id] || (!P.done.zipla && K.ILK[L.id])) || '', bolum: bol.length && bol.every(l => P.done[l.id]) ? { ad: CHAPTERS.find(c => c.id === L.ch).title, ders: bol.length, yildiz: bol.reduce((t, l) => t + K.stars(P, l.id), 0) } : null,
-    git: q => { const e = $(q); if (q === '#derin') { YG.menu(); e.open = e.closest('.konu').open = true; } gor(e); } });
+    git: q => { const e = $(q); if (q === '#derin') { if (e.closest('#ydmenu')) YG.menu(); e.open = e.closest('.konu').open = true; } gor(e); } });
 }
 
 /* ---------- serbest alan ---------- */
 function renderFree() {
   updateTop(); V.chrome(null);
-  const start = P.code.__free || 'extends Node\n\nfunc _ready():\n\tvar enemies = ["slime", "bat", "skeleton"]\n\tfor d in enemies:\n\t\tprint(d.to_upper(), " geldi!")\n';
+  const start = P.code.__free || 'extends Node\n\nfunc _ready():\n\tvar enemies = ["slime", "bat", "skeleton"]\n\tfor d in enemies:\n\t\tprint(d.to_upper(), " ' + T('geldi!') + '")\n';
   main.innerHTML = `<div class="lesson" style="--cc:var(--c-t)">
     ${YG.ust('Serbest alan', geriYer)}
     <section class="band"><p class="prose">Burada ne istersen yaz. <code>_ready()</code> çalışır, <code>print</code> ile yazdırdıkların aşağıda çıkar. <code>add_child</code> ile node eklersen scene tree'yi da görürsün.</p></section>
