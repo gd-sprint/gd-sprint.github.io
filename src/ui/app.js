@@ -447,7 +447,6 @@ function renderLesson(L) {
   if (L.vis && (L.vis.kind === 'egri' || L.vis.kind === 'teshis')) L.vis.yazKod = v => ed.set(v);
   if (L.vis && L.vis.kind === 'okunur') L.vis.isaret = () => cur === N - 1 || !!P.done[L.id];
   if (L.vis) { visApi = mountVis(L, $('#vis'), () => ed.get()); if (L.vis.ayarSonra && P.done[L.id]) visApi.ayarAc(); }
-  let odul = null; /* karakterle oynanmayı bekleyen kutlama */
   if (L.kur && !L.vis2) kurApi = visApi;
   let vis2 = null; if (L.vis2) { const dur = stopVis; vis2 = (L.kur ? window.visKur : window.MadenSahne.visDuello)(L, $('#vis2'), () => ed.get()); const v2 = vis2; stopVis = () => { if (dur) dur(); v2.stop(); }; if (L.kur) { kurApi = vis2; vis2 = null; } }
 
@@ -566,12 +565,9 @@ function renderLesson(L) {
         YG.adim({ no: cur + 1, xp: kazanc.n, metin: 'Sırada <b>' + esc(steps[cur + 1].baslik) + '</b> var. ' + (L.kur && L.kur.izle ? '' : L.kur ? 'Kurduğun oda duruyor, onu değiştireceksin.' : 'Aynı kodun üstüne ekleyeceksin.'), dene: !!L.vis && !L.kur,
           git: () => { adimaGit(cur + 1); if (sek) sekAc('g'); gor($('#gtitle')); }, bak: () => gor($('#vissec')) }); V.cele(kartlar); kartlar = [];
       } else {
-        const r = odul || kazanc; if (steps) renderStep();
-        const kutla = () => {
-          odul = null;
-          showWin(L, r); if (kartlar.length) setTimeout(() => { if (main.contains(btn)) kartGoster(); }, L.boss || $('.yd-bolum') ? 4600 : 2600);
-        };
-        if (!isX && r.first && L.vis && L.vis.kind === 'stage' && (L.vis.buttons || ['ui_left']).includes('ui_left')) { odul = r; YG.oyna(visApi, L.vis.ayarSonra, kutla); gor($('#vissec')); } else kutla();
+        const r = kazanc; if (steps) renderStep();
+        if (L.vis && L.vis.ayarSonra) visApi.ayarAc();
+        showWin(L, r); if (kartlar.length) setTimeout(() => { if (main.contains(btn)) kartGoster(); }, L.boss || $('.yd-bolum') ? 4600 : 2600);
       }
     }, 30);
   };
@@ -657,7 +653,7 @@ function showWin(L, r) {
   if (!isX && !L.boss && !L.oda && !L.bos && !(st & 4)) dug.push(window.ZOR[L.id] ? `<a class="btn ghost" href="#zor-${L.id}">${T('Üçüncü yıldız')}</a>` : `<a class="btn ghost" href="#bonus-${L.id}">${T('Üçüncü yıldız')}</a>`);
   if (K.MODS.includes(L.id)) dug.push('<a class="btn ghost" href="#oyunum">Kendi oyununda dene</a>');
   $('#ydson').hidden = false;
-  const son = [$('#bedel') && ['Bunu kim sevmez?', '#bedel'], L.vis && ['Sahnede oyna', '#vissec'], $('#absec') && ['İki ayarı karşılaştır', '#absec'], $('#derin') && ['Derine in', '#derin']].filter(Boolean);
+  const son = [$('#bedel') && ['Bunu kim sevmez?', '#bedel'], $('#absec') && ['İki ayarı karşılaştır', '#absec'], $('#derin') && ['Derine in', '#derin']].filter(Boolean);
   { const g = bol.length && bol.every(l => P.done[l.id]) ? window.Atolye.oneri(P) : null; if (g && g.bolum === L.ch) dug.push(`<a class="btn ghost" href="#proje-${g.id}">${T('Bilgisayarda yap:')} ${esc(g.ad)}</a>`); }
   if (!isX && K.ILK[L.id] && !P.done.zipla) dug.push(`<a class="btn ghost" href="#oyunum">${T('Oyunum\'da dene')}</a>`);
   YG.kazan(L, r, { P, V, nx, isX, ek: ek.join(''), dug, son, eklendi: !isX && (K.EKLER[L.id] || (!P.done.zipla && K.ILK[L.id])) || '', bolum: bol.length && bol.every(l => P.done[l.id]) ? { ad: T(CHAPTERS.find(c => c.id === L.ch).title), ders: bol.length, yildiz: bol.reduce((t, l) => t + K.stars(P, l.id), 0) } : null,

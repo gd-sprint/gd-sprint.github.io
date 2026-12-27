@@ -116,7 +116,7 @@
   Y.ilerle = (cur, N) => { taban = 38 + cur / N * 62; if (!$('#gerisi').hidden) yol(taban); };
   Y.menu = () => { Y.kapat(); $('#ydmenu').hidden = false; $('#ydac').setAttribute('aria-expanded', 'true'); };
   /* kart kapatılınca alttaki çubukta kalan ikinci düğme: sonraki adım ya da ders */
-  Y.sonra = (ad, git) => { const b = $('#ydsonra'); b.hidden = !ad; $('#hint').hidden = !!ad; b.textContent = ad || ''; b.onclick = git; b.className = 'btn ghost'; $('#run').className = 'btn big'; const h = $('#oynah'); if (h) h.remove(); };
+  Y.sonra = (ad, git) => { const b = $('#ydsonra'); b.hidden = !ad; $('#hint').hidden = !!ad; b.textContent = ad || ''; b.onclick = git; b.className = 'btn ghost'; $('#run').className = 'btn big'; };
   Y.dersKur = () => {
     const kok = $('.yd-ders'), menu = $('#ydmenu'), ac = $('#ydac');
     const kapat = () => { kok.querySelectorAll('.yd-sayfa').forEach(s => { s.hidden = true; }); ac.setAttribute('aria-expanded', 'false'); };
@@ -183,23 +183,6 @@
     Y.kapat(); const kart = $('#ressec'), ileri = T`${o.no + 1}. adıma geç`, git = () => { kart.hidden = true; o.git(); }; kart.className = 'yd-sayfa ust iyi'; kart.hidden = false;
     $('#res .yd-metin').innerHTML = `<h2>${T`${o.no}. adım tamam`}${o.xp ? ` <span class="yd-art">+${o.xp} XP</span>` : ''}</h2><p>${o.metin}</p><button type="button" class="btn big" data-ileri>${ileri}</button>${o.dene ? `<button type="button" class="btn ghost" data-bak>${T('Önce sahnede dene')}</button>` : ''}`;
     $('#res [data-ileri]').onclick = git; const b = $('#res [data-bak]'); if (b) b.onclick = () => { kart.hidden = true; Y.sonra(ileri, git); o.bak(); };
-  };
-
-  /* Kod geçti, kutlamadan önce oyuncu karakteri kendisi oynatır. Hedefler bitince alttaki düğme öne çıkar; istemeyen geçer. */
-  Y.oyna = (api, ayar, git) => {
-    Y.kapat(); Y.sonra(T('Oynamadan geç'), () => { Y.sonra(null); git(); });
-    const b = $('#ydsonra'), k = document.createElement('div'); k.id = 'oynah'; k.setAttribute('role', 'status'); $('#run').className = 'btn ghost';
-    const para = api.oyna(s => ciz(s)), H = [para ? [T('Bir para topla'), s => s.para > 0 || s.cikis] : [T('Biraz dolaş'), s => s.yol > 250 || s.cikis]];
-    if (ayar) H.push([T('Hızı kaydır, bir daha yürü'), s => s.ayar > 150]);
-    if (PX.genis.matches && document.activeElement) document.activeElement.blur(); /* ok tuşları koda değil karaktere gitsin */
-    let eski = -1;
-    const ciz = s => {
-      const ok = H.map(h => !!h[1](s)), n = ok.filter(Boolean).length; if (n === eski) return;
-      if (eski >= 0) K.snd('ok', 4 + n * 4); eski = n; const bitti = n === H.length;
-      k.innerHTML = `<h2>${bitti ? T('Oldu, istediğin kadar oyna') : T('Şimdi sen oyna')}</h2><ul>${H.map((h, i) => `<li class="${ok[i] ? 'ok' : ''}">${ok[i] ? `<span class="sr">${T('bitti')}</span>` : ''}${h[0]}</li>`).join('')}</ul>`;
-      if (bitti) { b.textContent = T('Dersi bitir'); b.className = 'btn big'; }
-    };
-    ciz({ yol: 0, para: 0, ayar: 0, cikis: 0 }); $('#vissec').prepend(k);
   };
 
   /* ---------- bitiş ekranı ---------- */

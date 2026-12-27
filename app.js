@@ -1661,7 +1661,7 @@ function Cikti(host) {
    sade: true  sahne kendiliğinden ezme, sarsma, parlatma yapmaz; sadece betiğin dediği olur
    hedefCan: 3 (hedef kaç vuruşta kırılır), yenile: 2 (hedef ve para kaç sn sonra geri gelir)
    bayrak: 'CHECKPOINTS'  betikteki bu listenin sayılarına (yatay yer, piksel) yere bayrak diker; farthest geçtiyse bayrak alınmış görünür
-   ayarSonra: true  sürgüler ders bitene kadar gizli durur, api.ayarAc() ya da api.oyna() açar
+   ayarSonra: true  sürgüler ders bitene kadar gizli durur, api.ayarAc() açar
    Düşman sözlüğünde "warning" true ise düşmanın üstünde ünlem çıkar.
    olcer: [{ad, etiket, max}]  sayıyı çubuk olarak gösterir ; olcum: true  zıplamanın yüksekliğini ve süresini ölçer */
 function Stage(L, host, getSrc) {
@@ -1699,7 +1699,6 @@ function Stage(L, host, getSrc) {
   let overlay = null, collected = 0, startT = 0, err = '', runSpeed = 260, label = '', walkPh = 0;
 
   /* sürgü ve kıyas durumu */
-  let oyun = null; /* oyna() açtıysa: { yol, para, ayar, cikis } oyuncunun yaptıkları */
   let yalin = false, ornekMod = false, ovr = {}, taban = {}, ilk = new Map(), kirli = false, donuk = 0, vurulan = null, olc = null, yolda = [];
   const gorselsiz = () => yalin && (!KI || KI.gorsel !== false);
   const ses = (n, i) => { if (!gorselsiz()) snd(n, i); };
@@ -1804,8 +1803,6 @@ function Stage(L, host, getSrc) {
     donuk = 0;
     if (yolda.length) yolda = yolda.filter(y => (y.kalan -= 1 / 60) > 0 || (y.geri(), false));
     const vx = b.vel.x, vy = b.vel.y;
-    if (oyun && held.size) { const y = Math.hypot(vx, vy) / 60; oyun.yol += y; if (oyun.ayar) oyun.ayar += y; }
-    if (oyun && t % 6 === 0) oyun.cb(oyun);
     if (vx > 5) face = 1; else if (vx < -5) face = -1;
     const bk = safeGet('facing');
     if (bk != null) { const k = bk instanceof GD.V2 ? bk.x : (typeof bk === 'number' || bk instanceof GD.F) ? fnum(bk) : 0; if (k > 0) face = 1; else if (k < 0) face = -1; }
@@ -1829,7 +1826,7 @@ function Stage(L, host, getSrc) {
     for (let i = coins.length - 1; i >= 0; i--) {
       const c = coins[i];
       if (Math.hypot(c.x - b.pos.x, c.y - b.pos.y) < 22) {
-        coins.splice(i, 1); collected++; if (oyun) oyun.para++; ses('para'); if (oy) oy.para(c); if (O.yenile) yolda.push({ kalan: O.yenile, geri: () => coins.push(c) }); burst(c.x, c.y, 12, PAL.coin, 120, 40, 200);
+        coins.splice(i, 1); collected++; ses('para'); if (oy) oy.para(c); if (O.yenile) yolda.push({ kalan: O.yenile, geri: () => coins.push(c) }); burst(c.x, c.y, 12, PAL.coin, 120, 40, 200);
         if (sim.hasFn('coin_collected')) { try { sim.call('coin_collected', []); } catch (e) { return fail(e); } }
       }
     }
@@ -1873,7 +1870,7 @@ function Stage(L, host, getSrc) {
     // seviye dışına düşme
     if (b.pos.y > lv.H + 200) respawn();
     // çıkış
-    if (lv.exit && over(b, lv.exit)) { overlay = { kind: 'win', t: 0, time: oy ? oy.n / 60 : (performance.now() - startT) / 1000 }; snd('win'); if (oyun) { oyun.cikis = 1; oyun.cb(oyun); } bitir(); }
+    if (lv.exit && over(b, lv.exit)) { overlay = { kind: 'win', t: 0, time: oy ? oy.n / 60 : (performance.now() - startT) / 1000 }; snd('win'); bitir(); }
     // durum etiketi
     if (L.vis.label) { try { const v = sim.get(L.vis.label); const en = L.vis.enumName && sim.cls.consts.get(L.vis.enumName); label = en ? (en.keys()[fnum(v)] || String(fnum(v))) : GD.gstr(v); } catch (e) { label = ''; } }
     // kamera
@@ -2029,7 +2026,7 @@ function Stage(L, host, getSrc) {
   if (O.ornek) bar.querySelector('[data-k=ornek]').onclick = () => { ornekMod = true; build(); };
   if (KI) kd.addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (b) kiyasSec(b.dataset.e === '1'); });
   if (AY.length) {
-    ad.addEventListener('input', e => { const a = AY[e.target.dataset.i]; if (!a) return; ovr[a.ad] = +e.target.value; if (oyun && !oyun.ayar) oyun.ayar = 1; if (yalin && KI.sabit && a.ad in KI.sabit) kiyasSec(1); surgu(); kirli = true; });
+    ad.addEventListener('input', e => { const a = AY[e.target.dataset.i]; if (!a) return; ovr[a.ad] = +e.target.value; if (yalin && KI.sabit && a.ad in KI.sabit) kiyasSec(1); surgu(); kirli = true; });
     ad.addEventListener('change', e => e.target.blur());
     ad.querySelector('[data-k=geri]').onclick = () => { ovr = {}; surgu(); kirli = true; };
     const yb = ad.querySelector('[data-k=yaz]');
@@ -2043,7 +2040,7 @@ function Stage(L, host, getSrc) {
   }
   say(L.vis.startText ? '' : 'Kodunu yaz, sonra "Oyna"ya bas.');
   draw();
-  return { ayarAc: () => { ad.hidden = false; }, oyna: cb => { ad.hidden = false; ornekMod = false; oyun = { yol: 0, para: 0, ayar: 0, cikis: 0, cb }; build(); return coins.length; }, sim: () => sim, dur: () => { if (stop) stop(); }, stop: () => { if (stop) stop(); unkey(); }, onRun: res => { if (!res.compileError) { ornekMod = false; build(); } } };
+  return { ayarAc: () => { ad.hidden = false; }, sim: () => sim, dur: () => { if (stop) stop(); }, stop: () => { if (stop) stop(); unkey(); }, onRun: res => { if (!res.compileError) { ornekMod = false; build(); } } };
 }
 root.Stage = Stage; root.StageCikti = Cikti; root.StageDraw = { stil, parca, hero, coin, bullet, foe, arka };
 })(window);
@@ -4441,7 +4438,7 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
   Y.ilerle = (cur, N) => { taban = 38 + cur / N * 62; if (!$('#gerisi').hidden) yol(taban); };
   Y.menu = () => { Y.kapat(); $('#ydmenu').hidden = false; $('#ydac').setAttribute('aria-expanded', 'true'); };
   /* kart kapatılınca alttaki çubukta kalan ikinci düğme: sonraki adım ya da ders */
-  Y.sonra = (ad, git) => { const b = $('#ydsonra'); b.hidden = !ad; $('#hint').hidden = !!ad; b.textContent = ad || ''; b.onclick = git; b.className = 'btn ghost'; $('#run').className = 'btn big'; const h = $('#oynah'); if (h) h.remove(); };
+  Y.sonra = (ad, git) => { const b = $('#ydsonra'); b.hidden = !ad; $('#hint').hidden = !!ad; b.textContent = ad || ''; b.onclick = git; b.className = 'btn ghost'; $('#run').className = 'btn big'; };
   Y.dersKur = () => {
     const kok = $('.yd-ders'), menu = $('#ydmenu'), ac = $('#ydac');
     const kapat = () => { kok.querySelectorAll('.yd-sayfa').forEach(s => { s.hidden = true; }); ac.setAttribute('aria-expanded', 'false'); };
@@ -4508,23 +4505,6 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
     Y.kapat(); const kart = $('#ressec'), ileri = T`${o.no + 1}. adıma geç`, git = () => { kart.hidden = true; o.git(); }; kart.className = 'yd-sayfa ust iyi'; kart.hidden = false;
     $('#res .yd-metin').innerHTML = `<h2>${T`${o.no}. adım tamam`}${o.xp ? ` <span class="yd-art">+${o.xp} XP</span>` : ''}</h2><p>${o.metin}</p><button type="button" class="btn big" data-ileri>${ileri}</button>${o.dene ? `<button type="button" class="btn ghost" data-bak>${T('Önce sahnede dene')}</button>` : ''}`;
     $('#res [data-ileri]').onclick = git; const b = $('#res [data-bak]'); if (b) b.onclick = () => { kart.hidden = true; Y.sonra(ileri, git); o.bak(); };
-  };
-
-  /* Kod geçti, kutlamadan önce oyuncu karakteri kendisi oynatır. Hedefler bitince alttaki düğme öne çıkar; istemeyen geçer. */
-  Y.oyna = (api, ayar, git) => {
-    Y.kapat(); Y.sonra(T('Oynamadan geç'), () => { Y.sonra(null); git(); });
-    const b = $('#ydsonra'), k = document.createElement('div'); k.id = 'oynah'; k.setAttribute('role', 'status'); $('#run').className = 'btn ghost';
-    const para = api.oyna(s => ciz(s)), H = [para ? [T('Bir para topla'), s => s.para > 0 || s.cikis] : [T('Biraz dolaş'), s => s.yol > 250 || s.cikis]];
-    if (ayar) H.push([T('Hızı kaydır, bir daha yürü'), s => s.ayar > 150]);
-    if (PX.genis.matches && document.activeElement) document.activeElement.blur(); /* ok tuşları koda değil karaktere gitsin */
-    let eski = -1;
-    const ciz = s => {
-      const ok = H.map(h => !!h[1](s)), n = ok.filter(Boolean).length; if (n === eski) return;
-      if (eski >= 0) K.snd('ok', 4 + n * 4); eski = n; const bitti = n === H.length;
-      k.innerHTML = `<h2>${bitti ? T('Oldu, istediğin kadar oyna') : T('Şimdi sen oyna')}</h2><ul>${H.map((h, i) => `<li class="${ok[i] ? 'ok' : ''}">${ok[i] ? `<span class="sr">${T('bitti')}</span>` : ''}${h[0]}</li>`).join('')}</ul>`;
-      if (bitti) { b.textContent = T('Dersi bitir'); b.className = 'btn big'; }
-    };
-    ciz({ yol: 0, para: 0, ayar: 0, cikis: 0 }); $('#vissec').prepend(k);
   };
 
   /* ---------- bitiş ekranı ---------- */
@@ -5113,7 +5093,6 @@ function renderLesson(L) {
   if (L.vis && (L.vis.kind === 'egri' || L.vis.kind === 'teshis')) L.vis.yazKod = v => ed.set(v);
   if (L.vis && L.vis.kind === 'okunur') L.vis.isaret = () => cur === N - 1 || !!P.done[L.id];
   if (L.vis) { visApi = mountVis(L, $('#vis'), () => ed.get()); if (L.vis.ayarSonra && P.done[L.id]) visApi.ayarAc(); }
-  let odul = null; /* karakterle oynanmayı bekleyen kutlama */
   if (L.kur && !L.vis2) kurApi = visApi;
   let vis2 = null; if (L.vis2) { const dur = stopVis; vis2 = (L.kur ? window.visKur : window.MadenSahne.visDuello)(L, $('#vis2'), () => ed.get()); const v2 = vis2; stopVis = () => { if (dur) dur(); v2.stop(); }; if (L.kur) { kurApi = vis2; vis2 = null; } }
 
@@ -5232,12 +5211,9 @@ function renderLesson(L) {
         YG.adim({ no: cur + 1, xp: kazanc.n, metin: 'Sırada <b>' + esc(steps[cur + 1].baslik) + '</b> var. ' + (L.kur && L.kur.izle ? '' : L.kur ? 'Kurduğun oda duruyor, onu değiştireceksin.' : 'Aynı kodun üstüne ekleyeceksin.'), dene: !!L.vis && !L.kur,
           git: () => { adimaGit(cur + 1); if (sek) sekAc('g'); gor($('#gtitle')); }, bak: () => gor($('#vissec')) }); V.cele(kartlar); kartlar = [];
       } else {
-        const r = odul || kazanc; if (steps) renderStep();
-        const kutla = () => {
-          odul = null;
-          showWin(L, r); if (kartlar.length) setTimeout(() => { if (main.contains(btn)) kartGoster(); }, L.boss || $('.yd-bolum') ? 4600 : 2600);
-        };
-        if (!isX && r.first && L.vis && L.vis.kind === 'stage' && (L.vis.buttons || ['ui_left']).includes('ui_left')) { odul = r; YG.oyna(visApi, L.vis.ayarSonra, kutla); gor($('#vissec')); } else kutla();
+        const r = kazanc; if (steps) renderStep();
+        if (L.vis && L.vis.ayarSonra) visApi.ayarAc();
+        showWin(L, r); if (kartlar.length) setTimeout(() => { if (main.contains(btn)) kartGoster(); }, L.boss || $('.yd-bolum') ? 4600 : 2600);
       }
     }, 30);
   };
@@ -5323,7 +5299,7 @@ function showWin(L, r) {
   if (!isX && !L.boss && !L.oda && !L.bos && !(st & 4)) dug.push(window.ZOR[L.id] ? `<a class="btn ghost" href="#zor-${L.id}">${T('Üçüncü yıldız')}</a>` : `<a class="btn ghost" href="#bonus-${L.id}">${T('Üçüncü yıldız')}</a>`);
   if (K.MODS.includes(L.id)) dug.push('<a class="btn ghost" href="#oyunum">Kendi oyununda dene</a>');
   $('#ydson').hidden = false;
-  const son = [$('#bedel') && ['Bunu kim sevmez?', '#bedel'], L.vis && ['Sahnede oyna', '#vissec'], $('#absec') && ['İki ayarı karşılaştır', '#absec'], $('#derin') && ['Derine in', '#derin']].filter(Boolean);
+  const son = [$('#bedel') && ['Bunu kim sevmez?', '#bedel'], $('#absec') && ['İki ayarı karşılaştır', '#absec'], $('#derin') && ['Derine in', '#derin']].filter(Boolean);
   { const g = bol.length && bol.every(l => P.done[l.id]) ? window.Atolye.oneri(P) : null; if (g && g.bolum === L.ch) dug.push(`<a class="btn ghost" href="#proje-${g.id}">${T('Bilgisayarda yap:')} ${esc(g.ad)}</a>`); }
   if (!isX && K.ILK[L.id] && !P.done.zipla) dug.push(`<a class="btn ghost" href="#oyunum">${T('Oyunum\'da dene')}</a>`);
   YG.kazan(L, r, { P, V, nx, isX, ek: ek.join(''), dug, son, eklendi: !isX && (K.EKLER[L.id] || (!P.done.zipla && K.ILK[L.id])) || '', bolum: bol.length && bol.every(l => P.done[l.id]) ? { ad: T(CHAPTERS.find(c => c.id === L.ch).title), ders: bol.length, yildiz: bol.reduce((t, l) => t + K.stars(P, l.id), 0) } : null,

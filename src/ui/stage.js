@@ -69,7 +69,7 @@ function Cikti(host) {
    sade: true  sahne kendiliğinden ezme, sarsma, parlatma yapmaz; sadece betiğin dediği olur
    hedefCan: 3 (hedef kaç vuruşta kırılır), yenile: 2 (hedef ve para kaç sn sonra geri gelir)
    bayrak: 'CHECKPOINTS'  betikteki bu listenin sayılarına (yatay yer, piksel) yere bayrak diker; farthest geçtiyse bayrak alınmış görünür
-   ayarSonra: true  sürgüler ders bitene kadar gizli durur, api.ayarAc() ya da api.oyna() açar
+   ayarSonra: true  sürgüler ders bitene kadar gizli durur, api.ayarAc() açar
    Düşman sözlüğünde "warning" true ise düşmanın üstünde ünlem çıkar.
    olcer: [{ad, etiket, max}]  sayıyı çubuk olarak gösterir ; olcum: true  zıplamanın yüksekliğini ve süresini ölçer */
 function Stage(L, host, getSrc) {
@@ -107,7 +107,6 @@ function Stage(L, host, getSrc) {
   let overlay = null, collected = 0, startT = 0, err = '', runSpeed = 260, label = '', walkPh = 0;
 
   /* sürgü ve kıyas durumu */
-  let oyun = null; /* oyna() açtıysa: { yol, para, ayar, cikis } oyuncunun yaptıkları */
   let yalin = false, ornekMod = false, ovr = {}, taban = {}, ilk = new Map(), kirli = false, donuk = 0, vurulan = null, olc = null, yolda = [];
   const gorselsiz = () => yalin && (!KI || KI.gorsel !== false);
   const ses = (n, i) => { if (!gorselsiz()) snd(n, i); };
@@ -212,8 +211,6 @@ function Stage(L, host, getSrc) {
     donuk = 0;
     if (yolda.length) yolda = yolda.filter(y => (y.kalan -= 1 / 60) > 0 || (y.geri(), false));
     const vx = b.vel.x, vy = b.vel.y;
-    if (oyun && held.size) { const y = Math.hypot(vx, vy) / 60; oyun.yol += y; if (oyun.ayar) oyun.ayar += y; }
-    if (oyun && t % 6 === 0) oyun.cb(oyun);
     if (vx > 5) face = 1; else if (vx < -5) face = -1;
     const bk = safeGet('facing');
     if (bk != null) { const k = bk instanceof GD.V2 ? bk.x : (typeof bk === 'number' || bk instanceof GD.F) ? fnum(bk) : 0; if (k > 0) face = 1; else if (k < 0) face = -1; }
@@ -237,7 +234,7 @@ function Stage(L, host, getSrc) {
     for (let i = coins.length - 1; i >= 0; i--) {
       const c = coins[i];
       if (Math.hypot(c.x - b.pos.x, c.y - b.pos.y) < 22) {
-        coins.splice(i, 1); collected++; if (oyun) oyun.para++; ses('para'); if (oy) oy.para(c); if (O.yenile) yolda.push({ kalan: O.yenile, geri: () => coins.push(c) }); burst(c.x, c.y, 12, PAL.coin, 120, 40, 200);
+        coins.splice(i, 1); collected++; ses('para'); if (oy) oy.para(c); if (O.yenile) yolda.push({ kalan: O.yenile, geri: () => coins.push(c) }); burst(c.x, c.y, 12, PAL.coin, 120, 40, 200);
         if (sim.hasFn('coin_collected')) { try { sim.call('coin_collected', []); } catch (e) { return fail(e); } }
       }
     }
@@ -281,7 +278,7 @@ function Stage(L, host, getSrc) {
     // seviye dışına düşme
     if (b.pos.y > lv.H + 200) respawn();
     // çıkış
-    if (lv.exit && over(b, lv.exit)) { overlay = { kind: 'win', t: 0, time: oy ? oy.n / 60 : (performance.now() - startT) / 1000 }; snd('win'); if (oyun) { oyun.cikis = 1; oyun.cb(oyun); } bitir(); }
+    if (lv.exit && over(b, lv.exit)) { overlay = { kind: 'win', t: 0, time: oy ? oy.n / 60 : (performance.now() - startT) / 1000 }; snd('win'); bitir(); }
     // durum etiketi
     if (L.vis.label) { try { const v = sim.get(L.vis.label); const en = L.vis.enumName && sim.cls.consts.get(L.vis.enumName); label = en ? (en.keys()[fnum(v)] || String(fnum(v))) : GD.gstr(v); } catch (e) { label = ''; } }
     // kamera
@@ -437,7 +434,7 @@ function Stage(L, host, getSrc) {
   if (O.ornek) bar.querySelector('[data-k=ornek]').onclick = () => { ornekMod = true; build(); };
   if (KI) kd.addEventListener('click', e => { const b = e.target.closest('[data-e]'); if (b) kiyasSec(b.dataset.e === '1'); });
   if (AY.length) {
-    ad.addEventListener('input', e => { const a = AY[e.target.dataset.i]; if (!a) return; ovr[a.ad] = +e.target.value; if (oyun && !oyun.ayar) oyun.ayar = 1; if (yalin && KI.sabit && a.ad in KI.sabit) kiyasSec(1); surgu(); kirli = true; });
+    ad.addEventListener('input', e => { const a = AY[e.target.dataset.i]; if (!a) return; ovr[a.ad] = +e.target.value; if (yalin && KI.sabit && a.ad in KI.sabit) kiyasSec(1); surgu(); kirli = true; });
     ad.addEventListener('change', e => e.target.blur());
     ad.querySelector('[data-k=geri]').onclick = () => { ovr = {}; surgu(); kirli = true; };
     const yb = ad.querySelector('[data-k=yaz]');
@@ -451,7 +448,7 @@ function Stage(L, host, getSrc) {
   }
   say(L.vis.startText ? '' : 'Kodunu yaz, sonra "Oyna"ya bas.');
   draw();
-  return { ayarAc: () => { ad.hidden = false; }, oyna: cb => { ad.hidden = false; ornekMod = false; oyun = { yol: 0, para: 0, ayar: 0, cikis: 0, cb }; build(); return coins.length; }, sim: () => sim, dur: () => { if (stop) stop(); }, stop: () => { if (stop) stop(); unkey(); }, onRun: res => { if (!res.compileError) { ornekMod = false; build(); } } };
+  return { ayarAc: () => { ad.hidden = false; }, sim: () => sim, dur: () => { if (stop) stop(); }, stop: () => { if (stop) stop(); unkey(); }, onRun: res => { if (!res.compileError) { ornekMod = false; build(); } } };
 }
 root.Stage = Stage; root.StageCikti = Cikti; root.StageDraw = { stil, parca, hero, coin, bullet, foe, arka };
 })(window);
