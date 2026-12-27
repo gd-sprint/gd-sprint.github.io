@@ -103,7 +103,9 @@
       }
     };
     const bilO = L.bilmece && L.bilmece.o, kavO = (root.KAVRAM || {})[id] && root.KAVRAM[id].soru;
-    for (const x of [L, Z, root.QUIZ[id], root.QUIZEK[id]]) gez(x);
+    const N = (root.NASIL || {})[id];
+    for (const x of [L, Z, root.QUIZ[id], root.QUIZEK[id], N]) gez(x);
+    if (N && o.nasil) { if (N.adim.length !== o.nasil.length) throw new Error(id + ': nasıl çalışıyor adım sayısı'); N.adim.forEach((x, i) => { x[2] = sat(o.nasil[i]); }); }
     const D = (root.DERIN || {})[id]; if (D) { D[1] = kod(D[1]); D[2] = kod(D[2]); }
     const bos = Object.keys(o.yazi || {}).filter(k => !kul.has(k)); if (bos.length) throw new Error(id + ': koddaki karşılığı bulunamadı: ' + bos.join(' | '));
     const q = [(root.QUIZ[id] || {}).h, ...((root.QUIZEK[id] || {}).h || [])];

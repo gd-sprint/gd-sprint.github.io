@@ -80,6 +80,12 @@ b: { s: 'Your bag has potions and arrows but no key. The door asks the bag, "How
   o: ['It gives an error and the game stops there', 'It prints 0, because there are none', 'It prints an empty line and the game goes on'],
   n: ['You\'re thinking "there are none, so it must be 0." But the bag has no entry for keys at all, not even a 0.', 'When square brackets can\'t find the entry, they don\'t quietly move on. They give an error.'],
   a: 'This is a dictionary, and Godot\'s name for it is [[Dictionary]]. It keeps values under names, and it gives an error if the name you look for isn\'t there. You can ask whether it\'s there first with [[has]], or use [[get]] to say "give me 0 if it\'s missing."' },
+nasil: ['In a dictionary, every value has a name. Here the name is "potion" and the value is 2. This name is called a key.',
+  'You use the name to get to the value. There are now 3 potions.',
+  'There was no "arrow" in the bag, so this line adds it. If it had been there, its number would change to 5.',
+  '[[has]] checks whether the name is in the bag. When the name is in a variable, you don\'t use quotes. There\'s no sword, so it prints [[false]].',
+  '[[get]] gives you the value. If the name isn\'t in the bag, you get the number after the comma, here 0.',
+  '[[erase]] removes "arrow". Now [[has]] gives [[false]] for it too.'],
 k: `A dictionary ([[Dictionary]]) stores each value together with a name. That name is called the key.
 
 Say you want to know how many potions are in the bag. If the bag were an array, you'd look through every item until you found the potions. With a dictionary, you ask for them by name. The item's name is the key, and how many you have is the value:

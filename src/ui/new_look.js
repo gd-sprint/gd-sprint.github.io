@@ -125,6 +125,7 @@
   Y.dersKur = () => {
     const kok = $('.yd-ders'), menu = $('#ydmenu'), ac = $('#ydac');
     const kapat = () => { kok.querySelectorAll('.yd-sayfa').forEach(s => { s.hidden = true; }); ac.setAttribute('aria-expanded', 'false'); };
+    { const da = $('#defterac'); if (da) da.onclick = () => { const d = $('#defter'); Y.menu(); d.open = true; $('summary', d).focus({ preventScroll: true }); requestAnimationFrame(() => d.scrollIntoView({ block: 'start' })); }; }
     ac.onclick = () => { const a = menu.hidden; kapat(); menu.hidden = !a; if (a) $('[data-kapat]', menu).focus({ preventScroll: true }); ac.classList.remove('bak'); ac.setAttribute('aria-expanded', String(a)); };
     kok.addEventListener('click', e => { if (e.target.closest('[data-kapat]')) kapat(); });
     $('#cf').addEventListener('click', e => { if (e.target === $('#cf button')) { kapat(); } });
@@ -144,11 +145,29 @@
     }, 4); });
   };
   /* tahmin sorusu cevaplandı: açıklama altta, tek düğme */
-  Y.bildi = h => {
+  Y.bildi = (h, N) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn big yd-devam'; b.textContent = T('Devam'); h.append(b); yol(24);
-    b.onclick = () => { h.remove(); const f = $('.yd-fon'); if (f) f.remove(); const bas = $('#ydbas'); bas.className = 'sr'; $('#gerisi').hidden = false; yol(taban); scrollTo(0, 0); bas.tabIndex = -1; bas.focus({ preventScroll: true }); K.snd('tik'); };
+    const gec = () => { h.remove(); const f = $('.yd-fon'); if (f) f.remove(); const bas = $('#ydbas'); bas.className = 'sr'; $('#gerisi').hidden = false; yol(taban); scrollTo(0, 0); bas.tabIndex = -1; bas.focus({ preventScroll: true }); K.snd('tik'); };
+    b.onclick = () => N ? Y.nasil(h, N, gec) : gec();
     b.focus({ preventScroll: true }); b.scrollIntoView({ behavior: K.calm() ? 'auto' : 'smooth', block: 'end' });
   };
+
+  /* "Nasıl çalışıyor?": örnek kodun satırları sırayla yanar, altında ne yaptıkları yazar. Sonra göreve geçilir. */
+  const nasilCik = N => `<p class="muted">${T('Çıktı')}</p><pre class="console">${esc(N.cikti)}</pre>`;
+  const nasilKod = N => `<pre class="kod nkod">${N.kod.split('\n').map(l => `<span>${root.Editor.hl(l) || ' '}</span>`).join('')}</pre>`;
+  Y.nasil = (h, N, bit) => {
+    let i = -1; const n = N.adim.length;
+    h.innerHTML = `<h2 tabindex="-1">${T('Nasıl çalışıyor?')}</h2>${nasilKod(N)}<div class="nmetin prose" aria-live="polite">${N.adim.map((a, j) => `<div><p>${a[2]}</p>${j === n - 1 ? nasilCik(N) : ''}</div>`).join('')}</div><div class="ndug"><button type="button" class="btn ghost">${T('Geç')}</button><button type="button" class="btn big"></button></div>`;
+    const sat = [...h.querySelectorAll('.nkod span')], p = [...h.querySelectorAll('.nmetin>div')], [gec, ileri] = h.querySelectorAll('.ndug button');
+    const git = () => {
+      if (++i >= n) return bit(); const [a, b] = N.adim[i];
+      sat.forEach((s, j) => { s.className = j >= a - 1 && j < b ? 'on' : ''; }); p.forEach((x, j) => { x.className = j === i ? 'on' : ''; x.setAttribute('aria-hidden', String(j !== i)); });
+      ileri.textContent = i === n - 1 ? T('Göreve geç') : T('Devam'); gec.hidden = i === n - 1; yol(24 + (i + 1) / n * 12); if (i) K.snd('tik');
+    };
+    ileri.onclick = git; gec.onclick = bit; git(); scrollTo(0, 0); ileri.focus({ preventScroll: true });
+  };
+  /* cevaplanmış soruya yeniden bakınca: aynı örnek, bütün adımlar alt alta */
+  Y.nasilHtml = N => `<div class="nasil"><h3>${T('Nasıl çalışıyor?')}</h3>${nasilKod(N)}<ol>${N.adim.map(a => `<li>${a[2]}</li>`).join('')}</ol>${nasilCik(N)}</div>`;
 
   /* Klavye: Ctrl + Enter kodu her yerden çalıştırır, 1-9 tahmin sorusunun şıkkını seçer. Yazı alanlarında karışmaz. */
   document.addEventListener('keydown', e => {

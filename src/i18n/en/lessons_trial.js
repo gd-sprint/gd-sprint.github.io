@@ -245,6 +245,11 @@ b: { s: 'You drank a potion and your health filled up. But the health bar didn\'
   o: ['Nobody draws the bar when you heal', 'The bar can shrink but it can\'t grow back', 'The potion doesn\'t really add health'],
   n: ['[[draw_bar()]] draws the bar for whatever the health is, so it can make it longer too. But is anyone calling it?', '[[health += amount]] does increase the health. What\'s out of date is the bar on the screen.'],
   a: 'Only [[take_damage]] draws the bar. You could put the same line in [[heal]] too. But then you add a sound, then a shake, and one day you forget one of them. It\'s easier to announce that the health changed and let the bar redraw itself. In Godot, that announcement is called a signal.' },
+nasil: ['First, you define the signal. Its name is [[door_opened]]. [[number]] in the parentheses is the value sent with it.',
+  '[[connect]] connects the [[turn_on_lamp]] function to the signal. It doesn\'t run yet, it waits for the signal. That\'s why there are no parentheses after its name.',
+  'Door number 3 opens.',
+  '[[emit]] sends the signal, and the door number goes with it. If there\'s no value to send, leave the parentheses empty: [[emit()]].',
+  'When the signal arrives, [[turn_on_lamp]] runs and prints "lamp 3".'],
 k: `A signal is a message that's sent when something happens. Functions that want the message connect to the signal, and they run when it arrives.
 
 Think of a health bar. It has to change both when the player takes damage and when they drink a potion. If the character sends a signal every time its health changes, the bar can update itself. The character's code doesn't need a single line about the bar.

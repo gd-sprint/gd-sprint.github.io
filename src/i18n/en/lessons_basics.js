@@ -458,6 +458,11 @@ b: { s: 'You have 5 health left. Which warning appears on the screen?',
   o: ['careful', 'you\'re dying', 'Both, one below the other'],
   n: ['5 is less than 10, that\'s right. But the code looks at the condition above it first, and that one is true too.', 'With two separate [[if]] lines, you\'d get both. An [[elif]] is skipped when the one above it is true.'],
   a: '5 fits both conditions. But the code goes from top to bottom and stops at the first one that\'s true. [[elif]] means "if the one above wasn\'t true, check this". The first condition was true, so the code never got to "you\'re dying".' },
+nasil: ['Health is 20. [[true]] means there\'s a potion in the bag. [[advice]] will decide what to do.',
+  'The [[if]] line is checked first. 20 is greater than 0, so the condition is false and the line below it is skipped.',
+  'Next is the [[elif]] line. [[and]] needs both conditions to be true. 20 is less than 30, and there\'s a potion.',
+  'Both are true, so the result is "heal".',
+  '[[else]] runs when nothing above it is true. Without a potion, the result would be "fight".'],
 k: `With [[if]], [[elif]] and [[else]], the code picks one of several options. [[if]] is checked first. If it isn't true, the next [[elif]] is tried. If none of them are true, [[else]] runs.
 
 Say you want to show a warning based on health:

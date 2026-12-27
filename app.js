@@ -4543,6 +4543,7 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
   Y.dersKur = () => {
     const kok = $('.yd-ders'), menu = $('#ydmenu'), ac = $('#ydac');
     const kapat = () => { kok.querySelectorAll('.yd-sayfa').forEach(s => { s.hidden = true; }); ac.setAttribute('aria-expanded', 'false'); };
+    { const da = $('#defterac'); if (da) da.onclick = () => { const d = $('#defter'); Y.menu(); d.open = true; $('summary', d).focus({ preventScroll: true }); requestAnimationFrame(() => d.scrollIntoView({ block: 'start' })); }; }
     ac.onclick = () => { const a = menu.hidden; kapat(); menu.hidden = !a; if (a) $('[data-kapat]', menu).focus({ preventScroll: true }); ac.classList.remove('bak'); ac.setAttribute('aria-expanded', String(a)); };
     kok.addEventListener('click', e => { if (e.target.closest('[data-kapat]')) kapat(); });
     $('#cf').addEventListener('click', e => { if (e.target === $('#cf button')) { kapat(); } });
@@ -4562,11 +4563,29 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
     }, 4); });
   };
   /* tahmin sorusu cevaplandı: açıklama altta, tek düğme */
-  Y.bildi = h => {
+  Y.bildi = (h, N) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn big yd-devam'; b.textContent = T('Devam'); h.append(b); yol(24);
-    b.onclick = () => { h.remove(); const f = $('.yd-fon'); if (f) f.remove(); const bas = $('#ydbas'); bas.className = 'sr'; $('#gerisi').hidden = false; yol(taban); scrollTo(0, 0); bas.tabIndex = -1; bas.focus({ preventScroll: true }); K.snd('tik'); };
+    const gec = () => { h.remove(); const f = $('.yd-fon'); if (f) f.remove(); const bas = $('#ydbas'); bas.className = 'sr'; $('#gerisi').hidden = false; yol(taban); scrollTo(0, 0); bas.tabIndex = -1; bas.focus({ preventScroll: true }); K.snd('tik'); };
+    b.onclick = () => N ? Y.nasil(h, N, gec) : gec();
     b.focus({ preventScroll: true }); b.scrollIntoView({ behavior: K.calm() ? 'auto' : 'smooth', block: 'end' });
   };
+
+  /* "Nasıl çalışıyor?": örnek kodun satırları sırayla yanar, altında ne yaptıkları yazar. Sonra göreve geçilir. */
+  const nasilCik = N => `<p class="muted">${T('Çıktı')}</p><pre class="console">${esc(N.cikti)}</pre>`;
+  const nasilKod = N => `<pre class="kod nkod">${N.kod.split('\n').map(l => `<span>${root.Editor.hl(l) || ' '}</span>`).join('')}</pre>`;
+  Y.nasil = (h, N, bit) => {
+    let i = -1; const n = N.adim.length;
+    h.innerHTML = `<h2 tabindex="-1">${T('Nasıl çalışıyor?')}</h2>${nasilKod(N)}<div class="nmetin prose" aria-live="polite">${N.adim.map((a, j) => `<div><p>${a[2]}</p>${j === n - 1 ? nasilCik(N) : ''}</div>`).join('')}</div><div class="ndug"><button type="button" class="btn ghost">${T('Geç')}</button><button type="button" class="btn big"></button></div>`;
+    const sat = [...h.querySelectorAll('.nkod span')], p = [...h.querySelectorAll('.nmetin>div')], [gec, ileri] = h.querySelectorAll('.ndug button');
+    const git = () => {
+      if (++i >= n) return bit(); const [a, b] = N.adim[i];
+      sat.forEach((s, j) => { s.className = j >= a - 1 && j < b ? 'on' : ''; }); p.forEach((x, j) => { x.className = j === i ? 'on' : ''; x.setAttribute('aria-hidden', String(j !== i)); });
+      ileri.textContent = i === n - 1 ? T('Göreve geç') : T('Devam'); gec.hidden = i === n - 1; yol(24 + (i + 1) / n * 12); if (i) K.snd('tik');
+    };
+    ileri.onclick = git; gec.onclick = bit; git(); scrollTo(0, 0); ileri.focus({ preventScroll: true });
+  };
+  /* cevaplanmış soruya yeniden bakınca: aynı örnek, bütün adımlar alt alta */
+  Y.nasilHtml = N => `<div class="nasil"><h3>${T('Nasıl çalışıyor?')}</h3>${nasilKod(N)}<ol>${N.adim.map(a => `<li>${a[2]}</li>`).join('')}</ol>${nasilCik(N)}</div>`;
 
   /* Klavye: Ctrl + Enter kodu her yerden çalıştırır, 1-9 tahmin sorusunun şıkkını seçer. Yazı alanlarında karışmaz. */
   document.addEventListener('keydown', e => {
@@ -5134,7 +5153,7 @@ function renderLesson(L) {
   const dene2 = L.vis2 ? `<section class="band vis" id="dene2"><h2 class="${L.kur ? '' : 'sr'}">${L.kur ? 'Odalar' : 'Dene'}</h2><div id="vis2"></div></section>` : '';
   const visHtml = L.vis && !L.boss ? `<section class="band vis" id="vissec"><h2 class="${L.kur ? '' : 'sr'}">${/^(plat|cooldown|chase|signal|stage|agac|yangin|maden|arena|koloni|canta|avci|soz|kare|egri|okunur|sesler)$/.test(L.vis.kind) ? 'Dene' : L.oda || L.kur ? 'Oda' : 'Kodunu izle'}</h2><div id="vis"></div></section>` : '';
   const calis = L.kur ? 'Kontrol et' : 'Çalıştır', genis = GENIS.matches, sek = sekmeli(L) && !genis; sekAc = null; document.body.classList.toggle('sek', sek);
-  const okuB = isX ? '' : window.Atolye.okuHtml(L), adimB = steps ? '<h3>Adımlar</h3><ol class="steps" id="steps"></ol>' : '', gorevB = `<section class="gorev band"><h2 id="gtitle" class="${steps ? '' : 'sr'}">${gAd}</h2><div class="prose" id="gbody"></div></section>`,
+  const okuB = isX ? '' : window.Atolye.okuHtml(L), adimB = steps ? '<h3>Adımlar</h3><ol class="steps" id="steps"></ol>' : '', gorevB = `<section class="gorev band"><h2 id="gtitle" class="${steps ? '' : 'sr'}">${gAd}</h2><div class="prose" id="gbody"></div>${!isX && (window.NASIL || {})[L.id] ? `<button type="button" class="btn ghost small" id="defterac">${T('Defter\'i aç')}</button>` : ''}</section>`,
     defterB = L.oda ? `<details class="konu band"><summary>Defter <small>robotun bildiği komutlar</small></summary><div class="prose">${window.Oda.defter(L)}</div></details>` : konu ? `<details class="konu band" id="defter"><summary>Defter <small>takılınca aç</small></summary><div class="prose">${konu}</div></details>` : '', planB = L.plan ? '<section class="band plan" id="plan"></section>' : '';
   const sekB = (k, t) => `<button type="button" role="tab" data-s="${k}" aria-selected="${k === 'g'}">${t}</button>`, pane = (k, h) => `<div class="pane ${k === 'g' ? 'ac' : ''}" data-p="${k}">${h}</div>`;
   const ipB = `<ol class="hints" id="hints"></ol>
@@ -5166,7 +5185,7 @@ function renderLesson(L) {
   main.innerHTML = YG.dersHtml({
     baslik: L.title, renk: CH_COL[L.ch] || 'var(--c-t)', geri: isX && !P.done[parent.id] ? 'ders-' + parent.id : geriYer, calis, not, bitti: !!P.done[L.id],
     ustte: L.boss ? '<section class="band vis" id="vissec"><div id="vis"></div></section>' : '', soru: bil && !bilOk ? bilHtml(L) : '', ipucu: ipB, son: sonB,
-    menu: `${adimB}${defterB}${qaB}${bil && bilOk ? `<details class="konu band"><summary>Sence? <small>cevapladın, yine bak</small></summary><div class="bil" id="bil">${bilHtml(L)}</div></details>` : ''}<div class="acts"><button class="btn ghost" id="reset" type="button">${P.done[L.id] && !isX && !(K.G(P).st[L.id] & 2) ? 'Yıldız için baştan' : 'Baştan'}</button><button class="btn ghost" id="onceki" type="button" hidden>Önceki kodum</button></div><div class="confirm" id="cf" hidden></div><p class="bildirl"><a href="#bildir">${T('Bir şey bozuksa bildir')}</a></p>`,
+    menu: `${adimB}${defterB}${qaB}${bil && bilOk ? `<details class="konu band"><summary>Sence? <small>cevapladın, yine bak</small></summary><div class="bil" id="bil">${bilHtml(L, true)}</div></details>` : ''}<div class="acts"><button class="btn ghost" id="reset" type="button">${P.done[L.id] && !isX && !(K.G(P).st[L.id] & 2) ? 'Yıldız için baştan' : 'Baştan'}</button><button class="btn ghost" id="onceki" type="button" hidden>Önceki kodum</button></div><div class="confirm" id="cf" hidden></div><p class="bildirl"><a href="#bildir">${T('Bir şey bozuksa bildir')}</a></p>`,
     govde: sek ? `<div class="sekme" role="tablist">${sekB('g', 'Görev')}${sekB('k', 'Kod')}${!L.ust && visHtml ? sekB('d', 'Dene') : ''}</div>
       ${pane('g', okuB + gorevB + (L.ust ? visHtml : '') + dene2 + planB)}${pane('k', '<details class="ozgorev band" id="ozgorev"><summary></summary><div class="prose"></div></details>' + edB)}${visHtml && !L.ust ? pane('d', visHtml) : ''}`
       : `${okuB}${gorevB}${L.kur ? '' : dene2}${planB}${L.kur ? visHtml + dene2 : ''}${L.ust ? visHtml : ''}${edB}${L.ust || L.kur ? '' : visHtml}` });
@@ -5322,18 +5341,18 @@ function renderLesson(L) {
 }
 
 /* ---------- açılış bilmecesi: önce tahmin, sonra açıklama ve eldeki parça ---------- */
-function bilHtml(L) {
-  const b = L.bilmece, c = (P.bil || {})[L.id], ok = c || P.done[L.id], op = b.o.map((o, i) => [o, i]); for (let i = 0; i < (L.id.length * 7 + L.id.charCodeAt(1)) % op.length; i++) op.push(op.shift());
+function bilHtml(L, eski) {
+  const N = (window.NASIL || {})[L.id], b = L.bilmece, c = (P.bil || {})[L.id], ok = c || P.done[L.id], op = b.o.map((o, i) => [o, i]); for (let i = 0; i < (L.id.length * 7 + L.id.charCodeAt(1)) % op.length; i++) op.push(op.shift());
   return `<h2>Sence?</h2><div class="prose">${b.s}</div>${b.kod ? `<pre class="kod">${editor.hl(b.kod)}</pre>` : ''}
     <div class="siklar metin">${op.map(([o, i]) => `<button type="button" data-i="${i}" ${ok ? 'disabled' : ''} class="${ok && !i ? 'ok' : ok && c === i + 1 ? 'no' : ''}">${o}</button>`).join('')}</div>
-    ${ok ? `<div class="aciklama"><div class="prose">${c === 1 ? '<p><b>Bildin.</b></p>' : c ? (b.n && b.n[c - 2] ? `<p class="neden">${b.n[c - 2]}</p>` : '<p><b>Böyle değilmiş.</b></p>') : ''}${b.a}</div></div>${b.parca ? `<div class="elde"><h3>Eline geçen parça</h3><pre class="kod">${editor.hl(b.parca)}</pre></div>` : ''}` : '<p class="muted"></p>'}`;
+    ${ok ? `<div class="aciklama"><div class="prose">${c === 1 ? '<p><b>Bildin.</b></p>' : c ? (b.n && b.n[c - 2] ? `<p class="neden">${b.n[c - 2]}</p>` : '<p><b>Böyle değilmiş.</b></p>') : ''}${b.a}</div></div>${N ? P.done[L.id] || eski ? YG.nasilHtml(N) : '' : b.parca ? `<div class="elde"><h3>Eline geçen parça</h3><pre class="kod">${editor.hl(b.parca)}</pre></div>` : ''}` : '<p class="muted"></p>'}`;
 }
 function bilBagla(L) {
   const h = $('#bil'); if (!h) return; /* bilmecesi olmayan ders */
   h.onclick = e => {
     const b = e.target.closest('.siklar button'); if (!b || b.disabled) return;
     P.bil = P.bil || {}; P.bil[L.id] = +b.dataset.i + 1; save(); K.unlockAudio(); K.snd(b.dataset.i === '0' ? 'ok' : 'tik', 4);
-    h.innerHTML = bilHtml(L); return YG.bildi(h);
+    h.innerHTML = bilHtml(L); return YG.bildi(h, (window.NASIL || {})[L.id]);
   };
 }
 /* ---------- boss planı: önce sen böl, sonra yaz ---------- */
