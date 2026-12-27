@@ -18,6 +18,8 @@ const goster = hata => {
 };
 /* true dönerse uygulama bu sayfayı çizmez */
 H.gec = (h, P) => {
+  /* ayarlar ve yanındaki sayfalar ders istemez */
+  if (/^(ayarlar|yedek|gizlilik|lisans|bildir)$/.test(h)) { bekleyen = false; return false; }
   if (h === '' ? !Object.keys(P.done).length : root.IlkDersler.some(id => h === 'ders-' + id)) { bekleyen = false; return false; }
   bekleyen = true; if (bitti) location.reload(); else goster(koptu); return true;
 };
