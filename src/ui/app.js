@@ -309,7 +309,13 @@ function route() {
   if (h !== 'harita') { YG.ev({ P: () => P, V, main, CH_COL, updateTop, save, reroute: route }); return; }
   V.home();
 }
-window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+/* dersten derse geçerken araya kısa bir sahne girer (effects.js) */
+const dersi = h => { const m = /^(?:ders|zor|bonus)-(.+)$/.exec(h); return m ? LESSONS.findIndex(l => l.id === m[1]) : -1; };
+Efekt.kayit = () => P; let onceki = window.YOL.simdi();
+window.addEventListener('hashchange', () => {
+  const git = () => { route(); window.scrollTo(0, 0); }, h = window.YOL.simdi(), a = dersi(onceki), b = dersi(h); onceki = h; Efekt.gecisSil();
+  if (a < 0 || b < 0 || a === b || !Efekt.gecis({ ad: T(LESSONS[b].title), ch: LESSONS[b].ch, yon: b < a ? -1 : 1 }, git)) git();
+});
 
 const PX = window.PX;
 /* ev: 1 harita ve karşılama, 2 ana sayfa (biten ders sayısı orada ayrıca yazar) */

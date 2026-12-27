@@ -2524,7 +2524,7 @@ root.Hakkinda = o => {
 })(window);
 
 ;
-/* effects.js — doğru cevap ve bitiş kutlamalarının efektleri: halka, parça, para, sarsıntı, uçan puan, titreşim.
+/* effects.js — doğru cevap ve bitiş kutlamalarının efektleri: halka, parça, para, sarsıntı, uçan puan, titreşim. Dersten derse geçiş sahnesi de burada.
    Üç biçimi var (guclu, kivilcim, sade), oyuncu Ayarlar'dan seçer. Hareketi azaltan telefonda hiçbiri çizilmez.
    Tuval yalnızca efekt sürerken sayfada durur. Parçalar sayfayla birlikte kayar. */
 (function (root) {
@@ -2595,7 +2595,36 @@ function kutla(w, buyuk) {
 }
 /* Bitiş ekranında yanan yıldız */
 function yildiz(el) { if (bicim() === 'sade' || K.calm()) return; const r = el.getBoundingClientRect(); sac(r.left + r.width / 2, r.top + r.height / 2, 10, { h: 260, g: 200, b: 10, d: 0.6, tip: 'yildiz', renk: ['#ffc22e', '#fff3c4'] }); }
-root.Efekt = { BICIM: ['guclu', 'kivilcim', 'sade'], sec: (f, t) => { bicim = f; titrek = t; }, dogru, puan, kutla, yildiz, titre };
+/* Dersten derse geçiş. Sahne ekranı kaplar, ders onun arkasında çizilir (git), sonra sahne çekilir. Toplam bir saniyeden kısa, dokununca hemen biter.
+   o: ad dersin adı, ch bölümü, yon ileri 1, geri -1. false dönerse sayfayı çağıran çizer. Aşamalar setTimeout ile yürür, sekme arkada kalsa da ders açılır. */
+const GIR = 300, KAL = 320, CIK = 300; let gecen = null;
+function gecisSil() { if (gecen) { const g = gecen; gecen = null; g.zaman.forEach(clearTimeout); g.e.remove(); } }
+function gecis(o, git) {
+  gecisSil(); const b = bicim(); if (K.calm()) return false;
+  if (b === 'sade') { git(); oynat(document.querySelector('main'), [{ opacity: 0 }, { opacity: 1 }], 260); return true; }
+  const PX = root.PX, e = document.createElement('div'), kos = b === 'guclu', olcek = PX.genis.matches ? 6 : 4, W = Math.ceil(innerWidth / olcek), H = Math.ceil(innerHeight / olcek), yer = Math.round(H * 0.62);
+  e.className = 'gecis'; e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<canvas></canvas><p><small></small><b></b></p>';
+  e.querySelector('small').textContent = o.yon < 0 ? root.T('Önceki ders') : root.T('Sıradaki ders'); e.querySelector('b').textContent = o.ad;
+  const t = e.firstChild, x = t.getContext('2d'), bas = performance.now(), sure = GIR + KAL + CIK, k = K.skin(root.Efekt.kayit()).renk.k; t.width = W; t.height = H; t.style.width = W * olcek + 'px'; t.style.height = H * olcek + 'px';
+  const [z, gok] = PX.BOLUM[o.ch] || PX.BOLUM.t, koyu = PX.koyu(), boya = koyu ? { carp: PX.KARO } : undefined; x.imageSmoothingEnabled = false;
+  const ciz = () => {
+    if (!e.isConnected) return; const g = performance.now() - bas, u = Math.min(1, g / sure), n = g / 1000 * 60 | 0;
+    PX.gok(x, W, H, gok, yer - 48, 48, 0, koyu ? PX.KOYU[gok] : undefined);
+    for (let i = 0; i < W; i += 18) for (let j = 0; yer + j * 18 < H; j++) PX.zemin(x, z, i, yer + j * 18, 18, j > 0, true, true, true, boya);
+    const px = kos ? W * (o.yon < 0 ? 1.1 - u * 1.2 : u * 1.2 - 0.1) : W / 2, hop = kos ? Math.max(0, Math.sin((u - 0.36) / 0.28 * Math.PI)) * (u > 0.36 && u < 0.64 ? 22 : 0) : Math.abs(Math.sin(u * Math.PI * 2)) * 16;
+    if (kos) for (let i = 0; i < 3; i++) { const q = W / 2 + (i - 1) * 22, al = o.yon < 0 ? px < q : px > q; if (!al) PX.ciz(x, 't', (n + i * 6) % 24 < 14 ? 151 : 152, q - 9, yer - 44 - (i === 1 ? 8 : 0), 18, 18); }
+    PX.kahraman(x, k, px, yer - hop, k[0] === 'd' ? 16 : 24, { yon: o.yon < 0 ? -1 : 1, adim: kos && n % 12 < 6 }); requestAnimationFrame(ciz);
+  };
+  document.body.appendChild(e); { const p = e.lastChild; p.style.top = Math.max(12, (yer - 56) * olcek - p.offsetHeight) + 'px'; } /* paraların ve zıplayan karakterin üstünde kalsın */ gecen = { e, zaman: [] }; ciz(); K.snd('zipla');
+  const git1 = () => { if (git) { const f = git; git = null; f(); } }, uzak = o.yon < 0 ? -100 : 100, ani = (A, B, ms) => { if (e.animate) e.animate([A, B], { duration: ms, easing: 'ease-in-out', fill: 'forwards' }); };
+  if (kos) ani({ transform: `translateX(${uzak}%)` }, { transform: 'none' }, GIR); else ani({ opacity: 0 }, { opacity: 1 }, GIR);
+  const son_ = () => { git1(); gecisSil(); }; e.addEventListener('pointerdown', son_);
+  gecen.zaman.push(setTimeout(() => {
+    git1(); if (!gecen || gecen.e !== e) return; const kalan = Math.max(60, GIR + KAL - (performance.now() - bas));
+    gecen.zaman.push(setTimeout(() => { if (kos) ani({ transform: 'none' }, { transform: `translateX(${-uzak}%)` }, CIK); else { ani({ opacity: 1 }, { opacity: 0 }, CIK); sac(innerWidth / 2, yer * olcek - 60, 26, { h: 520, g: 240, b: 15, d: 0.9, tip: 'yildiz', s: 0.12, renk: SARI }); } }, kalan), setTimeout(gecisSil, kalan + CIK));
+  }, GIR + 20)); return true;
+}
+root.Efekt = { gecis, gecisSil, kayit: () => ({}), BICIM: ['guclu', 'kivilcim', 'sade'], sec: (f, t) => { bicim = f; titrek = t; }, dogru, puan, kutla, yildiz, titre };
 })(window);
 
 ;
@@ -4935,7 +4964,13 @@ function route() {
   if (h !== 'harita') { YG.ev({ P: () => P, V, main, CH_COL, updateTop, save, reroute: route }); return; }
   V.home();
 }
-window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
+/* dersten derse geçerken araya kısa bir sahne girer (effects.js) */
+const dersi = h => { const m = /^(?:ders|zor|bonus)-(.+)$/.exec(h); return m ? LESSONS.findIndex(l => l.id === m[1]) : -1; };
+Efekt.kayit = () => P; let onceki = window.YOL.simdi();
+window.addEventListener('hashchange', () => {
+  const git = () => { route(); window.scrollTo(0, 0); }, h = window.YOL.simdi(), a = dersi(onceki), b = dersi(h); onceki = h; Efekt.gecisSil();
+  if (a < 0 || b < 0 || a === b || !Efekt.gecis({ ad: T(LESSONS[b].title), ch: LESSONS[b].ch, yon: b < a ? -1 : 1 }, git)) git();
+});
 
 const PX = window.PX;
 /* ev: 1 harita ve karşılama, 2 ana sayfa (biten ders sayısı orada ayrıca yazar) */
