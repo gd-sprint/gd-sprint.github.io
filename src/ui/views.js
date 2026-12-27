@@ -552,7 +552,7 @@ function Views(ctx) {
     C.redraw = draw; const stop = A.loop(tick, draw);
     return { stop, reset: () => { hp = N; dead = 0; shots = []; }, hit: ok => { if (ok) shots.push({ x: 140, y: gy - 50 - Math.random() * 30, d: 1 }); }, end: res => { const n = res.results ? res.results.filter(r => !r.ok).length : N; if (n) { ofke = 60; shots.push({ x: 380, y: gy - 40, d: -1 }); say(res.compileError ? B.ad + ': kodda hata var, çalışmadı.' : B.ad + ' hâlâ ayakta, ' + n + ' canı kaldı.'); } else say(B.ad + ' yenildi!'); } };
   }
-  return { zorSoz, hafta, sirada, ileri, surenler, tur: tour, celeKapat, pratik, pratikHtml, home, daily, review: () => { tur = 0; duzeltti = false; review(); }, bonus, game, oda, coll, stats, ayarlar, kavramlar, kavramHtml, chrome, boss, cele, celeOf, xpFly, yildiz, reward, IC };
+  return { zorSoz, hafta, sirada, ileri, surenler, tur: tour, celeKapat, pratik, pratikHtml, home, daily, review: () => { tur = 0; duzeltti = false; review(); }, bonus, game, bolumSec: id => { sel = id; }, oda, coll, stats, ayarlar, kavramlar, kavramHtml, chrome, boss, cele, celeOf, xpFly, yildiz, reward, IC };
 }
 root.Views = Views;
 })(window);

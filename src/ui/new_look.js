@@ -33,6 +33,11 @@
       kisi(c, k, W / 2, g - z, t, false);
     });
   });
+  /* Oyuna bir şey ekleyen ders bitince: oyuncunun oyunu, yeni gelen şey en başta (my_game_scene.js) */
+  Y.oyunum = (cv, ch, id, P) => PX.hazir(() => {
+    const sk = K.skin(P), O = root.OyunSahne, dur = K.calm(); let s = null, t0 = 0;
+    sahne(cv, 84, (c, W, H, t) => { if (!s || s.W !== W) { s = O.kur(P.done, id, W); s.zemin = PX.BOLUM[ch][0]; t0 = t; } while (t0 < t) { t0++; if (!dur) O.adim(s); } yer(c, ch, W, H); O.ciz(c, s, H - 18, sk.renk.k, sk); });
+  });
   const CARPI = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>', GERI = CARPI.replace(/<path.*\/>/, '<path d="M15 5l-7 7 7 7"/>');
   /* Üst çubuk. oran verilirse ortada ilerleme, verilmezse başlık. alt: sekmeli bir sayfanın alt sayfası, geri oku çizilir. */
   Y.ust = (ad, geri, o) => { o = o || {}; return `<header class="yd-ust"><a href="#${esc(geri || '')}" aria-label="${o.alt ? T('Geri') : T('Kapat')}">${o.alt ? GERI : CARPI}</a>${o.oran === undefined ? `<b>${ad}</b>` : `<span class="kareler" role="img" aria-label="${T('İlerleyiş')}"><b id="ydyol" style="width:${o.oran}%"></b></span>`}${o.sag || ''}</header>`; };
@@ -197,8 +202,9 @@
       ${o.eklendi ? `<p class="yd-ek">${o.eklendi}</p>` : ''}${o.isX ? '' : `<p class="yd-gun">${hn === h.length ? T('Bugünlük tamam') : T`Bugün ${hn}/${h.length}`}</p>`}
       ${o.nx ? `<p class="yd-ek">${T('Sırada')} <b>${esc(o.nx.title)}</b></p>` : ''}<a class="btn big" href="#${git}">${gitAd}</a>${o.dug.join('')}${o.son.map(([t], i) => `<button type="button" class="btn ghost" data-son="${i}">${T(t)}</button>`).join('')}
       <details><summary>${T('Bu derste')}</summary>${o.ek}</details></div>`;
+    { const b = $('[data-bolum]', w); if (b) b.onclick = () => o.V.bolumSec(b.dataset.bolum); }
     w.querySelectorAll('[data-son]').forEach(b => { b.onclick = () => { w.hidden = true; document.body.classList.remove('yd-bitti'); Y.sonra(gitAd, () => { location.hash = git; }); o.git(o.son[+b.dataset.son][1]); }; });
-    const buyuk = B || (L.boss && r.first); Y.kutla($('.yd-sahne canvas', w), L.ch, { P, zip: r.first ? 14 : 7, para: r.xp ? buyuk ? 22 : 9 : 0, bayrak: !!B });
+    const buyuk = B || (L.boss && r.first); if (o.oyunda) Y.oyunum($('.yd-sahne canvas', w), L.ch, L.id, P); else Y.kutla($('.yd-sahne canvas', w), L.ch, { P, zip: r.first ? 14 : 7, para: r.xp ? buyuk ? 22 : 9 : 0, bayrak: !!B });
     if (buyuk || r.xp) { K.snd(buyuk ? 'seviye' : 'win'); root.Efekt.kutla(w, buyuk); }
     $('h2', w).focus({ preventScroll: true });
     const ys = [...w.querySelectorAll('.yd-yildiz i')]; await bekle(!r.xp ? 350 : buyuk ? 1900 : 1000); /* yıldızlar melodinin bitişine denk gelsin */

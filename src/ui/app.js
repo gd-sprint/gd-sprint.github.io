@@ -651,12 +651,12 @@ function showWin(L, r) {
   }
   const bol = !isX && !L.secmeli && r.first ? ANA.filter(l => l.ch === L.ch) : [], dug = [];
   if (!isX && !L.boss && !L.oda && !L.bos && !(st & 4)) dug.push(window.ZOR[L.id] ? `<a class="btn ghost" href="#zor-${L.id}">${T('Üçüncü yıldız')}</a>` : `<a class="btn ghost" href="#bonus-${L.id}">${T('Üçüncü yıldız')}</a>`);
-  if (K.MODS.includes(L.id)) dug.push('<a class="btn ghost" href="#oyunum">Kendi oyununda dene</a>');
+  /* Oyunum'a yalnızca bu dersle yeni bir bölüm açılınca çağrılır */
+  { const b = r.first && !isX && K.LEVELS.find(l => l.ders.includes(L.id) && l.ders.every(d => P.done[d])); if (b) dug.push(`<a class="btn ghost" href="#oyunum" data-bolum="${b.id}">${T('Yeni bölümü oyna:')} ${esc(T(b.ad))}</a>`); }
   $('#ydson').hidden = false;
   const son = [$('#bedel') && ['Bunu kim sevmez?', '#bedel'], $('#absec') && ['İki ayarı karşılaştır', '#absec'], $('#derin') && ['Derine in', '#derin']].filter(Boolean);
   { const g = bol.length && bol.every(l => P.done[l.id]) ? window.Atolye.oneri(P) : null; if (g && g.bolum === L.ch) dug.push(`<a class="btn ghost" href="#proje-${g.id}">${T('Bilgisayarda yap:')} ${esc(g.ad)}</a>`); }
-  if (!isX && K.ILK[L.id] && !P.done.zipla) dug.push(`<a class="btn ghost" href="#oyunum">${T('Oyunum\'da dene')}</a>`);
-  YG.kazan(L, r, { P, V, nx, isX, ek: ek.join(''), dug, son, eklendi: !isX && (K.EKLER[L.id] || (!P.done.zipla && K.ILK[L.id])) || '', bolum: bol.length && bol.every(l => P.done[l.id]) ? { ad: T(CHAPTERS.find(c => c.id === L.ch).title), ders: bol.length, yildiz: bol.reduce((t, l) => t + K.stars(P, l.id), 0) } : null,
+  YG.kazan(L, r, { P, V, nx, isX, oyunda: !isX && (K.EKLER[L.id] || K.ILK[L.id]), ek: ek.join(''), dug, son, eklendi: !isX && (K.EKLER[L.id] || (!P.done.zipla && K.ILK[L.id])) || '', bolum: bol.length && bol.every(l => P.done[l.id]) ? { ad: T(CHAPTERS.find(c => c.id === L.ch).title), ders: bol.length, yildiz: bol.reduce((t, l) => t + K.stars(P, l.id), 0) } : null,
     git: q => { const e = $(q); if (q === '#derin') { if (e.closest('#ydmenu')) YG.menu(); e.open = e.closest('.konu').open = true; } gor(e); } });
 }
 
