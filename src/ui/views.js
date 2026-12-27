@@ -10,7 +10,7 @@ const IC = {
 };
 const GUN = ['Pzt', 'Sal', 'Çar', 'Per', 'Cum', 'Cmt', 'Paz'], AY = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
 const tarih = n => { const s = K.nstr(n); return +s.slice(8) + ' ' + AY[+s.slice(5, 7) - 1]; };
-const TIP = { h: 'Hata avı', c: 'Çıktıyı tahmin et', k: 'Kısa kod', s: 'Kavram', b: 'Kodu boz', d: 'Bul ve düzelt' };
+const TIP = { h: 'Hata avı', c: 'Çıktıyı tahmin et', k: 'Kısa kod', s: 'Kavram', b: 'Kodu boz', d: 'Bul ve düzelt', y: 'Yeni durum' };
 
 function Views(ctx) {
   const { main, esc, codeify, CH_COL } = ctx, P = ctx.P, L_ = root.LESSONS, CH = root.CHAPTERS;
@@ -208,12 +208,12 @@ function Views(ctx) {
   const odak = e => { e.tabIndex = -1; e.style.outline = 'none'; e.focus({ preventScroll: true }); };
   function card(host, id, tp, onDone, no) {
     if (odakla) { odakla = false; setTimeout(() => { const q = $('.qh', host); if (q && document.activeElement === document.body) odak(q); }, 0); }
-    const L = L_.find(l => l.id === id), S = tp === 'b' ? { q: root.BOZ[id] } : tp === 'd' ? { q: K.cesit(id, 'h')[root.DUZELT[id].i] } : no === undefined ? K.soru(P(), id, tp) : { q: K.cesit(id, tp)[no], i: no }, q = S.q; let wrong = 0, over = false, deneme = 0, sonKod = '';
-    const head = `<p class="qh" style="--cc:${CH_COL[L.ch]}"><b>${TIP[tp]}</b> <a href="#ders-${id}">${esc(L.title)}</a></p>`;
-    const finish = (txt, bulamadi) => { over = true; const first = !wrong; const f = document.createElement('div'); f.className = 'aciklama'; f.innerHTML = `<b>${first ? 'Doğru.' : bulamadi ? (tp === 'b' ? 'Cevap buydu.' : 'Suçlu bu satırdı.') : 'Buldun.'}</b> ${txt}`; host.appendChild(f); K.snd('ok', 4); onDone(first, f, first && deneme >= 3); odakla = true; odak(f); f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
-    if (tp === 'c' || tp === 's') {
+    const L = L_.find(l => l.id === id), S = tp === 'y' ? { q: root.YENIDURUM[id][DIL.kod] || root.YENIDURUM[id].tr } : tp === 'b' ? { q: root.BOZ[id] } : tp === 'd' ? { q: K.cesit(id, 'h')[root.DUZELT[id].i] } : no === undefined ? K.soru(P(), id, tp) : { q: K.cesit(id, tp)[no], i: no }, q = S.q; let wrong = 0, over = false, deneme = 0, sonKod = '';
+    const head = `<p class="qh" style="--cc:${CH_COL[L.ch]}"><b>${TIP[tp]}</b> ${tp === 'y' ? '' : `<a href="#ders-${id}">${esc(L.title)}</a>`}</p>`;
+    const finish = (txt, bulamadi) => { over = true; const first = !wrong; const f = document.createElement('div'); f.className = 'aciklama'; f.innerHTML = `<b>${first ? 'Doğru.' : bulamadi ? (tp === 'b' ? 'Cevap buydu.' : 'Suçlu bu satırdı.') : 'Buldun.'}</b> ${txt}${tp === 'y' ? `<p class="muted">${T('Bunu şu derste öğrendin:')} <a href="#ders-${id}">${esc(L.title)}</a></p>` : ''}`; host.appendChild(f); K.snd('ok', 4); onDone(first, f, first && deneme >= 3); odakla = true; odak(f); f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+    if (tp === 'c' || tp === 's' || tp === 'y') {
       const op = q.o.map((o, i) => [o, i]); const r = K.dnum(K.today()) + id.length; for (let i = 0; i < r % op.length; i++) op.push(op.shift());
-      host.innerHTML = tp === 's' ? `${head}<p>${esc(q.s)}</p><div class="siklar metin">${op.map(([o, i]) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div>` : `${head}<p>${q.g ? codeify(q.g) : 'Bu kod çalışınca ekrana ne yazar?'}</p><pre class="kod">${root.Editor.hl(q.s)}</pre><div class="siklar">${op.map(([o, i]) => `<button type="button" data-i="${i}"><pre>${esc(o)}</pre></button>`).join('')}</div>`;
+      host.innerHTML = tp === 'y' ? `${head}<p>${codeify(q.s)}</p><div class="siklar metin">${op.map(([o, i]) => `<button type="button" data-i="${i}">${codeify(o)}</button>`).join('')}</div>` : tp === 's' ? `${head}<p>${esc(q.s)}</p><div class="siklar metin">${op.map(([o, i]) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div>` : `${head}<p>${q.g ? codeify(q.g) : 'Bu kod çalışınca ekrana ne yazar?'}</p><pre class="kod">${root.Editor.hl(q.s)}</pre><div class="siklar">${op.map(([o, i]) => `<button type="button" data-i="${i}"><pre>${esc(o)}</pre></button>`).join('')}</div>`;
       $('.siklar', host).onclick = e => { const b = e.target.closest('button'); if (!b || over || b.disabled) return; if (b.dataset.i === '0') { b.classList.add('ok'); finish(codeify(q.a)); } else { wrong++; b.classList.add('no'); b.disabled = true; K.snd('no'); const n = q.n && q.n[b.dataset.i - 1]; if (n) { const p = document.createElement('p'); p.className = 'neden'; p.setAttribute('role', 'status'); p.innerHTML = codeify(n); b.after(p); } } };
     } else if (tp === 'b') {
       /* bozan girdiyi bul: aynı girdi hatalı koda ve doğrusuna verilir */
@@ -294,13 +294,13 @@ function Views(ctx) {
     });
   }
   function btn(f, t, fn) { const b = document.createElement('button'); b.className = 'btn big'; b.type = 'button'; b.textContent = t; b.onclick = () => { fn(); scrollTo(0, 0); }; f.appendChild(b); }
-  let tur = 0;
+  let tur = 0, duzeltti = false; /* bir oturumda en fazla bir "Bul ve düzelt" */
   function review() {
     ctx.updateTop(); chrome(null); const p = P(), G = g(), du = K.due(p);
-    if (!du.length) { const n = K.pool(p).map(l => G.srs[l.id]).filter(Boolean).map(s => s.t).sort((a, b) => a - b)[0]; const m = `${n ? 'Sıradaki tekrar ' + tarih(n) + '.' : 'Bitirdiğin dersler buraya düşer.'} Bildiğin konu 1, 3, 7, sonra 21 gün arayla gelir. Takıldığın konuyu ertesi gün yine sorarız.`; if (tur) { main.innerHTML = YG.ust('', '', { oran: 100 }) + '<section><h1 class="sr">Tekrar</h1><div id="kart"></div></section>'; bitti($('#kart'), tur + ' konuyu tazeledin', m, '<a class="btn big" href="#">Ana sayfa</a>', 't'); K.confetti(70); } else main.innerHTML = `${YG.ust('Tekrar', '')}<section class="band"><h1>Bekleyen tekrar yok</h1><p>${m}</p><a class="btn big" href="#">Ana sayfa</a></section>`; tur = 0; return; }
-    const id = du[0].id, tp = K.tur(p, id);
+    if (!du.length) { const n = K.pool(p).map(l => G.srs[l.id]).filter(Boolean).map(s => s.t).sort((a, b) => a - b)[0]; const m = `${n ? 'Sıradaki tekrar ' + tarih(n) + '.' : 'Bitirdiğin dersler buraya düşer.'} Bildiğin konuyu gittikçe daha seyrek sorarız: 1, 3, 7, 21, sonra 60 gün arayla. Takıldığın konu ertesi gün yine gelir, sonra da ötekilerden daha sık sorulur.`; if (tur) { main.innerHTML = YG.ust('', '', { oran: 100 }) + '<section><h1 class="sr">Tekrar</h1><div id="kart"></div></section>'; bitti($('#kart'), tur + ' konuyu tazeledin', m, '<a class="btn big" href="#">Ana sayfa</a>', 't'); K.confetti(70); } else main.innerHTML = `${YG.ust('Tekrar', '')}<section class="band"><h1>Bekleyen tekrar yok</h1><p>${m}</p><a class="btn big" href="#">Ana sayfa</a></section>`; tur = 0; duzeltti = false; return; }
+    const id = du[0].id, tp = K.tur(p, id, duzeltti);
     main.innerHTML = `${YG.ust('', '', { oran: tur / Math.max(1, tur + du.length) * 100 })}<section class="band"><h1 class="sr">Tekrar</h1><p class="muted">${du.length} konu kaldı</p><div id="kart"></div></section>`;
-    card($('#kart'), id, tp, (first, f, zorla) => { tur++; reward(() => { K.answer(P(), id, tp, first, zorla); return K.addXp(P(), xpFor(tp, first)); }); yakinda(f, id, zorla); btn(f, 'Devam', review); });
+    card($('#kart'), id, tp, (first, f, zorla) => { tur++; if (tp === 'd') duzeltti = true; if (tp === 'b') zorla = false; /* değer denemek bu sorunun kendisi */ reward(() => { K.answer(P(), id, tp, first, zorla); return K.addXp(P(), xpFor(tp, first)); }); yakinda(f, id, zorla); btn(f, 'Devam', review); });
   }
   function bonus(id) {
     const L = L_.find(l => l.id === id); ctx.updateTop(); chrome(null);
@@ -523,7 +523,7 @@ function Views(ctx) {
     C.redraw = draw; const stop = A.loop(tick, draw);
     return { stop, reset: () => { hp = N; dead = 0; shots = []; }, hit: ok => { if (ok) shots.push({ x: 140, y: gy - 50 - Math.random() * 30, d: 1 }); }, end: res => { const n = res.results ? res.results.filter(r => !r.ok).length : N; if (n) { ofke = 60; shots.push({ x: 380, y: gy - 40, d: -1 }); say(res.compileError ? B.ad + ': kodda hata var, çalışmadı.' : B.ad + ' hâlâ ayakta, ' + n + ' canı kaldı.'); } else say(B.ad + ' yenildi!'); } };
   }
-  return { zorSoz, hafta, sirada, ileri, surenler, tur: tour, celeKapat, pratik, pratikHtml, home, daily, review, bonus, game, oda, coll, stats, kavramlar, kavramHtml, chrome, boss, cele, celeOf, xpFly, yildiz, reward, IC };
+  return { zorSoz, hafta, sirada, ileri, surenler, tur: tour, celeKapat, pratik, pratikHtml, home, daily, review: () => { tur = 0; duzeltti = false; review(); }, bonus, game, oda, coll, stats, kavramlar, kavramHtml, chrome, boss, cele, celeOf, xpFly, yildiz, reward, IC };
 }
 root.Views = Views;
 })(window);

@@ -65,7 +65,7 @@ function streak(days, now) {
 }
 
 /* ---------- ders bitirme ---------- */
-const BOX = [1, 3, 7, 21];
+const BOX = [1, 3, 7, 21, 60];
 function finish(P, L) {
   const g = G(P), first = !P.done[L.id], items0 = unlocked(P).map(i => i.id), clean = !hintsUsed(P, L) && !g.sol[L.id], tries = g.tries[L.id] || 1;
   let xp = 0; const why = [];
@@ -102,17 +102,34 @@ function bonus(P, id) { const g = G(P), n = (g.st[id] || 0) & 4 ? 0 : 15; g.st[i
 /* ---------- tekrar ve günlük görev ---------- */
 const pool = P => LS().filter(l => !l.boss && P.done[l.id] && root.QUIZ[l.id]);
 const due = P => { const g = G(P), t = dnum(today()); return pool(P).filter(l => g.srs[l.id] && g.srs[l.id].t <= t).sort((a, b) => g.srs[a.id].t - g.srs[b.id].t); };
-/* Bir konu sorusu cevaplandı: zamanı gelmiş konuysa aralığı günceller. first: ilk denemede doğru mu */
-/* zorla: kod sorusu üç ya da daha çok yanlış denemeden sonra çözüldü. Puan kesilmez ama aralık uzamaz, konu en geç üç gün sonra yine gelir. */
+/* Bir konu sorusu cevaplandı. first: ilk denemede doğru mu, zorla: üç ya da daha çok yanlış denemeden sonra çözüldü (puan kesilmez).
+   srs[konu] = { b: kaçıncı aralık, t: sıradaki gün, c: cevap anı, e: konu ne kadar zorladı (0-3, aralığı kısaltır),
+     n: üst üste temiz cevap, z: e'nin, y: b'nin yanlış yüzünden en son değiştiği gün (günde bir kez), m: yanlış yapılan soru türü }
+   Yanlışta konu ertesi gün gelir ve iki aralık geri gider ("Yeni durum" sorusunda bir). Zamanı gelmeden verilen doğru cevap bir şeyi değiştirmez. */
+const ara = s => Math.max(1, Math.round(BOX[Math.min(s.b, 4)] * [1, .8, .6, .45][s.e || 0]));
 function answer(P, id, type, first, zorla) {
-  const g = G(P), s = g.srs[id], t = dnum(today());
-  g.seen[id + type] = t; ilerlet(P, id, type);
-  if (!first) { g.zor[id] = (g.zor[id] || 0) + 1; if (s) { s.b = 0; s.t = t + 1; s.c = Date.now(); } }
-  else if (zorla) { if (s && s.t <= t) { s.t = t + Math.min(3, BOX[Math.min(s.b, BOX.length - 1)]); s.c = Date.now(); } }
-  else if (s && s.t <= t) { s.b++; s.t = s.b >= BOX.length ? t + 60 : t + BOX[s.b]; s.c = Date.now(); if (g.zor[id]) g.zor[id]--; }
+  const g = G(P), s = g.srs[id], t = dnum(today()), geldi = s && s.t <= t;
+  g.seen[id + type] = t; ilerlet(P, id, type); if (!first) g.zor[id] = (g.zor[id] || 0) + 1;
+  if (!s || first && !geldi) return;
+  s.c = Date.now();
+  if (first && !zorla) {
+    s.b = Math.min(4, s.b + 1); s.n = (s.n || 0) + 1; delete s.m; if (g.zor[id]) g.zor[id]--;
+    if (s.n >= 2) { s.n = 0; if (s.e) s.e--; }
+    s.t = t + ara(s); return;
+  }
+  s.n = 0; if (s.z !== t) { s.z = t; s.e = Math.min(3, (s.e || 0) + 1); }
+  if (first) { s.t = t + Math.min(3, ara(s)); return; }
+  if (s.y !== t) { s.y = t; s.b = Math.max(0, s.b - (type === 'y' ? 1 : 2)); }
+  s.m = type; s.t = t + 1;
 }
-/* Tekrarda sıradaki soru türü: tasarım derslerinde önce kavram sorusu */
-function tur(P, id) { const cs = G(P).cs || {}, T = (root.KAVRAM || {})[id] ? 'schk' : 'chk'; return T[[...T].reduce((n, x) => n + (cs[id + x] || 0), 0) % T.length]; }
+/* Tekrarda sıradaki soru türü: yanlış yapılan tür başka bir sorusu varsa yine gelir, yoksa soruları en az görülmüş tür.
+   Konu bir haftadır biliniyorsa yeni türler de sırayla katılır: y (Yeni durum), b (Kodu boz), d (Bul ve düzelt). d telefonda uzun sürer, duzeltYok ile atlanır. */
+function tur(P, id, duzeltYok) {
+  const g = G(P), cs = g.cs || {}, s = g.srs[id] || {}, YENI = { y: 'YENIDURUM', b: 'BOZ', d: 'DUZELT' }, soruSay = x => (YENI[x] || x === 's' ? 1 : cesit(id, x).length);
+  if (s.m && !YENI[s.m] && soruSay(s.m) > 1) return s.m;
+  const T = [...(s.b >= 2 ? 'ybd' : ''), ...((root.KAVRAM || {})[id] ? 'schk' : 'chk')].filter(x => !YENI[x] || (root[YENI[x]] || {})[id] && !(x === 'd' && duzeltYok));
+  const kac = x => (cs[id + x] || 0) / soruSay(x); return T.sort((a, b) => kac(a) - kac(b))[0];
+}
 function daily(P) {
   const g = G(P), d = today();
   if (g.daily && g.daily.d === d) return g.daily;
@@ -185,7 +202,7 @@ const ALAN = {
   done: sayi, code: metin, hints: x => tam(x, 50), step: x => tam(x, 50), xs: x => tam(x, 50), yine: sayi, bil: sayi, eski: metin, plan: metin, kiyas: sayili, bedel: sayili, dosya: sayili, proje: x => Array.isArray(x) && x.length === 2 && x.every(sayi),
   extra: a => Array.isArray(a) && a.every(EKSTRA),
 };
-const ALANG = { days: x => sayi(x) && x >= 0 && x <= 1e6, st: sayi, tries: sayi, sol: sayi, zor: sayi, seen: sayi, best: sayi, cs: sayi, pr: sayi, rek: sayi, kapali: sayi, ok: metin, skin: metin, srs: x => nesne(x) && tam(x.b, 3) && tam(x.t, 1e5) && (x.c === undefined || sayi(x.c)), iz: x => nesne(x) && sayi(x.t) && metin(x.s) };
+const ALANG = { days: x => sayi(x) && x >= 0 && x <= 1e6, st: sayi, tries: sayi, sol: sayi, zor: sayi, seen: sayi, best: sayi, cs: sayi, pr: sayi, rek: sayi, kapali: sayi, ok: metin, skin: metin, srs: x => nesne(x) && tam(x.b, 4) && tam(x.t, 1e5) && (x.c === undefined || sayi(x.c)), iz: x => nesne(x) && sayi(x.t) && metin(x.s) };
 function suz(o, alan, sart) { for (const k in alan) { if (o[k] === undefined) continue; if (!nesne(o[k])) { delete o[k]; continue; } for (const id of Object.keys(o[k])) if (!/^[^<>"'&]*$/.test(id) || !alan[k](o[k][id])) delete o[k][id]; } for (const k of sart) if (!o[k]) o[k] = {}; }
 function temizle(P) {
   if (!nesne(P)) return null;
@@ -203,6 +220,9 @@ function temizle(P) {
     if (!nesne(P.g)) delete P.g;
     else {
       const g = P.g; suz(g, ALANG, ['days', 'st', 'tries', 'sol', 'srs', 'zor', 'seen', 'ok', 'best', 'skin']);
+      for (const s of Object.values(g.srs)) for (const [k, ok] of [['e', x => tam(x, 3)], ['n', x => tam(x, 1)], ['z', x => tam(x, 1e5)], ['y', x => tam(x, 1e5)], ['m', x => 'schkybd'.includes(x) && x.length === 1]]) if (s[k] !== undefined && !((k !== 'm' || metin(s[k])) && ok(s[k]))) delete s[k];
+      /* 27 Aralık 2026'ya kadar 60 günlük aralığa geçen konunun kaydı açılışta siliniyordu. Kaydı olmayan biten konu, dersin bitişinden 91 gün sonra (1 + 3 + 7 + 21 + 60 günde bir) sorulur. */
+      for (const l of pool(P)) if (!g.srs[l.id]) { const t = dnum(dstr(new Date(P.done[l.id]))) + 91; g.srs[l.id] = { b: 3, t: tam(t, 1e5) ? t : dnum(today()) }; }
       for (const d of Object.keys(g.days)) if (!/^\d{4}-\d\d-\d\d$/.test(d)) delete g.days[d];
       if (!sayi(g.xp) || g.xp < 0 || g.xp > 1e7) g.xp = Object.values(g.days).reduce((a, b) => a + b, 0);
       const D = g.daily; if (D && !(nesne(D) && metin(D.d) && Array.isArray(D.ok) && D.ok.every(sayi) && Array.isArray(D.q) && D.q.length === 3 && D.q.every(q => Array.isArray(q) && ['h', 'c', 'k'].includes(q[0]) && root.QUIZ[q[1]]))) g.daily = null;
