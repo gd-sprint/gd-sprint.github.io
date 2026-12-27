@@ -24,6 +24,7 @@ DIL.ekle({
 'Dağıtımlarda telif hakkı bildirimi korunmalı, bu siteye ve geçerli lisanslara bağlantı verilmeli, yapılan değişiklikler belirtilmelidir.': 'Distributions must retain the copyright notice, include links to this site and to the applicable licences, and indicate any changes made.',
 'Ticari kullanım': 'Commercial use',
 'Diğer tüm ticari kullanımlar, hak sahibinin önceden vereceği yazılı izne tabidir.': 'Any other commercial use requires prior written permission from the copyright holder.',
+'İzin talepleri herkese açık olarak şu sayfadan iletilebilir:': 'Permission requests may be submitted publicly on this page:',
 'Lisans metninin tamamı': 'Full licence text',
 'Bu paketteki dosyalar, ticari oyunlar dâhil olmak üzere kendi oyunlarınızda kullanılabilir. Projenin eğitim materyali olarak satılmasına izin verilmez.': 'The files in this package may be used in your own games, including commercial games. Selling the project as educational material is not permitted.',
 'Gizlilik': 'Privacy', 'Hata bildir': 'Report a bug',

@@ -24,7 +24,7 @@ This permission does not extend to selling the lessons, guides or projects as ed
 
 ## 4. Commercial use
 
-Any other commercial use requires prior written permission from Umut Yıldız.
+Any other commercial use requires prior written permission from Umut Yıldız. Permission requests may be submitted through [GitHub Issues](https://github.com/gd-sprint/gd-sprint.github.io/issues), which is publicly visible.
 
 ---
 
@@ -54,4 +54,4 @@ Bu izin; derslerin, anlatımların veya projelerin eğitim materyali olarak sat�
 
 ## 4. Ticari kullanım
 
-Diğer tüm ticari kullanımlar, Umut Yıldız'ın önceden vereceği yazılı izne tabidir.
+Diğer tüm ticari kullanımlar, Umut Yıldız'ın önceden vereceği yazılı izne tabidir. İzin talepleri, herkese açık olan [GitHub Issues](https://github.com/gd-sprint/gd-sprint.github.io/issues) üzerinden iletilebilir.

@@ -1,3 +1,24 @@
+# Third-party material
+
+Last reviewed: 27 December 2026. This is not legal advice. [Türkçe](#başkalarına-ait-olanlar)
+
+| Material | Owner | Terms | Use in GDSprint |
+|---|---|---|---|
+| Pixel art (Pixel Platformer and its extensions, Tiny Dungeon) | [Kenney](https://kenney.nl/support) | CC0. Commercial use is permitted and attribution is not required | Included in `src/ui/pixel.js` and `src/projects/art.js`, where the sky and ground images are assembled from these assets, in the downloadable project packages and in the app icons under `icons/`. Kenney is credited in the app. The Kenney logo is not used |
+| Rubik | [Rubik Project Authors](https://github.com/googlefonts/rubik) | SIL Open Font License 1.1 | Included in `src/fonts/`, licence text in `OFL-Rubik.txt` |
+| Recursive | [Recursive Project Authors](https://github.com/arrowtype/recursive) | SIL Open Font License 1.1 | Included in `src/fonts/`, licence text in `OFL-Recursive.txt` |
+| Table of Godot class and member names | [Godot Engine](https://github.com/godotengine/godot) contributors | MIT. Licence text below | The table at the end of `src/engine/linter.js`, generated from Godot's `extension_api.json` |
+| Screenshots of the Godot editor | [Godot Engine](https://github.com/godotengine/godot) contributors | MIT. Licence text below | Included in `src/projects/img/`. The screenshots show projects made for GDSprint |
+| The name "Godot" | [Godot Foundation](https://godot.foundation/policies-and-procedures/trademark-policy) | Trademark policy of the Godot Foundation | Used only to describe the engine being taught. The Godot logo is not used as a GDSprint logo. The app states that it is not affiliated with or endorsed by the Godot Foundation |
+
+The font files are the unmodified Latin and Latin-ext subsets from Google Fonts. The fonts may not be sold on their own and remain under their own licence.
+
+Game titles belong to their respective owners and are used only to refer to those games. No screenshots, logos, music, characters or text from those games are included.
+
+GDSprint itself is licensed under the terms in [LICENSE.md](LICENSE.md). The full Godot Engine licence is at the end of this file.
+
+---
+
 # Başkalarına ait olanlar
 
 Son kontrol: 27 Aralık 2026. Hukuki görüş değildir.
@@ -25,7 +46,7 @@ Font dosyaları Google Fonts'un Latin ve Latin-ext parçalarıdır, değiştiril
 
 - Telif hakkı © 2026 Umut Yıldız. Proje, ticari olmayan kullanım için lisanslanmıştır. Koşullar [LICENSE.md](LICENSE.md) dosyasındadır. Yukarıdaki tabloda yer alan materyaller kendi lisanslarına tabidir.
 
-## Godot Engine lisansı (MIT)
+## Godot Engine licence / lisansı (MIT)
 
 ```
 Copyright (c) 2014-present Godot Engine contributors (see AUTHORS.md).
