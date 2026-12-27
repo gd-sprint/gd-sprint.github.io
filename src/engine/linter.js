@@ -62,6 +62,7 @@ const TIP_BASKA = { string: 'String', str: 'String', Str: 'String', integer: 'in
 
 /* tipte olmayan metot: başka dillerdeki adından ya da yazım yanlışından öneri çıkarır */
 const METOT_BASKA = { Array: { length: 'size', len: 'size', count: 'size', push: 'append', add: 'append', remove: 'erase', pop: 'pop_back', contains: 'has', includes: 'has', join: null, indexOf: 'find' }, String: { size: 'length', len: 'length', has: 'contains', lower: 'to_lower', upper: 'to_upper', trim: 'strip_edges' }, Dictionary: { length: 'size', contains: 'has', has_key: 'has', items: 'keys', remove: 'erase' } };
+for (const t of [BASKA, ISLEV_BASKA, TIP_BASKA, METOT_BASKA, ...Object.values(METOT_BASKA)]) Object.setPrototypeOf(t, null); /* constructor gibi JS adları öneri sayılmasın */
 function metotMesaj(ad, tip, adaylar) {
   const o = (METOT_BASKA[tip] || {})[ad] || yakin(ad, adaylar || (api().tip.has(tip) ? api().tip.get(tip).f.keys() : []));
   return (tip === 'Array' ? 'Dizilerde' : tip === 'String' ? 'Metinlerde' : tip === 'Dictionary' ? 'Sözlüklerde' : tip + ' içinde') + ' "' + ad + '()" yok.' + (o ? ' ' + mi(o + '()') : '');

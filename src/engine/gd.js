@@ -37,7 +37,7 @@ class GObj { constructor(cls, host) { this.cls = cls; this.host = host || null; 
 class GClass { constructor(node, outer) { this.node = node; this.name = node.name; this.outer = outer; this.base = null; this.funcs = node.funcs; this.consts = new Map(); this.inner = new Map(); this.types = new Map(); this.svars = new Map(); this.acc = null; this.native = null; } }
 class GCallable { constructor(o) { Object.assign(this, o); } }
 class GSignal { constructor(name) { this.name = name; this.conns = []; this.once = []; } }
-class NS { constructor(name, o) { this.name = name; Object.assign(this, o); } }
+class NS { constructor(name, o) { this.name = name; Object.assign(this, o); for (const k of ['props', 'methods']) if (this[k]) this[k] = Object.assign(Object.create(null), this[k]); } }
 
 const isF = x => x instanceof F;
 const num = x => (x instanceof F ? x.v : x);
@@ -76,6 +76,15 @@ const nokta = t => (t.includes('.') ? t.replace(/0+$/, '').replace(/\.$/, '.0') 
 function fmtReal(x) { if (!Number.isFinite(x) || Math.abs(x) >= 1e6) return fmtFloat(x); x = Math.fround(x); const a = Math.abs(x); return nokta(x.toFixed(a > 10 ? Math.max(0, 6 - Math.floor(Math.log10(a))) : 6)); }
 /* Kendini içeren dizi sonsuza kadar yazılmasın */
 const YAZILAN = [];
+/* Tek adımda çok iş yapan yerler (büyük dizide arama, iç içe veriyi yazma, kopyalama) işini buraya bildirir, süre sınırı orada da tutar.
+   BASI: en dıştaki çağrının ilk ağır işi. Çağrı bitince ya da tarayıcıya sıra gelince sıfırlanır. */
+const PAY = 20000; let IS = 0, BASI = 0;
+const UZUN = 'Kodun bitmesi çok uzun sürdü, durdurdum. Bir döngü hiç bitmiyor ya da aynı işi tekrar tekrar yapıyor olabilir.';
+function yuk(n) {
+  if ((IS += n) < PAY) return; IS = 0; const t = Date.now();
+  if (!BASI) { BASI = t; Promise.resolve().then(() => { BASI = 0; }); }
+  if (t > (BITIS || BASI + SURE)) err(UZUN, 0, true);
+}
 function icice(v, f) { if (YAZILAN.includes(v)) return Array.isArray(v) ? '[...]' : '{...}'; YAZILAN.push(v); try { return f(); } finally { YAZILAN.pop(); } }
 function gstr(v, nested) {
   if (v === null || v === undefined) return '<null>';
@@ -83,7 +92,8 @@ function gstr(v, nested) {
   if (typeof v === 'number') return String(v);
   if (v instanceof F) return fmtFloat(v.v);
   if (typeof v === 'string') return nested ? JSON.stringify(v) : v;
-  if (Array.isArray(v)) return icice(v, () => '[' + v.map(x => gstr(x, true)).join(', ') + ']');
+  if (Array.isArray(v)) { yuk(v.length + 1); return icice(v, () => '[' + v.map(x => gstr(x, true)).join(', ') + ']'); }
+  if (v instanceof GDict) yuk(v.size + 1);
   if (v instanceof GDict) return icice(v, () => v.size ? '{ ' + [...v.m.values()].map(([k, x]) => gstr(k, true) + ': ' + gstr(x, true)).join(', ') + ' }' : '{  }');
   if (v instanceof V2) return '(' + (v.i ? v.x : fmtReal(v.x)) + ', ' + (v.i ? v.y : fmtReal(v.y)) + ')';
   if (v instanceof R2) return '[P: ' + gstr(v.p) + ', S: ' + gstr(v.s) + ']';
@@ -116,7 +126,7 @@ function eq(a, b, tol) {
   }
   if (a instanceof V2 && b instanceof V2) return eq(a.x, b.x, tol) && eq(a.y, b.y, tol);
   if (Array.isArray(a) && Array.isArray(b)) {
-    if (a.length !== b.length) return false;
+    if (a.length !== b.length) return false; yuk(a.length + 1);
     for (let i = 0; i < a.length; i++) if (!ayni(a[i], b[i], tol)) return false;
     return true;
   }
@@ -124,7 +134,7 @@ function eq(a, b, tol) {
   if (a instanceof Col && b instanceof Col) return a.c.every((x, i) => Math.abs(x - b.c[i]) < 1e-5);
   if (a instanceof GCallable && b instanceof GCallable) return a.kind === 'method' && b.kind === 'method' && a.obj === b.obj && a.name === b.name;
   if (a instanceof GDict && b instanceof GDict) {
-    if (a.size !== b.size) return false;
+    if (a.size !== b.size) return false; yuk(a.size + 1);
     for (const [k, [ok, v]] of a.m) { const e = b.m.get(k) || (tol && (k[0] === 'n' || k[0] === 'f') ? b.m.get((k[0] === 'n' ? 'f' : 'n') + k.slice(1)) : undefined); if (!e || !ayni(v, e[1], tol)) return false; }
     return true;
   }
@@ -812,7 +822,7 @@ function awaits(e, out) {
 /* Lambda, dışarıdaki yerel değişkenleri o anki değeriyle yakalar. Her çağrı yakalanan değerlerden yeniden başlar (Godot'taki gibi) */
 function yakala(sc) { const y = new Scope(null, sc.self, sc.cls); for (let s = sc; s; s = s.p) { for (const [k, v] of s.v) if (!y.v.has(k)) { y.v.set(k, v); if (s.ty && s.ty.has(k)) (y.ty || (y.ty = new Map())).set(k, s.ty.get(k)); } if (s.acc) y.acc = s.acc; } return y; }
 const awOf = e => (e ? e.aw || (Object.defineProperty(e, 'aw', { value: awaits(e, []), enumerable: false }), e.aw) : []);
-const NATIVE = {};  // yerleşik düğüm ve nesne türleri (tree.js doldurur)
+const NATIVE = Object.create(null);  // yerleşik düğüm ve nesne türleri (tree.js doldurur)
 
 class RNG {
   constructor(s) { this.seed(s); }
@@ -871,10 +881,10 @@ class Runtime {
     this.globals = this.makeGlobals();
   }
   tick(line) { if (++this.steps > this.limit) err('Çok fazla adım (' + this.limit.toLocaleString(root.DIL ? root.DIL.yerel() : 'tr-TR') + ') — sonsuz döngü ya da çok yavaş bir algoritma olabilir.', line, true); if (!(this.steps & 2047)) this.saat(line); }
-  saat(line) { const t = Date.now(); if (this.steps === 2048) this.basla = t; if (t > (BITIS || (this.basla || t) + SURE)) err('Kodun bitmesi çok uzun sürdü, durdurdum. Bir döngü hiç bitmiyor ya da aynı işi tekrar tekrar yapıyor olabilir.', line, true); }
+  saat(line) { const t = Date.now(); if (this.steps === 2048) this.basla = t; if (t > (BITIS || (this.basla || t) + SURE)) err(UZUN, line, true); }
   str(v, nested) {
     if (v instanceof GObj) { const m = this.findMethod(v.cls, '_to_string'); if (m) return String(this.callFunc(m.fn, v, m.cls, [], 0)); }
-    if (Array.isArray(v)) return icice(v, () => '[' + v.map(x => this.str(x, true)).join(', ') + ']');
+    if (Array.isArray(v)) { yuk(v.length + 1); return icice(v, () => '[' + v.map(x => this.str(x, true)).join(', ') + ']'); }
     return gstr(v, nested);
   }
 
@@ -981,7 +991,7 @@ class Runtime {
     }
     if (fn.acc) sc.acc = fn.acc;
     if (fn.co) return this.startCo(fn, sc, self, line);
-    this.depth++;
+    if (!this.depth++) BASI = 0;
     let r;
     try { r = this.execBlock(fn.body, sc); }
     catch (e) { if (e instanceof RangeError) err(this.depth > 60 ? 'Yığın taştı: fonksiyon kendini çok derin çağırıyor (bitiş şartı eksik olabilir).' : 'Bu veri çok büyük, tarayıcı yetişemedi. Daha küçük bir dizi ya da metinle dene.', line); throw e; }
@@ -1360,7 +1370,7 @@ class Runtime {
     else if (o instanceof V2) tbl = VEC_M;
     else if (o instanceof R2) tbl = RECT_M;
     else if (o instanceof Col) tbl = COL_M;
-    if (tbl) { const f = tbl[name]; if (!f) { const D = root.GDDenetle, t = typeName(o); err(D && !(D.tipte(t, name)) ? D.metotMesaj(name, t) : burada(name, t + ' tipinde "' + name + '()" diye bir metot yok'), line); }; const r = f(this, o, args, line); return r === undefined ? null : r; }
+    if (tbl) { yuk(Array.isArray(o) ? (name.startsWith('sort') ? o.length * 20 : o.length) : typeof o === 'string' ? o.length >> 3 : name === 'has' || name === 'get' ? 1 : o instanceof GDict ? o.size : 1); const f = tbl[name]; if (!f) { const D = root.GDDenetle, t = typeName(o); err(D && !(D.tipte(t, name)) ? D.metotMesaj(name, t) : burada(name, t + ' tipinde "' + name + '()" diye bir metot yok'), line); }; const r = f(this, o, args, line); return r === undefined ? null : r; }
     if (o instanceof GObj) {
       this.alive(o, line);
       const m = this.findMethod(o.cls, name);
@@ -1476,7 +1486,7 @@ class Runtime {
         return eq(a, b) === (op === '==');
       case 'in': case 'not in': {
         let r;
-        if (Array.isArray(b)) r = b.some(x => ayni(x, a));
+        if (Array.isArray(b)) { yuk(b.length); r = b.some(x => ayni(x, a)); }
         else if (b instanceof GDict) r = b.has(a);
         else if (typeof b === 'string') { if (typeof a !== 'string') err('String içinde arama için sol taraf da String olmalı', line); r = b.includes(a); }
         else err('"in" için sağ taraf Array, Dictionary ya da String olmalı, ' + typeName(b) + ' verildi', line);
@@ -1552,7 +1562,7 @@ class Runtime {
     g.set('Color', new NS('Color', { ctor: a => (typeof a[0] === 'string' ? (h => C(...[0, 2, 4].map(i => parseInt(h.substr(i, 2), 16) / 255)))(a[0].replace('#', '')) : a[0] instanceof Col ? C(...a[0].c.slice(0, 3), a[1] === undefined ? a[0].c[3] : num(a[1])) : C(...a.map(num))), props: { WHITE: C(1, 1, 1), BLACK: C(0, 0, 0), RED: C(1, 0, 0), GREEN: C(0, 1, 0), BLUE: C(0, 0, 1), YELLOW: C(1, 1, 0), ORANGE: C(1, 0.647059, 0), GRAY: C(0.745098, 0.745098, 0.745098), TRANSPARENT: C(1, 1, 1, 0) } }));
     g.set('Callable', new NS('Callable', { ctor: a => new GCallable({ kind: 'method', obj: a[0], name: a[1] }) }));
     g.set('CONNECT_ONE_SHOT', 4); g.set('OK', 0); g.set('FAILED', 1);
-    const json = (v, ind, d) => {
+    const json = (v, ind, d) => { yuk(1);
       const nl = ind ? '\n' + ind.repeat(d + 1) : '', son = ind ? '\n' + ind.repeat(d) : '';
       if (v === null) return 'null'; if (isF(v) || typeof v === 'number' || typeof v === 'boolean') return gstr(v);
       if (Array.isArray(v)) return v.length ? '[' + v.map(x => nl + json(x, ind, d + 1)).join(',') + son + ']' : '[]';
@@ -1767,9 +1777,12 @@ const ARRAY_M = {
 }
 ARRAY_M.pick_random = (rt, o) => o.length ? o[Math.floor(rt.rng.f() * o.length)] : null;
 function tip(v, el) { Object.defineProperty(v, 'el', { value: el, writable: true, configurable: true, enumerable: false }); return v; }
-function deepCopy(v) {
-  if (Array.isArray(v)) return v.el ? tip(v.map(deepCopy), v.el) : v.map(deepCopy);
-  if (v instanceof GDict) { const d = new GDict(); for (const [k, x] of v.m.values()) d.set(k, deepCopy(x)); return d; }
+let KOPYA = 0;
+const deepCopy = v => { KOPYA = 0; return kopyala(v); };
+function kopyala(v) {
+  if (Array.isArray(v) || v instanceof GDict) { const n = Array.isArray(v) ? v.length : v.size; yuk(n + 1); if ((KOPYA += n) > ENCOK) err('Dizi çok büyüdü (en fazla ' + ENCOK.toLocaleString(root.DIL ? root.DIL.yerel() : 'tr-TR') + ' eleman). Döngü durmuyor olabilir.'); }
+  if (Array.isArray(v)) return v.el ? tip(v.map(kopyala), v.el) : v.map(kopyala);
+  if (v instanceof GDict) { const d = new GDict(); for (const [k, x] of v.m.values()) d.set(k, kopyala(x)); return d; }
   return v;
 }
 const STR_M = {
@@ -1975,5 +1988,6 @@ function snippet(code) {
 const evalIn = (rt, e, inst, cls) => rt.eval(e, new Scope(null, inst, cls));
 function runIn(rt, inst, code) { const fn = snippet(code); return rt.callFunc(fn, inst, inst.cls, [], 0); }
 
-root.GD = { SURE, sureKoy, duzelt, KW, evalIn, NATIVE, BUILTINS_X, OBJ_METHODS, Co, R2, Col, classNode, level, GDError, F, V2, GDict, GObj, GClass, GCallable, GSignal, Runtime, World, Body, Sim, lex, parse, gstr, eq, truthy, typeName, num, isF, fl, runIn, snippet, BUILTINS, ARRAY_M, STR_M, DICT_M, VEC_M };
+for (const t of [ARRAY_M, STR_M, VEC_M, RECT_M, COL_M, DICT_M, BUILTINS, BUILTINS_X, OBJ_METHODS]) Object.setPrototypeOf(t, null); /* öğrenci kodu 'constructor' gibi JS adlarına ulaşmasın */
+root.GD = { SURE, sureKoy, yuk, duzelt, KW, evalIn, NATIVE, BUILTINS_X, OBJ_METHODS, Co, R2, Col, classNode, level, GDError, F, V2, GDict, GObj, GClass, GCallable, GSignal, Runtime, World, Body, Sim, lex, parse, gstr, eq, truthy, typeName, num, isF, fl, runIn, snippet, BUILTINS, ARRAY_M, STR_M, DICT_M, VEC_M };
 })(typeof window !== 'undefined' ? window : globalThis);

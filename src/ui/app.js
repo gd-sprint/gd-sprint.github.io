@@ -204,7 +204,7 @@ function qaMount(L, ctx) {
   let hist = sohbet(L.id);
   let busy = false;
   const render = () => {
-    box.innerHTML = hist.map(m => `<div class="msg ${m.r}">${m.r === 'u' ? esc(m.t).replace(/\n/g, '<br>') : codeify(m.t)}</div>`).join('');
+    box.innerHTML = hist.map(m => `<div class="msg ${m.r === 'u' ? 'u' : 'a'}">${m.r === 'u' ? esc(m.t).replace(/\n/g, '<br>') : codeify(m.t)}</div>`).join('');
     clr.hidden = !hist.length;
     $('#qan').textContent = hist.length ? '(' + Math.ceil(hist.length / 2) + ')' : '';
   };

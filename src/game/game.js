@@ -176,6 +176,9 @@ function deneyBirles(a, b) {
 /* Dışarıdan gelen kaydı (yedek, bulut, bu cihaz) alan alan süzer: biçimi bozuk olan atılır, kalanı durur. Bilinmeyen alana dokunulmaz ama metni HTML'e girmez. */
 const sayi = x => typeof x === 'number' && Math.abs(x) <= 8.64e15, /* tarih olarak da geçerli en büyük sayı */ tam = (x, en) => Number.isInteger(x) && x >= 0 && x <= en, metin = x => typeof x === 'string', nesne = x => !!x && typeof x === 'object' && !Array.isArray(x), sayili = x => nesne(x) && Object.values(x).every(v => v === null || typeof v === 'boolean' || sayi(v));
 const EKSTRA = x => nesne(x) && /^[\w-]+$/.test(x.id) && /^[\w-]+$/.test(x.parent) && ['title', 'gorevText', 'starter', 'cozum'].every(k => metin(x[k])) && Array.isArray(x.tests) && x.tests.length > 0 && x.tests.every(t => nesne(t) && metin(t.eq) && (metin(t.ex) || metin(t.run))) && Array.isArray(x.hints) && x.hints.every(metin) && LS().some(l => l.id === x.parent);
+/* Yedekteki alıştırma yalnızca bilinen alanlarıyla alınır. Geri kalanı (zor, gorev, steps, konu...) derslerde HTML olarak basılıyor, dışarıdan gelmemeli. */
+const ekstraAl = x => ({ id: x.id, parent: x.parent, ch: LS().find(l => l.id === x.parent).ch, extra: true, title: x.title, gorevText: x.gorevText, starter: x.starter, cozum: x.cozum,
+  tests: x.tests.map(t => (metin(t.run) ? { run: t.run, eq: t.eq } : { ex: t.ex, eq: t.eq })), hints: x.hints.slice(), ozetText: String(x.ozetText || '') });
 const ALAN = {
   done: sayi, code: metin, hints: x => tam(x, 50), step: x => tam(x, 50), xs: x => tam(x, 50), yine: sayi, bil: sayi, eski: metin, plan: metin, kiyas: sayili, bedel: sayili, dosya: sayili, proje: x => Array.isArray(x) && x.length === 2 && x.every(sayi),
   extra: a => Array.isArray(a) && a.every(EKSTRA),
@@ -185,7 +188,7 @@ function suz(o, alan, sart) { for (const k in alan) { if (o[k] === undefined) co
 function temizle(P) {
   if (!nesne(P)) return null;
   if (root.dersTasi) root.dersTasi(P);
-  for (const id of Object.keys(nesne(P.extra) ? P.extra : {})) if (Array.isArray(P.extra[id])) P.extra[id] = P.extra[id].filter(EKSTRA).map(x => Object.assign({}, x, { ch: LS().find(l => l.id === x.parent).ch, extra: true, ozetText: String(x.ozetText || '') }));
+  for (const id of Object.keys(nesne(P.extra) ? P.extra : {})) if (Array.isArray(P.extra[id])) P.extra[id] = P.extra[id].filter(EKSTRA).map(ekstraAl);
   suz(P, ALAN, ['done', 'code', 'hints', 'extra', 'step']);
   if (!sayi(P.t)) P.t = 0; if (!metin(P.last)) P.last = null;
   if (P.oda && !(nesne(P.oda) && metin(P.oda.s) && sayi(P.oda.t))) delete P.oda;

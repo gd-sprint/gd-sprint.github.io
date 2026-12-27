@@ -3,11 +3,24 @@
 (function (root) {
 'use strict';
 const GD = root.GD, { F, V2, GObj, GClass, GSignal, Col, NATIVE, BUILTINS_X, OBJ_METHODS, Runtime } = GD;
-const fl = x => new F(x), num = GD.num, err = (m, l) => { throw new GD.GDError(m, l || 0); };
+const fl = x => new F(x), num = GD.num, err = (m, l, takildi) => { const e = new GD.GDError(m, l || 0); if (takildi) e.takildi = true; throw e; };
 const DT = 1 / 60;
 
+/* find_child kalıbı: * her şeyin, ? tek harfin yerine geçer */
+function kalip(p, s) {
+  let i = 0, j = 0, y = -1, k = 0;
+  while (j < s.length) {
+    if (p[i] === '*') { y = i++; k = j; } else if (i < p.length && (p[i] === '?' || p[i] === s[j])) { i++; j++; } else if (y >= 0) { i = y + 1; j = ++k; } else return false;
+  }
+  while (p[i] === '*') i++;
+  return i === p.length;
+}
+
 /* ---------- türler ---------- */
-const def = (n, base, o) => { NATIVE[n] = Object.assign({ base, props: {}, signals: [], methods: {} }, o); };
+const def = (n, base, o) => { const d = NATIVE[n] = Object.assign({ base, props: {}, signals: [], methods: {} }, o); if (d.consts) d.consts = duz(d.consts); };
+const duz = (...o) => Object.assign(Object.create(null), ...o);
+/* bir node'un içine en çok bu kadar node girer, durmayan döngü sayfayı kilitlemesin */
+const COCUK = 10000;
 def('RefCounted', null);
 def('Resource', 'RefCounted', { props: { resource_name: '', resource_path: '' }, methods: {
   duplicate: (h, a) => { const c = h.rt.instantiate(h.o.cls, null, []); for (const [k, v] of h.o.f) if (sakli(h.o, k)) c.f.set(k, a[0] ? derin(h.rt, v) : v); for (const [k, v] of h.p) if (k !== 'resource_path') c.host.p.set(k, v); return c; },
@@ -20,9 +33,11 @@ def('Node', null, { props: { name: '', process_mode: 0, unique_name_in_owner: fa
   add_child: (h, a) => {
     const c = a[0]; if (!(c instanceof GObj) || !(c.host instanceof Host)) err('add_child() bir node bekler');
     if (c.host.par) err('"' + c.host.p.get('name') + '" node\'unun zaten bir parent\'ı var. Önce remove_child() ile ayır.');
-    let ad = c.host.p.get('name') || '@' + c.host.type; const var_ = x => h.kids.some(k => k.host.p.get('name') === x);
-    if (var_(ad)) { let i = 2; const kok = ad.replace(/\d+$/, ''); while (var_(kok + i)) i++; ad = kok + i; }
-    c.host.p.set('name', ad); c.host.par = h.o; h.kids.push(c);
+    let ad = c.host.p.get('name') || '@' + c.host.type; if (h.kids.length >= COCUK) err('Aynı node\'un içinde ' + COCUK.toLocaleString(root.DIL ? root.DIL.yerel() : 'tr-TR') + ' node oldu, durdurdum. Döngün durmadan node ekliyor olabilir.', 0, true);
+    /* çocukların adları bir kümede durur, sıradaki boş sayı da akılda kalır: her eklemede bütün çocuklara bakılmaz */
+    if (!h.adlar || h.adlar.size !== h.kids.length) { GD.yuk(h.kids.length); h.adlar = new Set(h.kids.map(k => k.host.p.get('name'))); h.sira = new Map(); }
+    if (h.adlar.has(ad)) { const kok = ad.replace(/\d+$/, ''); let i = h.sira.get(kok) || 2; while (h.adlar.has(kok + i)) i++; h.sira.set(kok, i); ad = kok + i; }
+    c.host.p.set('name', ad); c.host.par = h.o; h.kids.push(c); h.adlar.add(ad); GD.yuk(20);
     if (h.inTree) { enter(h.rt, c); ready(h.rt, c); }
   },
   remove_child: (h, a) => { const i = h.kids.indexOf(a[0]); if (i < 0) err('remove_child(): bu node çocuğum değil'); if (h.inTree) exit(h.rt, a[0]); h.kids.splice(i, 1); a[0].host.par = null; },
@@ -31,7 +46,7 @@ def('Node', null, { props: { name: '', process_mode: 0, unique_name_in_owner: fa
   get_children: h => h.kids.slice(), get_child_count: h => h.kids.length, get_parent: h => h.par, get_index: h => (h.par ? h.par.host.kids.indexOf(h.o) : -1),
   move_child: (h, a) => { h.kids.splice(h.kids.indexOf(a[0]), 1); h.kids.splice(a[1], 0, a[0]); },
   get_node: (h, a) => h.rt.getNode(h.o, a[0]), get_node_or_null: (h, a) => find(h.rt, h.o, a[0]), has_node: (h, a) => !!find(h.rt, h.o, a[0]),
-  find_child: (h, a) => { const re = new RegExp('^' + a[0].replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*') + '$'); const f = o => { for (const k of o.host.kids) { if (re.test(k.host.p.get('name'))) return k; const r = f(k); if (r) return r; } return null; }; return f(h.o); },
+  find_child: (h, a) => { const f = o => { GD.yuk(o.host.kids.length + 1); for (const k of o.host.kids) { if (kalip(a[0], k.host.p.get('name'))) return k; const r = f(k); if (r) return r; } return null; }; return f(h.o); },
   get_path: h => yol(h.o), is_inside_tree: h => h.inTree, is_node_ready: h => !!h.rdy,
   get_tree: h => { if (!h.rt.tree) err('Bu çalışma ortamında scene tree yok; get_tree() kullanılamaz.'); if (!h.inTree) err('Node henüz ağaçta değil: get_tree() ancak add_child() sonrasında, örn. _ready() içinde çalışır.'); return h.rt.tree.obj; },
   queue_free: h => { h.o.freed = true; if (h.rt.tree) h.rt.tree.kill.push(h.o); }, free: h => sil(h.rt, h.o),
@@ -87,11 +102,11 @@ def('InputEventAction', 'InputEvent', { props: { action: '', pressed: false }, m
 def('Texture2D', 'Resource'); def('AudioStream', 'Resource');
 
 /* türün bütün üyeleri (kalıtımla) */
-const cache = {};
+const cache = Object.create(null);
 function full(n) {
   if (cache[n]) return cache[n];
   const d = NATIVE[n], b = d.base ? full(d.base) : { props: {}, methods: {}, signals: [], get: {}, set: {} };
-  return (cache[n] = { props: { ...b.props, ...d.props }, methods: { ...b.methods, ...d.methods }, signals: b.signals.concat(d.signals), get: { ...b.get, ...d.get }, set: { ...b.set, ...d.set } });
+  return (cache[n] = { props: duz(b.props, d.props), methods: duz(b.methods, d.methods), signals: b.signals.concat(d.signals), get: duz(b.get, d.get), set: duz(b.set, d.set) });
 }
 class Host {
   constructor(rt, type) { this.rt = rt; this.type = type; this.d = full(type); this.p = new Map(Object.entries(this.d.props)); this.kids = []; this.par = null; this.inTree = false; this.groups = new Set(); this.proc = this.phys = true; this.o = null; if (type === 'Tween') { this.gr = []; this.i = 0; this.gecen = 0; } }
@@ -104,6 +119,7 @@ class Host {
     if (this.d.set[n]) return this.d.set[n](this, v);
     if (n in this.d.get && !this.p.has(n)) err('"' + n + '" salt okunur');
     this.p.set(n, v);
+    if (n === 'name' && this.par) this.par.host.adlar = null;
     if (n === 'visible' && e !== v) this.emit('visibility_changed');
   }
   hasMethod(n) { return Object.prototype.hasOwnProperty.call(this.d.methods, n); }
@@ -128,7 +144,7 @@ function exit(rt, o) { for (const k of kids(o)) exit(rt, k); o.host.emit('tree_e
 function sil(rt, o) { if (o.dead) return; if (o.host.inTree) exit(rt, o); if (o.host.par) { const k = o.host.par.host.kids; k.splice(k.indexOf(o), 1); } const f = x => { x.dead = x.freed = true; x.host.kids.forEach(f); }; f(o); }
 function yol(o) { const a = []; for (; o; o = o.host.par) a.unshift(o.host.p.get('name')); return '/' + a.join('/'); }
 function agac(o, on, son) { const p = o.host.p.get('name') + ' (' + o.host.type + ')'; const out = [on === undefined ? p : on + (son ? '└ ' : '├ ') + p]; const k = o.host.kids; k.forEach((c, i) => out.push(...agac(c, on === undefined ? '' : on + (son ? '   ' : '│  '), i === k.length - 1))); return out; }
-function* gez(o) { yield o; for (const k of kids(o)) yield* gez(k); }
+function* gez(o) { GD.yuk(1); yield o; for (const k of kids(o)) yield* gez(k); }
 function gruptakiler(rt, g) { const r = []; for (const o of gez(rt.tree.root)) if (o.host.groups.has(g)) r.push(o); return r; }
 function find(rt, o, path) {
   let c = o;

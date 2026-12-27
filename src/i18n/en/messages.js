@@ -22,6 +22,7 @@ DIL.ekle({
 'Bu satırın başında hem Tab hem boşluk var. Baştaki boşlukları silip sadece Tab kullan.': 'This line starts with both tabs and spaces. Delete the spaces and only use tabs.',
 'Bu satırın girintisi üstteki hiçbir blokla aynı hizada değil. Ait olduğu blokla aynı hizaya getir.': 'This line\'s indent doesn\'t match any block above it. Line it up with the block it belongs to.',
 'Kodda ondalık sayı virgülle değil noktayla yazılır: {0}': 'In code, decimals use a point, not a comma: {0}',
+'Aynı node\'un içinde {0} node oldu, durdurdum.': 'There are {0} nodes inside the same node, so I stopped it.', 'Döngün durmadan node ekliyor olabilir.': 'Your loop may be adding nodes without stopping.',
 'Kodun bitmesi çok uzun sürdü, durdurdum. Bir döngü hiç bitmiyor ya da aynı işi tekrar tekrar yapıyor olabilir.': 'Your code took too long, so I stopped it. A loop may never end, or it may be doing the same work over and over.',
 'Çok fazla adım ({0}) — sonsuz döngü ya da çok yavaş bir algoritma olabilir.': 'Too many steps ({0}). It could be an infinite loop or a very slow algorithm.',
 'Çok fazla büyük dizi ya da metin üretildi. Döngü durmuyor olabilir.': 'Too many large arrays or strings were created. A loop may never stop.',

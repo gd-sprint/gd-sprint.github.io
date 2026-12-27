@@ -24,7 +24,7 @@ root.Hakkinda = o => {
         <h2>${T('İlerlemen')}</h2><p>${ic ? T('Bitirdiğin dersler ve kodların bu cihazda ve kendi Claude hesabında durur.') : T('Bitirdiğin dersler ve kodların sadece bu tarayıcıda durur. Tarayıcının site verilerini silersen ilerlemen de silinir.')}</p>
         <h2>${T('Yapay zeka')}</h2><p>${ic ? T('Bir şey sorduğunda sorun, o dersin görevi ve yazdığın kod Claude\'a gider.') : T('Bu uygulama hiçbir yapay zekaya bağlanmaz. "Soruyu kopyala"ya basarsan sorun, dersin görevi ve kodun panoya kopyalanır. Nereye yapıştıracağına sen karar verirsin.')}</p>
         ${ic ? '' : `<h2>${T('Siteyi açarken')}</h2><p>${T('Uygulamanın dosyaları tek bir sunucudan gelir. Sunucuyu işleten şirket, her sitede olduğu gibi IP adresini görebilir.')}</p>`}
-        <h2>${T('Hata notu')}</h2><p>${T('Hata bildirirken hazırlanan notu göndermeden önce okursun. Kodun ve ilerlemen o notta yer almaz.')}</p>`);
+        <h2>${T('Hata notu')}</h2><p>${T('Hata bildirirken hazırlanan notta şunlar olur: yazdıkların, son açtığın sayfa, uygulamayı nereden açtığın, ekran ölçün, tarayıcının adı ve sürümü, varsa son teknik hatalar.')}</p><p>${T('Kodun ve ilerlemen nota eklenmez, yalnızca teknik hata metninde kodundan bir ad geçebilir. Göndermeden önce "Notun tamamı"na basıp hepsini okuyabilirsin.')}</p>${ADRES ? `<p>${T('"GitHub\'da aç"a basınca not GitHub\'a gider. Orada yayınlarsan herkes görebilir.')}</p>` : ''}`);
     },
     lisans() {
       const git = (u, ad) => `<a href="${u}" target="_blank" rel="noopener">${ad}</a>`;

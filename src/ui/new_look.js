@@ -35,7 +35,7 @@
   });
   const CARPI = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>', GERI = CARPI.replace(/<path.*\/>/, '<path d="M15 5l-7 7 7 7"/>');
   /* Üst çubuk. oran verilirse ortada ilerleme, verilmezse başlık. alt: sekmeli bir sayfanın alt sayfası, geri oku çizilir. */
-  Y.ust = (ad, geri, o) => { o = o || {}; return `<header class="yd-ust"><a href="#${geri || ''}" aria-label="${o.alt ? T('Geri') : T('Kapat')}">${o.alt ? GERI : CARPI}</a>${o.oran === undefined ? `<b>${ad}</b>` : `<span class="kareler" role="img" aria-label="${T('İlerleyiş')}"><b id="ydyol" style="width:${o.oran}%"></b></span>`}${o.sag || ''}</header>`; };
+  Y.ust = (ad, geri, o) => { o = o || {}; return `<header class="yd-ust"><a href="#${esc(geri || '')}" aria-label="${o.alt ? T('Geri') : T('Kapat')}">${o.alt ? GERI : CARPI}</a>${o.oran === undefined ? `<b>${ad}</b>` : `<span class="kareler" role="img" aria-label="${T('İlerleyiş')}"><b id="ydyol" style="width:${o.oran}%"></b></span>`}${o.sag || ''}</header>`; };
 
   /* ---------- ana sayfa ---------- */
   const bugunBitti = (P, L_) => K.G(P).bitir === K.today() || L_.some(l => P.done[l.id] > 1e6 && K.dstr(new Date(P.done[l.id])) === K.today());
