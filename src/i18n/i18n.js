@@ -39,7 +39,28 @@
   };
   /* Testte hata durdurur. Tarayıcıda bozuk tek çeviri uygulamayı açılmaz yapmasın, o ders Türkçe kalsın. */
   const dene = (f, ad) => { try { f(); } catch (e) { if (!(root.document && root.document.body)) throw e; console.error('Çeviri uygulanamadı: ' + ad, e); } };
-  DIL.uygula = () => { for (const [ad, ek] of DIL.bekleyen.splice(0)) dene(() => DIL.kat(root[ad], ek, ad), ad); for (const [id, o] of DIL.dersler.splice(0)) dene(() => dersKoy(id, o), id); for (const [id, o] of DIL.projeler.splice(0)) dene(() => projeKoy(id, o), id); if (DIL.kod !== 'tr' && root.document && root.document.body && root.MutationObserver) DIL.ekran(root.document.documentElement); };
+  /* Bütün dersleri çevirmek telefonda bir saniyeyi geçiyor. DIL.uygula(true) yalnızca adları koyar; ötekiler boş zamanda
+     tek tek, ya da ana sayfadan çıkılınca DIL.tamamla() ile toptan uygulanır. DIL.tamamla([kimlikler]) yalnızca o dersleri uygular. */
+  DIL.tamamla = ids => {
+    if (!ids) DIL.dersler.splice(0).forEach(([id, o]) => dene(() => dersKoy(id, o), id));
+    else for (const id of ids) { const i = DIL.dersler.findIndex(x => x[0] === id); if (i >= 0) { const o = DIL.dersler.splice(i, 1)[0][1]; dene(() => dersKoy(id, o), id); } }
+    if (!ids) DIL.projeler.splice(0).forEach(([id, o]) => dene(() => projeKoy(id, o), id));
+  };
+  const bosta = () => {
+    const f = s => { do { if (DIL.dersler.length) DIL.tamamla([DIL.dersler[0][0]]); else if (DIL.projeler.length) { const [id, o] = DIL.projeler.shift(); dene(() => projeKoy(id, o), id); } else return; } while (s && s.timeRemaining() > 12); bosta(); };
+    if (root.requestIdleCallback) root.requestIdleCallback(f); else setTimeout(f, 40);
+  };
+  DIL.uygula = hafif => {
+    for (const [ad, ek] of DIL.bekleyen.splice(0)) dene(() => DIL.kat(root[ad], ek, ad), ad);
+    const m = {}; for (const [, o] of DIL.dersler) for (const k of Object.keys(o.mesaj || {})) if (!Object.hasOwn(DIL.sozluk, k) && !Object.hasOwn(m, k)) m[k] = o.mesaj[k];
+    if (Object.keys(m).length) DIL.ekle(m);
+    if (!hafif) DIL.tamamla();
+    else {
+      for (const [id, o] of DIL.dersler) { const L = o.title && root.LESSONS.find(l => l.id === id); if (L) L.title = o.title; }
+      for (const [id, o] of DIL.projeler) { const p = o.ad && root.PROJELER.find(x => x.id === id); if (p) p.ad = o.ad; }
+      if (DIL.dersler.length || DIL.projeler.length) bosta();
+    }
+    if (DIL.kod !== 'tr' && root.document && root.document.body && root.MutationObserver) DIL.ekran(root.document.documentElement); };
 
   /* ---------- bir dersin çevirisi ----------
      yazi: { 'Merhaba, Godot!': 'Hello, Godot!' }  koddaki yazılar ve notlar. Kod, çıktı, şık ve test beklentisine birlikte uygulanır.
@@ -71,7 +92,6 @@
     const D = (root.DERIN || {})[id]; if (D) { D[1] = kod(D[1]); D[2] = kod(D[2]); }
     const bos = Object.keys(o.yazi || {}).filter(k => !kul.has(k)); if (bos.length) throw new Error(id + ': koddaki karşılığı bulunamadı: ' + bos.join(' | '));
     const q = [(root.QUIZ[id] || {}).h, ...((root.QUIZEK[id] || {}).h || [])];
-    if (o.mesaj) for (const k of Object.keys(o.mesaj)) if (!Object.prototype.hasOwnProperty.call(DIL.sozluk, k)) DIL.ekle({ [k]: o.mesaj[k] });
     const y = {}; for (const k of ['b', 'k', 'd', 'c', 'g', 's', 'kav']) if (o[k]) y[k] = o[k]; if (o.h) y.h = o.h.map((x, i) => [x[0], x[1], q[i] && q[i].actual]);
     if (bilO && o.b && o.b.o.length !== bilO.length) throw new Error(id + ': bilmece şık sayısı');
     if (kavO && o.s && o.s.o.length !== kavO.o.length) throw new Error(id + ': kavram şık sayısı');

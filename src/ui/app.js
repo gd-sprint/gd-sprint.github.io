@@ -1,6 +1,6 @@
 /* app.js — arayüz, editör, görseller, ilerleme, Claude */
 {
-window.DIL.uygula();
+window.DIL.uygula(true);
 const GD = window.GD, EN = window.GDEngine, K = window.KOC;
 const LESSONS = window.LESSONS || [], CHAPTERS = window.CHAPTERS || [];
 const $ = (s, r) => (r || document).querySelector(s);
@@ -16,7 +16,9 @@ const KEY = 'gdkoc.v1';
 let P = { v: 1, done: {}, code: {}, hints: {}, extra: {}, step: {}, last: null, t: 0 };
 /* taban: bu sekmenin en son okuduğu ya da yazdığı kayıt. Depoda başkası duruyorsa başka bir sekme yazmıştır. */
 let taban = null;
-try { taban = localStorage.getItem(KEY); if (taban) P = Object.assign(P, K.temizle(JSON.parse(taban))); } catch (e) { /* yok */ }
+/* çeviri ertelendiyse: ana sayfanın baktığı yarım kalan derslerin kodu, eski kayıtta ise bütün dersler hemen çevrilir */
+const cevirDers = p => { p = p || {}; const y = Object.assign({}, p.code, p.step), d = p.done || {}; window.DIL.tamamla(Object.keys(d).length && !(p.ad >= 3) ? undefined : Object.keys(y).filter(id => !d[id])); };
+try { taban = localStorage.getItem(KEY); if (taban) { const p = JSON.parse(taban); cevirDers(p); P = Object.assign(P, K.temizle(p)); } } catch (e) { /* yok */ }
 window.adGecir(P);
 const T0 = P.t || 0; /* bulutla karşılaştırma için açılıştaki zaman */
 let dbDoc = null, saveTimer = 0, writing = Promise.resolve();
@@ -285,7 +287,7 @@ function route() {
   if (stopVis) { stopVis(); stopVis = null; }
   document.querySelectorAll('dialog[open]').forEach(d => { d.close(); if (d.classList.contains('bolsec')) d.remove(); }); V.celeKapat();
   if (kartlar.length && !/^(ders|zor|ekstra)-/.test(window.YOL.simdi())) setTimeout(kartGoster, 400); document.body.classList.remove('yaz', 'sek', 'yd', 'yd-bitti'); sekAc = null;
-  const h = window.YOL.simdi();
+  const h = window.YOL.simdi(); if (h) window.DIL.tamamla(); else cevirDers(P);
   if (!/^((ders|zor|ekstra|bonus|pratik|proje|dosya)-|godot$|serbest$|bildir$|gizlilik$|lisans$)/.test(h)) geriYer = h;
   if (h.startsWith('ders-')) { const L = LESSONS.find(l => l.id === h.slice(5)); if (L) return renderLesson(L); }
   if (h.startsWith('ekstra-')) { const L = findExtra(h.slice(7)); if (L) return renderLesson(L); }
