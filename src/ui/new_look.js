@@ -37,27 +37,63 @@
   /* Üst çubuk. oran verilirse ortada ilerleme, verilmezse başlık. alt: sekmeli bir sayfanın alt sayfası, geri oku çizilir. */
   Y.ust = (ad, geri, o) => { o = o || {}; return `<header class="yd-ust"><a href="#${esc(geri || '')}" aria-label="${o.alt ? T('Geri') : T('Kapat')}">${o.alt ? GERI : CARPI}</a>${o.oran === undefined ? `<b>${ad}</b>` : `<span class="kareler" role="img" aria-label="${T('İlerleyiş')}"><b id="ydyol" style="width:${o.oran}%"></b></span>`}${o.sag || ''}</header>`; };
 
+  const OK = CARPI.replace(/<path.*\/>/, '<path d="M9 5l7 7-7 7"/>');
+
   /* ---------- ana sayfa ---------- */
   const bugunBitti = (P, L_) => K.G(P).bitir === K.today() || L_.some(l => P.done[l.id] > 1e6 && K.dstr(new Date(P.done[l.id])) === K.today());
   Y.hedef = P => {
-    const L_ = root.LESSONS, d = K.daily(P), du = K.due(P).length, h = [{ ad: L_.every(l => P.done[l.id]) ? T('Bir dersi yeniden çöz') : T('Bir ders bitir'), ok: bugunBitti(P, L_) }];
-    if (d) h.push({ ad: T('Günün 3 sorusu'), not: d.ok.length && d.ok.length < 3 ? d.ok.length + '/3' : '', ok: d.ok.length === 3, git: 'gunluk' });
-    if (du) h.push({ ad: T('Eskilere dön'), not: T`${du} konu`, ok: false, git: 'tekrar' });
+    const L_ = root.LESSONS, d = K.daily(P), du = K.due(P).length, h = [{ k: 'ders', ad: L_.every(l => P.done[l.id]) ? T('Bir dersi yeniden çöz') : T('Bir ders bitir'), ok: bugunBitti(P, L_) }];
+    if (d) h.push({ k: 'gunluk', ad: T('Günün 3 sorusu'), not: d.ok.length && d.ok.length < 3 ? d.ok.length + '/3' : '', ok: d.ok.length === 3, git: 'gunluk' });
+    if (du) h.push({ k: 'tekrar', ad: T('Eskilere dön'), not: T`${du} konu`, ok: false, git: 'tekrar' });
+    else if (K.G(P).tek === K.today()) h.push({ k: 'tekrar', ad: T('Eskilere dön'), ok: true, git: 'tekrar' });
     return h;
   };
+  /* günün bütün işleri ilk kez bitince bir kerelik kutlama */
+  const kutlaGun = tamam => { if (tamam) { const gun = K.today(); let e = ''; try { e = localStorage.getItem('gdkoc.hedef'); localStorage.setItem('gdkoc.hedef', gun); } catch (x) { e = gun; } if (e !== gun) { K.confetti(110); K.snd('seviye'); } } };
+  /* Ana sayfa (ilk ders bittikten sonra): seçili karakter ortada durur, oklarla değişir. Günün işleri birer sandıktır, iş bitince açılır. */
+  const acilan = P => { const a = (K.G(P).sandikac || '').split(' '); return a[0] === K.today() ? a.slice(1) : []; };
+  const KAR = K.ITEMS.filter(i => i.slot === 'renk'); let bakilan = null;
+  const sandikHtml = (x, acik) => { const ic = PX.simge(acik ? 'd91' : 'd89'), y = `${ic}<b>${x.ad}</b>`; return x.ok ? acik ? `<li class="ok"><div>${y}<small>${T('bitti')}</small></div></li>` : `<li class="hazir"><button type="button" data-sandik="${x.k}">${y}<small>${T('Sandığı aç')}</small></button></li>` : `<li><a href="#${x.git}">${y}${x.not ? `<small>${x.not}</small>` : ''}</a></li>`; };
+  const sandiklar = (h, a, tamam) => `<section class="band ye-san"><h2>${tamam ? T('Bugünlük tamam') : T('Bugünün sandıkları')}</h2><ul>${h.map(x => sandikHtml(x, a.includes(x.k))).join('')}</ul></section>`;
+  function karakterHtml(o, { P, L, ch, ls, h, ileri, tamam }) {
+    const L_ = root.LESSONS, ana = L_.filter(l => !l.secmeli), biten = ls.filter(l => P.done[l.id]).length, a = acilan(P);
+    const say = [[ana.filter(l => P.done[l.id]).length + '/' + ana.length, T('ders')], [L_.reduce((n, l) => n + K.stars(P, l.id), 0), T('yıldız')], [K.unlocked(P).length + '/' + K.ITEMS.length, T('parça')]];
+    return `<section class="ye-ilk ye-kar" style="--cc:${o.CH_COL[L.ch]}"><h1 class="sr">${T('Ana sayfa')}</h1><div class="ye-sahne"><canvas aria-hidden="true"></canvas><button type="button" data-kar="-1" aria-label="${T('Önceki karakter')}">${OK}</button><button type="button" data-kar="1" aria-label="${T('Sonraki karakter')}">${OK}</button><p class="ye-ad" role="status"></p></div>
+      <div class="ye-kart"><p class="ye-bol"><span>${esc(ch.title)}</span> <span>${biten}/${ls.length}</span></p><span class="sira" role="img" aria-label="${T`Bölümde ${ls.length} dersten ${biten} tanesi bitti`}">${ls.map(l => `<i class="${P.done[l.id] ? 'done' : ''} ${l === L ? 'bu' : ''}"></i>`).join('')}</span>
+      <a class="btn big ye-git" href="#ders-${L.id}"><span>${ileri}<small>${esc(L.title)}</small></span></a>
+      <dl class="ye-say">${say.map(([n, ad]) => `<div><dd>${n}</dd><dt>${ad}</dt></div>`).join('')}</dl></div></section>${sandiklar(h, a, tamam)}`;
+  }
+  function karakterBagla(o, L, yenile) {
+    const P = o.P(), ad = $('.ye-ad'), genis = PX.genis.matches; bakilan = K.skin(P).renk; let zip = 0;
+    const acik = () => K.unlocked(P).includes(bakilan), yaz = ilk => { ad.classList.toggle('kilit', !acik()); ad.innerHTML = acik() ? ilk ? '' : esc(T(bakilan.ad)) : `${o.V.IC.kilit}<span><b>${esc(T(bakilan.ad))}:</b> ${esc(T(bakilan.nasil))}</span>`; }; yaz(1);
+    o.main.querySelectorAll('[data-kar]').forEach(b => { b.onclick = () => { bakilan = KAR[(KAR.indexOf(bakilan) + +b.dataset.kar + KAR.length) % KAR.length]; zip = 30; K.unlockAudio(); if (acik()) { K.G(P).skin.renk = bakilan.id; o.save(); K.snd('ok', 3); } else K.snd('tik'); yaz(); }; });
+    o.main.querySelectorAll('[data-sandik]').forEach(b => { b.onclick = () => {
+      const k = b.dataset.sandik, a = acilan(P); if (a.includes(k)) return; b.disabled = true; K.unlockAudio(); K.G(P).sandikac = [K.today(), ...a, k].join(' ');
+      root.Efekt.dogru(b, 0, b); o.V.reward(() => K.addXp(P, 5)); o.updateTop(2); const li = b.closest('li'), x = Y.hedef(P).find(q => q.k === k); li.outerHTML = sandikHtml(x, true); PX.simgeler(o.main); const s = $('.ye-san h2'); s.tabIndex = -1; s.style.outline = 'none'; s.focus({ preventScroll: true });
+    }; });
+    PX.hazir(() => { const cv = $('.ye-sahne canvas'); if (cv) sahne(cv, 82, (c, W, H, t) => {
+      const [z, gok] = PX.BOLUM[L.ch], koyu = PX.koyu(), g = H - 20, dur = K.calm(), boya = koyu ? { carp: PX.KARO } : undefined, k = bakilan.k, kisa = !genis && innerHeight <= 680 ? 10 : 0; /* kısa ekranda sahnenin üstü kesilir (style.css) */ if (zip) zip--;
+      PX.gok(c, W, H, gok, H - 52, 48, 0, koyu ? PX.KOYU[gok] : undefined); for (let i = 0; i < 3; i++) PX.zemin(c, z, W / 2 - 27 + i * 18, g, 18, false, false, i > 0, i < 2, boya);
+      const u = t % 170, y = dur ? 0 : zip ? Math.sin(zip / 30 * Math.PI) * 9 : u < 34 ? Math.sin(u / 34 * Math.PI) * 6 : 0;
+      if (acik()) [[-46, 24], [46, 28], [-28, 13], [29, 15]].forEach(([x, q], i) => PX.ciz(c, 't', (t + i * 9) % 40 < 26 || dur ? 151 : 152, W / 2 + x - 9, q + kisa - 9 + (dur ? 0 : Math.sin(t / 22 + i) * 2), 18, 18));
+      PX.kahraman(c, k, W / 2, g - y, k[0] === 'd' ? 30 : 40, { yon: 1, carp: acik() ? undefined : '#20263d' });
+    }, genis ? innerHeight > 820 ? 5 : 4 : 3); });
+  }
   Y.ev = o => {
     const P = o.P(), L_ = root.LESSONS, next = o.V.sirada(), son = L_.find(l => l.id === P.last && !P.done[l.id]), L = son || next || L_[L_.length - 1], biten = L_.some(l => P.done[l.id]);
     const ch = root.CHAPTERS.find(x => x.id === L.ch), ls = L_.filter(l => l.ch === L.ch && !l.secmeli === !L.secmeli), h = Y.hedef(P), hn = h.filter(x => x.ok).length, k = K.skin(P).renk.k, genis = PX.genis.matches, tamam = hn === h.length, gor = son ? null : root.Atolye.oneri(P);
     h[0].git = 'ders-' + L.id;
-    o.updateTop(1);
-    o.main.innerHTML = `<section class="ye-ilk" style="--cc:${o.CH_COL[L.ch]}"><div class="ye-sahne"><canvas aria-hidden="true"></canvas></div>
-      <div class="ye-kart">${biten ? `<p class="ye-bol">${esc(ch.title)}</p><h1>${esc(L.title)}</h1>` : `<h1>${genis ? T('Oyun yapmayı öğren') : T('Telefonda oyun yapmayı öğren')}</h1><p>${T('Kısa derslerde bir platform oyununun kodunu yazar, karakteri hemen oynatırsın. Hiç kod yazmamış olabilirsin, sıfırdan başlıyoruz.')}</p><p>${T('Dilin adı GDScript. Yazdığın kod gerçek oyun motoru Godot\'da da çalışır.')}</p>`}
-      ${biten ? `<span class="sira" role="img" aria-label="${T`Bölümde ${ls.length} dersten ${ls.filter(l => P.done[l.id]).length} tanesi bitti`}">${ls.map(l => `<i class="${P.done[l.id] ? 'done' : ''} ${l === L ? 'bu' : ''}"></i>`).join('')}</span>` : ''}
-      <a class="btn big ye-git" href="#ders-${L.id}">${biten ? (next ? T('Devam et') : T('Dönüp bak')) : T('İlk derse başla')}</a>${biten ? '' : `<a class="btn ghost" href="#oyunum">${T('Önce oyunu dene')}</a>${root.DIL.diller().filter(x => x !== root.DIL.kod).map(x => `<button type="button" class="btn ghost" data-dil="yok" data-kod="${x}" lang="${x}">${root.DIL.ad[x]}</button>`).join('')}`}</div></section>${gor ? `<section class="band ye-gor"><p>${genis ? T('Sırada yarım saatlik bir Godot görevi var:') : T('Bilgisayarın yanında mı? Sırada yarım saatlik bir Godot görevi var:')} <b>${esc(gor.ad)}</b></p><div class="pad"><a class="btn" href="#proje-${gor.id}">${T('Göreve git')}</a><button type="button" class="btn ghost" id="sonra">${T('Şimdi değil')}</button></div></section>` : ''}
-      <section class="band ye-bugun"><h2>${tamam ? T('Bugünlük tamam') : T('Bugün')}</h2><ul>${h.map(x => `<li class="${x.ok ? 'ok' : ''}"><a href="#${x.git}">${PX.simge(x.ok ? 't11' : 't10')}<b>${x.ad}</b><span>${x.ok ? `<span class="sr">${T('bitti')}</span>${o.V.IC.tik}` : x.not || ''}</span></a></li>`).join('')}</ul></section>${genis ? `<section class="band ye-seri"><h2>${T('Bu hafta')}</h2>${o.V.hafta()}</section>` : ''}${root.Kurulum ? root.Kurulum.uyari(Object.keys(P.done).length) : ''}${o.V.surenler(L)}<p class="band ye-ser"><a href="#serbest">${T('Serbest alan')}</a> <span class="muted">${T('aklındakini boş sayfada dene')}</span></p>`;
+    o.updateTop(biten ? 2 : 1);
+    const ileri = biten ? next ? T('Devam et') : T('Dönüp bak') : T('İlk derse başla');
+    o.main.innerHTML = biten ? karakterHtml(o, { P, L, ch, ls, h, ileri, tamam }) : `<section class="ye-ilk" style="--cc:${o.CH_COL[L.ch]}"><div class="ye-sahne"><canvas aria-hidden="true"></canvas></div>
+      <div class="ye-kart"><h1>${genis ? T('Oyun yapmayı öğren') : T('Telefonda oyun yapmayı öğren')}</h1><p>${T('Kısa derslerde bir platform oyununun kodunu yazar, karakteri hemen oynatırsın. Hiç kod yazmamış olabilirsin, sıfırdan başlıyoruz.')}</p><p>${T('Dilin adı GDScript. Yazdığın kod gerçek oyun motoru Godot\'da da çalışır.')}</p>
+      <a class="btn big ye-git" href="#ders-${L.id}">${ileri}</a><a class="btn ghost" href="#oyunum">${T('Önce oyunu dene')}</a>${root.DIL.diller().filter(x => x !== root.DIL.kod).map(x => `<button type="button" class="btn ghost" data-dil="yok" data-kod="${x}" lang="${x}">${root.DIL.ad[x]}</button>`).join('')}</div></section>${sandiklar(h, [], tamam)}`;
+    o.main.innerHTML += `${gor ? `<section class="band ye-gor"><p>${genis ? T('Sırada yarım saatlik bir Godot görevi var:') : T('Bilgisayarın yanında mı? Sırada yarım saatlik bir Godot görevi var:')} <b>${esc(gor.ad)}</b></p><div class="pad"><a class="btn" href="#proje-${gor.id}">${T('Göreve git')}</a><button type="button" class="btn ghost" id="sonra">${T('Şimdi değil')}</button></div></section>` : ''}
+      ${genis ? `<section class="band ye-seri"><h2>${T('Bu hafta')}</h2>${o.V.hafta()}</section>` : ''}${root.Kurulum ? root.Kurulum.uyari(Object.keys(P.done).length) : ''}${o.V.surenler(L)}<p class="band ye-ser"><a href="#serbest">${T('Serbest alan')}</a> <span class="muted">${T('aklındakini boş sayfada dene')}</span></p>`;
     if (gor) $('#sonra').onclick = () => { root.Atolye.ertele(P, gor.id); o.save(); Y.ev(o); };
     o.main.querySelectorAll('.ye-kart [data-kod]').forEach(b => { b.onclick = () => { if (root.DIL.sec(b.dataset.kod)) location.reload(); }; });
     o.V.chrome(''); PX.simgeler(o.main); if (root.Kurulum) root.Kurulum.uyariBagla(o.main);
+    if (biten) { karakterBagla(o, L, () => Y.ev(o)); return kutlaGun(tamam); }
     let var_ = -30;
     PX.hazir(() => { const cv = $('.ye-sahne canvas'); if (cv) sahne(cv, 78, (c, W, H, t) => {
       const s = yer(c, L.ch, W, H), g = H - 18, hx = W * 0.36 | 0, bx = W * 0.72 | 0, dur = K.calm(); [0.02, 0.9].forEach((u, i) => PX.ciz(c, s[i][0], +s[i].slice(1), u * W | 0, g - 18, 18, 18));
@@ -65,7 +101,7 @@
       const z = dur ? 0 : Math.max(0, Math.sin(t / 22)) * 2; PX.ciz(c, 't', next || son ? 10 : 11, bx, g - 46 - z, 18, 18);
       const zip = !dur && var_ === hx && t % 260 < 26 ? Math.sin(t % 260 / 26 * Math.PI) * 9 : 0; kisi(c, k, var_, g - zip, t, var_ < hx);
     }, genis ? innerHeight > 820 ? 5 : 4 : 3); });
-    if (tamam) { const gun = K.today(); let e = ''; try { e = localStorage.getItem('gdkoc.hedef'); localStorage.setItem('gdkoc.hedef', gun); } catch (x) { e = gun; } if (e !== gun) { K.confetti(110); K.snd('seviye'); } }
+    kutlaGun(tamam);
   };
 
   /* ---------- ders ---------- */

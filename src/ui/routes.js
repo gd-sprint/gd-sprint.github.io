@@ -3,7 +3,7 @@
 (function (root) {
 'use strict';
 const oku = s => Object.fromEntries(s.trim().split(/\s+/).map(x => x.split('=')));
-const SAYFA = oku('harita=map oyunum=my-game koleksiyon=collection istatistik=progress kavramlar=concepts dosyalar=game-files gunluk=daily tekrar=review serbest=sandbox oda=room-builder projeler=projects godot=godot-basics gizlilik=privacy lisans=license bildir=report');
+const SAYFA = oku('harita=map oyunum=my-game koleksiyon=collection istatistik=progress ayarlar=settings yedek=backup kavramlar=concepts dosyalar=game-files gunluk=daily tekrar=review serbest=sandbox oda=room-builder projeler=projects godot=godot-basics gizlilik=privacy lisans=license bildir=report');
 const TUR = oku('ders=lesson zor=hard ekstra=extra bonus=bonus pratik=practice proje=project dosya=game-file');
 const DERS = oku(`
   kare=one-frame girdi=reading-keys animasyon=animations govde=which-node katman=collision-layers akis=game-flow halka=your-loop herkes=play-for-everyone

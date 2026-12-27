@@ -227,6 +227,7 @@ function temizle(P) {
       if (!sayi(g.xp) || g.xp < 0 || g.xp > 1e7) g.xp = Object.values(g.days).reduce((a, b) => a + b, 0);
       const D = g.daily; if (D && !(nesne(D) && metin(D.d) && Array.isArray(D.ok) && D.ok.every(sayi) && Array.isArray(D.q) && D.q.length === 3 && D.q.every(q => Array.isArray(q) && ['h', 'c', 'k'].includes(q[0]) && root.QUIZ[q[1]]))) g.daily = null;
       for (const k of ['efsane', 'sandik', 'tour', 'zorSoz']) if (g[k] !== undefined && !sayi(g[k])) delete g[k];
+      for (const k of ['ses', 'efekt', 'sandikac', 'tek']) if (g[k] !== undefined && !metin(g[k])) delete g[k]; if (g.titre !== undefined && g.titre !== 0) delete g.titre;
     }
   }
   return P;

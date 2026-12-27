@@ -1,10 +1,10 @@
 /* effects.js — doğru cevap ve bitiş kutlamalarının efektleri: halka, parça, para, sarsıntı, uçan puan, titreşim.
-   Üç biçimi var (guclu, kivilcim, sade), oyuncu Gelişim > Ayarlar'dan seçer. Hareketi azaltan telefonda hiçbiri çizilmez.
+   Üç biçimi var (guclu, kivilcim, sade), oyuncu Ayarlar'dan seçer. Hareketi azaltan telefonda hiçbiri çizilmez.
    Tuval yalnızca efekt sürerken sayfada durur. Parçalar sayfayla birlikte kayar. */
 (function (root) {
 'use strict';
 const K = root.KOC, RENK = ['#ffc22e', '#3fc0f0', '#ef5b41', '#2fb183', '#ff8fb0', '#8f7be0'], SARI = ['#ffc22e', '#fff3c4', '#6fdcae'];
-let bicim = () => 'guclu', cv = null, c = null, P = [], halka = [], don = 0, son = 0, bitis = 0, kaynak = null;
+let bicim = () => 'guclu', titrek = () => true, cv = null, c = null, P = [], halka = [], don = 0, son = 0, bitis = 0, kaynak = null;
 const rast = (a, b) => a + Math.random() * (b - a);
 function sil() { if (cv) cv.remove(); cv = c = null; P = []; halka = []; don = 0; }
 addEventListener('hashchange', sil);
@@ -37,7 +37,7 @@ function halkala(x, y, b, r) { basla(); halka.push({ x, y: y + scrollY, b, r, t:
 const oynat = (e, k, ms) => { if (e && e.animate) e.animate(k, { duration: ms, easing: 'ease-out' }); };
 const sars = e => oynat(e, ['0,0', '-4px,3px', '4px,-3px', '-3px,-2px', '2px,2px', '0,0'].map(x => ({ transform: `translate(${x})` })), 280);
 const ESNE = { sade: [[0.96, 0.92], [1.02, 1.06], [0.99, 0.99], [1, 1]], guclu: [[0.95, 0.86], [1.03, 1.12], [0.99, 0.96], [1, 1]] };
-const titre = d => { if (!K.sessiz()) try { if (navigator.vibrate) navigator.vibrate(d); } catch (e) { /* bu cihazda yok */ } };
+const titre = d => { if (titrek()) try { if (navigator.vibrate) navigator.vibrate(d); } catch (e) { /* bu cihazda yok */ } };
 
 /* Doğru cevap. el: esneyecek şık ya da kutu, seri: üst üste kaçıncı doğru (0'dan), kart: sarsılacak kutu */
 function dogru(el, seri, kart) {
@@ -69,5 +69,5 @@ function kutla(w, buyuk) {
 }
 /* Bitiş ekranında yanan yıldız */
 function yildiz(el) { if (bicim() === 'sade' || K.calm()) return; const r = el.getBoundingClientRect(); sac(r.left + r.width / 2, r.top + r.height / 2, 10, { h: 260, g: 200, b: 10, d: 0.6, tip: 'yildiz', renk: ['#ffc22e', '#fff3c4'] }); }
-root.Efekt = { BICIM: ['guclu', 'kivilcim', 'sade'], sec: f => { bicim = f; }, dogru, puan, kutla, yildiz };
+root.Efekt = { BICIM: ['guclu', 'kivilcim', 'sade'], sec: (f, t) => { bicim = f; titrek = t; }, dogru, puan, kutla, yildiz, titre };
 })(window);

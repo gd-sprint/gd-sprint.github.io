@@ -1,5 +1,5 @@
 /* sounds.js — bütün sesler. Ses dosyası yok, hepsi burada koddan üretilir.
-   Üç takım var, oyuncu Gelişim > Ayarlar'dan seçer. Her takımda aynı adlar bulunur:
+   Dört takım var, oyuncu Ayarlar'dan seçer. Her takımda aynı adlar bulunur:
    tik dokunma, ok küçük başarı (i yükseldikçe tizleşir), dogru doğru cevap (s: üst üste kaçıncı, 0'dan), no yanlış,
    adim dersin bir adımı, win ders sonu, seviye boss ve bölüm sonu, yildiz kazanılan yıldız, para/zipla/vur oyun sesleri. */
 (function (root) {
@@ -25,6 +25,9 @@ function kur(c, cik) {
   const E = (f, at, d, t, v, g) => ton(f, at, d, t, v, g, 0.012);
   const parilti = (at, n, v = 0.05) => { for (let i = 0; i < n; i++) can(hz(24 + PENTA[(i * 3) % 8]), at + i * 0.045, 0.25, v); };
   const oyun = { para: () => { ton(988, 0, 0.07, 'square', 0.12); ton(1319, 0.07, 0.16, 'square', 0.12); }, zipla: () => ton(300, 0, 0.12, 'square', 0.22, 560), vur: () => { ton(220, 0, 0.18, 'sawtooth', 0.3, 70); gum(0, 0.5); } };
+  /* sade takım: uygulamanın ilk sesleri. Tek düz nota, yankısız ve kısık. */
+  const duz = (f, at, d, tip, v, f2) => { const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain(); o.type = tip; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); zarf(g, t, 0.012, d, v); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.04); };
+  const uc = (i, at = 0, d = 0.16) => duz(hz(SC[Math.max(0, Math.min(i || 0, SC.length - 1))]), at, d, 'triangle', 0.13), dizi = (L, ara, d) => L.forEach((n, i) => duz(hz(n), i * ara, d, 'triangle', 0.13));
   return {
     atari: { tik: () => pul(hz(7), 0, 0.045, 0.24),
       dogru: s => { const k = PENTA[Math.min(s, 7)]; gum(0, 0.4, 200); pul(hz(k + 7), 0.01, 0.07, 0.15); pul(hz(k + 12), 0.08, 0.24, 0.17); if (s === 2 || s === 4) [12, 16, 19, 24].forEach((n, i) => pul(hz(k + n), 0.24 + i * 0.05, 0.08, 0.12)); },
@@ -49,8 +52,11 @@ function kur(c, cik) {
       seviye: () => { kum(0, 0.45, 0.12, 'bandpass', 400, 5000); [0, 2, 4, 5, 7, 9, 11].forEach((n, i) => can(hz(n), i * 0.055, 0.25, 0.13)); [[0, 0.44], [5, 0.74], [7, 1.0], [12, 1.3]].forEach(([n, a], i) => { gum(a, i === 3 ? 0.6 : 0.4); [0, 4, 7, 12].forEach(k => can(hz(n + k - 12), a, i === 3 ? 1.8 : 0.7, 0.13)); kum(a, i === 3 ? 0.9 : 0.25, 0.06, 'highpass', 5000); }); parilti(1.45, 14, 0.06); },
       yildiz: i => { can(hz([12, 16, 19][i]), 0, 0.8, 0.2); parilti(0.05, 4, 0.05); },
       ok: i => can(sc(i), 0, 0.35, 0.34),
-      adim: () => { [0, 7, 12, 19].forEach((n, i) => can(hz(n), i * 0.07, 0.5, 0.16)); gum(0.21, 0.3); }, ...oyun }
+      adim: () => { [0, 7, 12, 19].forEach((n, i) => can(hz(n), i * 0.07, 0.5, 0.16)); gum(0.21, 0.3); }, ...oyun },
+    sade: { tik: () => duz(700, 0, 0.05, 'sine', 0.06), ok: i => uc(i), dogru: s => uc(4 + (s || 0)), no: () => duz(190, 0, 0.22, 'triangle', 0.13, 120),
+      adim: () => dizi([0, 7, 12], 0.09, 0.3), win: () => dizi([0, 4, 7, 12, 16], 0.09, 0.35), seviye: () => dizi([0, 7, 12, 19, 24], 0.1, 0.5), yildiz: i => uc(5 + i * 3),
+      para: () => { duz(988, 0, 0.07, 'square', 0.035); duz(1319, 0.07, 0.16, 'square', 0.035); }, zipla: () => duz(300, 0, 0.12, 'square', 0.03, 560), vur: () => duz(220, 0, 0.18, 'sawtooth', 0.07, 70) },
   };
 }
-root.Sesler = { TAKIM: ['atari', 'tok', 'parlak'], masa, kur };
+root.Sesler = { TAKIM: ['atari', 'tok', 'parlak', 'sade'], masa, kur };
 })(typeof window !== 'undefined' ? window : globalThis);

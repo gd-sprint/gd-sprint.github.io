@@ -44,7 +44,7 @@ function kayitUyari() {
   if (!kotu) { if (u) u.remove(); return; }
   if (!u) { u = document.createElement('p'); u.id = 'kayituyari'; u.setAttribute('role', 'alert'); $('#top').after(u); }
   const t = dbDoc && KAYIT.bulut !== false ? 'Bu cihaza kaydedemiyorum. İlerlemen Claude hesabına kaydediliyor.' : KAYIT.sekme ? 'İlerlemen yalnızca bu sekmede duruyor. Sekmeyi kapatırsan kaybolur.' : 'İlerlemen kaydedilmiyor. Sayfayı kapatırsan kaybolur.';
-  if (u.dataset.t !== t) { u.dataset.t = t; u.innerHTML = t + ' <a href="#istatistik">Yedek al</a>'; }
+  if (u.dataset.t !== t) { u.dataset.t = t; u.innerHTML = t + ' <a href="#yedek">Yedek al</a>'; }
 }
 const saat = t => new Date(t).toLocaleString(DIL.yerel(), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 function kayitYazi() {
@@ -279,7 +279,7 @@ const HK = window.Hakkinda({ main, updateTop: ev => updateTop(ev), chrome: t => 
 let stopVis = null;
 /* dersten çıkınca dönülecek sayfa: ders ve alıştırma dışındaki son yer */
 let geriYer = '';
-K.setMuted(() => !!K.G(P).mute); K.setSes(() => K.G(P).ses); Efekt.sec(() => { const e = K.G(P).efekt; return Efekt.BICIM.includes(e) ? e : 'guclu'; });
+K.setMuted(() => !!K.G(P).mute); K.setSes(() => K.G(P).ses); Efekt.sec(() => { const e = K.G(P).efekt; return Efekt.BICIM.includes(e) ? e : 'guclu'; }, () => K.G(P).titre !== 0);
 const V = window.Views({ geri: () => geriYer, P: () => P, save, main, esc, codeify, CH_COL, updateTop: ev => updateTop(ev), reroute: () => { const y = scrollY; route(); scrollTo(0, y); }, setStop: f => { stopVis = f; }, sync: setSync, yedek: { al: yedekAl, oku: yedekOku, koy: yedekKoy } });
 function findExtra(id) { for (const k in P.extra) { const e = (P.extra[k] || []).find(x => x.id === id); if (e) return e; } return null; }
 const dosyaCtx = () => ({ P: () => P, save, main, V, updateTop, setStop: f => { stopVis = f; } });
@@ -293,7 +293,7 @@ function route() {
   if (kartlar.length && !/^(ders|zor|ekstra)-/.test(window.YOL.simdi())) setTimeout(kartGoster, 400); document.body.classList.remove('yaz', 'sek', 'yd', 'yd-bitti'); sekAc = null;
   const h = window.YOL.simdi(); if (window.IlkPaket && window.IlkPaket.gec(h, P)) return; /* web/first_run.js */
   if (h) window.DIL.tamamla(); else cevirDers(P);
-  if (!/^((ders|zor|ekstra|bonus|pratik|proje|dosya)-|godot$|serbest$|bildir$|gizlilik$|lisans$)/.test(h)) geriYer = h;
+  if (!/^((ders|zor|ekstra|bonus|pratik|proje|dosya)-|godot$|serbest$|bildir$|gizlilik$|lisans$|ayarlar$|yedek$)/.test(h)) geriYer = h;
   if (h.startsWith('ders-')) { const L = LESSONS.find(l => l.id === h.slice(5)); if (L) return renderLesson(L); }
   if (h.startsWith('ekstra-')) { const L = findExtra(h.slice(7)); if (L) return renderLesson(L); }
   { const m = /^(?:zor|bonus)-(.+)$/.exec(h), Z = m && Object.hasOwn(window.ZOR, m[1]) && window.ZOR[m[1]]; if (Z && P.done[m[1]]) { renderLesson(Object.assign({}, Z, { starter: window.zorBasla(Z, P.code[m[1]]) })); V.zorSoz(); return; } }
@@ -304,7 +304,7 @@ function route() {
   if (h === 'godot') return window.GodotRehber.sayfa({ main, V, updateTop });
   if (h.startsWith('dosya-') && window.Dosyalar.ac(h.slice(6), dosyaCtx())) return;
   if (h === 'dosyalar') return window.Dosyalar.liste(dosyaCtx());
-  const sayfa = { __proto__: null, serbest: renderFree, gunluk: V.daily, tekrar: V.review, oyunum: V.game, oda: V.oda, koleksiyon: V.coll, istatistik: V.stats, kavramlar: V.kavramlar, gizlilik: HK.gizlilik, lisans: HK.lisans, bildir: HK.bildir }[h];
+  const sayfa = { __proto__: null, serbest: renderFree, gunluk: V.daily, tekrar: V.review, oyunum: V.game, oda: V.oda, koleksiyon: V.coll, istatistik: V.stats, ayarlar: () => V.ayarlar(), yedek: () => V.ayarlar(1), kavramlar: V.kavramlar, gizlilik: HK.gizlilik, lisans: HK.lisans, bildir: HK.bildir }[h];
   if (sayfa) return sayfa();
   if (h !== 'harita') { YG.ev({ P: () => P, V, main, CH_COL, updateTop, save, reroute: route }); return; }
   V.home();
@@ -312,9 +312,10 @@ function route() {
 window.addEventListener('hashchange', () => { route(); window.scrollTo(0, 0); });
 
 const PX = window.PX;
+/* ev: 1 harita ve karşılama, 2 ana sayfa (biten ders sayısı orada ayrıca yazar) */
 function updateTop(ev) {
   const g = K.G(P), lv = K.level(g.xp), s = K.streak(g.days);
-  $('#topin').innerHTML = `<a href="#istatistik" class="cip" aria-label="${s.n} günlük seri">${PX.simge('y80')}${s.n}${ev ? ' gün' : ''}</a><a href="#istatistik" class="cip" aria-label="Seviye ${lv.l}">${PX.simge('t151')}${ev ? 'Seviye' : 'Sv'} ${lv.l}</a>${ev ? `<a href="#istatistik" class="cip" aria-label="Ana yoldaki ${ANA.length} dersten ${ANA.filter(l => P.done[l.id]).length} tanesi bitti">${PX.simge('t111')}${ANA.filter(l => P.done[l.id]).length}/${ANA.length}</a>` : ''}`; PX.simgeler($('#topin'));
+  $('#topin').innerHTML = `<a href="#istatistik" class="cip" aria-label="${s.n} günlük seri">${PX.simge('y80')}${s.n}${ev ? ' gün' : ''}</a><a href="#istatistik" class="cip" aria-label="Seviye ${lv.l}">${PX.simge('t151')}${ev === 2 || ev && window.PX.genis.matches ? 'Seviye' : 'Sv'} ${lv.l}</a>${ev === 1 ? `<a href="#istatistik" class="cip" aria-label="Ana yoldaki ${ANA.length} dersten ${ANA.filter(l => P.done[l.id]).length} tanesi bitti">${PX.simge('t111')}${ANA.filter(l => P.done[l.id]).length}/${ANA.length}</a>` : ''}<a href="#ayarlar" class="cip cark" aria-label="Ayarlar">${V.IC.cark}</a>`; PX.simgeler($('#topin'));
 }
 
 const editor = window.Editor;
@@ -324,7 +325,7 @@ const editor = window.Editor;
 let sekAc = null;
 /* geniş ekranda kod solda, görev ve sahne sağda durur, sekme olmaz. Pencere sınırı geçince ders yeniden çizilir, kod kayıtlı olduğu için kaybolmaz. */
 const GENIS = window.PX.genis;
-for (const m of [GENIS, window.PX.uc]) m.addEventListener('change', () => { if ($('.ye-ilk') || /^(harita|oyunum|koleksiyon|istatistik|kavramlar|projeler|godot|proje-.*)$/.test(window.YOL.simdi()) || /^(ders|zor|ekstra)-/.test(window.YOL.simdi()) && $('.yd-ders') && $('#win').hidden) { const e = $('.ed textarea') && window.Editor.son, d = e && e.durum(); route(); scrollTo(0, 0); if (d && $('.ed textarea') && window.Editor.son !== e) window.Editor.son.don(d); } });
+for (const m of [GENIS, window.PX.uc]) m.addEventListener('change', () => { if ($('.ye-ilk') || /^(harita|oyunum|koleksiyon|istatistik|ayarlar|yedek|kavramlar|projeler|godot|proje-.*)$/.test(window.YOL.simdi()) || /^(ders|zor|ekstra)-/.test(window.YOL.simdi()) && $('.yd-ders') && $('#win').hidden) { const e = $('.ed textarea') && window.Editor.son, d = e && e.durum(); route(); scrollTo(0, 0); if (d && $('.ed textarea') && window.Editor.son !== e) window.Editor.son.don(d); } });
 function yanKur(L) {
   const kap = $('#gerisi'), yan = document.createElement('div'), son = $('.yd-alt'); yan.className = 'yd-yan'; $('.yd-ders').classList.add('genis');
   const boss = $('.yd-ders>.vis'); for (const x of [boss, ...kap.children]) if (x && x !== son && !x.classList.contains('edwrap')) yan.append(x);

@@ -12,10 +12,10 @@
     /* iPhone tarayıcısı uzun süre açılmayan sitenin kaydını silebilir. Üç dersten sonra, son yedek ya da "Sonra" bir haftadan eskiyse ana sayfada hatırlatılır */
     uyari(n) {
       if (ekranda || !ios || n < 3 || Date.now() - Math.max(son('gdkoc.yedek'), son('gdkoc.yedeksonra')) < HAFTA) return '';
-      return `<section class="band ye-yedek"><h2>${T('İlerlemeni koru')}</h2><p>${T('Buraya 7 gün uğramazsan iPhone ilerlemeni silebilir. Yedeğini al, istersen uygulamayı ana ekranına ekle.')}</p><div class="acts"><a class="btn" href="#istatistik">${T('Yedek al')}</a><button type="button" class="btn ghost" data-sonra>${T('Sonra')}</button></div></section>`;
+      return `<section class="band ye-yedek"><h2>${T('İlerlemeni koru')}</h2><p>${T('Buraya 7 gün uğramazsan iPhone ilerlemeni silebilir. Yedeğini al, istersen uygulamayı ana ekranına ekle.')}</p><div class="acts"><a class="btn" href="#yedek">${T('Yedek al')}</a><button type="button" class="btn ghost" data-sonra>${T('Sonra')}</button></div></section>`;
     },
     uyariBagla(m) { const b = m.querySelector('[data-sonra]'); if (b) b.onclick = () => { try { localStorage.setItem('gdkoc.yedeksonra', Date.now()); } catch (e) { /* kayıt kapalı */ } b.closest('section').remove(); }; },
-    /* Gelişim sayfasındaki bölüm */
+    /* Ayarlar sayfasındaki bölüm */
     koy(h) {
       if (ekranda) { h.innerHTML = ''; return; }
       h.innerHTML = `<h2>${T('Telefonuna ekle')}</h2><p>${T('Ana ekrana eklersen tam ekran açılır ve internetsiz de çalışır.')}</p>${ios ? `<ol><li>${T('Safari\'de Paylaş düğmesine dokun.')}</li><li>${T('"Ana Ekrana Ekle"yi seç.')}</li></ol><p class="muted">${T('Ana ekrandaki uygulama ilerlemeni Safari\'den ayrı tutar. Burada ders bitirdiysen önce yedeğini al, orada geri yükle.')}</p>` : '<button type="button" class="btn ghost" hidden></button>'}`;
