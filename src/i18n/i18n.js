@@ -10,13 +10,16 @@
   const DIL = { kod: 'tr', ad: AD, dosyalar: { en: ['ui', 'messages', 'titles', 'scenes', 'lessons_trial', 'lessons_basics', 'lessons_character', 'lessons_design', 'lessons_data', 'lessons_enemies', 'lessons_feel', 'lessons_systems', 'lessons_scenes', 'lessons_rooms', 'lessons_algorithms', 'lessons_production', 'lessons_reading', 'lessons_advanced', 'cases', 'projects', 'mini_tasks', 'godot_guide'].map(f => 'src/i18n/en/' + f + '.js') }, sozluk: {}, bekleyen: [], dersler: [], projeler: [], eksik: new Set() };
   const nesne = x => !!x && typeof x === 'object';
   DIL.diller = () => ['tr'].concat(Object.keys(DIL.dosyalar).filter(k => DIL.dosyalar[k].length));
-  try { const k = root.localStorage && root.localStorage.getItem(YER); if (k && DIL.diller().includes(k)) DIL.kod = k; } catch (e) { /* kayıt kapalı */ }
+  /* Tarayıcı kayıt tutmaya izin vermiyorsa seçim sekmenin adında (window.name) durur: sayfa yenilenince kalır, sekme kapanınca silinir. */
+  const sekme = () => { const m = /^gdkoc\.dil=(\w+)$/.exec(root.name || ''); return m ? m[1] : null; };
+  const secili = () => { const s = sekme(); if (s) return s; try { return root.localStorage ? root.localStorage.getItem(YER) : null; } catch (e) { return null; /* kayıt kapalı */ } };
+  const ilkSecim = secili(); if (ilkSecim && DIL.diller().includes(ilkSecim)) DIL.kod = ilkSecim;
   /* Kendi sitesinde ilk açılış: tarayıcının dili Türkçe değilse İngilizce açılır, sonra kullanıcının seçtiği kalır. data-site'ı tools/build_site.js koyar. */
   DIL.ilk = diller => (/^tr\b/i.test((diller || [])[0] || 'tr') ? 'tr' : 'en');
-  try { const e = root.document.documentElement; if (e.dataset.site && !root.localStorage.getItem(YER)) { const k = DIL.ilk(root.navigator.languages); if (DIL.diller().includes(k)) DIL.kod = k; } } catch (e) { /* tarayıcı değil ya da kayıt kapalı */ }
+  try { const e = root.document.documentElement; if (e.dataset.site && !ilkSecim) { const k = DIL.ilk(root.navigator.languages); if (DIL.diller().includes(k)) DIL.kod = k; } } catch (e) { /* tarayıcı değil */ }
   DIL.virgul = DIL.kod === 'tr' ? ',' : '.';
   DIL.yerel = () => (DIL.kod === 'en' ? 'en-US' : 'tr-TR');
-  DIL.sec = k => { if (!DIL.diller().includes(k)) return false; try { root.localStorage.setItem(YER, k); } catch (e) { return false; } return true; };
+  DIL.sec = k => { if (!DIL.diller().includes(k)) return false; try { root.localStorage.setItem(YER, k); if (sekme()) root.name = ''; } catch (e) { try { root.name = YER + '=' + k; } catch (e2) { return false; } } return true; };
   DIL.ekle = s => { Object.assign(DIL.sozluk, s); if (DIL.temizle) DIL.temizle(); };
   DIL.icerik = (ad, ek) => { DIL.bekleyen.push([ad, ek]); };
   function T(m, ...d) {

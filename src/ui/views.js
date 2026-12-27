@@ -73,6 +73,14 @@ function Views(ctx) {
     document.body.classList.toggle('ders', tab === null); document.body.classList.toggle('ev', tab === '' || tab === 'harita');
     let n = $('#tabs'); if (!n) { n = document.createElement('nav'); n.id = 'tabs'; n.setAttribute('aria-label', 'Bölümler'); document.body.appendChild(n); }
     n.innerHTML = (genis ? [...TABS, GTAB] : TABS).map(t => `<a href="#${t[0]}" ${t[0] === tab ? 'aria-current="page"' : ''}>${PX.simge(t[1])}<span>${t[2]}</span></a>`).join(''); PX.simgeler(n);
+    if (!n.izle) { n.izle = true; new ResizeObserver(sekmeSigdir).observe(n); if (document.fonts) document.fonts.ready.then(sekmeSigdir); } sekmeSigdir();
+  }
+  /* Yazılar sığmıyorsa (telefonun yazı boyutu çok büyükse) yalnızca açık sekmenin adı görünür, o da sığmıyorsa hepsi simge olur. Adları ekran okuyucu yine okur. */
+  function sekmeSigdir() {
+    const n = $('#tabs'); if (!n) return; n.classList.remove('dar', 'simge'); if (PX.genis.matches || !n.clientWidth) return;
+    const tasan = () => [...n.children].some(a => a.lastElementChild.offsetWidth > a.clientWidth - 2) || n.scrollWidth > n.clientWidth;
+    if (tasan()) { n.classList.add('dar'); if (tasan()) n.classList.add('simge'); }
+    document.documentElement.style.setProperty('--mek', Math.max(0, n.firstElementChild.offsetHeight - 56) + 'px'); /* menü uzadıysa üstündeki çubuk da yukarı çıkar */
   }
 
   /* ---------- harita ----------
