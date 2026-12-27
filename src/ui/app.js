@@ -287,7 +287,8 @@ function route() {
   if (stopVis) { stopVis(); stopVis = null; }
   document.querySelectorAll('dialog[open]').forEach(d => { d.close(); if (d.classList.contains('bolsec')) d.remove(); }); V.celeKapat();
   if (kartlar.length && !/^(ders|zor|ekstra)-/.test(window.YOL.simdi())) setTimeout(kartGoster, 400); document.body.classList.remove('yaz', 'sek', 'yd', 'yd-bitti'); sekAc = null;
-  const h = window.YOL.simdi(); if (h) window.DIL.tamamla(); else cevirDers(P);
+  const h = window.YOL.simdi(); if (window.IlkPaket && window.IlkPaket.gec(h, P)) return; /* web/first_run.js */
+  if (h) window.DIL.tamamla(); else cevirDers(P);
   if (!/^((ders|zor|ekstra|bonus|pratik|proje|dosya)-|godot$|serbest$|bildir$|gizlilik$|lisans$)/.test(h)) geriYer = h;
   if (h.startsWith('ders-')) { const L = LESSONS.find(l => l.id === h.slice(5)); if (L) return renderLesson(L); }
   if (h.startsWith('ekstra-')) { const L = findExtra(h.slice(7)); if (L) return renderLesson(L); }
@@ -629,7 +630,7 @@ function showWin(L, r) {
   if (L.tasarim) ek.push(window.MadenSahne.fikirHtml(L));
   if (!isX && window.KAVRAM[L.id]) ek.push(V.kavramHtml(L.id, 'h3'));
   if (!isX) {
-    ek.push(window.Dosyalar.dersHtml(P, L.id));
+    ek.push((window.Dosyalar ? window.Dosyalar.dersHtml(P, L.id) : ""));
     if (!(st & 2)) ek.push('<p>' + (L.bos && L.bos.ara ? 'Öteki iki yıldız' : 'İkinci yıldız') + ' için Yardım\'daki "Yıldız için baştan"a bas ve dersi ipucusuz çöz.</p>');
     if (L.oda && !(st & 4)) ek.push('<p>Üçüncü yıldız için odayı en çok ' + L.oda.kisa + ' satırla çöz. Kodun ' + window.Robot.satirSay(P.code[L.id] || L.starter) + ' satır.</p>');
     if (L.plan && !(st & 4)) ek.push('<p>' + (L.planSoru ? 'Üçüncü yıldız için teşhisteki iki soruyu da cevapla.' : 'Üçüncü yıldız için kod yazmadan önce planını en az iki satır yaz.') + '</p>');
@@ -718,7 +719,7 @@ function callUser(src, fn, args, extra) {
 
 function mountVis(L, host, getSrc) {
   const k = L.vis.kind;
-  const M = { oda: window.Oda.OdaVis, boss: V.boss, agac: window.Atolye.visAgac, yangin: window.Atolye.visYangin, maden: window.MadenSahne.visMaden, sans: window.visSans, arena: window.visArena, koloni: window.visKoloni, canta: window.visCanta, avci: window.visAvci, soz: window.visSoz, kare: window.visKare, kur: window.visKur, egri: window.visEgri, teshis: window.visTeshis, okunur: window.visOkunur, sesler: window.visSesler, stage: (a, b, c) => window.Stage(a, b, c), bars: visBars, fill: visGrid, path: visGrid, cost: visGrid, dungeon: visDungeon, plat: visPlat, cooldown: visCooldown, chase: visChase, signal: visSignal }[k];
+  const M = { oda: window.Oda.OdaVis, boss: V.boss, agac: window.Atolye.visAgac, yangin: window.Atolye.visYangin, maden: (window.MadenSahne || {}).visMaden, sans: window.visSans, arena: window.visArena, koloni: window.visKoloni, canta: window.visCanta, avci: window.visAvci, soz: window.visSoz, kare: window.visKare, kur: window.visKur, egri: window.visEgri, teshis: window.visTeshis, okunur: window.visOkunur, sesler: window.visSesler, stage: (a, b, c) => window.Stage(a, b, c), bars: visBars, fill: visGrid, path: visGrid, cost: visGrid, dungeon: visDungeon, plat: visPlat, cooldown: visCooldown, chase: visChase, signal: visSignal }[k];
   if (!M) return null;
   const api = M(L, host, getSrc, { P: () => P, save }) || {};
   stopVis = () => { if (api.stop) api.stop(); };

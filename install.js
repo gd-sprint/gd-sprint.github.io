@@ -28,6 +28,7 @@
   let yenile = false;
   navigator.serviceWorker.addEventListener('controllerchange', () => { if (yenile) location.reload(); });
   addEventListener('load', async () => {
+    if (root.IlkPaket) await root.IlkPaket.inince();
     let r; try { r = await navigator.serviceWorker.register('sw.js'); } catch (e) { return; }
     const haber = w => {
       if (document.getElementById('yenisurum')) return;
