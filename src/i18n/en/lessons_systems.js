@@ -200,6 +200,10 @@ b: { s: 'Someone typed "ten" where a number should go. That line only runs at th
   o: ['A player who reaches the boss at hour three', 'Godot, while you\'re typing the line', 'Godot, when the game starts'],
   n: ['There\'s no type on [[amount]]. Godot has no way to know that text is wrong there.', '[[boss_fight()]] doesn\'t run when the game starts. The subtraction only happens when the code reaches that line.'],
   a: 'Godot doesn\'t know that [[amount]] has to be a number, so it can\'t warn you. If you\'d written [[amount: int]], the line would have turned red while you were still typing.' },
+nasil: ['[[Array[String]]] is an array that only takes text.',
+  '[[name: String]] says this function must be given text.',
+  '[[-> void]] says the function doesn\'t give back a value. If it did, its type would go here: [[-> int]].',
+  'If you wrote [[add(5)]], Godot would point at this line before the game starts.'],
 k: `A type says what can go into a variable: a number, a string or a list. You don't have to write types in GDScript, but if you do, Godot shows you many mistakes before the game runs.
 
 Say a string has slipped in among the prices in your shop. Without types, you only notice when someone buys that item. With types, the editor marks the line as an error.
@@ -288,6 +292,11 @@ b: { s: 'You put two orcs on the map, but you only hit the one called [[a]]. Wha
   o: ['20', '30', '10'],
   n: ['It would stay at 30 if there were two separate orcs. How many times was [[recipe]] created?', '10 is the damage of the hit. That\'s how much the health drops from 30.'],
   a: 'There aren\'t two orcs on the map. There\'s one orc with two names. [[=]] doesn\'t copy a dictionary, and arrays and objects work the same way. Numbers and strings really are copied.' },
+nasil: ['[[=]] doesn\'t make a copy. [[a]] and [[b]] are two names for the same dictionary.',
+  '[[duplicate()]] gives a new dictionary, but the [[bag]] array inside is still shared.',
+  '[[duplicate(true)]] copies what\'s inside too.',
+  'A key is added to the bag in [[a]].',
+  'The key shows up in the bags of [[b]] and [[c]] too. [[d]] has its own bag, so it didn\'t change.'],
 k: `A reference is a name that points to a value and doesn't hold the value itself. When you assign an array to another variable, no new array is created. Both names point to the same one.
 
 Think of a scoreboard. You sort the player list to show it on the board, but both names point to the same array, so the real order of the players changes too.
@@ -357,6 +366,10 @@ b: { s: 'Ten places in the code change the health, and here are two of them. The
   o: ['On the variable itself, so everyone goes through it', 'In each of the ten functions, one by one', 'In the health bar, as long as it doesn\'t show a negative number'],
   n: ['The spike has the rule, but the poison forgot it. When you add an eleventh place, you could forget again.', 'The bar shows 0, but the health behind it is still -10. A potion that gives 20 health leaves you with 10.'],
   a: 'If you write it in ten places, you\'ll forget one, which is what happened with the poison. If you hide it in the bar, the health is still -10. In Godot you can write the rule on the variable itself. Then it works no matter who changes the health.' },
+nasil: ['Here, -3 is assigned to [[sound]].',
+  'Assigning a value runs [[set]], and the new number arrives as [[value]]. [[clampi]] keeps it between 0 and 10.',
+  'Reading [[silent]] runs [[get]], which works out the answer at that moment.',
+  '[[sound]] is now 0, so [[silent]] is [[true]].'],
 k: `A setter is code that runs when a variable is given a value. A getter runs when the variable is read.
 
 Think of an ammo count. Shooting lowers it, and picking up a box raises it. You want the number to stay between 0 and 6, and the text on the screen to update on every change. Write the rule once in the setter and it works no matter who changes the ammo:
@@ -431,6 +444,11 @@ b: { s: '[[shout()]] is only written in Enemy. You call it on a Boss. What do yo
   o: ['GRAAA', 'squeak', 'Error: Boss has no shout()'],
   n: ['"squeak" is Enemy\'s sound. But the one shouting is a Boss, and it has its own [[sound()]].', 'It says [[extends Enemy]], so Boss gets [[shout()]] ready-made.'],
   a: 'Boss gets everything in Enemy, and that includes [[shout()]]. It only changed [[sound()]] for itself. When [[shout()]] runs, it uses the Boss\'s sound.' },
+nasil: ['[[Door]] is a plain door. It gets its sound when it\'s made, and [[open]] returns that sound.',
+  '[[extends Door]] says the iron door gets everything the door has.',
+  'In [[_init]], [[super("creak")]] calls the door\'s [[_init]] with this sound.',
+  'The iron door changes [[open]]. Here, [[super()]] calls the door\'s [[open]].',
+  'The same line works for both doors. Each door gives its own sound.'],
 k: `Inheritance means a class gets everything from another class. You were already doing this when you wrote [[extends Node]]: your script got all the features of Node.
 
 A boss is an enemy too. Only its health and its attack are different. You don't have to write the health and attack code again. You take it from Enemy and change what's different:
@@ -510,6 +528,10 @@ b: { s: 'Your enemy has health. Now you want a breakable chest, and it needs hea
   o: ['A: the bite you add to the enemy goes to the chest too', 'B: I\'d end up writing the health code twice', 'B: the enemy\'s health and the chest\'s health get mixed up'],
   n: ['In B the health code is in one class, written once. Both of them use it.', 'Each has its own health object. Hitting one doesn\'t affect the other.'],
   a: 'In A, the chest is an enemy too. It chases, it bites, it even counts for the "defeat 10 enemies" quest! In B you write the health code once and both use it. Ask yourself: is a chest an enemy, or does it just have health?' },
+nasil: ['[[Cell]] is a battery. It doesn\'t know about the lamp, it just sends a signal when it\'s empty.',
+  'The lamp carries the cell inside it. A flashlight could use the same class.',
+  'The lamp listens for the cell\'s signal. [[bind(number)]] also passes the lamp\'s number to [[off]].',
+  'The cell in lamp number 3 runs out. When the signal arrives, [[off]] runs.'],
 k: `A component is a small part that does one job. One only keeps track of health, another only shoots. You build an enemy or a chest by putting these parts together.
 
 If you try to do it all with inheritance, things get tangled after a while. Say you've written a flying enemy and a shooting enemy. Which one does an enemy that both flies and shoots extend? In GDScript a class can only extend one class. Components don't have this problem: you add both parts to the enemy.
@@ -589,6 +611,11 @@ b: { s: 'Three slimes all read the same file, [[slime.tres]]. It holds things li
   o: ['The slime\'s current health', 'The slime\'s maximum health', 'The slime\'s walking speed'],
   n: ['A hit doesn\'t change the maximum health. It stays the same number for all three.', 'Hitting doesn\'t change the walking speed. All three can read the same speed.'],
   a: 'Maximum health and speed are the same for all three, so they can live in the file. But each slime has its own current health. If you write it in the shared file, hitting one lowers the health of all three.' },
+nasil: ['A [[Resource]] holds the data of something, here an item.',
+  '[[@export]] also lets you change this value in the Inspector.',
+  '[[a]] is a new data object. [[b]] is a second name for it, not a separate object.',
+  'The price was changed through [[b]], but [[a]] shows 25 too.',
+  'One made with [[new()]] is a separate object, and its price is still 10.'],
 k: `A Resource is an object that holds the data for something in your game. It's usually saved in a file ending in [[.tres]], and several scenes can use the same file.
 
 If your game has 40 items, you don't need to write 40 classes. You write once what data an item has, then fill in 40 files:

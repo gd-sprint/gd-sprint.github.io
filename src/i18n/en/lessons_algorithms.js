@@ -152,6 +152,10 @@ b: { s: "This function calls itself halfway through its work. In what order do t
   o: ["1, 2, 3", "3, 2, 1", "Only 3"],
   n: ["That's what you'd get if `print` came before the call. Here, each call waits for the one inside it first.", "The inner calls have a `print` line too, and those run as well."],
   a: "Before it prints, [[back(3)]] waits for [[back(2)]] to finish, and that one waits for [[back(1)]]. The innermost call finishes first, so 1 is printed first. Without the [[n == 0]] line, none of them would ever stop." },
+nasil: ['There are two boxes, one inside the other. [[boxes(2)]] will count them.',
+  'This box counts as 1. To count the ones inside, the function calls itself as [[boxes(1)]] and waits for the answer.',
+  '[[boxes(1)]] calls [[boxes(0)]]. There are no boxes left, so it stops here and gives 0.',
+  'The waiting calls finish in order: 1 + 0, then 1 + 1. The result is 2.'],
 k: `Recursion is when a function calls itself. Each time, it asks for a slightly smaller version of the same job, and at some point it stops. The point where it stops is called the **base case**.
 
 Say you want a countdown before a wave starts:
@@ -232,6 +236,10 @@ b: { s: "You're at the left edge of the map, and the map ends to your left. You 
   o: ["castle", "null", "Nothing, it gives an error"],
   n: ["There's no tile there, but GDScript doesn't give you an empty value either. What does number -1 point to in an array?", "If you'd gone past the right edge, you'd get an error. Negative numbers, though, count from the end of the array."],
   a: "In an array, -1 gives you the last element. The character looked left and saw the castle on the far side of the map! There's no error, so this is hard to notice. At the right edge, the game does give an error. Before you look at a tile, ask whether it's on the map." },
+nasil: ['The map is an array of rows. Each row is an array too.',
+  '[[grid.size()]] is the number of rows. [[grid[0].size()]] is the number of cells in the first row.',
+  '[[Vector2i]] is a position with whole numbers. To read a cell, the row comes first, and that\'s y.',
+  'Add a direction and you move to the cell next to it. The cell below has a 1.'],
 k: `A grid is a map made of tiles. In code it's an array that holds rows, and each row is an array too. In this lesson, [[0]] is an empty tile and [[1]] is a wall.
 
 The robot is on tile (2, 1) and wants to go right. First it has to work out where that tile is, then look at what's there:

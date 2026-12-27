@@ -97,6 +97,10 @@ b: { s: 'A bomb went off at 0. The character standing at 10 should have been thr
   o: ['The direction goes from the character to the bomb', '5 is too small to push anything', 'It should multiply instead of adding'],
   n: ['The character moved exactly 5 pixels, so the distance is fine. A bigger number would bring it even closer to the bomb.', 'The direction is already multiplied by 5. Adding is the right way to apply that movement to the position.'],
   a: '[[a.direction_to(b)]] gives the direction from a to b. The code took the direction from the character to the bomb, so that\'s where the character went. A direction has a length of 1, so multiplying it by 5 moves you 5 pixels.' },
+nasil: ['[[Vector2]] holds the x and y of a position together.',
+  '[[distance_to]] gives the distance between two points.',
+  '[[direction_to]] gives the direction from the hero toward the coin. This direction has a length of 1.',
+  'Multiply the direction by 10 and add it to the position, and you move 10 pixels toward the coin.'],
 k: `A [[Vector2]] is a value that holds two numbers together, called x and y. You can use it for a place or for a direction.
 
 In a game, you'll mostly ask two things: how far away is the enemy, and which way? When a bomb goes off, you also check whether the character is in range first, then which way to throw it. There's a ready-made function for each question:

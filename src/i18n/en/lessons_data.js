@@ -9,6 +9,10 @@ b: { s: 'The three rooms in the ice level are at -5, -2 and -9 degrees. This cod
   o: ['0', '-2', '-9', '-5'],
   n: ['That really is the warmest room. But the code compares -2 with 0, and -2 is smaller.', '-9 is the coldest room. The code looks for the largest number, not the smallest.', '-5 is the first number in the list. The code starts its search from 0.'],
   a: 'The code found 0, but no room is at 0 degrees. The search started from 0, so none of the negative numbers could beat it. A list in square brackets is called an array, and Godot\'s name for it is [[Array]].' },
+nasil: ['This array holds the health of three characters.',
+  'Counting starts at 0. The first item is [[health[0]]], the second is [[health[1]]].',
+  '[[size()]] gives the number of items.',
+  '[[for]] goes through the items in order. On each turn, [[h]] is the next health value, and [[if]] checks each one.'],
 k: `An array ([[Array]]) is a list that holds several values in order.
 
 Think of a high score table. If you make a separate variable for each player's score, you have to change the code every time a new player shows up. Keep the scores in an array and the same code works no matter how many there are:
@@ -152,6 +156,10 @@ b: { s: 'You filtered the enemy with 0 health out of the list, then printed the 
   o: ['[30, 0, 12]', '[30, 12]', '[0]'],
   n: ['That\'s what the filtered list looks like. But the code doesn\'t store it anywhere, and it prints the old list.', 'The condition keeps health above 0, not the 0 itself. And the list that gets printed is still the old one.'],
   a: '[[filter]] doesn\'t change the old list, it gives you a new one. You didn\'t store the new list, so it was lost. The [[func(c): return c > 0]] in the parentheses is a small function with no name. It asks "does this one stay?" for each element. It\'s called a lambda.' },
+nasil: ['[[func(x): return x > 5]] is a small function with no name. [[x]] is each item in turn.',
+  '[[filter]] keeps an item if the function gives [[true]]. 4 is left out.',
+  '[[map]] replaces each item with the value the function gives.',
+  'Both give a new array. [[a]] hasn\'t changed.'],
 k: `A lambda is a small function with no name. You use it to tell the built-in list functions what to do.
 
 Say you want to show only certain enemies at the end of a level. The lambda says which ones stay, and the built-in function goes through the list:
@@ -269,6 +277,10 @@ b: { s: 'You beat two slimes and an orc. The quest screen will show how many sli
   o: ['1', '2', '3'],
   n: ['You beat two slimes, but the code doesn\'t increase the old number at the second one. What does that line do?', '3 is every enemy you beat. The code only prints the number for the slime.'],
   a: 'When the second slime came, the value was set to 1 again without checking the old number. It\'s the same mistake as in the lesson on coins. You need to take the old number and add 1 to it.' },
+nasil: ['[[split]] cuts the text at the spaces. [[false]] drops the empty pieces in between.',
+  'This dictionary has the number of each item.',
+  'When you go through a dictionary with [[for]], you get the keys in order: first "potion", then "arrow".',
+  'To read the value, use the key in square brackets.'],
 k: `You can use a dictionary to count how many there are of something. The thing you count is the key, and its value goes up by 1 each time you see it.
 
 In a puzzle game, for example, how many gems of each color are there?
@@ -441,6 +453,12 @@ b: { s: 'There\'s a blueprint for a bat. You made two bats from it and hit one o
   o: ['100', '70', '30'],
   n: ['70 is the health of the bat you hit. The code prints the other one\'s.', '30 is how hard the hit was. It isn\'t anyone\'s health.'],
   a: '[[class]] is the blueprint, and [[new()]] makes a new bat from it. Each bat has its own health, so hitting one doesn\'t affect the other.' },
+nasil: ['[[class]] describes what a bat has. Here, every bat has health.',
+  '[[Bat.new(5)]] makes a new bat from that description.',
+  '[[new]] calls [[_init]]. The 5 in the parentheses comes here and becomes the bat\'s health.',
+  'This is a second bat, with 9 health.',
+  'You can write functions inside a class too. [[hit]] lowers the health of the bat you call it on.',
+  'Use a dot to get to a bat\'s functions and variables. [[a]] took damage, [[b]] didn\'t change.'],
 k: `A class ([[class]]) is a blueprint for something. It holds that thing's variables and functions. Each copy you make from the blueprint is called an object.
 
 If your game has ten bats, you don't need to make health and name variables ten times. You write one class and create ten objects from it:

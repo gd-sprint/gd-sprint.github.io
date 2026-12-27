@@ -9,6 +9,10 @@ b: { s: 'The guard is looking right, and you\'re directly above him. There\'s a 
   o: ['0', '0.5', '-0.5', '90'],
   n: ['A positive number would mean you\'re a little in front of him. Directly above doesn\'t count as in front.', 'A negative number would mean you\'re partly behind him. Directly above is right on the line.', 'The angle between them is 90 degrees, that\'s right. But this calculation doesn\'t give an angle. The result is always between 1 and -1.'],
   a: 'You\'re neither in front of him nor behind him, so the result is 0. Positive means you\'re in front, negative means you\'re behind. If you want the guard to see a narrower area, use a limit closer to 1 instead of 0.' },
+nasil: ['The guard is at (0, 0) and looks right. [[dir]] is the direction from the guard to you.',
+  '[[dot]] tells you how alike two directions are. Straight ahead is 1, the side is 0, behind is -1. Here it\'s 0.6, so you\'re in front.',
+  '[[cos]] turns an angle into its [[dot]] value. For someone 60 degrees away from where the guard looks, it\'s 0.5.',
+  '0.6 is above the limit, so you\'re within 60 degrees.'],
 k: `A vision cone is the area an enemy can see in front of it. A player who sneaks past behind the guard shouldn't be seen. So being close isn't enough. The player also has to be in front of the guard.
 
 You use the dot product to find out what's in front. For two directions with a length of 1, [[a.dot(b)]] gives you:
@@ -267,6 +271,12 @@ b: { s: 'The player saved with 5 gold, closed the game and opened it again. How 
   o: ['5.0', '5', 'null'],
   n: ['You saved it as 5, but the save was turned into text. When it\'s read back from the text, the type of the number changes.', 'null would come from text that can\'t be read. This text is fine, and it has [["gold"]] in it.'],
   a: 'JSON has only one kind of number, and Godot turns them all into [[float]] when it reads them. You write 5 and read 5.0. As for [[Vector2]], JSON doesn\'t know it at all. It\'s up to you to turn the values back into what they were.' },
+nasil: ['[[JSON.stringify]] turns the dictionary into text. Text is what goes into the file.',
+  'The file is opened for writing, the text goes in, and the file is closed. [[user://]] is the game\'s save folder.',
+  '[[file_exists]] checks whether the file is there. We just wrote it, so it\'s [[true]].',
+  'This time it\'s opened for reading. [[parse_string]] turns the text back into a dictionary, or gives [[null]] if the text is broken.',
+  '[[is]] checks whether what you got is really a dictionary.',
+  'Numbers come back from JSON as decimals, and [[int()]] makes them whole. The file has no "gold", so you get 0.'],
 k: `A save system writes the state of the game to a file and reads it back later. In this lesson you'll write JSON to the file. JSON is a way to write dictionaries and arrays as plain text.
 
 The example below saves the music volume:

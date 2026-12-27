@@ -66,6 +66,12 @@ b: { s: 'You put a coin in the level and gave it the same node type as the walls
   o: ['The player bumps into the coin and stops', 'The player passes through the coin and picks it up', 'The coin gets pushed and rolls away'],
   n: ['You picked the same type as the wall. Can the player walk through a wall?', 'The type that gets pushed and rolls is RigidBody2D. A StaticBody2D stays where it is.'],
   a: 'StaticBody2D blocks the way. A coin shouldn\'t block anything, it should only say "someone touched me". The node that does that is **Area2D**.' },
+nasil: ['[[Area2D]] doesn\'t block the way. It notices what enters it.',
+  'Three nodes block the way. In a game, a rock is a [[StaticBody2D]], the player is a [[CharacterBody2D]], and a ball you kick is a [[RigidBody2D]].',
+  'A node made in code joins the game when you add it to the scene with [[add_child]].',
+  'When something touches the bell, [[_on_bell_touched]] will run.',
+  '[[body]] is the node that touched the bell. If it isn\'t the player, the function ends here.',
+  '[[queue_free()]] removes a node at the end of the frame. Here, the rope goes away.'],
 k: `Godot has four main types of nodes that things can bump into or touch. Two questions tell you which one you need.
 
 ### 1. Should it block the way?
@@ -123,6 +129,10 @@ b: { s: 'The enemy shoots at you, but the bullet hits the enemy itself as soon a
   o: ['The bullet looks at layer 1, and the enemy is on it too', 'The bullet is slow and can\'t get away from the enemy', 'Every bullet hits the first thing it touches, and you can\'t change that'],
   n: ['A fast bullet touches the enemy too as it leaves the gun. Look at the numbers in the settings.', 'A bullet only sees what\'s on the layers it looks at. Which layer does it look at?'],
   a: 'In Godot, every node answers two separate questions. **collision_layer**: "Which layer am I on?" **collision_mask**: "Which layers do I look at?" If you put the enemy on a different layer from the player, the bullet can ignore it.' },
+nasil: ['Layers have numbers. You decide what each number stands for.',
+  '[[layer]] says which layer the node is on. The ghost is on layer 3.',
+  '[[mask]] says which layers the node looks at. The arrow looks at walls, so it hits them.',
+  '[[false]] turns that off. The arrow now goes through ghosts.'],
 k: `Godot has 32 collision layers. Every node has two lists about them:
 
 - **collision_layer**: Where am I?

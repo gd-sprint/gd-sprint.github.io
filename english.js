@@ -1051,6 +1051,10 @@ b: { s: 'The player has 100 health. They took 30 damage, then picked up 10 healt
   o: ['80', '100', '110', 'health'],
   n: ['Both lines change the health. [[=]] puts the result on the right into [[health]].', 'You only added the 10 health they picked up. Before that, they lost 30.', '[[health]] isn\'t in quotes, so you see the number inside it and not its name.'],
   a: 'The [[=]] here doesn\'t mean "equals" the way it does in math. It works out the right side first, then puts the result into the variable on the left. 100 becomes 70, then 80.' },
+nasil: ['[[var]] makes a variable. Its name is [[health]], and the value in it is 100.',
+  'The right side is worked out first: 100 minus 30. The result goes into [[health]], so it\'s now 70.',
+  '[[-=]] is a shorter way to write the same thing. It takes away 30 more, which leaves 40.',
+  '[[+=]] adds. The screen shows the variable\'s latest value.'],
 k: `A variable is a name you give to a value the game remembers. [[var]] creates a new variable. You choose the name, and you give it a first value with [[=]].
 
 Picture a player who takes damage, then drinks a potion and heals a little:
@@ -1204,6 +1208,10 @@ b: { s: 'The player had 20 health and took 50 damage. But they didn\'t die! And 
   o: ['Health became -30 and skipped past 0', 'The hit didn\'t count because it was bigger than the health', 'Health became 0, but the game noticed late'],
   n: ['No line in the code checks whether the damage is bigger than the health. The subtraction always happens.', 'Do the subtraction: what\'s 20 minus 50? Health is never 0 at any point.'],
   a: '20 minus 50 is -30. Health went past 0 into the negatives, and the game missed the death. [[return]] hands back the result: where you wrote [[hit(20, 50)]], you get -30.' },
+nasil: ['The [[heal]] function is called with 90 and 20.',
+  'The values go to the names in the parentheses, in order: [[health]] is 90 and [[amount]] is 20.',
+  'The sum is 110. [[min]] picks the smaller of two numbers, here 100. To pick the larger one, use [[max]].',
+  '[[return]] sends the result back to where the function was called. [[result]] is now 100.'],
 k: `A parameter is a value you give to a function from outside. You write its name inside the parentheses. The function hands back its result with [[return]].
 
 Say a potion should raise health but never above 100. The function needs two things, the current health and the strength of the potion:
@@ -1416,6 +1424,10 @@ b: { s: 'Three enemies are about to spawn, and each one\'s number is printed on 
   o: ['0, 1, 2', '1, 2, 3', '0, 1, 2, 3'],
   n: ['People count from 1, but [[range(3)]] starts counting at 0.', 'That\'s four numbers. [[range(3)]] stops before it gets to 3.'],
   a: '[[range(3)]] starts at 0 and stops before 3. That\'s still three numbers: 0, 1, 2. If you want to start at 1, write [[range(1, 4)]]. The last number is always left out.' },
+nasil: ['Square brackets make an empty list.',
+  '[[range(1, 4)]] gives 1, 2 and 3. The last number isn\'t included. On each turn, [[i]] is the next number.',
+  'The indented line runs once per turn. [[append]] adds the value to the end of the list.',
+  'This line isn\'t indented under the loop, so it runs once, after the loop ends.'],
 k: `A loop runs the same lines more than once. With a [[for]] loop, you know from the start how many times it will go round.
 
 To create five enemies, you don't write the same line five times. You write it once and put it in a loop. On each turn, [[i]] takes the next value:
@@ -1504,6 +1516,10 @@ b: { s: 'The player is poisoned and will burn until their health runs out. [[whi
   o: ['The health never goes down, so the loop never ends', 'The health is 10, so the loop never starts', 'The text appears too fast to see'],
   n: ['10 is greater than 0, so the condition is true and the loop starts. If it never started, the game wouldn\'t freeze.', 'Even with fast text, the loop would end and the game would go on. Is there anything here that ends this loop?'],
   a: 'On every turn, the loop asks "is health greater than 0?" The health is always 10, so the loop never ends, and Godot never gets a chance to draw the screen. There has to be a line inside the loop that lowers the health.' },
+nasil: ['There\'s 1 slime at the start.',
+  '[[while]] checks the condition before every turn. 1 is less than 20, so the loop runs.',
+  '[[*=]] multiplies. The number of slimes becomes 3, then 9 on the next turn, then 27.',
+  '27 isn\'t less than 20. The condition is false, so the loop ends and the next line runs.'],
 k: `[[while]] is a loop that keeps going as long as its condition is true. Use it when you don't know from the start how many turns it will take.
 
 Say your weapon has 7 bullets, and each shot uses 2. How many times can you fire?
@@ -1579,6 +1595,9 @@ b: { s: 'The player had 60 health, and 45 is left. What percent of the health ba
   o: ['0', '75', '0.75'],
   n: ['A calculator says 75. But here two whole numbers are divided, and everything after the decimal point is lost.', '0.75 is the real result of the division. The code doesn\'t keep it, and it multiplies by 100 afterwards too.'],
   a: 'When you divide two whole numbers, GDScript throws away everything after the decimal point. 45 / 60 is really 0.75, but here it became 0. And 0 times 100 is 0. There\'s no error message, so this one is hard to find.' },
+nasil: ['Both numbers are whole numbers ([[int]]). The result is a whole number too, and the part after the decimal point is dropped.',
+  'If one of the numbers is a decimal ([[float]]), so is the result. Writing 2.0 instead of 2 is enough.',
+  'If the value is in a variable, convert it with [[float()]]. You have to do it before dividing.'],
 k: `GDScript has two kinds of numbers. An [[int]] is a whole number: 5, -2. A [[float]] is a number with a decimal point: 5.0, 0.25.
 
 Whole numbers are fine for counting the potions in a bag. To find out how full a health bar is, you need decimals.
@@ -1652,6 +1671,9 @@ b: { s: 'You want to show the player\'s health on the screen. What happens when 
   o: ['You get an error and nothing is printed', 'It prints Health: 5', 'It prints Health: health'],
   n: ['That\'s what you want, but [[+]] doesn\'t turn a number into text by itself.', '[[health]] isn\'t in quotes, so the 5 inside it is used and not its name. The problem is that this 5 is a number.'],
   a: '[[+]] adds two numbers, and it also joins two strings. But with one string and one number, you get an error. Turn the number into a string first: [[str(5)]] gives you [["5"]].' },
+nasil: ['[[str]] turns the number into text. Now [[+]] can join two pieces of text.',
+  '[[%d]] marks where the number goes. The [[%]] after the text puts the number there.',
+  'For two numbers, write two [[%d]] and give the numbers in order inside square brackets.'],
 k: `The type for text is [[String]], and you write it in quotes. You can join two strings with [[+]]. You can't join a string and a number, so [["Health: " + 5]] **gives an error**.
 
 Think of a health display. The word "Health" stays the same, and the number next to it changes. There are two ways to put them together:
@@ -1725,6 +1747,10 @@ b: { s: 'You wanted to move the character up 10 pixels, so you added 10 to y. Th
   o: ['On the screen, y grows downward', 'y is for moving left and right', 'Gravity swallowed the 10 pixels right away'],
   n: ['Moving left and right uses x. You changed y, so the character moved vertically.', 'This line changes the position directly. Even without gravity, the character would go down 10 pixels.'],
   a: 'Godot measures from the top left corner of the screen. x grows as you go right, and y grows as you go down. To go up, you have to subtract from y. That\'s also why you used a negative number for the jump.' },
+nasil: ['[[match]] compares the value of [[item]] with the options below, in order.',
+  '"bow" isn\'t the same as "sword". This part is skipped.',
+  'You can list several options with commas. "bow" is here, so the result is 6.',
+  '[[_]] runs when none of the options above match.'],
 k: `[[match]] looks at a value and runs the part that fits it. If you're about to write a long row of [[elif]] lines for the same variable, [[match]] is easier to read.
 
 Say the damage depends on the weapon:
@@ -2052,6 +2078,12 @@ b: { s: 'You put a coin in the level and gave it the same node type as the walls
   o: ['The player bumps into the coin and stops', 'The player passes through the coin and picks it up', 'The coin gets pushed and rolls away'],
   n: ['You picked the same type as the wall. Can the player walk through a wall?', 'The type that gets pushed and rolls is RigidBody2D. A StaticBody2D stays where it is.'],
   a: 'StaticBody2D blocks the way. A coin shouldn\'t block anything, it should only say "someone touched me". The node that does that is **Area2D**.' },
+nasil: ['[[Area2D]] doesn\'t block the way. It notices what enters it.',
+  'Three nodes block the way. In a game, a rock is a [[StaticBody2D]], the player is a [[CharacterBody2D]], and a ball you kick is a [[RigidBody2D]].',
+  'A node made in code joins the game when you add it to the scene with [[add_child]].',
+  'When something touches the bell, [[_on_bell_touched]] will run.',
+  '[[body]] is the node that touched the bell. If it isn\'t the player, the function ends here.',
+  '[[queue_free()]] removes a node at the end of the frame. Here, the rope goes away.'],
 k: `Godot has four main types of nodes that things can bump into or touch. Two questions tell you which one you need.
 
 ### 1. Should it block the way?
@@ -2109,6 +2141,10 @@ b: { s: 'The enemy shoots at you, but the bullet hits the enemy itself as soon a
   o: ['The bullet looks at layer 1, and the enemy is on it too', 'The bullet is slow and can\'t get away from the enemy', 'Every bullet hits the first thing it touches, and you can\'t change that'],
   n: ['A fast bullet touches the enemy too as it leaves the gun. Look at the numbers in the settings.', 'A bullet only sees what\'s on the layers it looks at. Which layer does it look at?'],
   a: 'In Godot, every node answers two separate questions. **collision_layer**: "Which layer am I on?" **collision_mask**: "Which layers do I look at?" If you put the enemy on a different layer from the player, the bullet can ignore it.' },
+nasil: ['Layers have numbers. You decide what each number stands for.',
+  '[[layer]] says which layer the node is on. The ghost is on layer 3.',
+  '[[mask]] says which layers the node looks at. The arrow looks at walls, so it hits them.',
+  '[[false]] turns that off. The arrow now goes through ghosts.'],
 k: `Godot has 32 collision layers. Every node has two lists about them:
 
 - **collision_layer**: Where am I?
@@ -2436,6 +2472,10 @@ b: { s: 'A bomb went off at 0. The character standing at 10 should have been thr
   o: ['The direction goes from the character to the bomb', '5 is too small to push anything', 'It should multiply instead of adding'],
   n: ['The character moved exactly 5 pixels, so the distance is fine. A bigger number would bring it even closer to the bomb.', 'The direction is already multiplied by 5. Adding is the right way to apply that movement to the position.'],
   a: '[[a.direction_to(b)]] gives the direction from a to b. The code took the direction from the character to the bomb, so that\'s where the character went. A direction has a length of 1, so multiplying it by 5 moves you 5 pixels.' },
+nasil: ['[[Vector2]] holds the x and y of a position together.',
+  '[[distance_to]] gives the distance between two points.',
+  '[[direction_to]] gives the direction from the hero toward the coin. This direction has a length of 1.',
+  'Multiply the direction by 10 and add it to the position, and you move 10 pixels toward the coin.'],
 k: `A [[Vector2]] is a value that holds two numbers together, called x and y. You can use it for a place or for a direction.
 
 In a game, you'll mostly ask two things: how far away is the enemy, and which way? When a bomb goes off, you also check whether the character is in range first, then which way to throw it. There's a ready-made function for each question:
@@ -3915,6 +3955,10 @@ b: { s: 'The three rooms in the ice level are at -5, -2 and -9 degrees. This cod
   o: ['0', '-2', '-9', '-5'],
   n: ['That really is the warmest room. But the code compares -2 with 0, and -2 is smaller.', '-9 is the coldest room. The code looks for the largest number, not the smallest.', '-5 is the first number in the list. The code starts its search from 0.'],
   a: 'The code found 0, but no room is at 0 degrees. The search started from 0, so none of the negative numbers could beat it. A list in square brackets is called an array, and Godot\'s name for it is [[Array]].' },
+nasil: ['This array holds the health of three characters.',
+  'Counting starts at 0. The first item is [[health[0]]], the second is [[health[1]]].',
+  '[[size()]] gives the number of items.',
+  '[[for]] goes through the items in order. On each turn, [[h]] is the next health value, and [[if]] checks each one.'],
 k: `An array ([[Array]]) is a list that holds several values in order.
 
 Think of a high score table. If you make a separate variable for each player's score, you have to change the code every time a new player shows up. Keep the scores in an array and the same code works no matter how many there are:
@@ -4058,6 +4102,10 @@ b: { s: 'You filtered the enemy with 0 health out of the list, then printed the 
   o: ['[30, 0, 12]', '[30, 12]', '[0]'],
   n: ['That\'s what the filtered list looks like. But the code doesn\'t store it anywhere, and it prints the old list.', 'The condition keeps health above 0, not the 0 itself. And the list that gets printed is still the old one.'],
   a: '[[filter]] doesn\'t change the old list, it gives you a new one. You didn\'t store the new list, so it was lost. The [[func(c): return c > 0]] in the parentheses is a small function with no name. It asks "does this one stay?" for each element. It\'s called a lambda.' },
+nasil: ['[[func(x): return x > 5]] is a small function with no name. [[x]] is each item in turn.',
+  '[[filter]] keeps an item if the function gives [[true]]. 4 is left out.',
+  '[[map]] replaces each item with the value the function gives.',
+  'Both give a new array. [[a]] hasn\'t changed.'],
 k: `A lambda is a small function with no name. You use it to tell the built-in list functions what to do.
 
 Say you want to show only certain enemies at the end of a level. The lambda says which ones stay, and the built-in function goes through the list:
@@ -4175,6 +4223,10 @@ b: { s: 'You beat two slimes and an orc. The quest screen will show how many sli
   o: ['1', '2', '3'],
   n: ['You beat two slimes, but the code doesn\'t increase the old number at the second one. What does that line do?', '3 is every enemy you beat. The code only prints the number for the slime.'],
   a: 'When the second slime came, the value was set to 1 again without checking the old number. It\'s the same mistake as in the lesson on coins. You need to take the old number and add 1 to it.' },
+nasil: ['[[split]] cuts the text at the spaces. [[false]] drops the empty pieces in between.',
+  'This dictionary has the number of each item.',
+  'When you go through a dictionary with [[for]], you get the keys in order: first "potion", then "arrow".',
+  'To read the value, use the key in square brackets.'],
 k: `You can use a dictionary to count how many there are of something. The thing you count is the key, and its value goes up by 1 each time you see it.
 
 In a puzzle game, for example, how many gems of each color are there?
@@ -4347,6 +4399,12 @@ b: { s: 'There\'s a blueprint for a bat. You made two bats from it and hit one o
   o: ['100', '70', '30'],
   n: ['70 is the health of the bat you hit. The code prints the other one\'s.', '30 is how hard the hit was. It isn\'t anyone\'s health.'],
   a: '[[class]] is the blueprint, and [[new()]] makes a new bat from it. Each bat has its own health, so hitting one doesn\'t affect the other.' },
+nasil: ['[[class]] describes what a bat has. Here, every bat has health.',
+  '[[Bat.new(5)]] makes a new bat from that description.',
+  '[[new]] calls [[_init]]. The 5 in the parentheses comes here and becomes the bat\'s health.',
+  'This is a second bat, with 9 health.',
+  'You can write functions inside a class too. [[hit]] lowers the health of the bat you call it on.',
+  'Use a dot to get to a bat\'s functions and variables. [[a]] took damage, [[b]] didn\'t change.'],
 k: `A class ([[class]]) is a blueprint for something. It holds that thing's variables and functions. Each copy you make from the blueprint is called an object.
 
 If your game has ten bats, you don't need to make health and name variables ten times. You write one class and create ten objects from it:
@@ -4492,6 +4550,11 @@ b: { s: 'A player sent you a screenshot. The character is jumping, dashing and s
   o: ['The three don\'t know about each other, so all can be true', 'Once a variable is true, it can\'t become false again', 'The game gets confused when you press three keys at once'],
   n: ['A variable made with [[var]] can change as often as you like. The problem is that all three can be true at the same time.', 'Keys alone can\'t do this, and there isn\'t even a key for being stunned. Look at how the three variables are kept.'],
   a: 'There are three separate variables and none of them checks the others, so all three can be true at once. Keep a single variable for this: what is the character doing right now? One variable can\'t hold two things. This is called a state machine.' },
+nasil: ['[[enum]] is the list of possible states. The light is either red or green.',
+  'The current state is kept in a single variable. It can\'t hold two states at once.',
+  '[[match]] looks at the current state. If the light is red, it turns green.',
+  'Each state has its own part, and only one of them runs at a time.',
+  '[[light]] is really a number. To print its name, read it from the [[keys()]] list.'],
 k: `A state machine keeps what the character is doing right now in a single variable. At any moment, the character is in exactly one state.
 
 Think of a guard who is either patrolling, chasing or attacking. Each state needs different code:
@@ -4849,6 +4912,11 @@ b: { s: 'A menu slides onto the screen. Your friend opened the same game, but th
   o: ['This line runs more often per second for them', 'The menu has a shorter way to go on their screen', '0.1 gets bigger on a fast computer'],
   n: ['The distance is the same for both of you. What differs is how many steps per second it takes to cover it.', '0.1 is 0.1 everywhere. But one of you applies it 60 times per second, and the other 144 times.'],
   a: '[[lerp(a, b, ratio)]] goes from a toward b by the ratio you give it. It runs 60 times per second for you and 144 times for them. If you work out the ratio from the time passed, the menu arrives at the same moment on both. The formula is below, and you don\'t need to memorize it.' },
+nasil: ['[[lerpf]] goes from the first number toward the second by the ratio you give. 0.25 is a quarter of the way.',
+  '[[clampf]] keeps a number between two limits. 7 can be 1 at most.',
+  'Colors have their own [[lerp]]. Halfway from black to white is gray. The screen shows the numbers for gray.',
+  'This formula gives a ratio based on the time that passed. 5 is the speed, [[delta]] is the time.',
+  'In 0.1 seconds, you cover about 39 percent of the remaining distance. This ratio is used in [[lerpf]].'],
 k: `[[lerp(a, b, t)]] gives you a value between [[a]] and [[b]]. If [[t]] is 0 you get [[a]], if it's 1 you get [[b]], and 0.5 is exactly halfway.
 
 You use it to slide a menu or to change a color slowly. Colors have their own [[lerp]] function:
@@ -6169,6 +6237,10 @@ b: { s: 'Someone typed "ten" where a number should go. That line only runs at th
   o: ['A player who reaches the boss at hour three', 'Godot, while you\'re typing the line', 'Godot, when the game starts'],
   n: ['There\'s no type on [[amount]]. Godot has no way to know that text is wrong there.', '[[boss_fight()]] doesn\'t run when the game starts. The subtraction only happens when the code reaches that line.'],
   a: 'Godot doesn\'t know that [[amount]] has to be a number, so it can\'t warn you. If you\'d written [[amount: int]], the line would have turned red while you were still typing.' },
+nasil: ['[[Array[String]]] is an array that only takes text.',
+  '[[name: String]] says this function must be given text.',
+  '[[-> void]] says the function doesn\'t give back a value. If it did, its type would go here: [[-> int]].',
+  'If you wrote [[add(5)]], Godot would point at this line before the game starts.'],
 k: `A type says what can go into a variable: a number, a string or a list. You don't have to write types in GDScript, but if you do, Godot shows you many mistakes before the game runs.
 
 Say a string has slipped in among the prices in your shop. Without types, you only notice when someone buys that item. With types, the editor marks the line as an error.
@@ -6257,6 +6329,11 @@ b: { s: 'You put two orcs on the map, but you only hit the one called [[a]]. Wha
   o: ['20', '30', '10'],
   n: ['It would stay at 30 if there were two separate orcs. How many times was [[recipe]] created?', '10 is the damage of the hit. That\'s how much the health drops from 30.'],
   a: 'There aren\'t two orcs on the map. There\'s one orc with two names. [[=]] doesn\'t copy a dictionary, and arrays and objects work the same way. Numbers and strings really are copied.' },
+nasil: ['[[=]] doesn\'t make a copy. [[a]] and [[b]] are two names for the same dictionary.',
+  '[[duplicate()]] gives a new dictionary, but the [[bag]] array inside is still shared.',
+  '[[duplicate(true)]] copies what\'s inside too.',
+  'A key is added to the bag in [[a]].',
+  'The key shows up in the bags of [[b]] and [[c]] too. [[d]] has its own bag, so it didn\'t change.'],
 k: `A reference is a name that points to a value and doesn't hold the value itself. When you assign an array to another variable, no new array is created. Both names point to the same one.
 
 Think of a scoreboard. You sort the player list to show it on the board, but both names point to the same array, so the real order of the players changes too.
@@ -6326,6 +6403,10 @@ b: { s: 'Ten places in the code change the health, and here are two of them. The
   o: ['On the variable itself, so everyone goes through it', 'In each of the ten functions, one by one', 'In the health bar, as long as it doesn\'t show a negative number'],
   n: ['The spike has the rule, but the poison forgot it. When you add an eleventh place, you could forget again.', 'The bar shows 0, but the health behind it is still -10. A potion that gives 20 health leaves you with 10.'],
   a: 'If you write it in ten places, you\'ll forget one, which is what happened with the poison. If you hide it in the bar, the health is still -10. In Godot you can write the rule on the variable itself. Then it works no matter who changes the health.' },
+nasil: ['Here, -3 is assigned to [[sound]].',
+  'Assigning a value runs [[set]], and the new number arrives as [[value]]. [[clampi]] keeps it between 0 and 10.',
+  'Reading [[silent]] runs [[get]], which works out the answer at that moment.',
+  '[[sound]] is now 0, so [[silent]] is [[true]].'],
 k: `A setter is code that runs when a variable is given a value. A getter runs when the variable is read.
 
 Think of an ammo count. Shooting lowers it, and picking up a box raises it. You want the number to stay between 0 and 6, and the text on the screen to update on every change. Write the rule once in the setter and it works no matter who changes the ammo:
@@ -6400,6 +6481,11 @@ b: { s: '[[shout()]] is only written in Enemy. You call it on a Boss. What do yo
   o: ['GRAAA', 'squeak', 'Error: Boss has no shout()'],
   n: ['"squeak" is Enemy\'s sound. But the one shouting is a Boss, and it has its own [[sound()]].', 'It says [[extends Enemy]], so Boss gets [[shout()]] ready-made.'],
   a: 'Boss gets everything in Enemy, and that includes [[shout()]]. It only changed [[sound()]] for itself. When [[shout()]] runs, it uses the Boss\'s sound.' },
+nasil: ['[[Door]] is a plain door. It gets its sound when it\'s made, and [[open]] returns that sound.',
+  '[[extends Door]] says the iron door gets everything the door has.',
+  'In [[_init]], [[super("creak")]] calls the door\'s [[_init]] with this sound.',
+  'The iron door changes [[open]]. Here, [[super()]] calls the door\'s [[open]].',
+  'The same line works for both doors. Each door gives its own sound.'],
 k: `Inheritance means a class gets everything from another class. You were already doing this when you wrote [[extends Node]]: your script got all the features of Node.
 
 A boss is an enemy too. Only its health and its attack are different. You don't have to write the health and attack code again. You take it from Enemy and change what's different:
@@ -6479,6 +6565,10 @@ b: { s: 'Your enemy has health. Now you want a breakable chest, and it needs hea
   o: ['A: the bite you add to the enemy goes to the chest too', 'B: I\'d end up writing the health code twice', 'B: the enemy\'s health and the chest\'s health get mixed up'],
   n: ['In B the health code is in one class, written once. Both of them use it.', 'Each has its own health object. Hitting one doesn\'t affect the other.'],
   a: 'In A, the chest is an enemy too. It chases, it bites, it even counts for the "defeat 10 enemies" quest! In B you write the health code once and both use it. Ask yourself: is a chest an enemy, or does it just have health?' },
+nasil: ['[[Cell]] is a battery. It doesn\'t know about the lamp, it just sends a signal when it\'s empty.',
+  'The lamp carries the cell inside it. A flashlight could use the same class.',
+  'The lamp listens for the cell\'s signal. [[bind(number)]] also passes the lamp\'s number to [[off]].',
+  'The cell in lamp number 3 runs out. When the signal arrives, [[off]] runs.'],
 k: `A component is a small part that does one job. One only keeps track of health, another only shoots. You build an enemy or a chest by putting these parts together.
 
 If you try to do it all with inheritance, things get tangled after a while. Say you've written a flying enemy and a shooting enemy. Which one does an enemy that both flies and shoots extend? In GDScript a class can only extend one class. Components don't have this problem: you add both parts to the enemy.
@@ -6558,6 +6648,11 @@ b: { s: 'Three slimes all read the same file, [[slime.tres]]. It holds things li
   o: ['The slime\'s current health', 'The slime\'s maximum health', 'The slime\'s walking speed'],
   n: ['A hit doesn\'t change the maximum health. It stays the same number for all three.', 'Hitting doesn\'t change the walking speed. All three can read the same speed.'],
   a: 'Maximum health and speed are the same for all three, so they can live in the file. But each slime has its own current health. If you write it in the shared file, hitting one lowers the health of all three.' },
+nasil: ['A [[Resource]] holds the data of something, here an item.',
+  '[[@export]] also lets you change this value in the Inspector.',
+  '[[a]] is a new data object. [[b]] is a second name for it, not a separate object.',
+  'The price was changed through [[b]], but [[a]] shows 25 too.',
+  'One made with [[new()]] is a separate object, and its price is still 10.'],
 k: `A Resource is an object that holds the data for something in your game. It's usually saved in a file ending in [[.tres]], and several scenes can use the same file.
 
 If your game has 40 items, you don't need to write 40 classes. You write once what data an item has, then fill in 40 files:
@@ -6696,6 +6791,12 @@ b: { s: 'The weapon is a child of the player. The player walks 100 pixels to the
   o: ['(12.0, -4.0)', '(112.0, -4.0)', '(100.0, 0.0)'],
   n: ['That\'s where the weapon is on the map. You get that from [[global_position]].', 'That\'s where the player is. The weapon sits 12 pixels to the right of the player and 4 pixels up.'],
   a: 'On the screen the weapon is at 112, but [[position]] is its place relative to the player. In the player\'s hand, it never moved. [[global_position]] gives its place on the map. Use that one when a bullet has to come out of the weapon.' },
+nasil: ['[[$House/Door]] finds the [[Door]] node inside [[House]], under this node.',
+  '[[@onready]] runs this line when the scene is ready. Any earlier, it wouldn\'t find the door.',
+  '[[%Title]] is a node with a unique name in the scene. It\'s found even if it moves to another place.',
+  'A [[Label]] shows text on the screen. Its text is in [[text]].',
+  '[[position]] is where the door is relative to the house. [[global_position]] is where it is on the map.',
+  '[[get_child_count()]] counts direct children. Children of children aren\'t included.'],
 k: `The scene tree is the tree that holds every node in the running game. Each node has a type and a name. All of them except the one at the top have a parent, and they can have children of their own.
 
 If you add the weapon under the player, it moves with the player. In this lesson you'll work with this scene:
@@ -6798,6 +6899,10 @@ b: { s: 'You deleted the bullet. On the very next line you ask, "Is it still the
   o: ['true', 'false', 'Nothing, it gives an error'],
   n: ['You asked for it to be deleted, but it hasn\'t happened yet. The frame isn\'t over.', '[[is_instance_valid]] doesn\'t give an error even for a deleted node. It just says false.'],
   a: '[[queue_free()]] doesn\'t delete the bullet right away, it deletes it when the frame ends. While the lines below run, the bullet is still there. On the next frame it\'s gone, so check before you use it.' },
+nasil: ['[[is_instance_valid]] asks whether the object still exists. It was just made, so [[true]].',
+  '[[free()]] removes it right away. The variable is still there but the object isn\'t, so [[false]].',
+  '[[queue_free()]] waits for the end of the frame. That\'s why the next line still runs.',
+  '[[_exit_tree]] runs when the node leaves the tree.'],
 k: `The lifecycle is everything that happens to a node from the moment it's created until it's deleted. Along the way, Godot calls certain functions for you at certain moments.
 
 Think of a bullet. It's created, it enters the scene, it moves every frame, and in the end it's deleted. Which function you put your code in depends on when that code needs to run:
@@ -6881,6 +6986,10 @@ b: { s: 'The bullet looks at the name of whatever it hits to tell whether it\'s 
   o: ['The second orc can\'t be hurt, its name is Orc2', 'Both take damage, they have the same name', 'Godot won\'t add a second orc with the same name'],
   n: ['Two nodes side by side can\'t have the same name. Godot changes the second one.', 'It does add it, it just changes the name. And that new name is where the problem starts.'],
   a: 'Under the same parent, two nodes can\'t share a name, so Godot calls the second one Orc2. The bullet then doesn\'t see it as an enemy. For this, you give nodes a tag. In Godot, that\'s called a **group**.' },
+nasil: ['[[get_nodes_in_group]] gives you every node in the "coins" group in an array. You don\'t need to know how many there are.',
+  'You connect to each coin\'s signal one by one. The coin doesn\'t know about you, you listen to it.',
+  '[[call_group]] calls the same function on everyone in the group. Here, [[glow(true)]] runs on all of them.',
+  'Whichever coin is taken, this function runs.'],
 k: `A group is a tag you give to nodes. You can reach every node with the same tag at once, wherever they are in the tree.
 
 Say a level has thirty lamps, and they should all go out when the power is cut. You don't need to find the lamps one by one. Put them all in the [["lamp"]] group:
@@ -6968,6 +7077,10 @@ b: { s: 'A chest waits for a moment and then gives 50 gold. The player got excit
   o: ['150', '50', '100'],
   n: ['For the chest to open only once, there would have to be a line that checks for it. The code has no line like that.', 'All three presses started [[open()]]. None of them got lost.'],
   a: '[[await]] doesn\'t stop the game, it only makes that function wait. Three presses started [[open()]] three times. All three waited, and each gave 50 gold! If you note in a variable that the chest has started opening, you can turn away the presses that follow.' },
+nasil: ['The third number in [[range]] is the step. With -1 it counts down: 3, 2, 1.',
+  '[[create_timer]] starts a one-second timer. [[await]] makes this function wait for it while the game keeps going.',
+  'A tween changes a value gradually. The door\'s [[position]] becomes (0, 50) in half a second.',
+  'The tween sends [[finished]] when it\'s done. Without this line, "open" would be printed while the door is still moving.'],
 k: `[[await]] makes a function wait until a signal arrives. Meanwhile the game keeps going, and it still accepts new presses. When the signal arrives, the function continues from the line where it left off.
 
 When the player dies, the text "You lost" should show for a second, and then the level should start over:
@@ -7058,6 +7171,11 @@ b: { s: 'You made a slime with 10 health. The slime sets up its health bar when 
   o: ['3', '10', '0'],
   n: ['The 10 is written last. The bar has already been set up before that line.', '[[health]] isn\'t empty. A slime is created with 3 health.'],
   a: 'As soon as you call [[add_child]], the slime enters the tree and its [[_ready()]] runs. That\'s where the bar was set up, with 3, and you wrote the 10 afterwards. Swap those two lines and it\'s fixed.' },
+nasil: ['[[preload]] loads the arrow scene from its file. It\'s a template, there\'s no arrow in the game yet.',
+  '[[$Clock]] is a Timer. Once started, it sends [[timeout]] each time it runs out, and [[shoot]] runs.',
+  '[[instantiate()]] makes a new arrow from the template.',
+  'Set its values and connections before you add it to the scene.',
+  '[[add_child]] puts the arrow in the scene. The arrow\'s [[_ready]] runs now and sees a speed of 300.'],
 k: `A PackedScene is a scene you've saved. You prepare the scene once, then make as many copies of it as you like with [[instantiate()]]. Each copy has its own nodes and its own values.
 
 Think of a turret that shoots. You save the bullet once as [[bullet.tscn]], and the turret creates a new one with every shot:
@@ -7217,6 +7335,12 @@ b: { s: 'Pressing Esc opens the menu and runs [[get_tree().paused = true]]. The 
   o: ['Nothing, the button froze too', 'The game resumes, buttons don\'t freeze', 'The menu closes, the game stays frozen'],
   n: ['Buttons stop like every other node in the scene. There\'s no special rule for them.', 'The button is what would close the menu. It has stopped too, so it doesn\'t get the press.'],
   a: '[[paused]] stops the whole tree, and the menu is part of the tree. The player can\'t get out of their own menu. You can tell each node separately what to do when the game is paused. Children follow their parent.' },
+nasil: ['With [[ALWAYS]], this node keeps working when the game is paused.',
+  '[[PAUSABLE]] stops when the game is paused. The snow is a child of this node, but it stops with the game.',
+  'When the button is pressed, it sends [[pressed]] and [[stop]] runs.',
+  '[[_unhandled_input]] runs when a key is pressed. Use [[event]] to check which one.',
+  'The game stops when [[paused]] is true and continues when it\'s false. [[visible]] hides or shows the button.',
+  '[[$Bar]] is a bar. [[max_value]] is the most it can hold, and [[value]] is what it holds now.'],
 k: `Menus and on-screen text are made with Control nodes. A [[Label]] shows text, a [[Button]] can be pressed, and a [[ProgressBar]] draws a bar.
 
 Put them in a Container such as [[VBoxContainer]] and you don't have to set their positions by hand. They arrange themselves when the screen size changes. If you put all of them under a [[CanvasLayer]], they keep their place on the screen when the camera moves.
@@ -8238,6 +8362,10 @@ b: { s: "This function calls itself halfway through its work. In what order do t
   o: ["1, 2, 3", "3, 2, 1", "Only 3"],
   n: ["That's what you'd get if `print` came before the call. Here, each call waits for the one inside it first.", "The inner calls have a `print` line too, and those run as well."],
   a: "Before it prints, [[back(3)]] waits for [[back(2)]] to finish, and that one waits for [[back(1)]]. The innermost call finishes first, so 1 is printed first. Without the [[n == 0]] line, none of them would ever stop." },
+nasil: ['There are two boxes, one inside the other. [[boxes(2)]] will count them.',
+  'This box counts as 1. To count the ones inside, the function calls itself as [[boxes(1)]] and waits for the answer.',
+  '[[boxes(1)]] calls [[boxes(0)]]. There are no boxes left, so it stops here and gives 0.',
+  'The waiting calls finish in order: 1 + 0, then 1 + 1. The result is 2.'],
 k: `Recursion is when a function calls itself. Each time, it asks for a slightly smaller version of the same job, and at some point it stops. The point where it stops is called the **base case**.
 
 Say you want a countdown before a wave starts:
@@ -8318,6 +8446,10 @@ b: { s: "You're at the left edge of the map, and the map ends to your left. You 
   o: ["castle", "null", "Nothing, it gives an error"],
   n: ["There's no tile there, but GDScript doesn't give you an empty value either. What does number -1 point to in an array?", "If you'd gone past the right edge, you'd get an error. Negative numbers, though, count from the end of the array."],
   a: "In an array, -1 gives you the last element. The character looked left and saw the castle on the far side of the map! There's no error, so this is hard to notice. At the right edge, the game does give an error. Before you look at a tile, ask whether it's on the map." },
+nasil: ['The map is an array of rows. Each row is an array too.',
+  '[[grid.size()]] is the number of rows. [[grid[0].size()]] is the number of cells in the first row.',
+  '[[Vector2i]] is a position with whole numbers. To read a cell, the row comes first, and that\'s y.',
+  'Add a direction and you move to the cell next to it. The cell below has a 1.'],
 k: `A grid is a map made of tiles. In code it's an array that holds rows, and each row is an array too. In this lesson, [[0]] is an empty tile and [[1]] is a wall.
 
 The robot is on tile (2, 1) and wants to go right. First it has to work out where that tile is, then look at what's there:
@@ -8773,6 +8905,10 @@ b: { s: 'The guard is looking right, and you\'re directly above him. There\'s a 
   o: ['0', '0.5', '-0.5', '90'],
   n: ['A positive number would mean you\'re a little in front of him. Directly above doesn\'t count as in front.', 'A negative number would mean you\'re partly behind him. Directly above is right on the line.', 'The angle between them is 90 degrees, that\'s right. But this calculation doesn\'t give an angle. The result is always between 1 and -1.'],
   a: 'You\'re neither in front of him nor behind him, so the result is 0. Positive means you\'re in front, negative means you\'re behind. If you want the guard to see a narrower area, use a limit closer to 1 instead of 0.' },
+nasil: ['The guard is at (0, 0) and looks right. [[dir]] is the direction from the guard to you.',
+  '[[dot]] tells you how alike two directions are. Straight ahead is 1, the side is 0, behind is -1. Here it\'s 0.6, so you\'re in front.',
+  '[[cos]] turns an angle into its [[dot]] value. For someone 60 degrees away from where the guard looks, it\'s 0.5.',
+  '0.6 is above the limit, so you\'re within 60 degrees.'],
 k: `A vision cone is the area an enemy can see in front of it. A player who sneaks past behind the guard shouldn't be seen. So being close isn't enough. The player also has to be in front of the guard.
 
 You use the dot product to find out what's in front. For two directions with a length of 1, [[a.dot(b)]] gives you:
@@ -9031,6 +9167,12 @@ b: { s: 'The player saved with 5 gold, closed the game and opened it again. How 
   o: ['5.0', '5', 'null'],
   n: ['You saved it as 5, but the save was turned into text. When it\'s read back from the text, the type of the number changes.', 'null would come from text that can\'t be read. This text is fine, and it has [["gold"]] in it.'],
   a: 'JSON has only one kind of number, and Godot turns them all into [[float]] when it reads them. You write 5 and read 5.0. As for [[Vector2]], JSON doesn\'t know it at all. It\'s up to you to turn the values back into what they were.' },
+nasil: ['[[JSON.stringify]] turns the dictionary into text. Text is what goes into the file.',
+  'The file is opened for writing, the text goes in, and the file is closed. [[user://]] is the game\'s save folder.',
+  '[[file_exists]] checks whether the file is there. We just wrote it, so it\'s [[true]].',
+  'This time it\'s opened for reading. [[parse_string]] turns the text back into a dictionary, or gives [[null]] if the text is broken.',
+  '[[is]] checks whether what you got is really a dictionary.',
+  'Numbers come back from JSON as decimals, and [[int()]] makes them whole. The file has no "gold", so you get 0.'],
 k: `A save system writes the state of the game to a file and reads it back later. In this lesson you'll write JSON to the file. JSON is a way to write dictionaries and arrays as plain text.
 
 The example below saves the music volume:

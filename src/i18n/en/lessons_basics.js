@@ -173,6 +173,10 @@ b: { s: 'The player has 100 health. They took 30 damage, then picked up 10 healt
   o: ['80', '100', '110', 'health'],
   n: ['Both lines change the health. [[=]] puts the result on the right into [[health]].', 'You only added the 10 health they picked up. Before that, they lost 30.', '[[health]] isn\'t in quotes, so you see the number inside it and not its name.'],
   a: 'The [[=]] here doesn\'t mean "equals" the way it does in math. It works out the right side first, then puts the result into the variable on the left. 100 becomes 70, then 80.' },
+nasil: ['[[var]] makes a variable. Its name is [[health]], and the value in it is 100.',
+  'The right side is worked out first: 100 minus 30. The result goes into [[health]], so it\'s now 70.',
+  '[[-=]] is a shorter way to write the same thing. It takes away 30 more, which leaves 40.',
+  '[[+=]] adds. The screen shows the variable\'s latest value.'],
 k: `A variable is a name you give to a value the game remembers. [[var]] creates a new variable. You choose the name, and you give it a first value with [[=]].
 
 Picture a player who takes damage, then drinks a potion and heals a little:
@@ -326,6 +330,10 @@ b: { s: 'The player had 20 health and took 50 damage. But they didn\'t die! And 
   o: ['Health became -30 and skipped past 0', 'The hit didn\'t count because it was bigger than the health', 'Health became 0, but the game noticed late'],
   n: ['No line in the code checks whether the damage is bigger than the health. The subtraction always happens.', 'Do the subtraction: what\'s 20 minus 50? Health is never 0 at any point.'],
   a: '20 minus 50 is -30. Health went past 0 into the negatives, and the game missed the death. [[return]] hands back the result: where you wrote [[hit(20, 50)]], you get -30.' },
+nasil: ['The [[heal]] function is called with 90 and 20.',
+  'The values go to the names in the parentheses, in order: [[health]] is 90 and [[amount]] is 20.',
+  'The sum is 110. [[min]] picks the smaller of two numbers, here 100. To pick the larger one, use [[max]].',
+  '[[return]] sends the result back to where the function was called. [[result]] is now 100.'],
 k: `A parameter is a value you give to a function from outside. You write its name inside the parentheses. The function hands back its result with [[return]].
 
 Say a potion should raise health but never above 100. The function needs two things, the current health and the strength of the potion:
@@ -538,6 +546,10 @@ b: { s: 'Three enemies are about to spawn, and each one\'s number is printed on 
   o: ['0, 1, 2', '1, 2, 3', '0, 1, 2, 3'],
   n: ['People count from 1, but [[range(3)]] starts counting at 0.', 'That\'s four numbers. [[range(3)]] stops before it gets to 3.'],
   a: '[[range(3)]] starts at 0 and stops before 3. That\'s still three numbers: 0, 1, 2. If you want to start at 1, write [[range(1, 4)]]. The last number is always left out.' },
+nasil: ['Square brackets make an empty list.',
+  '[[range(1, 4)]] gives 1, 2 and 3. The last number isn\'t included. On each turn, [[i]] is the next number.',
+  'The indented line runs once per turn. [[append]] adds the value to the end of the list.',
+  'This line isn\'t indented under the loop, so it runs once, after the loop ends.'],
 k: `A loop runs the same lines more than once. With a [[for]] loop, you know from the start how many times it will go round.
 
 To create five enemies, you don't write the same line five times. You write it once and put it in a loop. On each turn, [[i]] takes the next value:
@@ -626,6 +638,10 @@ b: { s: 'The player is poisoned and will burn until their health runs out. [[whi
   o: ['The health never goes down, so the loop never ends', 'The health is 10, so the loop never starts', 'The text appears too fast to see'],
   n: ['10 is greater than 0, so the condition is true and the loop starts. If it never started, the game wouldn\'t freeze.', 'Even with fast text, the loop would end and the game would go on. Is there anything here that ends this loop?'],
   a: 'On every turn, the loop asks "is health greater than 0?" The health is always 10, so the loop never ends, and Godot never gets a chance to draw the screen. There has to be a line inside the loop that lowers the health.' },
+nasil: ['There\'s 1 slime at the start.',
+  '[[while]] checks the condition before every turn. 1 is less than 20, so the loop runs.',
+  '[[*=]] multiplies. The number of slimes becomes 3, then 9 on the next turn, then 27.',
+  '27 isn\'t less than 20. The condition is false, so the loop ends and the next line runs.'],
 k: `[[while]] is a loop that keeps going as long as its condition is true. Use it when you don't know from the start how many turns it will take.
 
 Say your weapon has 7 bullets, and each shot uses 2. How many times can you fire?
@@ -701,6 +717,9 @@ b: { s: 'The player had 60 health, and 45 is left. What percent of the health ba
   o: ['0', '75', '0.75'],
   n: ['A calculator says 75. But here two whole numbers are divided, and everything after the decimal point is lost.', '0.75 is the real result of the division. The code doesn\'t keep it, and it multiplies by 100 afterwards too.'],
   a: 'When you divide two whole numbers, GDScript throws away everything after the decimal point. 45 / 60 is really 0.75, but here it became 0. And 0 times 100 is 0. There\'s no error message, so this one is hard to find.' },
+nasil: ['Both numbers are whole numbers ([[int]]). The result is a whole number too, and the part after the decimal point is dropped.',
+  'If one of the numbers is a decimal ([[float]]), so is the result. Writing 2.0 instead of 2 is enough.',
+  'If the value is in a variable, convert it with [[float()]]. You have to do it before dividing.'],
 k: `GDScript has two kinds of numbers. An [[int]] is a whole number: 5, -2. A [[float]] is a number with a decimal point: 5.0, 0.25.
 
 Whole numbers are fine for counting the potions in a bag. To find out how full a health bar is, you need decimals.
@@ -774,6 +793,9 @@ b: { s: 'You want to show the player\'s health on the screen. What happens when 
   o: ['You get an error and nothing is printed', 'It prints Health: 5', 'It prints Health: health'],
   n: ['That\'s what you want, but [[+]] doesn\'t turn a number into text by itself.', '[[health]] isn\'t in quotes, so the 5 inside it is used and not its name. The problem is that this 5 is a number.'],
   a: '[[+]] adds two numbers, and it also joins two strings. But with one string and one number, you get an error. Turn the number into a string first: [[str(5)]] gives you [["5"]].' },
+nasil: ['[[str]] turns the number into text. Now [[+]] can join two pieces of text.',
+  '[[%d]] marks where the number goes. The [[%]] after the text puts the number there.',
+  'For two numbers, write two [[%d]] and give the numbers in order inside square brackets.'],
 k: `The type for text is [[String]], and you write it in quotes. You can join two strings with [[+]]. You can't join a string and a number, so [["Health: " + 5]] **gives an error**.
 
 Think of a health display. The word "Health" stays the same, and the number next to it changes. There are two ways to put them together:
@@ -847,6 +869,10 @@ b: { s: 'You wanted to move the character up 10 pixels, so you added 10 to y. Th
   o: ['On the screen, y grows downward', 'y is for moving left and right', 'Gravity swallowed the 10 pixels right away'],
   n: ['Moving left and right uses x. You changed y, so the character moved vertically.', 'This line changes the position directly. Even without gravity, the character would go down 10 pixels.'],
   a: 'Godot measures from the top left corner of the screen. x grows as you go right, and y grows as you go down. To go up, you have to subtract from y. That\'s also why you used a negative number for the jump.' },
+nasil: ['[[match]] compares the value of [[item]] with the options below, in order.',
+  '"bow" isn\'t the same as "sword". This part is skipped.',
+  'You can list several options with commas. "bow" is here, so the result is 6.',
+  '[[_]] runs when none of the options above match.'],
 k: `[[match]] looks at a value and runs the part that fits it. If you're about to write a long row of [[elif]] lines for the same variable, [[match]] is easier to read.
 
 Say the damage depends on the weapon:

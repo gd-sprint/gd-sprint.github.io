@@ -12,6 +12,11 @@ b: { s: 'A player sent you a screenshot. The character is jumping, dashing and s
   o: ['The three don\'t know about each other, so all can be true', 'Once a variable is true, it can\'t become false again', 'The game gets confused when you press three keys at once'],
   n: ['A variable made with [[var]] can change as often as you like. The problem is that all three can be true at the same time.', 'Keys alone can\'t do this, and there isn\'t even a key for being stunned. Look at how the three variables are kept.'],
   a: 'There are three separate variables and none of them checks the others, so all three can be true at once. Keep a single variable for this: what is the character doing right now? One variable can\'t hold two things. This is called a state machine.' },
+nasil: ['[[enum]] is the list of possible states. The light is either red or green.',
+  'The current state is kept in a single variable. It can\'t hold two states at once.',
+  '[[match]] looks at the current state. If the light is red, it turns green.',
+  'Each state has its own part, and only one of them runs at a time.',
+  '[[light]] is really a number. To print its name, read it from the [[keys()]] list.'],
 k: `A state machine keeps what the character is doing right now in a single variable. At any moment, the character is in exactly one state.
 
 Think of a guard who is either patrolling, chasing or attacking. Each state needs different code:
@@ -369,6 +374,11 @@ b: { s: 'A menu slides onto the screen. Your friend opened the same game, but th
   o: ['This line runs more often per second for them', 'The menu has a shorter way to go on their screen', '0.1 gets bigger on a fast computer'],
   n: ['The distance is the same for both of you. What differs is how many steps per second it takes to cover it.', '0.1 is 0.1 everywhere. But one of you applies it 60 times per second, and the other 144 times.'],
   a: '[[lerp(a, b, ratio)]] goes from a toward b by the ratio you give it. It runs 60 times per second for you and 144 times for them. If you work out the ratio from the time passed, the menu arrives at the same moment on both. The formula is below, and you don\'t need to memorize it.' },
+nasil: ['[[lerpf]] goes from the first number toward the second by the ratio you give. 0.25 is a quarter of the way.',
+  '[[clampf]] keeps a number between two limits. 7 can be 1 at most.',
+  'Colors have their own [[lerp]]. Halfway from black to white is gray. The screen shows the numbers for gray.',
+  'This formula gives a ratio based on the time that passed. 5 is the speed, [[delta]] is the time.',
+  'In 0.1 seconds, you cover about 39 percent of the remaining distance. This ratio is used in [[lerpf]].'],
 k: `[[lerp(a, b, t)]] gives you a value between [[a]] and [[b]]. If [[t]] is 0 you get [[a]], if it's 1 you get [[b]], and 0.5 is exactly halfway.
 
 You use it to slide a menu or to change a color slowly. Colors have their own [[lerp]] function:

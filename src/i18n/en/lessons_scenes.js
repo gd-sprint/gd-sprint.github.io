@@ -10,6 +10,12 @@ b: { s: 'The weapon is a child of the player. The player walks 100 pixels to the
   o: ['(12.0, -4.0)', '(112.0, -4.0)', '(100.0, 0.0)'],
   n: ['That\'s where the weapon is on the map. You get that from [[global_position]].', 'That\'s where the player is. The weapon sits 12 pixels to the right of the player and 4 pixels up.'],
   a: 'On the screen the weapon is at 112, but [[position]] is its place relative to the player. In the player\'s hand, it never moved. [[global_position]] gives its place on the map. Use that one when a bullet has to come out of the weapon.' },
+nasil: ['[[$House/Door]] finds the [[Door]] node inside [[House]], under this node.',
+  '[[@onready]] runs this line when the scene is ready. Any earlier, it wouldn\'t find the door.',
+  '[[%Title]] is a node with a unique name in the scene. It\'s found even if it moves to another place.',
+  'A [[Label]] shows text on the screen. Its text is in [[text]].',
+  '[[position]] is where the door is relative to the house. [[global_position]] is where it is on the map.',
+  '[[get_child_count()]] counts direct children. Children of children aren\'t included.'],
 k: `The scene tree is the tree that holds every node in the running game. Each node has a type and a name. All of them except the one at the top have a parent, and they can have children of their own.
 
 If you add the weapon under the player, it moves with the player. In this lesson you'll work with this scene:
@@ -112,6 +118,10 @@ b: { s: 'You deleted the bullet. On the very next line you ask, "Is it still the
   o: ['true', 'false', 'Nothing, it gives an error'],
   n: ['You asked for it to be deleted, but it hasn\'t happened yet. The frame isn\'t over.', '[[is_instance_valid]] doesn\'t give an error even for a deleted node. It just says false.'],
   a: '[[queue_free()]] doesn\'t delete the bullet right away, it deletes it when the frame ends. While the lines below run, the bullet is still there. On the next frame it\'s gone, so check before you use it.' },
+nasil: ['[[is_instance_valid]] asks whether the object still exists. It was just made, so [[true]].',
+  '[[free()]] removes it right away. The variable is still there but the object isn\'t, so [[false]].',
+  '[[queue_free()]] waits for the end of the frame. That\'s why the next line still runs.',
+  '[[_exit_tree]] runs when the node leaves the tree.'],
 k: `The lifecycle is everything that happens to a node from the moment it's created until it's deleted. Along the way, Godot calls certain functions for you at certain moments.
 
 Think of a bullet. It's created, it enters the scene, it moves every frame, and in the end it's deleted. Which function you put your code in depends on when that code needs to run:
@@ -195,6 +205,10 @@ b: { s: 'The bullet looks at the name of whatever it hits to tell whether it\'s 
   o: ['The second orc can\'t be hurt, its name is Orc2', 'Both take damage, they have the same name', 'Godot won\'t add a second orc with the same name'],
   n: ['Two nodes side by side can\'t have the same name. Godot changes the second one.', 'It does add it, it just changes the name. And that new name is where the problem starts.'],
   a: 'Under the same parent, two nodes can\'t share a name, so Godot calls the second one Orc2. The bullet then doesn\'t see it as an enemy. For this, you give nodes a tag. In Godot, that\'s called a **group**.' },
+nasil: ['[[get_nodes_in_group]] gives you every node in the "coins" group in an array. You don\'t need to know how many there are.',
+  'You connect to each coin\'s signal one by one. The coin doesn\'t know about you, you listen to it.',
+  '[[call_group]] calls the same function on everyone in the group. Here, [[glow(true)]] runs on all of them.',
+  'Whichever coin is taken, this function runs.'],
 k: `A group is a tag you give to nodes. You can reach every node with the same tag at once, wherever they are in the tree.
 
 Say a level has thirty lamps, and they should all go out when the power is cut. You don't need to find the lamps one by one. Put them all in the [["lamp"]] group:
@@ -282,6 +296,10 @@ b: { s: 'A chest waits for a moment and then gives 50 gold. The player got excit
   o: ['150', '50', '100'],
   n: ['For the chest to open only once, there would have to be a line that checks for it. The code has no line like that.', 'All three presses started [[open()]]. None of them got lost.'],
   a: '[[await]] doesn\'t stop the game, it only makes that function wait. Three presses started [[open()]] three times. All three waited, and each gave 50 gold! If you note in a variable that the chest has started opening, you can turn away the presses that follow.' },
+nasil: ['The third number in [[range]] is the step. With -1 it counts down: 3, 2, 1.',
+  '[[create_timer]] starts a one-second timer. [[await]] makes this function wait for it while the game keeps going.',
+  'A tween changes a value gradually. The door\'s [[position]] becomes (0, 50) in half a second.',
+  'The tween sends [[finished]] when it\'s done. Without this line, "open" would be printed while the door is still moving.'],
 k: `[[await]] makes a function wait until a signal arrives. Meanwhile the game keeps going, and it still accepts new presses. When the signal arrives, the function continues from the line where it left off.
 
 When the player dies, the text "You lost" should show for a second, and then the level should start over:
@@ -372,6 +390,11 @@ b: { s: 'You made a slime with 10 health. The slime sets up its health bar when 
   o: ['3', '10', '0'],
   n: ['The 10 is written last. The bar has already been set up before that line.', '[[health]] isn\'t empty. A slime is created with 3 health.'],
   a: 'As soon as you call [[add_child]], the slime enters the tree and its [[_ready()]] runs. That\'s where the bar was set up, with 3, and you wrote the 10 afterwards. Swap those two lines and it\'s fixed.' },
+nasil: ['[[preload]] loads the arrow scene from its file. It\'s a template, there\'s no arrow in the game yet.',
+  '[[$Clock]] is a Timer. Once started, it sends [[timeout]] each time it runs out, and [[shoot]] runs.',
+  '[[instantiate()]] makes a new arrow from the template.',
+  'Set its values and connections before you add it to the scene.',
+  '[[add_child]] puts the arrow in the scene. The arrow\'s [[_ready]] runs now and sees a speed of 300.'],
 k: `A PackedScene is a scene you've saved. You prepare the scene once, then make as many copies of it as you like with [[instantiate()]]. Each copy has its own nodes and its own values.
 
 Think of a turret that shoots. You save the bullet once as [[bullet.tscn]], and the turret creates a new one with every shot:
@@ -531,6 +554,12 @@ b: { s: 'Pressing Esc opens the menu and runs [[get_tree().paused = true]]. The 
   o: ['Nothing, the button froze too', 'The game resumes, buttons don\'t freeze', 'The menu closes, the game stays frozen'],
   n: ['Buttons stop like every other node in the scene. There\'s no special rule for them.', 'The button is what would close the menu. It has stopped too, so it doesn\'t get the press.'],
   a: '[[paused]] stops the whole tree, and the menu is part of the tree. The player can\'t get out of their own menu. You can tell each node separately what to do when the game is paused. Children follow their parent.' },
+nasil: ['With [[ALWAYS]], this node keeps working when the game is paused.',
+  '[[PAUSABLE]] stops when the game is paused. The snow is a child of this node, but it stops with the game.',
+  'When the button is pressed, it sends [[pressed]] and [[stop]] runs.',
+  '[[_unhandled_input]] runs when a key is pressed. Use [[event]] to check which one.',
+  'The game stops when [[paused]] is true and continues when it\'s false. [[visible]] hides or shows the button.',
+  '[[$Bar]] is a bar. [[max_value]] is the most it can hold, and [[value]] is what it holds now.'],
 k: `Menus and on-screen text are made with Control nodes. A [[Label]] shows text, a [[Button]] can be pressed, and a [[ProgressBar]] draws a bar.
 
 Put them in a Container such as [[VBoxContainer]] and you don't have to set their positions by hand. They arrange themselves when the screen size changes. If you put all of them under a [[CanvasLayer]], they keep their place on the screen when the camera moves.

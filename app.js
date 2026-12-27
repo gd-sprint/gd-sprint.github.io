@@ -4571,8 +4571,8 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
   };
 
   /* "Nasıl çalışıyor?": örnek kodun satırları sırayla yanar, altında ne yaptıkları yazar. Sonra göreve geçilir. */
-  const nasilCik = N => `<p class="muted">${T('Çıktı')}</p><pre class="console">${esc(N.cikti)}</pre>`;
-  const nasilKod = N => `<pre class="kod nkod">${N.kod.split('\n').map(l => `<span>${root.Editor.hl(l) || ' '}</span>`).join('')}</pre>`;
+  const nasilCik = N => N.cikti === null ? '' : `<p class="muted">${T('Çıktı')}</p><pre class="console">${esc(N.cikti)}</pre>`;
+  const nasilKod = N => `<pre class="kod nkod">${N.kod.split('\n').map(l => { const k = l.replace(/^\t+/, ''); return `<span style="--g:${l.length - k.length}">${root.Editor.hl(k) || ' '}</span>`; }).join('')}</pre>`;
   Y.nasil = (h, N, bit) => {
     let i = -1; const n = N.adim.length;
     h.innerHTML = `<h2 tabindex="-1">${T('Nasıl çalışıyor?')}</h2>${nasilKod(N)}<div class="nmetin prose" aria-live="polite">${N.adim.map((a, j) => `<div><p>${a[2]}</p>${j === n - 1 ? nasilCik(N) : ''}</div>`).join('')}</div><div class="ndug"><button type="button" class="btn ghost">${T('Geç')}</button><button type="button" class="btn big"></button></div>`;
@@ -4581,6 +4581,7 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
       if (++i >= n) return bit(); const [a, b] = N.adim[i];
       sat.forEach((s, j) => { s.className = j >= a - 1 && j < b ? 'on' : ''; }); p.forEach((x, j) => { x.className = j === i ? 'on' : ''; x.setAttribute('aria-hidden', String(j !== i)); });
       ileri.textContent = i === n - 1 ? T('Göreve geç') : T('Devam'); gec.hidden = i === n - 1; yol(24 + (i + 1) / n * 12); if (i) K.snd('tik');
+      requestAnimationFrame(() => { const d = $('.ndug', h), m = p[i] && p[i].lastElementChild; if (!m) return; if (getComputedStyle(d).position !== 'fixed') return d.scrollIntoView({ block: 'nearest' }); scrollTo(0, Math.max(0, m.getBoundingClientRect().bottom + scrollY - d.getBoundingClientRect().top + 10)); }); /* küçük ekranda metin çubuğun arkasında kalmasın */
     };
     ileri.onclick = git; gec.onclick = bit; git(); scrollTo(0, 0); ileri.focus({ preventScroll: true });
   };
