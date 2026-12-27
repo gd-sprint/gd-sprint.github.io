@@ -188,10 +188,10 @@
       <details><summary>${T('Bu derste')}</summary>${o.ek}</details></div>`;
     w.querySelectorAll('[data-son]').forEach(b => { b.onclick = () => { w.hidden = true; document.body.classList.remove('yd-bitti'); Y.sonra(gitAd, () => { location.hash = git; }); o.git(o.son[+b.dataset.son][1]); }; });
     const buyuk = B || (L.boss && r.first); Y.kutla($('.yd-sahne canvas', w), L.ch, { P, zip: r.first ? 14 : 7, para: r.xp ? buyuk ? 22 : 9 : 0, bayrak: !!B });
-    if (buyuk) { K.snd('seviye'); [700, 1500].forEach(ms => setTimeout(() => { if (w.isConnected && !w.hidden) K.confetti(110); }, ms)); }
+    if (buyuk || r.xp) { K.snd(buyuk ? 'seviye' : 'win'); root.Efekt.kutla(w, buyuk); }
     $('h2', w).focus({ preventScroll: true });
-    const ys = [...w.querySelectorAll('.yd-yildiz i')]; await bekle(350);
-    for (let i = 0; i < ys.length; i++) if (st >> i & 1) { if (!w.isConnected) return; ys[i].className = 'on'; K.snd('ok', 5 + i * 3); await bekle(260); }
+    const ys = [...w.querySelectorAll('.yd-yildiz i')]; await bekle(!r.xp ? 350 : buyuk ? 1900 : 1000); /* yıldızlar melodinin bitişine denk gelsin */
+    for (let i = 0; i < ys.length; i++) if (st >> i & 1) { if (!w.isConnected) return; ys[i].className = 'on'; K.snd('yildiz', i); root.Efekt.yildiz(ys[i]); await bekle(260); }
     const x = $('.yd-xp b', w); if (x) for (let i = 1; i <= 14; i++) { x.textContent = Math.round(r.xp * i / 14); if (i % 3 === 0) K.snd('tik'); await bekle(32); }
   };
   root.YeniGorunum = Y;

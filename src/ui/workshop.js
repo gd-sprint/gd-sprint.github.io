@@ -101,7 +101,7 @@ function okuBagla() {
   const h = document.querySelector('#okusec'); if (!h) return;
   h.addEventListener('click', e => {
     const b = e.target.closest('[data-j]'); if (!b || b.disabled) return; const f = b.closest('fieldset'), d = b.dataset.j === '0';
-    b.classList.add(d ? 'ok' : 'no'); b.disabled = true; b.setAttribute('aria-label', b.textContent + (d ? ', doğru' : ', yanlış')); K.unlockAudio(); K.snd(d ? 'ok' : 'no', 4);
+    b.classList.add(d ? 'ok' : 'no'); b.disabled = true; b.setAttribute('aria-label', b.textContent + (d ? ', doğru' : ', yanlış')); K.unlockAudio(); if (d) root.Efekt.dogru(b, 0, f); else K.snd('no');
     if (d) { f.querySelectorAll('button').forEach(x => { x.disabled = true; }); f.querySelector('.aciklama').hidden = false; }
   });
 }

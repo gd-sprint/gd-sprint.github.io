@@ -40,7 +40,7 @@ function Views(ctx) {
     document.body.appendChild(d); d.showModal(); d.addEventListener('close', () => d.remove()); $('button', d).onclick = () => d.close();
   }
   const celeOf = (up, yeni) => [...(up ? [{ big: up, t: 'Seviye atladın', p: K.rank(up) !== K.rank(up - 1) ? 'Yeni unvanın ' + K.rank(up) + '.' : up + '. seviyedesin.' + (r => r ? ' ' + r[0] + '. seviyede unvanın ' + r[1] + ' olacak.' : '')(K.RANKS && K.RANKS.find(r => r[0] > up)) }] : []), ...(yeni || []).map(i => ({ item: i, t: i.ad, p: 'Koleksiyona eklendi.' }))];
-  function xpFly(n) { if (!n) return; const e = document.createElement('div'); e.className = 'xpfly'; e.textContent = '+' + n + ' XP'; document.body.appendChild(e); setTimeout(() => e.remove(), 1500); }
+  function xpFly(n) { if (!n || root.Efekt.puan(n)) return; const e = document.createElement('div'); e.className = 'xpfly'; e.textContent = '+' + n + ' XP'; document.body.appendChild(e); setTimeout(() => e.remove(), 1500); }
   /* XP veren her küçük işten sonra: seviye ve seri ödülünü de denetler */
   function reward(f) { const a = K.unlocked(P()).map(i => i.id), r = f() || { n: 0, up: 0 }; const y = K.unlocked(P()).filter(i => !a.includes(i.id)); ctx.save(); ctx.updateTop(); xpFly(r.n); cele(celeOf(r.up, y)); return r; }
 
@@ -204,13 +204,14 @@ function Views(ctx) {
   }
 
   /* ---------- soru kartı ---------- */
+  let seri = 0; /* üst üste ilk denemede bilinen soru */
   let odakla = false; /* cevaptan sonra klavye ve ekran okuyucu yerini kaybetmesin */
   const odak = e => { e.tabIndex = -1; e.style.outline = 'none'; e.focus({ preventScroll: true }); };
   function card(host, id, tp, onDone, no) {
     if (odakla) { odakla = false; setTimeout(() => { const q = $('.qh', host); if (q && document.activeElement === document.body) odak(q); }, 0); }
     const L = L_.find(l => l.id === id), S = tp === 'y' ? { q: root.YENIDURUM[id][DIL.kod] || root.YENIDURUM[id].tr } : tp === 'b' ? { q: root.BOZ[id] } : tp === 'd' ? { q: K.cesit(id, 'h')[root.DUZELT[id].i] } : no === undefined ? K.soru(P(), id, tp) : { q: K.cesit(id, tp)[no], i: no }, q = S.q; let wrong = 0, over = false, deneme = 0, sonKod = '';
     const head = `<p class="qh" style="--cc:${CH_COL[L.ch]}"><b>${TIP[tp]}</b> ${tp === 'y' ? '' : `<a href="#ders-${id}">${esc(L.title)}</a>`}</p>`;
-    const finish = (txt, bulamadi) => { over = true; const first = !wrong; const f = document.createElement('div'); f.className = 'aciklama'; f.innerHTML = `<b>${first ? 'Doğru.' : bulamadi ? (tp === 'b' ? 'Cevap buydu.' : 'Suçlu bu satırdı.') : 'Buldun.'}</b> ${txt}${tp === 'y' ? `<p class="muted">${T('Bunu şu derste öğrendin:')} <a href="#ders-${id}">${esc(L.title)}</a></p>` : ''}`; host.appendChild(f); K.snd('ok', 4); onDone(first, f, first && deneme >= 3); odakla = true; odak(f); f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+    const finish = (txt, bulamadi) => { over = true; const first = !wrong; const f = document.createElement('div'); f.className = 'aciklama'; f.innerHTML = `<b>${first ? 'Doğru.' : bulamadi ? (tp === 'b' ? 'Cevap buydu.' : 'Suçlu bu satırdı.') : 'Buldun.'}</b> ${txt}${tp === 'y' ? `<p class="muted">${T('Bunu şu derste öğrendin:')} <a href="#ders-${id}">${esc(L.title)}</a></p>` : ''}`; host.appendChild(f); if (bulamadi) { seri = 0; K.snd('ok', 4); } else { seri = first ? seri + 1 : 0; if (seri > 1) f.insertAdjacentHTML('beforeend', `<p class="seri">${T`Üst üste ${seri} doğru`}</p>`); root.Efekt.dogru($('.siklar .ok', host) || f, Math.max(0, seri - 1), host); } onDone(first, f, first && deneme >= 3); odakla = true; odak(f); f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
     if (tp === 'c' || tp === 's' || tp === 'y') {
       const op = q.o.map((o, i) => [o, i]); const r = K.dnum(K.today()) + id.length; for (let i = 0; i < r % op.length; i++) op.push(op.shift());
       host.innerHTML = tp === 'y' ? `${head}<p>${codeify(q.s)}</p><div class="siklar metin">${op.map(([o, i]) => `<button type="button" data-i="${i}">${codeify(o)}</button>`).join('')}</div>` : tp === 's' ? `${head}<p>${esc(q.s)}</p><div class="siklar metin">${op.map(([o, i]) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div>` : `${head}<p>${q.g ? codeify(q.g) : 'Bu kod çalışınca ekrana ne yazar?'}</p><pre class="kod">${root.Editor.hl(q.s)}</pre><div class="siklar">${op.map(([o, i]) => `<button type="button" data-i="${i}"><pre>${esc(o)}</pre></button>`).join('')}</div>`;
@@ -461,7 +462,7 @@ function Views(ctx) {
     const bas = `<h1>Gelişim</h1>
       <div class="me"><p><strong>${K.rank(lv.l)}</strong><span>Seviye ${lv.l}</span></p><span class="kareler"><b style="width:${lv.p * 100}%"></b></span><p class="muted"><span>Sonraki seviyeye ${lv.to - G.xp} XP kaldı</span></p></div>`, say = `<dl class="sayi"><div><dt>Ana yol</dt><dd>${dn.filter(l => !l.secmeli).length}/${L_.filter(l => !l.secmeli).length}</dd></div><div><dt>Yan yol</dt><dd>${dn.filter(l => l.secmeli).length}/${L_.filter(l => l.secmeli).length}</dd></div><div><dt>Toplam XP</dt><dd>${G.xp}</dd></div><div><dt>Yıldız</dt><dd>${st}/${L_.length * 3}</dd></div></dl>
       <h2>Becerilerin</h2><ul class="bars">${root.BECERILER.map(([b, ad], i) => { const ls = L_.filter(l => l.beceri === b && !l.secmeli), n = bitenler(ls); return `<li style="--cc:${CH_COL['nhtsk'[i]]}"><span>${ad}</span><i class="kareler"><b style="width:${n / ls.length * 100}%"></b></i><small>${n}/${ls.length}</small></li>`; }).join('')}</ul>`, kav = `<a class="btn" href="#kavramlar">Kavramlar ${acikKavram().length}/${Object.keys(root.KAVRAM).length}</a> <a class="btn" href="#dosyalar">Oyun dosyaları ${root.Dosyalar.biten(p)}/${root.DOSYA.length}</a>`, tak = `<h2>Son 12 hafta</h2><div class="takvim" role="img" aria-label="Son 12 haftada ${Array.from({ length: 84 }, (_, i) => G.days[K.nstr(start + i)]).filter(v => v > 0).length} gün çalışıldı">${Array.from({ length: 84 }, (_, i) => { const n = start + i, v = G.days[K.nstr(n)] || 0; return `<i class="k${n > t ? 'x' : lvl(v)} ${n === t ? 'bu' : ''}" title="${tarih(n)}: ${v} XP"></i>`; }).join('')}</div><p class="muted">Kare ne kadar koyuysa o gün o kadar çok XP kazandın.</p>`, kis = `<h2>Kısımlar</h2><ul class="bars">${kisimlar.filter(k => k.ch.length).map(k => { const ls = k.ch.flatMap(ch => ana(ch.id)), n = bitenler(ls); return `<li style="--cc:${CH_COL[k.ch[0].id]}"><span>${esc(k.ad)}</span><i class="kareler"><b style="width:${n / ls.length * 100}%"></b></i><small>${n}/${ls.length}</small></li>`; }).join('')}</ul>
-      <div class="wcols"><div><h2>Biraz daha çalış</h2>${li(zor, 'Şimdilik zorlandığın bir konu görünmüyor.')}</div><div><h2>Oturan konular</h2>${li(guc, 'Tekrarlarda bildiğin konular burada birikir.')}</div></div>`, ayar = `<h2>Ayarlar</h2><label class="chk"><input type="checkbox" id="sesac" ${G.mute ? '' : 'checked'}> Sesler açık</label><p class="muted">iPhone sessizdeyse sesi duymayabilirsin.</p><button class="btn ghost" id="turac" type="button">Tanıtımı yeniden göster</button>
+      <div class="wcols"><div><h2>Biraz daha çalış</h2>${li(zor, 'Şimdilik zorlandığın bir konu görünmüyor.')}</div><div><h2>Oturan konular</h2>${li(guc, 'Tekrarlarda bildiğin konular burada birikir.')}</div></div>`, ayar = `<h2>Ayarlar</h2><label class="chk"><input type="checkbox" id="sesac" ${G.mute ? '' : 'checked'}> Sesler açık</label><p class="muted">iPhone sessizdeyse sesi duymayabilirsin.</p>${sesHtml(G)}<button class="btn ghost" id="turac" type="button">Tanıtımı yeniden göster</button>
       ${dilHtml()}<h2>Yedek</h2><p class="muted" id="sync"></p><p>Yedekte bitirdiğin dersler, kodların ve oyunun var. Dosyayı saklarsan başka bir cihazda ya da ilerlemen silinirse geri yükleyebilirsin.</p>
       <div class="acts"><button class="btn" id="yindir" type="button">Yedeği indir</button><button class="btn ghost" id="ykopya" type="button">Kopyala</button><button class="btn ghost" id="yyukle" type="button">Geri yükle</button></div>
       <div id="ykutu" hidden><label class="btn ghost" id="ydosyal">Dosya seç<input type="file" id="ydosya" class="sr" accept=".json,application/json,text/plain"></label><textarea id="ymetin" rows="3" aria-label="Yedek metni" placeholder="Ya da kopyaladığın yedeği buraya yapıştır"></textarea><button class="btn" id="ybak" type="button">Yedeğe bak</button></div>
@@ -474,8 +475,20 @@ function Views(ctx) {
       ${kis}
       ${ayar}</section>`;
     if (root.Kurulum) root.Kurulum.koy($('#kurulum'));
-    PX.simgeler(main); ctx.sync(); $('#sesac').onchange = e => { G.mute = !e.target.checked; ctx.save(); K.snd('ok', 4); }; $('#turac').onclick = tour; if ($('#dilsec')) $('#dilsec').onclick = e => { const b = e.target.closest('[data-kod]'); if (b && b.dataset.kod !== root.DIL.kod && root.DIL.sec(b.dataset.kod)) { ctx.save(); location.reload(); } };
+    PX.simgeler(main); ctx.sync(); $('#sesac').onchange = e => { G.mute = !e.target.checked; ctx.save(); K.snd('ok', 4); }; sesBagla(G); $('#turac').onclick = tour; if ($('#dilsec')) $('#dilsec').onclick = e => { const b = e.target.closest('[data-kod]'); if (b && b.dataset.kod !== root.DIL.kod && root.DIL.sec(b.dataset.kod)) { ctx.save(); location.reload(); } };
     yedekBagla();
+  }
+
+  /* Ses takımı ve efekt biçimi: dokununca seçilir ve hemen denenir */
+  const SES_AD = { atari: 'Atari', tok: 'Tok', parlak: 'Parlak' }, EFEKT_AD = { guclu: 'Güçlü', kivilcim: 'Kıvılcım', sade: 'Sade' };
+  const secili = (G, k) => k === 'ses' ? (SES_AD[G.ses] ? G.ses : 'atari') : EFEKT_AD[G.efekt] ? G.efekt : 'guclu';
+  const secHtml = (G, k, bas, A) => `<h3 id="${k}bas">${bas}</h3><div class="sesler" role="group" aria-labelledby="${k}bas" data-sec="${k}">${Object.keys(A).map(a => `<button class="btn ${a === secili(G, k) ? '' : 'ghost'}" type="button" data-v="${a}" aria-pressed="${a === secili(G, k)}">${T(A[a])}</button>`).join('')}</div>`;
+  const sesHtml = G => secHtml(G, 'ses', T('Ses'), SES_AD) + secHtml(G, 'efekt', T('Efekt'), EFEKT_AD);
+  function sesBagla(G) {
+    main.querySelectorAll('[data-sec]').forEach(h => { h.onclick = e => {
+      const b = e.target.closest('[data-v]'); if (!b) return; G[h.dataset.sec] = b.dataset.v; ctx.save(); K.unlockAudio();
+      h.querySelectorAll('button').forEach(x => { x.setAttribute('aria-pressed', x === b); x.classList.toggle('ghost', x !== b); }); root.Efekt.dogru(b, 0, h);
+    }; });
   }
 
   /* Dil adları kendi dilinde yazar. Seçilen dil sayfa yeniden açılınca gelir, ilerleme aynı kalır. */

@@ -279,7 +279,7 @@ const HK = window.Hakkinda({ main, updateTop: ev => updateTop(ev), chrome: t => 
 let stopVis = null;
 /* dersten çıkınca dönülecek sayfa: ders ve alıştırma dışındaki son yer */
 let geriYer = '';
-K.setMuted(() => !!K.G(P).mute);
+K.setMuted(() => !!K.G(P).mute); K.setSes(() => K.G(P).ses); Efekt.sec(() => { const e = K.G(P).efekt; return Efekt.BICIM.includes(e) ? e : 'guclu'; });
 const V = window.Views({ geri: () => geriYer, P: () => P, save, main, esc, codeify, CH_COL, updateTop: ev => updateTop(ev), reroute: () => { const y = scrollY; route(); scrollTo(0, y); }, setStop: f => { stopVis = f; }, sync: setSync, yedek: { al: yedekAl, oku: yedekOku, koy: yedekKoy } });
 function findExtra(id) { for (const k in P.extra) { const e = (P.extra[k] || []).find(x => x.id === id); if (e) return e; } return null; }
 const dosyaCtx = () => ({ P: () => P, save, main, V, updateTop, setStop: f => { stopVis = f; } });
@@ -548,13 +548,13 @@ function renderLesson(L) {
       if (!res.passed) return;
       updateTop();
       if (steps && cur < N - 1) {
-        K.snd('win');
+        K.snd('adim');
         YG.adim({ no: cur + 1, xp: kazanc.n, metin: 'Sırada <b>' + esc(steps[cur + 1].baslik) + '</b> var. ' + (L.kur && L.kur.izle ? '' : L.kur ? 'Kurduğun oda duruyor, onu değiştireceksin.' : 'Aynı kodun üstüne ekleyeceksin.'), dene: !!L.vis && !L.kur,
           git: () => { adimaGit(cur + 1); if (sek) sekAc('g'); gor($('#gtitle')); }, bak: () => gor($('#vissec')) }); V.cele(kartlar); kartlar = [];
       } else {
         const r = odul || kazanc; if (steps) renderStep();
         const kutla = () => {
-          odul = null; if (r.xp) { K.confetti(r.first ? 130 : 60); if (!L.boss) K.snd('win'); }
+          odul = null;
           showWin(L, r); if (kartlar.length) setTimeout(() => { if (main.contains(btn)) kartGoster(); }, L.boss || $('.yd-bolum') ? 4600 : 2600);
         };
         if (!isX && r.first && L.vis && L.vis.kind === 'stage' && (L.vis.buttons || ['ui_left']).includes('ui_left')) { odul = r; YG.oyna(visApi, L.vis.ayarSonra, kutla); gor($('#vissec')); } else kutla();
@@ -646,7 +646,7 @@ function showWin(L, r) {
   const son = [$('#bedel') && ['Bunu kim sevmez?', '#bedel'], L.vis && ['Sahnede oyna', '#vissec'], $('#absec') && ['İki ayarı karşılaştır', '#absec'], $('#derin') && ['Derine in', '#derin']].filter(Boolean);
   { const g = bol.length && bol.every(l => P.done[l.id]) ? window.Atolye.oneri(P) : null; if (g && g.bolum === L.ch) dug.push(`<a class="btn ghost" href="#proje-${g.id}">${T('Bilgisayarda yap:')} ${esc(g.ad)}</a>`); }
   if (!isX && K.ILK[L.id] && !P.done.zipla) dug.push(`<a class="btn ghost" href="#oyunum">${T('Oyunum\'da dene')}</a>`);
-  YG.kazan(L, r, { P, V, nx, isX, ek: ek.join(''), dug, son, eklendi: !isX && (K.EKLER[L.id] || (!P.done.zipla && K.ILK[L.id])) || '', bolum: bol.length && bol.every(l => P.done[l.id]) ? { ad: CHAPTERS.find(c => c.id === L.ch).title, ders: bol.length, yildiz: bol.reduce((t, l) => t + K.stars(P, l.id), 0) } : null,
+  YG.kazan(L, r, { P, V, nx, isX, ek: ek.join(''), dug, son, eklendi: !isX && (K.EKLER[L.id] || (!P.done.zipla && K.ILK[L.id])) || '', bolum: bol.length && bol.every(l => P.done[l.id]) ? { ad: T(CHAPTERS.find(c => c.id === L.ch).title), ders: bol.length, yildiz: bol.reduce((t, l) => t + K.stars(P, l.id), 0) } : null,
     git: q => { const e = $(q); if (q === '#derin') { if (e.closest('#ydmenu')) YG.menu(); e.open = e.closest('.konu').open = true; } gor(e); } });
 }
 

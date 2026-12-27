@@ -391,19 +391,10 @@ function tone(f, at, dur, type, vol, to) {
   g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.12, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
   o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
 }
-const SC = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33, 36], hz = n => 523.25 * Math.pow(2, n / 12);
-const SND = {
-  ok: i => tone(hz(SC[Math.min(i || 0, SC.length - 1)]), 0, 0.16, 'triangle', 0.13),
-  no: () => tone(190, 0, 0.22, 'triangle', 0.13, 120),
-  win: () => [0, 4, 7, 12, 16].forEach((n, i) => tone(hz(n), i * 0.09, 0.35, 'triangle', 0.13)),
-  seviye: () => [0, 7, 12, 19, 24].forEach((n, i) => tone(hz(n), 0.45 + i * 0.1, 0.5, 'triangle', 0.12)),
-  para: () => { tone(988, 0, 0.07, 'square', 0.035); tone(1319, 0.07, 0.16, 'square', 0.035); },
-  zipla: () => tone(300, 0, 0.12, 'square', 0.03, 560),
-  vur: () => tone(220, 0, 0.18, 'sawtooth', 0.07, 70),
-  tik: () => tone(700, 0, 0.05, 'sine', 0.06),
-};
+/* K.snd: sesler sounds.js'te, takımı oyuncu seçer. K.nota tek düz notadır, ses derslerinin sahneleri kullanır. */
+let takimlar = null, takim = () => 'atari';
 const nota = (...a) => { if (muted()) return; try { if (ac()) tone(...a); } catch (e) { /* ses yok */ } };
-function snd(n, i) { if (muted()) return; try { if (ac()) SND[n](i); } catch (e) { /* ses yoksa sessiz devam */ } }
+function snd(n, i) { if (muted()) return; try { if (!ac()) return; takimlar = takimlar || root.Sesler.kur(AC, root.Sesler.masa(AC)); (takimlar[takim()] || takimlar.atari)[n](i); } catch (e) { /* ses yoksa sessiz devam */ } }
 
 /* ---------- konfeti ---------- */
 const calm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
@@ -423,5 +414,5 @@ function confetti(n) {
   requestAnimationFrame(f);
 }
 
-root.KOC = { today, dnum, nstr, dstr, setToday: s => { fixed = s; }, G, base, level, rank, RANKS, addXp, streak, finish, stars, soru, ilerlet, cesit, bonus, due, answer, tur, daily, dailyDone, pool, ITEMS, SLOTS, unlocked, skin, merge, temizle, deney, deneyA, deneyYaz, deneyNot, hintsUsed, Koca, ILK, ILK_SAHNE, nota, sessiz: () => muted(), MODS, CEKIRDEK, HIS, KAPANIR, EKLER, ekVar: id => !!EKLER[id], LEVELS, snd, setMuted: f => { muted = f; }, unlockAudio: ac, confetti, calm, skinOf: null };
+root.KOC = { today, dnum, nstr, dstr, setToday: s => { fixed = s; }, G, base, level, rank, RANKS, addXp, streak, finish, stars, soru, ilerlet, cesit, bonus, due, answer, tur, daily, dailyDone, pool, ITEMS, SLOTS, unlocked, skin, merge, temizle, deney, deneyA, deneyYaz, deneyNot, hintsUsed, Koca, ILK, ILK_SAHNE, nota, sessiz: () => muted(), MODS, CEKIRDEK, HIS, KAPANIR, EKLER, ekVar: id => !!EKLER[id], LEVELS, snd, setMuted: f => { muted = f; }, setSes: f => { takim = f; }, unlockAudio: ac, confetti, calm, skinOf: null };
 })(typeof window !== 'undefined' ? window : globalThis);

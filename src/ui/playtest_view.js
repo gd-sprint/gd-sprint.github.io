@@ -38,7 +38,7 @@ function Kayit(d) {
     const kare = t => {
       const f = Math.max(0, t - t0) / 1000 * 20 * HIZ, n = Math.floor(f), son = n >= o.iz.length - 1, a = o.iz[Math.min(n, o.iz.length - 1)], b = o.iz[Math.min(n + 1, o.iz.length - 1)], u = Math.hypot(b[0] - a[0], b[1] - a[1]) > 40 ? 0 : f - n;
       if (b[0] !== a[0]) yuz = Math.sign(b[0] - a[0]); dx = b[0] - a[0];
-      while (olay < o.olay.length && o.olay[olay][0] <= n) { const [, ne] = o.olay[olay++]; K.snd(ne === 'oldu' ? 'hit' : ne === 'para' ? 'para' : 'ok', 1); }
+      while (olay < o.olay.length && o.olay[olay][0] <= n) { const [, ne] = o.olay[olay++]; K.snd(ne === 'oldu' ? 'vur' : ne === 'para' ? 'para' : 'ok', 1); }
       d.ed.hayalet(son && o.cikti ? null : { x: a[0] + (b[0] - a[0]) * (son ? 0 : u), y: a[1] + (b[1] - a[1]) * (son ? 0 : u), yuz, vx: Math.abs(dx) * 20, ph: n / 4, iz: o.iz.slice(Math.max(0, n - 30), n + 1) });
       if (son) { raf = 0; bitti = true; gordu.add(i); ciz(); setTimeout(() => { if (!raf) d.ed.hayalet(null); }, 700); return; }
       raf = requestAnimationFrame(kare);

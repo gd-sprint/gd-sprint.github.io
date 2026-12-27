@@ -108,6 +108,8 @@ pre.bek{background:var(--soft);color:var(--ink);font-size:17px;margin:0 0 16px}
 .noktalar{display:flex;justify-content:center;gap:6px}.noktalar i{width:11px;height:11px;border-radius:50%;background:var(--line)}.noktalar .on{background:var(--acc)}
 .konfeti{position:fixed;inset:0;z-index:60;pointer-events:none}
 .xpfly{position:fixed;left:50%;top:38%;z-index:61;transform:translate(-50%,0);font:700 32px/1 var(--el);color:var(--aink);background:var(--acc);border-radius:var(--r);box-shadow:inset 0 -5px 0 var(--accd);padding:12px 20px 17px;white-space:nowrap;pointer-events:none;animation:uc 1.5s both}@keyframes uc{0%{transform:translate(-50%,30px) scale(.5);opacity:0}18%{transform:translate(-50%,0) scale(1.1);opacity:1}70%{transform:translate(-50%,-14px);opacity:1}100%{transform:translate(-50%,-90px);opacity:0}}
+.xpuc{position:fixed;z-index:61;font:700 22px/1 var(--el);color:var(--aink);background:var(--acc);border-radius:12px;box-shadow:inset 0 -4px 0 var(--accd);padding:8px 12px 12px;white-space:nowrap;pointer-events:none}.aciklama .seri{font-weight:600;margin:8px 0 0}
+.sesler{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:6px 0 16px}.sesler .btn{justify-content:center;padding-inline:6px}
 /* ders */
 .lh{padding-block:4px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
 .lh+.band:not(details){padding-top:2px}.lh h1{margin:0;flex-basis:100%}.lh .stars .ic{width:22px;height:22px}
