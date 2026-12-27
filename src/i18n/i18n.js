@@ -7,7 +7,7 @@
 (function (root) {
   'use strict';
   const YER = 'gdkoc.dil', AD = { tr: 'Türkçe', en: 'English' };
-  const DIL = { kod: 'tr', ad: AD, dosyalar: { en: ['ui', 'messages', 'titles', 'scenes', 'lessons_trial', 'lessons_basics', 'lessons_essentials', 'lessons_character', 'lessons_design', 'lessons_data', 'lessons_enemies', 'lessons_feel', 'lessons_systems', 'lessons_scenes', 'lessons_rooms', 'lessons_algorithms', 'lessons_production', 'lessons_reading', 'lessons_advanced', 'cases', 'projects', 'mini_tasks', 'godot_guide'].map(f => 'src/i18n/en/' + f + '.js') }, sozluk: {}, bekleyen: [], dersler: [], projeler: [], eksik: new Set() };
+  const DIL = { kod: 'tr', ad: AD, dosyalar: { en: ['ui', 'messages', 'titles', 'scenes', 'lessons_trial', 'lessons_basics', 'lessons_essentials', 'lessons_essentials_scenes', 'lessons_essentials_design', 'lessons_character', 'lessons_design', 'lessons_data', 'lessons_enemies', 'lessons_feel', 'lessons_systems', 'lessons_scenes', 'lessons_rooms', 'lessons_algorithms', 'lessons_production', 'lessons_reading', 'lessons_advanced', 'cases', 'projects', 'mini_tasks', 'godot_guide'].map(f => 'src/i18n/en/' + f + '.js') }, sozluk: {}, bekleyen: [], dersler: [], projeler: [], eksik: new Set() };
   const nesne = x => !!x && typeof x === 'object';
   DIL.diller = () => ['tr'].concat(Object.keys(DIL.dosyalar).filter(k => DIL.dosyalar[k].length));
   /* Tarayıcı kayıt tutmaya izin vermiyorsa seçim sekmenin adında (window.name) durur: sayfa yenilenince kalır, sekme kapanınca silinir. */

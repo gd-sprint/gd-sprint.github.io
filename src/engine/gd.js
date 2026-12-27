@@ -71,6 +71,8 @@ function fmtFloat(x) {
 }
 /* İsim gerçek Godot'ta varsa "yanlış" değil "burada yok" de */
 const burada = (ad, m) => (root.GDDenetle && root.GDDenetle.gercek(ad) ? '"' + ad + '" Godot\'ta var ama bu alıştırma alanında yok. Kodun yanlış değil; burada başka bir yol dene.' : m);
+/* özellik başka bir node türünde varsa (StaticBody2D üstünde body_entered) hangi türde olduğunu söyle */
+const baskaTur = (o, ad) => { const t = o.cls && o.cls.native; if (!t) return null; for (const n in NATIVE) { const d = NATIVE[n]; if (d.signals.includes(ad) || ad in d.props || ad in d.methods) return '"' + ad + '" ' + t + ' içinde yok, ' + n + ' içinde var. Node türünü kontrol et.'; } return null; };
 const nokta = t => (t.includes('.') ? t.replace(/0+$/, '').replace(/\.$/, '.0') : t + '.0').replace(/^-0\.0$/, '0.0');
 /* Vector2 ve Color sayıları 32 bittir, Godot onları daha kısa yazar */
 function fmtReal(x) { if (!Number.isFinite(x) || Math.abs(x) >= 1e6) return fmtFloat(x); x = Math.fround(x); const a = Math.abs(x); return nokta(x.toFixed(a > 10 ? Math.max(0, 6 - Math.floor(Math.log10(a))) : 6)); }
@@ -1378,7 +1380,7 @@ class Runtime {
       if (o.host && o.host.hasMethod(name)) { const r = o.host.call(name, args, this); return r === undefined ? null : r; }
       if (o.f.has(name)) return this.callValue(o.f.get(name), args, line);
       const om = OBJ_METHODS[name]; if (om) return om(this, o, args, line);
-      err(burada(name, (o.cls.name || 'Nesne') + ' içinde "' + name + '()" diye bir fonksiyon yok'), line);
+      err(baskaTur(o, name) || burada(name, (o.cls.name || 'Nesne') + ' içinde "' + name + '()" diye bir fonksiyon yok'), line);
     }
     if (o instanceof GClass) {
       if (name === 'new') return this.instantiate(o, null, args);
@@ -1436,7 +1438,7 @@ class Runtime {
       if (o.host && o.host.has(name)) return o.host.get(name);
       if (this.findMethod(o.cls, name) || (o.host && o.host.hasMethod(name))) return new GCallable({ kind: 'method', obj: o, name });
       for (let c = o.cls; c; c = c.base) { if (c.consts.has(name)) return c.consts.get(name); if (c.svars.has(name)) return c.svars.get(name); }
-      err(burada(name, (o.cls.name || 'Nesne') + ' içinde "' + name + '" diye bir özellik yok'), line);
+      err(baskaTur(o, name) || burada(name, (o.cls.name || 'Nesne') + ' içinde "' + name + '" diye bir özellik yok'), line);
     }
     if (o instanceof GDict) { const v = o.get(name); if (v === undefined) err('Sözlükte "' + name + '" anahtarı yok', line); return v; }
     if (o instanceof GClass) { let r = this.classLookup(o, name, null); if (r === undefined && o.native) for (let n = o.native; n; n = NATIVE[n].base) if (NATIVE[n].consts && name in NATIVE[n].consts) return NATIVE[n].consts[name]; if (r === undefined) err(o.name + ' içinde "' + name + '" yok', line); return r; }

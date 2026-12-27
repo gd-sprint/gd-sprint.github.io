@@ -20,7 +20,7 @@ function dugumler(rt) {
 }
 function visAgac(L, host, getSrc) {
   host.innerHTML = `<p class="vnote">Kodun bu sahnede çalışıyor. Zamanı ilerlet ya da bir fonksiyonunu çağır, ağaç nasıl değişiyor bak.</p>
-    ${L.vis.ciz ? '<div class="agaccv"></div>' : ''}<pre class="agac" tabindex="0" aria-label="Sahne ağacı"></pre>
+    ${L.vis.ciz ? '<div class="agaccv"></div>' : ''}${L.vis.maske ? '<table class="maske"></table>' : ''}<pre class="agac" tabindex="0" aria-label="Sahne ağacı"></pre>
     <div class="pad"><button type="button" class="btn" data-k="oynat">Oynat</button><button type="button" class="btn ghost" data-k="ileri">0,5 sn ileri</button><button type="button" class="btn ghost" data-k="bas">Baştan</button></div>
     <div class="cagri chips"></div>
     <form class="cagir"><input type="text" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" aria-label="Çalıştırılacak kod" placeholder="Örn: get_child_count()"><button class="btn ghost" type="submit">Çalıştır</button></form>
@@ -33,7 +33,12 @@ function visAgac(L, host, getSrc) {
     const gez = o => { for (const k of o.host.kids) { if (k.host.p.has('rotation')) { const p = k.host.p.get('position'); root.PX.ciz(x, 't', 67, p.x - 18, p.y - 18, 36, 36); } gez(k); } }; gez(c.inst);
   };
   if (C) { C.fig.classList.add('stage'); C.redraw = resim; root.PX.hazir(resim); }
-  const yaz = () => { resim(); ag.innerHTML = c ? `<small>${sure.toFixed(1)} sn${c.rt.tree.obj.host.p.get('paused') ? ' · duraklatıldı' : ''}</small>` + dugumler(c.rt) : ''; if (c && c.out.length !== n) { log.push(...c.out.slice(n)); n = c.out.length; } con.hidden = !log.length; con.textContent = log.slice(-40).join('\n'); con.scrollTop = 1e6; };
+  /* vis.maske: { node: [...], katman: [[ad, numara]...] }: hangi node hangi katmana bakıyor */
+  const maske = () => {
+    const M = L.vis.maske; if (!M) return; const bak = (ad, n) => { const o = c && c.inst.host.kids.find(k => k.host.p.get('name') === ad); return !!o && Math.floor(o.host.p.get('collision_mask') / 2 ** (n - 1)) % 2 === 1; };
+    $('.maske').innerHTML = `<caption>Kim hangi katmana bakıyor?</caption><tr><td></td>${M.katman.map(([ad]) => `<th scope="col">${ad}</th>`).join('')}</tr>` + M.node.map(ad => `<tr><th scope="row">${ad}</th>${M.katman.map(([, n]) => { const v = bak(ad, n); return `<td${v ? ' class="var"' : ''}>${v ? 'evet' : 'hayır'}</td>`; }).join('')}</tr>`).join('');
+  };
+  const yaz = () => { resim(); maske(); ag.innerHTML = c ? `<small>${sure.toFixed(1)} sn${c.rt.tree.obj.host.p.get('paused') ? ' · duraklatıldı' : ''}</small>` + dugumler(c.rt) : ''; if (c && c.out.length !== n) { log.push(...c.out.slice(n)); n = c.out.length; } con.hidden = !log.length; con.textContent = log.slice(-40).join('\n'); con.scrollTop = 1e6; };
   const hata = e => { log.push('Hata: ' + e.message + (e.line > 0 ? ' (satır ' + e.line + ')' : '')); dur(); yaz(); };
   const dur = () => { if (stop) stop(); stop = null; oy.textContent = 'Oynat'; };
   const kur = () => {

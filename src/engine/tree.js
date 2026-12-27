@@ -64,7 +64,14 @@ def('Sprite2D', 'Node2D', { props: { texture: null, flip_h: false, flip_v: false
 def('AnimatedSprite2D', 'Node2D', { props: { animation: 'default', flip_h: false, frame: 0 }, signals: ['animation_finished'], methods: { play: (h, a) => { if (a.length) h.p.set('animation', a[0]); h.oynuyor = true; }, stop: h => { h.oynuyor = false; }, is_playing: h => !!h.oynuyor } });
 def('AnimationPlayer', 'Node', { props: { current_animation: '' }, signals: ['animation_finished'], methods: { play: (h, a) => { h.p.set('current_animation', a[0]); }, stop: h => { h.p.set('current_animation', ''); }, is_playing: h => h.p.get('current_animation') !== '' } });
 def('Camera2D', 'Node2D', { props: { zoom: new V2(1, 1), offset: new V2(0, 0) } });
-def('Marker2D', 'Node2D'); def('CollisionShape2D', 'Node2D', { props: { disabled: false } }); def('CollisionObject2D', 'Node2D', { props: { collision_layer: 1, collision_mask: 1 } });
+/* set_collision_layer_value(3, true): katman numarası 1'den 32'ye, sayının o bitini açar kapatır */
+function katman(ad, o) {
+  const bit = n => { if (!Number.isInteger(n) || n < 1 || n > 32) err('Çarpışma katmanının numarası 1 ile 32 arasında olmalı.'); return 2 ** (n - 1); }, var_ = (s, b) => Math.floor(s / b) % 2 === 1;
+  o['set_' + ad + '_value'] = (h, a) => { const b = bit(a[0]), s = h.p.get(ad); if (var_(s, b) !== a[1]) h.set(ad, a[1] ? s + b : s - b); };
+  o['get_' + ad + '_value'] = (h, a) => var_(h.p.get(ad), bit(a[0]));
+  return o;
+}
+def('Marker2D', 'Node2D'); def('CollisionShape2D', 'Node2D', { props: { disabled: false } }); def('CollisionObject2D', 'Node2D', { props: { collision_layer: 1, collision_mask: 1 }, methods: katman('collision_layer', katman('collision_mask', {})) });
 def('Area2D', 'CollisionObject2D', { props: { monitoring: true, monitorable: true }, signals: ['body_entered', 'body_exited', 'area_entered', 'area_exited'] });
 def('PhysicsBody2D', 'CollisionObject2D'); def('StaticBody2D', 'PhysicsBody2D'); def('RigidBody2D', 'PhysicsBody2D', { props: { linear_velocity: new V2(0, 0) } });
 def('CharacterBody2D', 'PhysicsBody2D', { props: { velocity: new V2(0, 0) }, methods: { move_and_slide: h => { const p = h.p.get('position'), v = h.p.get('velocity'); h.p.set('position', new V2(p.x + v.x * DT, p.y + v.y * DT)); return false; }, is_on_floor: () => false, is_on_wall: () => false, is_on_ceiling: () => false, get_gravity: () => new V2(0, 980), get_wall_normal: () => new V2(0, 0) } });

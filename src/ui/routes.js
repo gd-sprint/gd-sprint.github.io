@@ -6,7 +6,7 @@ const oku = s => Object.fromEntries(s.trim().split(/\s+/).map(x => x.split('='))
 const SAYFA = oku('harita=map oyunum=my-game koleksiyon=collection istatistik=progress kavramlar=concepts dosyalar=game-files gunluk=daily tekrar=review serbest=sandbox oda=room-builder projeler=projects godot=godot-basics gizlilik=privacy lisans=license bildir=report');
 const TUR = oku('ders=lesson zor=hard ekstra=extra bonus=bonus pratik=practice proje=project dosya=game-file');
 const DERS = oku(`
-  kare=one-frame girdi=reading-keys
+  kare=one-frame girdi=reading-keys animasyon=animations govde=which-node katman=collision-layers akis=game-flow halka=your-loop herkes=play-for-everyone
   uyandir=wake-up paralar=coins yerde=grounded firlat=launch oda-kapi=room-rusty-robot oda-vida=room-screws merhaba=first-script oda-ters=bug-wrong-turn kutu=variables oda-sifre=room-keep-in-mind
   ziplasec=jump-height degisken=functions oda-merdiven=room-stairs ara-satir=missing-lines ara-ay=moonwalk bos-t=first-character kosul=conditions oda-catal=room-fork dongu=for-loop oda-koridor=room-corners
   while=while-loop oda-karanlik=room-dark-corridor oda-sayim=room-stocktaking intfloat=int-and-float metin=strings oda-atla=bug-count-is-off match=match oda-oklar=room-arrows oda-labirent=room-maze bos-u=night-tower

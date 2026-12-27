@@ -11,7 +11,7 @@ const VW = 640, VH = 360;
 const BASE = { coin: '#ffc22e', hero: '#2fb183', target: '#ef7a3c' }, RY = 'Rubik, sans-serif';
 /* Oyuncu. o: x, by (ayak), w, h (24x32'ye göre ezilme), face, vx, vy, floor, ph, flash */
 function hero(c, o, sk) {
-  const kosu = o.floor ? Math.abs(o.vx) > 20 && Math.floor(o.ph * 2) % 2 : sk.renk.k[2];
+  const kosu = o.anim ? (o.anim === 'run' ? Math.floor(o.t / 8) % 2 : o.anim !== 'idle' && sk.renk.k[2]) : o.floor ? Math.abs(o.vx) > 20 && Math.floor(o.ph * 2) % 2 : sk.renk.k[2];
   root.PX.kahraman(c, sk.renk.k, o.x, o.by + 1, 44, { en: o.w / 24, uz: o.h / 32, yon: o.face, adim: kosu, beyaz: o.flash });
 }
 function coin(c, x, y, s, sk) { if (sk.para.id === 'elmas') root.PX.ciz(c, 't', 67, x - 14, y - 14, 28, 28); else root.PX.ciz(c, 't', s > 0.5 ? 151 : 152, x - 14, y - 14, 28, 28); }
@@ -331,7 +331,7 @@ function Stage(L, host, getSrc) {
     if (ol instanceof GD.V2 && !gorselsiz()) { sw = Math.max(0.2, Math.min(2.5, ol.x || 0)); sh = Math.max(0.2, Math.min(2.5, ol.y || 0)); }
     const idle = b.floor && Math.abs(vx) < 20 ? Math.sin(t * 0.08) * 1.2 : 0;
     const w = b.w * sw, h = b.h * sh - idle, x = b.pos.x, by = b.pos.y + b.h / 2;
-    hero(c, { x, by, w, h, face, vx, vy, floor: b.floor, t, ph: walkPh, flash: !kisitli && !gorselsiz() && (parla || (hurtFlash > 0.5 && !O.sade)) }, sk);
+    hero(c, { x, by, w, h, face, vx, vy, floor: b.floor, t, anim: L.vis.anim && label, ph: walkPh, flash: !kisitli && !gorselsiz() && (parla || (hurtFlash > 0.5 && !O.sade)) }, sk);
   }
   function drawEnemy(c, en) {
     const k = en.d.get('position'), h = en.d.get('velocity');

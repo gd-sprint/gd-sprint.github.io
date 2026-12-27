@@ -74,6 +74,8 @@ DIL.ekle({
 'String bekleniyordu, {0} verildi (str() ile çevirebilirsin)': 'A String was expected, but got {0} (you can convert it with str())',
 'velocity sonsuz ya da NaN oldu (sıfıra bölme olabilir)': 'velocity became infinite or NaN (maybe a division by zero)', 'float ile % kullanılamaz; fmod(a, b) kullan': 'You can\'t use % with a float. Use fmod(a, b)',
 'range adımı 0 olamaz': 'The step of range can\'t be 0', 'range() 1-3 argüman alır': 'range() takes 1 to 3 arguments', 'clamp(değer, min, max) 3 argüman alır': 'clamp(value, min, max) takes 3 arguments',
+'Çarpışma katmanının numarası 1 ile 32 arasında olmalı.': 'A collision layer number must be between 1 and 32.',
+'"{0}" {1} içinde yok, {2} içinde var. Node türünü kontrol et.': '{1} doesn\'t have "{0}", but {2} does. Check the node type.',
 '"{0}" Godot\'ta var ama bu alıştırma alanında yok. Kodun yanlış değil; burada başka bir yol dene.': '"{0}" exists in Godot but not in this practice area. Your code isn\'t wrong. Try another way here.',
 'Script bir node\'u genişletmeli: ilk satıra extends {0} yaz': 'The script must extend a node: write extends {0} on the first line',
 '(Bilgi: _ready() fonksiyonu yok; çalıştırılacak bir şey bulunamadı.)': '(Info: there\'s no _ready() function, so there was nothing to run.)',
