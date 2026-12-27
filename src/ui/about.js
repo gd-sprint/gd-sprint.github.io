@@ -28,11 +28,10 @@ root.Hakkinda = o => {
     },
     lisans() {
       const git = (u, ad) => `<a href="${u}" target="_blank" rel="noopener">${ad}</a>`;
-      sayfa(T('Lisans'), 'istatistik', `<p>© 2026 Umut Yıldız</p><p>${T('GDSprint ücretsizdir. Değiştirebilir ve paylaşabilirsin ama ticari amaçla kullanamazsın.')}</p>
-        <h2>${T('Kendi oyunun')}</h2><p>${T('Burada yazdığın kod senindir. Derslerdeki kodu ve indirdiğin Godot projelerini kendi oyununda kullanabilir, o oyunu satabilirsin. Dersleri ve projeleri eğitim olarak satamazsın.')}</p>
-        <h2>${T('GDSprint\'i paylaşırken')}</h2><p>${T('Umut Yildiz adını, sitenin adresini ve lisansları yaz, neyi değiştirdiğini belirt.').replace('Yildiz', 'Yıldız')}</p>
-        <h2>${T('Lisans metinleri')}</h2><p>${T('Kod:')} ${git('https://polyformproject.org/licenses/noncommercial/1.0.0', 'PolyForm Noncommercial 1.0.0')}</p><p>${T('Dersler ve metinler:')} ${git('https://creativecommons.org/licenses/by-nc/4.0/', 'CC BY-NC 4.0')}</p>
-        <p>${T('Kenney görselleri, yazı tipleri ve Godot\'dan alınanlar kendi lisanslarında kalır.')}</p>`);
+      sayfa(T('Lisans'), 'istatistik', `<p>Copyright © 2026 Umut Yıldız</p><p>${T('GDSprint, ticari olmayan amaçlarla ücretsiz olarak kullanılabilir, değiştirilebilir ve dağıtılabilir.')}</p>
+        <h2>${T('Geçerli lisanslar')}</h2><p>${T('Yazılım:')} ${git('https://polyformproject.org/licenses/noncommercial/1.0.0', 'PolyForm Noncommercial 1.0.0')}</p><p>${T('Eğitim içeriği:')} ${git('https://creativecommons.org/licenses/by-nc/4.0/', 'CC BY-NC 4.0')}</p><p>${T('Kenney varlıkları, yazı tipleri ve Godot Engine materyalleri kendi lisanslarına tabidir.')}</p>
+        <h2>${T('Kullanıcı projeleri')}</h2><p>${T('Kullanıcıların yazdığı kodun tüm hakları kendilerine aittir. Derslerdeki kod örnekleri ve indirilen Godot proje dosyaları, ticari oyunlar dâhil olmak üzere kullanıcıların kendi oyunlarında kullanılabilir. Bu izin, derslerin ve projelerin eğitim materyali olarak satılmasını kapsamaz.')}</p><h2>${T('Atıf')}</h2><p>${T('Dağıtımlarda telif hakkı bildirimi korunmalı, bu siteye ve geçerli lisanslara bağlantı verilmeli, yapılan değişiklikler belirtilmelidir.')}</p><h2>${T('Ticari kullanım')}</h2><p>${T('Diğer tüm ticari kullanımlar, hak sahibinin önceden vereceği yazılı izne tabidir.')}</p>
+        <p>${git('https://github.com/gd-sprint/gd-sprint.github.io/blob/main/LICENSE.md', T('Lisans metninin tamamı'))}</p>`);
     },
     bildir() {
       sayfa(T('Hata bildir'), sonDers || 'istatistik', `<p>${T('Ne yaptın, ne oldu? Birkaç cümle yeter.')}</p><textarea id="bne" rows="4" maxlength="1500" aria-label="${T('Ne oldu?')}" placeholder="${T('Mesela: Zıplama dersinde Çalıştır\'a bastım, ekran boş kaldı.')}"></textarea>

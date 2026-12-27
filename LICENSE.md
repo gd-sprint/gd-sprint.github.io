@@ -1,43 +1,57 @@
-# GDSprint licence
+# GDSprint Licence
 
 Required Notice: Copyright (c) 2026 Umut Yıldız (https://gd-sprint.github.io/)
 
-GDSprint is free. You can use it, change it and share it, but not for commercial purposes.
+GDSprint may be used, modified and distributed free of charge for noncommercial purposes, under the licences below.
 
-| Part | Licence |
+## 1. Applicable licences
+
+| Material | Licence |
 |---|---|
-| Code | [PolyForm Noncommercial 1.0.0](licenses/PolyForm-Noncommercial-1.0.0.md) |
-| Lessons, questions, project guides, other learning texts and their translations, wherever they are in the files | [Creative Commons Attribution-NonCommercial 4.0](licenses/CC-BY-NC-4.0.txt) |
-| Kenney art, fonts and Godot material | Their own licences, listed in [THIRD_PARTY.md](THIRD_PARTY.md) |
+| Software | [PolyForm Noncommercial License 1.0.0](licenses/PolyForm-Noncommercial-1.0.0.md) |
+| Educational content: lessons, questions, project guides, related texts and their translations, regardless of the file that contains them | [Creative Commons Attribution-NonCommercial 4.0 International](licenses/CC-BY-NC-4.0.txt) |
+| Third-party material: Kenney assets, fonts and Godot Engine material | The respective licences listed in [THIRD_PARTY.md](THIRD_PARTY.md) |
 
-If you share GDSprint or a changed version, keep the notice line above, link to https://gd-sprint.github.io/ and the licences, and say what you changed.
+## 2. Attribution
 
-## Extra permission for your own games
+Any distribution of GDSprint, modified or unmodified, must retain the Required Notice above, include links to https://gd-sprint.github.io/ and to the applicable licences, and indicate any changes made.
 
-The code you write is yours. On top of the licences above, you may use the code examples and solutions in the lessons and the Godot project files you download here in your own games. You may sell those games, and you don't have to credit GDSprint.
+## 3. Additional permission for user projects
 
-This permission doesn't cover selling the lessons, guides or projects themselves as learning material.
+Users retain all rights to the code they write. In addition to the licences above, users may include the code examples and solutions from the lessons, and the Godot project files downloaded from GDSprint, in their own games, including commercial games. Attribution is not required for this use.
 
-## Commercial use
+This permission does not extend to selling the lessons, guides or projects as educational material.
 
-For anything else commercial, get written permission from Umut Yıldız first.
+## 4. Commercial use
+
+Any other commercial use requires prior written permission from Umut Yıldız.
 
 ---
 
-# GDSprint lisansı
+# GDSprint Lisansı
 
-Bu bölüm yukarıdakinin Türkçesidir. Arada fark olursa İngilizcesi geçerlidir.
+Bu bölüm, yukarıdaki metnin Türkçe çevirisidir. İki metin arasında farklılık bulunması hâlinde İngilizce metin esas alınır.
 
-GDSprint ücretsizdir. Kullanabilir, değiştirebilir ve paylaşabilirsin ama ticari amaçla kullanamazsın.
+GDSprint, aşağıdaki lisanslar kapsamında ve ticari olmayan amaçlarla ücretsiz olarak kullanılabilir, değiştirilebilir ve dağıtılabilir.
 
-| Bölüm | Lisans |
+## 1. Geçerli lisanslar
+
+| Materyal | Lisans |
 |---|---|
-| Kod | [PolyForm Noncommercial 1.0.0](licenses/PolyForm-Noncommercial-1.0.0.md) |
-| Dersler, sorular, proje anlatımları, diğer eğitim metinleri ve çevirileri (hangi dosyada olurlarsa olsunlar) | [Creative Commons Atıf-GayriTicari 4.0](licenses/CC-BY-NC-4.0.txt) |
-| Kenney görselleri, yazı tipleri ve Godot'dan alınanlar | Kendi lisansları, [THIRD_PARTY.md](THIRD_PARTY.md) içinde |
+| Yazılım | [PolyForm Noncommercial License 1.0.0](licenses/PolyForm-Noncommercial-1.0.0.md) |
+| Eğitim içeriği: bulundukları dosyadan bağımsız olarak dersler, sorular, proje anlatımları, ilgili metinler ve çevirileri | [Creative Commons Atıf-GayriTicari 4.0 Uluslararası](licenses/CC-BY-NC-4.0.txt) |
+| Üçüncü taraf materyalleri: Kenney varlıkları, yazı tipleri ve Godot Engine materyalleri | [THIRD_PARTY.md](THIRD_PARTY.md) dosyasında belirtilen lisanslar |
 
-GDSprint'i ya da değiştirdiğin halini paylaşırken en üstteki "Required Notice" satırını koru, https://gd-sprint.github.io/ adresine ve lisanslara bağlantı ver, neyi değiştirdiğini yaz.
+## 2. Atıf
 
-**Kendi oyunların için ek izin:** Yazdığın kod senindir. Derslerdeki kod örneklerini ve çözümleri, buradan indirdiğin Godot proje dosyalarını kendi oyununda kullanabilirsin. O oyunu satabilirsin, GDSprint'in adını yazman da gerekmez. Bu izin derslerin, anlatımların ya da projelerin kendisini eğitim olarak satmayı kapsamaz.
+GDSprint'in özgün veya değiştirilmiş hâlinin dağıtımında yukarıdaki "Required Notice" satırı korunmalı, https://gd-sprint.github.io/ adresine ve geçerli lisanslara bağlantı verilmeli, yapılan değişiklikler belirtilmelidir.
 
-**Ticari kullanım:** Bunun dışındaki ticari kullanım için önce Umut Yıldız'dan yazılı izin al.
+## 3. Kullanıcı projeleri için ek izin
+
+Kullanıcıların yazdığı kodun tüm hakları kendilerine aittir. Yukarıdaki lisanslara ek olarak, derslerdeki kod örnekleri ve çözümler ile GDSprint'ten indirilen Godot proje dosyaları, ticari oyunlar dâhil olmak üzere kullanıcıların kendi oyunlarında kullanılabilir. Bu kullanım için atıf zorunlu değildir.
+
+Bu izin; derslerin, anlatımların veya projelerin eğitim materyali olarak satılmasını kapsamaz.
+
+## 4. Ticari kullanım
+
+Diğer tüm ticari kullanımlar, Umut Yıldız'ın önceden vereceği yazılı izne tabidir.

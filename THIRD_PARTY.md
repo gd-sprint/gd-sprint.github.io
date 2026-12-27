@@ -23,7 +23,7 @@ Font dosyaları Google Fonts'un Latin ve Latin-ext parçalarıdır, değiştiril
 
 ## Bu projenin lisansı
 
-- Umut Yıldız'ındır, ticari olmayan kullanıma açıktır. Koşullar [LICENSE.md](LICENSE.md) içinde. Yukarıdaki tabloda yazanlar kendi lisanslarında kalır.
+- Telif hakkı © 2026 Umut Yıldız. Proje, ticari olmayan kullanım için lisanslanmıştır. Koşullar [LICENSE.md](LICENSE.md) dosyasındadır. Yukarıdaki tabloda yer alan materyaller kendi lisanslarına tabidir.
 
 ## Godot Engine lisansı (MIT)
 
