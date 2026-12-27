@@ -20,10 +20,14 @@ let taban = null;
 const cevirDers = p => { p = p || {}; const y = Object.assign({}, p.code, p.step), d = p.done || {}; window.DIL.tamamla(Object.keys(d).length && !(p.ad >= 3) ? undefined : Object.keys(y).filter(id => !d[id])); };
 try { taban = localStorage.getItem(KEY); if (taban) { const p = JSON.parse(taban); cevirDers(p); P = Object.assign(P, K.temizle(p)); } } catch (e) { /* yok */ }
 window.adGecir(P);
+/* cihaza yazılamayan ilerleme sekmede duruyorsa (i18n.js kayitAl) onu da kat */
+let sekmeden = false;
+try { const s = DIL.kayitAl(); if (s) { sekmeden = true; const p = JSON.parse(s); cevirDers(p); const o = Object.assign({ v: 1, done: {}, code: {}, hints: {}, extra: {}, step: {}, last: null, t: 0 }, K.temizle(p)); window.adGecir(o); if (taban) { K.G(P); K.G(o); P = K.merge(o, P, (o.t || 0) >= (P.t || 0), true); } else P = o; } } catch (e) { /* bozuk */ }
 const T0 = P.t || 0; /* bulutla karşılaştırma için açılıştaki zaman */
 let dbDoc = null, saveTimer = 0, writing = Promise.resolve();
 /* kayıt durumu: null henüz denenmedi, sayı son başarılı kaydın zamanı, false kaydedilemedi */
-const KAYIT = { yerel: null, bulut: null };
+const KAYIT = { yerel: null, bulut: null, sekme: false }; /* sekme: cihaza yazılamadı ama sekme açık kaldıkça duruyor */
+if (sekmeden) { KAYIT.yerel = false; KAYIT.sekme = true; setTimeout(yerelYaz); } /* depo açıldıysa cihaza geçer, açılmadıysa uyarı görünür */
 /* P ve P.g'yi elinde tutan ekranlar var, o yüzden içleri değişir, kendileri kalır */
 function yerlestir(m) { const g = P.g, h = m.g; if (g && h && g !== h) { for (const k of Object.keys(g)) delete g[k]; Object.assign(g, h); m.g = g; } if (m !== P) { for (const k of Object.keys(P)) delete P[k]; Object.assign(P, m); } }
 /* başka sekmenin yazdıklarını kat. Bu sekmede değişmemiş kod ötekinden alınır. */
@@ -34,20 +38,20 @@ function katil(m, yeniMi) {
   yerlestir(r); taban = m; return true;
 }
 window.addEventListener('storage', e => { if (e.key !== KEY || !e.newValue || e.newValue === taban || !katil(e.newValue, false)) return; const ders = /^(ders|zor|ekstra|bonus|pratik|oyunum|oda|gunluk|tekrar|serbest|dosya)/.test(window.YOL.simdi()); if (ders) updateTop(); else { const y = scrollY; route(); scrollTo(0, y); } });
-function yerelYaz() { try { const s = localStorage.getItem(KEY); if (s && s !== taban) katil(s, true); const y = JSON.stringify(P); localStorage.setItem(KEY, y); taban = y; /* yazılamadıysa taban eski kalır, yoksa depodaki eski kayıt başka sekmeden gelmiş sanılır */ KAYIT.yerel = Date.now(); } catch (e) { KAYIT.yerel = false; } kayitUyari(); }
+function yerelYaz() { try { const s = localStorage.getItem(KEY); if (s && s !== taban) katil(s, true); const y = JSON.stringify(P); localStorage.setItem(KEY, y); taban = y; /* yazılamadıysa taban eski kalır, yoksa depodaki eski kayıt başka sekmeden gelmiş sanılır */ KAYIT.yerel = Date.now(); DIL.kayitKoy(''); } catch (e) { KAYIT.yerel = false; KAYIT.sekme = DIL.kayitKoy(JSON.stringify(P)); } kayitUyari(); }
 function kayitUyari() {
   let u = $('#kayituyari'); const kotu = KAYIT.yerel === false;
   if (!kotu) { if (u) u.remove(); return; }
   if (!u) { u = document.createElement('p'); u.id = 'kayituyari'; u.setAttribute('role', 'alert'); $('#top').after(u); }
-  const t = dbDoc && KAYIT.bulut !== false ? 'Bu cihaza kaydedemiyorum. İlerlemen Claude hesabına kaydediliyor.' : 'İlerlemen kaydedilmiyor. Sayfayı kapatırsan kaybolur.';
+  const t = dbDoc && KAYIT.bulut !== false ? 'Bu cihaza kaydedemiyorum. İlerlemen Claude hesabına kaydediliyor.' : KAYIT.sekme ? 'İlerlemen yalnızca bu sekmede duruyor. Sekmeyi kapatırsan kaybolur.' : 'İlerlemen kaydedilmiyor. Sayfayı kapatırsan kaybolur.';
   if (u.dataset.t !== t) { u.dataset.t = t; u.innerHTML = t + ' <a href="#istatistik">Yedek al</a>'; }
 }
 const saat = t => new Date(t).toLocaleString(DIL.yerel(), { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
 function kayitYazi() {
   const son = Math.max(KAYIT.yerel || 0, KAYIT.bulut || 0), z = son ? ' Son kayıt: ' + saat(son) + '.' : '';
-  if (KAYIT.bulut === false) return (KAYIT.yerel === false ? 'İlerlemen kaydedilmiyor.' : 'Hesabına kaydedemedim, ilerlemen bu cihazda duruyor.') + z;
+  if (KAYIT.bulut === false) return (KAYIT.yerel === false ? (KAYIT.sekme ? 'İlerlemen yalnızca bu sekmede duruyor.' : 'İlerlemen kaydedilmiyor.') : 'Hesabına kaydedemedim, ilerlemen bu cihazda duruyor.') + z;
   if (dbDoc) return 'İlerlemen hesabına kaydediliyor.' + z;
-  return (KAYIT.yerel === false ? 'İlerlemen kaydedilmiyor.' : 'İlerlemen bu cihazda duruyor.') + z;
+  return (KAYIT.yerel === false ? (KAYIT.sekme ? 'İlerlemen yalnızca bu sekmede duruyor.' : 'İlerlemen kaydedilmiyor.') : 'İlerlemen bu cihazda duruyor.') + z;
 }
 function save() {
   P.t = Date.now();

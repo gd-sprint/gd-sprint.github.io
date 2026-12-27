@@ -11,15 +11,27 @@
   const nesne = x => !!x && typeof x === 'object';
   DIL.diller = () => ['tr'].concat(Object.keys(DIL.dosyalar).filter(k => DIL.dosyalar[k].length));
   /* Tarayıcı kayıt tutmaya izin vermiyorsa seçim sekmenin adında (window.name) durur: sayfa yenilenince kalır, sekme kapanınca silinir. */
-  const sekme = () => { const m = /^gdkoc\.dil=(\w+)$/.exec(root.name || ''); return m ? m[1] : null; };
-  const secili = () => { const s = sekme(); if (s) return s; try { return root.localStorage ? root.localStorage.getItem(YER) : null; } catch (e) { return null; /* kayıt kapalı */ } };
+  const sekme = () => { const m = /^gdkoc\.dil=(\w*)(?:\n([^]*))?$/.exec(root.name || ''); return m ? [m[1], m[2] || ''] : ['', '']; };
+  const adYaz = (d, k) => { root.name = d || k ? YER + '=' + d + (k ? '\n' + k : '') : ''; };
+  /* İlerleme localStorage'a yazılamazsa (yer dolu ya da kapalı) sekmede durur: önce sessionStorage, o da kapalıysa sekmenin adı. app.js kullanır.
+     Sekmenin adını başka bir site de koyabilir, o yüzden kayıt oradan yalnızca depo kapalıyken okunur. */
+  const SK = 'gdkoc.sekme';
+  DIL.kayitAl = () => {
+    try { const s = root.sessionStorage.getItem(SK); if (s) return s; } catch (e) { /* kapalı */ }
+    try { root.localStorage.setItem('gdkoc.dene', '1'); root.localStorage.removeItem('gdkoc.dene'); return ''; } catch (e) { return sekme()[1]; }
+  };
+  DIL.kayitKoy = k => {
+    try { if (k) { root.sessionStorage.setItem(SK, k); return true; } root.sessionStorage.removeItem(SK); } catch (e) { /* kapalı */ }
+    try { const s = sekme(); if (k || s[1]) adYaz(s[0], k); return true; } catch (e) { return false; }
+  };
+  const secili = () => { const s = sekme()[0]; if (s) return s; try { return root.localStorage ? root.localStorage.getItem(YER) : null; } catch (e) { return null; /* kayıt kapalı */ } };
   const ilkSecim = secili(); if (ilkSecim && DIL.diller().includes(ilkSecim)) DIL.kod = ilkSecim;
   /* Kendi sitesinde ilk açılış: tarayıcının dili Türkçe değilse İngilizce açılır, sonra kullanıcının seçtiği kalır. data-site'ı tools/build_site.js koyar. */
   DIL.ilk = diller => (/^tr\b/i.test((diller || [])[0] || 'tr') ? 'tr' : 'en');
   try { const e = root.document.documentElement; if (e.dataset.site && !ilkSecim) { const k = DIL.ilk(root.navigator.languages); if (DIL.diller().includes(k)) DIL.kod = k; } } catch (e) { /* tarayıcı değil */ }
   DIL.virgul = DIL.kod === 'tr' ? ',' : '.';
   DIL.yerel = () => (DIL.kod === 'en' ? 'en-US' : 'tr-TR');
-  DIL.sec = k => { if (!DIL.diller().includes(k)) return false; try { root.localStorage.setItem(YER, k); if (sekme()) root.name = ''; } catch (e) { try { root.name = YER + '=' + k; } catch (e2) { return false; } } return true; };
+  DIL.sec = k => { if (!DIL.diller().includes(k)) return false; try { root.localStorage.setItem(YER, k); if (sekme()[0]) adYaz('', sekme()[1]); } catch (e) { try { adYaz(k, sekme()[1]); } catch (e2) { return false; } } return true; };
   DIL.ekle = s => { Object.assign(DIL.sozluk, s); if (DIL.temizle) DIL.temizle(); };
   DIL.icerik = (ad, ek) => { DIL.bekleyen.push([ad, ek]); };
   function T(m, ...d) {
