@@ -1,6 +1,6 @@
 # Başkalarına ait olanlar
 
-Son kontrol: 25 Aralık 2026. Hukuki görüş değildir.
+Son kontrol: 27 Aralık 2026. Hukuki görüş değildir.
 
 | Ne | Kimin | Koşul | Bizde nasıl |
 |---|---|---|---|
@@ -23,7 +23,7 @@ Font dosyaları Google Fonts'un Latin ve Latin-ext parçalarıdır, değiştiril
 
 ## Bu projenin lisansı
 
-- Bu deponun kendi lisansı yok. Lisans seçilene kadar kodun bütün hakları saklıdır.
+- Umut Yıldız'ındır, ticari olmayan kullanıma açıktır. Koşullar [LICENSE.md](LICENSE.md) içinde. Yukarıdaki tabloda yazanlar kendi lisanslarında kalır.
 
 ## Godot Engine lisansı (MIT)
 

@@ -286,7 +286,7 @@ function route() {
   document.querySelectorAll('dialog[open]').forEach(d => { d.close(); if (d.classList.contains('bolsec')) d.remove(); }); V.celeKapat();
   if (kartlar.length && !/^(ders|zor|ekstra)-/.test(window.YOL.simdi())) setTimeout(kartGoster, 400); document.body.classList.remove('yaz', 'sek', 'yd', 'yd-bitti'); sekAc = null;
   const h = window.YOL.simdi();
-  if (!/^((ders|zor|ekstra|bonus|pratik|proje|dosya)-|godot$|serbest$|bildir$|gizlilik$)/.test(h)) geriYer = h;
+  if (!/^((ders|zor|ekstra|bonus|pratik|proje|dosya)-|godot$|serbest$|bildir$|gizlilik$|lisans$)/.test(h)) geriYer = h;
   if (h.startsWith('ders-')) { const L = LESSONS.find(l => l.id === h.slice(5)); if (L) return renderLesson(L); }
   if (h.startsWith('ekstra-')) { const L = findExtra(h.slice(7)); if (L) return renderLesson(L); }
   { const m = /^(?:zor|bonus)-(.+)$/.exec(h), Z = m && Object.hasOwn(window.ZOR, m[1]) && window.ZOR[m[1]]; if (Z && P.done[m[1]]) { renderLesson(Object.assign({}, Z, { starter: window.zorBasla(Z, P.code[m[1]]) })); V.zorSoz(); return; } }
@@ -297,7 +297,7 @@ function route() {
   if (h === 'godot') return window.GodotRehber.sayfa({ main, V, updateTop });
   if (h.startsWith('dosya-') && window.Dosyalar.ac(h.slice(6), dosyaCtx())) return;
   if (h === 'dosyalar') return window.Dosyalar.liste(dosyaCtx());
-  const sayfa = { __proto__: null, serbest: renderFree, gunluk: V.daily, tekrar: V.review, oyunum: V.game, oda: V.oda, koleksiyon: V.coll, istatistik: V.stats, kavramlar: V.kavramlar, gizlilik: HK.gizlilik, bildir: HK.bildir }[h];
+  const sayfa = { __proto__: null, serbest: renderFree, gunluk: V.daily, tekrar: V.review, oyunum: V.game, oda: V.oda, koleksiyon: V.coll, istatistik: V.stats, kavramlar: V.kavramlar, gizlilik: HK.gizlilik, lisans: HK.lisans, bildir: HK.bildir }[h];
   if (sayfa) return sayfa();
   if (h !== 'harita') { YG.ev({ P: () => P, V, main, CH_COL, updateTop, save, reroute: route }); return; }
   V.home();

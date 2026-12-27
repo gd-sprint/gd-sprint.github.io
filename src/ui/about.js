@@ -1,4 +1,4 @@
-/* about.js — uygulamanın kendisiyle ilgili sayfalar: gizlilik (#gizlilik) ve hata bildirme (#bildir).
+/* about.js — uygulamanın kendisiyle ilgili sayfalar: gizlilik (#gizlilik), lisans (#lisans) ve hata bildirme (#bildir).
    Hata notu bu cihazda hazırlanır, kendiliğinden hiçbir yere gitmez. views.js'ten önce yüklenir. */
 (function (root) {
 'use strict';
@@ -25,6 +25,14 @@ root.Hakkinda = o => {
         <h2>${T('Yapay zeka')}</h2><p>${ic ? T('Bir şey sorduğunda sorun, o dersin görevi ve yazdığın kod Claude\'a gider.') : T('Bu uygulama hiçbir yapay zekaya bağlanmaz. "Soruyu kopyala"ya basarsan sorun, dersin görevi ve kodun panoya kopyalanır. Nereye yapıştıracağına sen karar verirsin.')}</p>
         ${ic ? '' : `<h2>${T('Siteyi açarken')}</h2><p>${T('Uygulamanın dosyaları tek bir sunucudan gelir. Sunucuyu işleten şirket, her sitede olduğu gibi IP adresini görebilir.')}</p>`}
         <h2>${T('Hata notu')}</h2><p>${T('Hata bildirirken hazırlanan notu göndermeden önce okursun. Kodun ve ilerlemen o notta yer almaz.')}</p>`);
+    },
+    lisans() {
+      const git = (u, ad) => `<a href="${u}" target="_blank" rel="noopener">${ad}</a>`;
+      sayfa(T('Lisans'), 'istatistik', `<p>© 2026 Umut Yıldız</p><p>${T('GDSprint ücretsizdir. Değiştirebilir ve paylaşabilirsin ama ticari amaçla kullanamazsın.')}</p>
+        <h2>${T('Kendi oyunun')}</h2><p>${T('Burada yazdığın kod senindir. Derslerdeki kodu ve indirdiğin Godot projelerini kendi oyununda kullanabilir, o oyunu satabilirsin. Dersleri ve projeleri eğitim olarak satamazsın.')}</p>
+        <h2>${T('GDSprint\'i paylaşırken')}</h2><p>${T('Umut Yildiz adını, sitenin adresini ve lisansları yaz, neyi değiştirdiğini belirt.').replace('Yildiz', 'Yıldız')}</p>
+        <h2>${T('Lisans metinleri')}</h2><p>${T('Kod:')} ${git('https://polyformproject.org/licenses/noncommercial/1.0.0', 'PolyForm Noncommercial 1.0.0')}</p><p>${T('Dersler ve metinler:')} ${git('https://creativecommons.org/licenses/by-nc/4.0/', 'CC BY-NC 4.0')}</p>
+        <p>${T('Kenney görselleri, yazı tipleri ve Godot\'dan alınanlar kendi lisanslarında kalır.')}</p>`);
     },
     bildir() {
       sayfa(T('Hata bildir'), sonDers || 'istatistik', `<p>${T('Ne yaptın, ne oldu? Birkaç cümle yeter.')}</p><textarea id="bne" rows="4" maxlength="1500" aria-label="${T('Ne oldu?')}" placeholder="${T('Mesela: Zıplama dersinde Çalıştır\'a bastım, ekran boş kaldı.')}"></textarea>
