@@ -398,7 +398,7 @@ function renderLesson(L) {
       <button class="btn ghost small" id="parcaver" type="button" hidden>Kod parçalarını ver</button>
       <button class="btn ghost small" id="showsol" type="button" hidden>Çözümü göster</button>
       <pre class="sol" id="sol" hidden></pre>`;
-  const edB = `<section class="band edwrap">${L.oda ? window.Oda.komutHtml(L.oda.kom) : ''}${L.kur ? '<details class="kalan" id="kurkod"><summary>Odanın kodu</summary><div id="ed"></div></details>' : (sek || genis ? '<div class="fgit" hidden><select id="fgit" aria-label="Fonksiyona git"></select></div>' : '') + '<div id="ed"></div>'}
+  const edB = `<section class="band edwrap">${L.oda ? window.Oda.komutHtml(L.oda.kom) : ''}${L.kur ? '<details class="kalan" id="kurkod"><summary>Odanın kodu</summary><div id="ed"></div></details>' : (sek || genis ? `${genis ? '' : '<div class="yd-gen">'}<div class="fgit" hidden><select id="fgit" aria-label="Fonksiyona git"></select></div>${genis ? '' : '</div>'}` : '') + '<div id="ed"></div>'}
     </section>`,
     qaB = `<details class="qa band" id="qa"><summary>Soru sor <small id="qan"></small></summary>
       <p class="muted ai-only">Anlamadığın yeri sor, örnekle anlatsın. Görevi çözmez.</p><p class="muted no-ai">Sorunu yaz ve kopyala. Ders bilgisiyle birlikte kopyalanır, istediğin yapay zekaya yapıştırırsın.</p>
@@ -495,15 +495,22 @@ function renderLesson(L) {
     const cf = $('#cf'); yer.after(cf); cf.hidden = false;
     cf.innerHTML = `<p>${msg}</p><button class="btn small" type="button">${yes}</button> <button class="btn ghost small" type="button">Vazgeç</button>`;
     const [a, b] = cf.querySelectorAll('button');
-    a.onclick = () => { cf.hidden = true; fn(); }; b.onclick = () => { cf.hidden = true; }; cf.scrollIntoView({ block: 'nearest' });
+    a.onclick = () => { cf.hidden = true; fn(); }; b.onclick = () => { cf.hidden = true; }; requestAnimationFrame(() => cf.scrollIntoView({ block: 'nearest' })); /* İngilizcede yazı çevrilince kutunun boyu değişir */
   };
-  $('#reset').onclick = () => confirmBox($('#reset').parentNode, (L.kur ? 'Oda' : 'Kodun') + ' ilk haline dönsün mü? Şimdiki kodunu "Önceki kodum" ile geri alabilirsin. ' + (steps ? 'İlk adıma dönersin, i' : 'İ') + 'puçları da sıfırlanır.' + (isX ? '' : ' Bu sefer ipucusuz çözersen ikinci yıldızı alırsın.'), 'Evet, baştan başla', () => {
+  /* kod ilk haline, adımlı ders ilk adıma döner. İpuçlarına dokunmaz. */
+  const kodBas = () => {
     kosuBitir(); sakla(); ed.set(L.starter); ed.mark(0);
-    for (const k of Object.keys(P.hints)) if (k === L.id || k.startsWith(L.id + ':')) delete P.hints[k];
-    const g = K.G(P); delete g.sol[L.id]; delete g.tries[L.id];
     if (steps) { cur = 0; if (P.done[L.id]) P.yine = Object.assign(P.yine || {}, { [L.id]: 1 }); P.xs = Object.assign(P.xs || {}, { [L.id]: P.done[L.id] ? N : Math.max((P.xs || {})[L.id] || 0, P.step[L.id] || 0) }); P.step[L.id] = 0; }
     save(); lastRes = null; $('#win').hidden = $('#ressec').hidden = true; renderStep();
+  };
+  /* Yardım'daki "Baştan": ders yıldız için yeniden çözülür, ipuçları da sıfırlanır */
+  $('#reset').onclick = () => confirmBox($('#reset').parentNode, (L.kur ? 'Oda' : 'Kodun') + ' ilk haline dönsün mü? Şimdiki kodunu "Önceki kodum" ile geri alabilirsin. ' + (steps ? 'İlk adıma dönersin, i' : 'İ') + 'puçları da sıfırlanır.' + (isX ? '' : ' Bu sefer ipucusuz çözersen ikinci yıldızı alırsın.'), 'Evet, baştan başla', () => {
+    for (const k of Object.keys(P.hints)) if (k === L.id || k.startsWith(L.id + ':')) delete P.hints[k];
+    const g = K.G(P); delete g.sol[L.id]; delete g.tries[L.id]; kodBas();
   });
+  /* editörün üstündeki "Kodu sıfırla": yalnızca kod. İlerlemiş adım varsa önce sorar. */
+  { const sifirla = (yer, sonra) => { const yap = () => { kodBas(); if (!$('#onceki').hidden) sonra(); }; if (cur) confirmBox(yer.closest('.yd-gen') || yer, T('Kodun ilk haline dönsün mü? İlk adıma dönersin. Şimdiki kodunu "Önceki kodum" ile geri alabilirsin.'), T('Evet, sıfırla'), yap); else yap(); };
+    const r = ed.sifirKur({ sor: sifirla, geri: () => $('#onceki').click() }), u = $('.edwrap .yd-gen'); if (u) { const k = $('#kodgen'); if (k) u.insertBefore(r, k); else u.append(r); } }
   $('#showsol').onclick = () => {
     const sol = $('#sol');
     if (!sol.hidden) { sol.hidden = true; return; }
@@ -660,13 +667,14 @@ function showWin(L, r) {
 /* ---------- serbest alan ---------- */
 function renderFree() {
   updateTop(); V.chrome(null);
-  const start = P.code.__free || 'extends Node\n\nfunc _ready():\n\tvar enemies = ["slime", "bat", "skeleton"]\n\tfor d in enemies:\n\t\tprint(d.to_upper(), " ' + T('geldi!') + '")\n';
+  const ilk = 'extends Node\n\nfunc _ready():\n\tvar enemies = ["slime", "bat", "skeleton"]\n\tfor d in enemies:\n\t\tprint(d.to_upper(), " ' + T('geldi!') + '")\n', start = P.code.__free || ilk;
   main.innerHTML = `<div class="lesson" style="--cc:var(--c-t)">
     ${YG.ust('Serbest alan', geriYer)}
     <section class="band"><p class="prose">Burada ne istersen yaz. <code>_ready()</code> çalışır, <code>print</code> ile yazdırdıkların aşağıda çıkar. <code>add_child</code> ile node eklersen scene tree'yi da görürsün.</p></section>
     <section class="band edwrap"><div id="ed"></div><div class="acts"><button class="btn big" id="run" type="button">Çalıştır</button></div></section>
     <section class="band" id="ressec" hidden><h2>Çıktı</h2><div id="res"></div></section></div>`;
   const ed = editor($('#ed'), start, v => { P.code.__free = v; save(); }, () => $('#run').click());
+  ed.sifirKur({ bas: ilk, bitti: () => { $('#ressec').hidden = true; } });
   $('#run').onclick = () => {
     const r = EN.runFree(duzelt(ed));
     $('#ressec').hidden = false;

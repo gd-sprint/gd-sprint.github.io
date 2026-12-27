@@ -246,7 +246,7 @@ function Views(ctx) {
         if (tp === 'h') { $('code', t).innerHTML = `<s>${$('code', t).innerHTML}</s>\n${root.Editor.hl(q.d).trimEnd()}`; finish(codeify(q.a), bulamadi); return; }
         const n = $('.ipuc', host); if (n) n.remove(); $('.satirlar', host).remove(); $('.bulsoz', host).textContent = bulamadi ? T`Hatalı satır ${q.l}. satırdı. Şimdi onu düzelt.` : T`Buldun, hata ${q.l}. satırda. Şimdi onu düzelt.`;
         const k = document.createElement('div'); host.append(k); k.innerHTML = `<div class="ked"></div><div class="acts"><button class="btn big krun" type="button">Çalıştır</button><button class="btn ghost ksol" type="button" hidden>Çözümü göster</button></div><div class="kres" role="status"></div>`;
-        const ed = root.Editor($('.ked', k), q.s, () => {}, () => $('.krun', k).click()), ta = $('textarea', k), son = q.s.split('\n').slice(0, q.l).join('\n').length; ta.focus({ preventScroll: true }); ta.setSelectionRange(son, son); k.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        const ed = root.Editor($('.ked', k), q.s, () => {}, () => $('.krun', k).click()), ta = $('textarea', k), son = q.s.split('\n').slice(0, q.l).join('\n').length; ed.sifirKur({ bas: q.s, bitti: () => { $('.kres', k).innerHTML = ''; } }); ta.focus({ preventScroll: true }); ta.setSelectionRange(son, son); k.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         $('.krun', k).onclick = () => {
           if (over) return; K.unlockAudio(); const kod = ed.get(), r = root.DUZELT_DENE(q, root.DUZELT[id].v, kod), R = $('.kres', k);
           if (!r) { R.innerHTML = ''; $('.acts', k).hidden = true; return finish(codeify(q.a)); }
@@ -262,7 +262,7 @@ function Views(ctx) {
     } else {
       const key = '__k:' + id + (S.i ? ':' + S.i : '');
       host.innerHTML = `${head}<p>${codeify(q.g)}</p><div class="ked"></div><div class="acts"><button class="btn big krun" type="button">Çalıştır</button><button class="btn ghost ksol" type="button" hidden>Çözümü göster</button></div><div class="kres"></div>`;
-      const ed = root.Editor($('.ked', host), P().code[key] || q.s, v => { P().code[key] = v; ctx.save(); }, () => $('.krun', host).click());
+      const ed = root.Editor($('.ked', host), P().code[key] || q.s, v => { P().code[key] = v; ctx.save(); }, () => $('.krun', host).click()); ed.sifirKur({ bas: q.s, bitti: () => { $('.kres', host).innerHTML = ''; } });
       let runs = 0, peek = false;
       $('.krun', host).onclick = () => {
         K.unlockAudio(); const r = EN.runTests({ tests: q.t }, GD.duzelt(ed.get())); runs++; if (!r.passed && !r.compileError && ed.get() !== sonKod) { deneme++; sonKod = ed.get(); }

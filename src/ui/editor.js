@@ -188,10 +188,20 @@ function Editor(host, code, onChange, onRun, ders) {
     const s = gut.querySelectorAll('span')[l - 1]; if (!s) return; const y = s.getBoundingClientRect(), ust = $('.edbar').getBoundingClientRect(), vv = root.visualViewport, h = vv ? vv.height : innerHeight, bar = Math.max(ust.height + (parseFloat(getComputedStyle($('.edbar')).top) || 0), 0);
     if (y.top < Math.max(bar, ust.bottom) + 8 || y.bottom > h - 90) scrollBy({ top: y.top - bar - (h - bar) * 0.3, behavior: 'instant' });
   };
-  return Editor.son = {
+  const api = {
     /* pencere boyutu değişip ekran yeniden çizilince geri alma geçmişi ve imleç kaybolmasın */
     durum: () => ({ H, hi, a: ta.selectionStart, b: ta.selectionEnd, odak: document.activeElement === ta, kod: ta.value }),
     don: d => { if (!d || d.kod !== ta.value) return; H = d.H; hi = d.hi; lastT = 0; ta.setSelectionRange(d.a, d.b); if (d.odak) ta.focus({ preventScroll: true }); },
+    /* editörün üstündeki "Kodu sıfırla" satırı. bas: ilk kod, bitti: sıfırlanınca çağrılır.
+       sor verilirse iş ona kalır (ders: ilerlemiş adım varsa önce onay sorar). Sıfırlanınca yanında geri alma düğmesi çıkar. */
+    sifirKur: ({ bas, bitti, sor, geri }) => {
+      const r = document.createElement('div'), T = root.T; r.className = 'edust'; r.innerHTML = `<button type="button" class="btn ghost small" data-geri hidden>${T('Önceki kodum')}</button><button type="button" class="btn ghost small" data-sifir>${T('Kodu sıfırla')}</button>`;
+      const [g, b] = r.children; let once = '';
+      const al = () => { g.hidden = false; };
+      b.onclick = () => { if (sor) return sor(r, al); if (ta.value === bas) return; once = ta.value; api.set(bas); api.mark(0); al(); if (bitti) bitti(); };
+      g.onclick = () => { if (geri) return geri(); const v = ta.value; api.set(once); once = v; if (bitti) bitti(); };
+      host.before(r); return r;
+    },
     ekle, sil, sona: () => { const v = ta.value.replace(/\s+$/, ''); ta.setSelectionRange(v.length, v.length); dokun = true; fit(); },
     get: () => ta.value,
     sigdir: () => fit(),
@@ -200,6 +210,7 @@ function Editor(host, code, onChange, onRun, ders) {
     odak: () => ta.focus({ preventScroll: true }),
     goto: l => { const ls = ta.value.split('\n'); let p = 0; for (let i = 0; i < l - 1 && i < ls.length; i++) p += ls[i].length + 1; ta.focus({ preventScroll: true }); p += (ls[l - 1] || '').length; ta.setSelectionRange(p, p); /* satır seçilmez: seçilseydi ilk tuş onu silerdi */ satira(l); setTimeout(() => { if (document.activeElement === ta) satira(l); }, 450); /* klavye açılınca yer değişir */ },
   };
+  return Editor.son = api;
 }
 root.Editor = Editor; Editor.hl = hl; Editor.suggest = suggest;
 })(typeof window !== 'undefined' ? window : globalThis);
