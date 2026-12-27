@@ -297,7 +297,11 @@ body:has(.yd-ust) #top{display:none}body:has(.yd-ust) main{padding-top:calc(60px
 @media(prefers-reduced-motion:reduce){.yd-sayfa,.yd-son,.yd-isik li,.yd-yildiz i{animation:none!important}}
 .yd #vis:has(>.stage){display:flex;flex-wrap:wrap;gap:10px;align-items:center}.yd #vis:has(>.stage)>*{flex:0 0 100%}.yd #vis:has(>.stage)>.vnote{order:3;margin:0}.yd #vis:has(>.stage)>.gpad{flex:1 1 auto;margin:0}.yd #vis:has(>.stage)>.pad{flex:0 1 auto}.yd #vis:has(>.stage)>.pad .btn{min-height:56px}
 @media(max-width:700px){.yd .edbar{display:none}.yd.yaz .edbar{display:block;position:fixed;inset:0 0 auto;top:0;z-index:31}}
-@media(min-width:701px){.yd .edbar{top:calc(56px + var(--ust))}.yd .ekrun{display:none}}
+@media(min-width:701px){.yd .edbar{top:calc(56px + var(--ust))}.yd .ekrun{display:none}.yd .sek .edbar{top:calc(118px + var(--ust))}}
+/* yan tutulan telefon: yükseklik az, sekmeler sayfayla kayar, yazarken üst ve alt çubuk çekilir */
+@media(min-width:701px) and (max-width:1099px) and (max-height:500px){.sekme{position:relative;top:0}.yd .sek .edbar{top:calc(56px + var(--ust))}.yaz .yd-alt,.yaz .yd-ust{visibility:hidden}.yd.yaz .sek .edbar{top:0}.yd.yaz .ekrun{display:grid}}
+/* ders ekranında üst çubuk sabittir, uyarılar onun altında başlar */
+body:has(.yd-ust)>:is(#kayituyari,#yenisurum){position:relative;top:0;z-index:2;margin-top:calc(56px + var(--ust))}body:has(.yd-ust)>:is(#kayituyari,#yenisurum)~:is(#kayituyari,#yenisurum){margin-top:0}body:has(.yd-ust)>:is(#kayituyari,#yenisurum)~main{padding-top:4px}
 .yd-ust>b{flex:1;font:650 18px var(--el);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.yd-ust .bak{color:var(--ink);text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:3px;text-underline-offset:5px}
 .yd-not{padding-block:0 6px}.yd-not .nott{margin:2px 0}.yd-ders>.vis{padding-bottom:4px}
 .yd-art{color:var(--ok);font-size:.8em;white-space:nowrap}.yd-metin .btn+.btn{margin-top:10px}

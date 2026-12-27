@@ -124,6 +124,12 @@ function Editor(host, code, onChange, onRun, ders) {
   ta.addEventListener('input', () => { push(); changed(); sync(); });
   ta.addEventListener('beforeinput', e => { if (e.inputType === 'historyUndo') { e.preventDefault(); jump(-1); } else if (e.inputType === 'historyRedo') { e.preventDefault(); jump(1); } });
   document.addEventListener('selectionchange', function f() { if (!ta.isConnected) return document.removeEventListener('selectionchange', f); if (document.activeElement === ta) showSug(); });
+  /* Tab: seçili satırların hepsini içeri alır. Shift + Tab ve ⇤ geri çeker. Seçim aynı satırlarda kalır. */
+  const girinti = geri => {
+    const v = ta.value, s = ta.selectionStart, e = ta.selectionEnd, a = v.lastIndexOf('\n', s - 1) + 1, sn = e > s && v[e - 1] === '\n' ? e - 1 : e; let b = v.indexOf('\n', sn); if (b < 0) b = v.length;
+    const es = v.slice(a, b).split('\n'), ys = es.map(l => (geri ? l.replace(/^(\t| {1,4})/, '') : l.trim() || es.length === 1 ? '\t' + l : l)), y = ys.join('\n'); ta.focus(); if (y === v.slice(a, b)) return;
+    const ilk = ys[0].length - es[0].length; ta.setRangeText(y, a, b, 'end'); ta.setSelectionRange(Math.max(a, s + ilk), Math.max(a, e + y.length - (b - a))); push(); changed();
+  };
   let cik = false;
   ta.addEventListener('keydown', e => {
     if ((e.ctrlKey || e.metaKey) && /^[zy]$/i.test(e.key)) { e.preventDefault(); jump(e.shiftKey || e.key.toLowerCase() === 'y' ? 1 : -1); return; }
@@ -131,7 +137,7 @@ function Editor(host, code, onChange, onRun, ders) {
     /* Escape'ten sonraki Tab girinti yazmaz, editörden çıkar */
     if (e.key === 'Escape') { cik = true; return; }
     const cikis = cik; if (e.key !== 'Shift') cik = false;
-    if (e.key === 'Tab') { if (cikis) return; e.preventDefault(); const s = sug.s; if (s && s.pre && s.list.length) take(0); else ins('\t'); }
+    if (e.key === 'Tab') { if (cikis) return; e.preventDefault(); const s = sug.s; if (e.shiftKey || ta.value.slice(ta.selectionStart, ta.selectionEnd).includes('\n')) girinti(e.shiftKey); else if (s && s.pre && s.list.length && ta.selectionStart === ta.selectionEnd) take(0); else ins('\t'); }
     else if (e.key === 'Enter' && !e.isComposing) {
       e.preventDefault();
       const v = ta.value, p = ta.selectionStart, ls = v.lastIndexOf('\n', p - 1) + 1, line = v.slice(ls, p), ind = (line.match(/^[\t ]*/) || [''])[0];
@@ -154,10 +160,8 @@ function Editor(host, code, onChange, onRun, ders) {
     if (t === 'UNDO') return jump(-1);
     if (t === 'REDO') return jump(1);
     if (t === 'SAR') { sar = !sar; try { localStorage.setItem(SAR, sar ? '1' : '0'); } catch (e2) { /* yok */ } sarKur(); fit(); return; }
-    if (t === 'OUT') {
-      const v = ta.value, p = ta.selectionStart, ls = v.lastIndexOf('\n', p - 1) + 1, m = v.slice(ls).match(/^(\t| {1,4})/); if (!m) return;
-      ta.focus(); ta.setSelectionRange(ls, ls + m[0].length); ins(''); const q = Math.max(ls, p - m[0].length); ta.setSelectionRange(q, q); return;
-    }
+    if (t === 'OUT') return girinti(true);
+    if (t === '\t' && ta.value.slice(ta.selectionStart, ta.selectionEnd).includes('\n')) return girinti(false);
     ins(t);
     if (t.length === 2 && '([{"'.includes(t[0])) { const q = ta.selectionStart - 1; ta.setSelectionRange(q, q); }
   });
@@ -184,7 +188,10 @@ function Editor(host, code, onChange, onRun, ders) {
     const s = gut.querySelectorAll('span')[l - 1]; if (!s) return; const y = s.getBoundingClientRect(), ust = $('.edbar').getBoundingClientRect(), vv = root.visualViewport, h = vv ? vv.height : innerHeight, bar = Math.max(ust.height + (parseFloat(getComputedStyle($('.edbar')).top) || 0), 0);
     if (y.top < Math.max(bar, ust.bottom) + 8 || y.bottom > h - 90) scrollBy({ top: y.top - bar - (h - bar) * 0.3, behavior: 'instant' });
   };
-  return {
+  return Editor.son = {
+    /* pencere boyutu değişip ekran yeniden çizilince geri alma geçmişi ve imleç kaybolmasın */
+    durum: () => ({ H, hi, a: ta.selectionStart, b: ta.selectionEnd, odak: document.activeElement === ta, kod: ta.value }),
+    don: d => { if (!d || d.kod !== ta.value) return; H = d.H; hi = d.hi; lastT = 0; ta.setSelectionRange(d.a, d.b); if (d.odak) ta.focus({ preventScroll: true }); },
     ekle, sil, sona: () => { const v = ta.value.replace(/\s+$/, ''); ta.setSelectionRange(v.length, v.length); dokun = true; fit(); },
     get: () => ta.value,
     sigdir: () => fit(),

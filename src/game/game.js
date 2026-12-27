@@ -103,10 +103,12 @@ function bonus(P, id) { const g = G(P), n = (g.st[id] || 0) & 4 ? 0 : 15; g.st[i
 const pool = P => LS().filter(l => !l.boss && P.done[l.id] && root.QUIZ[l.id]);
 const due = P => { const g = G(P), t = dnum(today()); return pool(P).filter(l => g.srs[l.id] && g.srs[l.id].t <= t).sort((a, b) => g.srs[a.id].t - g.srs[b.id].t); };
 /* Bir konu sorusu cevaplandı: zamanı gelmiş konuysa aralığı günceller. first: ilk denemede doğru mu */
-function answer(P, id, type, first) {
+/* zorla: kod sorusu üç ya da daha çok yanlış denemeden sonra çözüldü. Puan kesilmez ama aralık uzamaz, konu en geç üç gün sonra yine gelir. */
+function answer(P, id, type, first, zorla) {
   const g = G(P), s = g.srs[id], t = dnum(today());
   g.seen[id + type] = t; ilerlet(P, id, type);
   if (!first) { g.zor[id] = (g.zor[id] || 0) + 1; if (s) { s.b = 0; s.t = t + 1; s.c = Date.now(); } }
+  else if (zorla) { if (s && s.t <= t) { s.t = t + Math.min(3, BOX[Math.min(s.b, BOX.length - 1)]); s.c = Date.now(); } }
   else if (s && s.t <= t) { s.b++; s.t = s.b >= BOX.length ? t + 60 : t + BOX[s.b]; s.c = Date.now(); if (g.zor[id]) g.zor[id]--; }
 }
 /* Tekrarda sıradaki soru türü: tasarım derslerinde önce kavram sorusu */

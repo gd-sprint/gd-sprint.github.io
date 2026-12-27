@@ -63,7 +63,7 @@ function visArena(L, host, getSrc) {
   const yer = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
   cv.onpointerdown = e => { if (bitti || bot) return; const [x, y] = yer(e); yon = { x0: x, y0: y, x, y }; try { cv.setPointerCapture(e.pointerId); } catch (h) { /* sahte olayda yakalama olmaz */ } e.preventDefault(); };
   cv.onpointermove = e => { if (yon) [yon.x, yon.y] = yer(e); }; cv.onpointerup = cv.onpointercancel = () => { yon = null; };
-  const tusla = e => { if (bitti || bot || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; if (!/^(Arrow|[wasd]$)/.test(e.key)) return; if (e.type === 'keydown') tus.add(e.key); else tus.delete(e.key); e.preventDefault(); };
+  const tusla = e => { if (bitti || bot || /^(INPUT|TEXTAREA)$/.test(e.target.tagName)) return; const t = e.key.length === 1 ? e.key.toLowerCase() : e.key; if (!/^(Arrow|[wasd]$)/.test(t)) return; if (e.type !== 'keydown') { tus.delete(t); return; } if (e.ctrlKey || e.metaKey || e.altKey) return; tus.add(t); e.preventDefault(); };
   addEventListener('keydown', tusla); addEventListener('keyup', tusla);
   pad.onclick = e => { const b = e.target.closest('button'); if (!b) return; K.unlockAudio && K.unlockAudio(); const k = b.dataset.k; if (k === 'dur') { dur(); yon = null; soz('Turu yarıda bıraktın.'); goster(); } else basla(k === 'ben' ? '' : k); };
   T.ciz = ciz; const ILK = 'Bir tur 60 saniye. Önce oyna, sonra hiç dokunmadan bir tur daha dene.'; soz(ILK); goster(); PX.hazir(ciz);

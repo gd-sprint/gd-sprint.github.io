@@ -107,7 +107,7 @@ function Views(ctx) {
   addEventListener('resize', hepsiniCiz); try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => setTimeout(hepsiniCiz, 60)); } catch (e) { /* yok */ }
   /* bölüm başlığına ya da büyütece dokununca açılır: bölümler, arama ve süzgeç */
   const sade = t => t.toLocaleLowerCase('tr').replace(/[ıçğöşü]/g, c => 'icgosu'['ıçğöşü'.indexOf(c)]).replace(/signal/g, 'sinyal');
-  const duz = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, ' '), DIZIN = {}, dizin = l => DIZIN[l.id] || (DIZIN[l.id] = sade(duz(l.konu) + ' ' + duz(l.gorev) + ' ' + (l.steps || []).map(s => s.baslik + ' ' + duz(s.gorev)).join(' ')));
+  const duz = h => String(h || '').replace(/<[^>]+>/g, ' ').replace(/&\w+;/g, ' '), DIZIN = {}, dizin = l => DIZIN[l.id + (l.dil || '')] || (DIZIN[l.id + (l.dil || '')] = sade(duz(l.konu) + ' ' + duz(l.gorev) + ' ' + (l.steps || []).map(s => s.baslik + ' ' + duz(s.gorev)).join(' ')));
   const SUZ = [['', 'Bölümler'], ['bitmemis', 'Bitmemiş'], ['tasarim', 'Tasarım'], ['yan', 'Yan yol']];
   function bolumSec(ara) {
     const n = sirada(), d = document.createElement('dialog'); let suz = ''; d.className = 'cele bolsec'; d.setAttribute('aria-label', 'Ders bul');
@@ -117,7 +117,7 @@ function Views(ctx) {
     const yaz = () => {
       const q = sade($('#dersara', d).value.trim()), h = $('#bsliste', d);
       if (!q && !suz) { h.innerHTML = kisimlar.filter(k => k.ch.length).map(k => `<h3>${k.no}. ${esc(k.ad)}</h3><ul>${k.ch.map(ch => { const i = CH.indexOf(ch), ls = ana(ch.id).length ? ana(ch.id) : yan(ch.id), dn = bitenler(ls); return `<li><button type="button" data-i="${i}" style="--cc:${CH_COL[ch.id]}"><span>${i + 1}</span><b>${esc(ch.title)}${n && n.ch === ch.id ? '<small>Sıra bunda</small>' : ''}</b><em>${dn === ls.length ? '✓' : dn + '/' + ls.length}</em></button></li>`; }).join('')}</ul>`).join(''); return; }
-      const uyar = l => (suz === 'bitmemis' ? !P().done[l.id] : suz === 'tasarim' ? !!l.tasarim : suz === 'yan' ? !!l.secmeli : true) && (!q || ad(l) || dizin(l).includes(q)), ad = l => sade(l.title + ' ' + l.id + ' ' + CH.find(c => c.id === l.ch).title + ' ' + (root.KAVRAM[l.id] ? root.KAVRAM[l.id].ad : '') + ' ' + (root.ZOR[l.id] ? root.ZOR[l.id].title : '')).includes(q);
+      const uyar = l => (suz === 'bitmemis' ? !P().done[l.id] : suz === 'tasarim' ? !!l.tasarim : suz === 'yan' ? !!l.secmeli : true) && (!q || ad(l) || dizin(l).includes(q)), ad = l => { const b = [l.title, CH.find(c => c.id === l.ch).title, root.KAVRAM[l.id] ? root.KAVRAM[l.id].ad : '', root.ZOR[l.id] ? root.ZOR[l.id].title : '']; return sade([l.id, ...b, ...(DIL.kod === 'tr' ? [] : b.map(DIL.cev))].join(' ')).includes(q); };
       if (q) { const ls = L_.filter(uyar), a = ls.filter(ad), b = ls.filter(l => !ad(l)), kume = (t, x) => (x.length ? `<h3>${t}</h3><ul>${x.map(satir).join('')}</ul>` : ''); h.innerHTML = kume('Adında geçenler', a) + kume('İçinde geçenler', b) || '<p class="muted">Böyle bir ders yok.</p>'; return; }
       h.innerHTML = kisimlar.map(k => { const ls = k.ch.flatMap(ch => L_.filter(l => l.ch === ch.id && uyar(l))); return ls.length ? `<h3>${k.no}. ${esc(k.ad)}</h3><ul>${ls.map(satir).join('')}</ul>` : ''; }).join('') || '<p class="muted">Böyle bir ders yok.</p>';
     };
@@ -200,23 +200,23 @@ function Views(ctx) {
   const odak = e => { e.tabIndex = -1; e.style.outline = 'none'; e.focus({ preventScroll: true }); };
   function card(host, id, tp, onDone, no) {
     if (odakla) { odakla = false; setTimeout(() => { const q = $('.qh', host); if (q && document.activeElement === document.body) odak(q); }, 0); }
-    const L = L_.find(l => l.id === id), S = no === undefined ? K.soru(P(), id, tp) : { q: K.cesit(id, tp)[no], i: no }, q = S.q; let wrong = 0, over = false;
+    const L = L_.find(l => l.id === id), S = no === undefined ? K.soru(P(), id, tp) : { q: K.cesit(id, tp)[no], i: no }, q = S.q; let wrong = 0, over = false, deneme = 0, sonKod = '';
     const head = `<p class="qh" style="--cc:${CH_COL[L.ch]}"><b>${TIP[tp]}</b> <a href="#ders-${id}">${esc(L.title)}</a></p>`;
-    const finish = (txt, bulamadi) => { over = true; const first = !wrong; const f = document.createElement('div'); f.className = 'aciklama'; f.innerHTML = `<b>${first ? 'Doğru.' : bulamadi ? 'Suçlu bu satırdı.' : 'Buldun.'}</b> ${txt}`; host.appendChild(f); K.snd('ok', 4); onDone(first, f); odakla = true; odak(f); f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
+    const finish = (txt, bulamadi) => { over = true; const first = !wrong; const f = document.createElement('div'); f.className = 'aciklama'; f.innerHTML = `<b>${first ? 'Doğru.' : bulamadi ? 'Suçlu bu satırdı.' : 'Buldun.'}</b> ${txt}`; host.appendChild(f); K.snd('ok', 4); onDone(first, f, first && deneme >= 3); odakla = true; odak(f); f.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); };
     if (tp === 'c' || tp === 's') {
       const op = q.o.map((o, i) => [o, i]); const r = K.dnum(K.today()) + id.length; for (let i = 0; i < r % op.length; i++) op.push(op.shift());
       host.innerHTML = tp === 's' ? `${head}<p>${esc(q.s)}</p><div class="siklar metin">${op.map(([o, i]) => `<button type="button" data-i="${i}">${esc(o)}</button>`).join('')}</div>` : `${head}<p>${q.g ? codeify(q.g) : 'Bu kod çalışınca ekrana ne yazar?'}</p><pre class="kod">${root.Editor.hl(q.s)}</pre><div class="siklar">${op.map(([o, i]) => `<button type="button" data-i="${i}"><pre>${esc(o)}</pre></button>`).join('')}</div>`;
       $('.siklar', host).onclick = e => { const b = e.target.closest('button'); if (!b || over || b.disabled) return; if (b.dataset.i === '0') { b.classList.add('ok'); finish(codeify(q.a)); } else { wrong++; b.classList.add('no'); b.disabled = true; K.snd('no'); const n = q.n && q.n[b.dataset.i - 1]; if (n) { const p = document.createElement('p'); p.className = 'neden'; p.setAttribute('role', 'status'); p.innerHTML = codeify(n); b.after(p); } } };
     } else if (tp === 'h') {
       host.innerHTML = `${head}${q.actual === undefined ? `<p>${q.g ? esc(q.g) : 'Satırlardan birinde hata var, <b>bul ve dokun.</b>'} Çıktı şu olmalıydı:</p><pre class="bek">${esc(q.out)}</pre>` : `<p>${q.g ? codeify(q.g) : 'Bu kod yanlış çalışıyor.'}</p><div class="kiyas"><div><b>${/^HATA:/.test(q.actual) ? 'Şu an hata veriyor' : 'Şu an'}</b><pre>${esc(q.actual.replace(/^HATA:/, '')) || '<i>boş</i>'}</pre></div><div><b>Olması gereken</b><pre>${esc(q.out)}</pre></div></div><p>Hatalı satırı bul ve dokun.</p>`}<ol class="satirlar">${q.s.split('\n').map((l, i) => `<li><button type="button" data-l="${i + 1}" ${l.trim() ? '' : 'disabled'}><span>${i + 1}</span><code>${root.Editor.hl(l).trimEnd() || ' '}</code></button></li>`).join('')}</ol>`;
-      $('.satirlar', host).onclick = e => { const b = e.target.closest('button'); if (!b || over || b.disabled) return; const l = +b.dataset.l; if (l === q.l || l === q.l2) { const t = $(`[data-l="${q.l}"]`, host); t.classList.add('ok'); $('code', t).innerHTML = `<s>${$('code', t).innerHTML}</s>\n${root.Editor.hl(q.d).trimEnd()}`; finish(codeify(q.a)); } else { wrong++; b.classList.add('no'); b.disabled = true; K.snd('no'); if (wrong > 1) { const t = $(`[data-l="${q.l}"]`, host); t.classList.add('ok'); $('code', t).innerHTML = `<s>${$('code', t).innerHTML}</s>\n${root.Editor.hl(q.d).trimEnd()}`; finish(codeify(q.a), 1); } else { const n = $('.ipuc', host) || host.appendChild(Object.assign(document.createElement('p'), { className: 'muted ipuc' })); n.innerHTML = q.hint ? 'Bu satır sağlam. ' + codeify(q.hint) + ' Bir hakkın daha var.' : 'Bu satır sağlam. Kodu baştan, satır satır kafanda çalıştır. Bir hakkın daha var.'; } } };
+      $('.satirlar', host).onclick = e => { const b = e.target.closest('button'); if (!b || over || b.disabled) return; const l = +b.dataset.l; if (l === q.l || l === q.l2) { const t = $(`[data-l="${q.l}"]`, host); t.classList.add('ok'); $('code', t).innerHTML = `<s>${$('code', t).innerHTML}</s>\n${root.Editor.hl(q.d).trimEnd()}`; finish(codeify(q.a)); } else { wrong++; b.classList.add('no'); b.disabled = true; K.snd('no'); if (wrong > 1) { const t = $(`[data-l="${q.l}"]`, host); t.classList.add('ok'); $('code', t).innerHTML = `<s>${$('code', t).innerHTML}</s>\n${root.Editor.hl(q.d).trimEnd()}`; finish(codeify(q.a), 1); } else { const n = $('.ipuc', host) || host.appendChild(Object.assign(document.createElement('p'), { className: 'muted ipuc' })); n.innerHTML = q.hint ? T('Bu satır sağlam.') + ' ' + codeify(q.hint) + ' ' + T('Bir hakkın daha var.') : 'Bu satır sağlam. Kodu baştan, satır satır kafanda çalıştır. Bir hakkın daha var.'; } } };
     } else {
       const key = '__k:' + id + (S.i ? ':' + S.i : '');
       host.innerHTML = `${head}<p>${codeify(q.g)}</p><div class="ked"></div><div class="acts"><button class="btn big krun" type="button">Çalıştır</button><button class="btn ghost ksol" type="button" hidden>Çözümü göster</button></div><div class="kres"></div>`;
       const ed = root.Editor($('.ked', host), P().code[key] || q.s, v => { P().code[key] = v; ctx.save(); }, () => $('.krun', host).click());
       let runs = 0, peek = false;
       $('.krun', host).onclick = () => {
-        K.unlockAudio(); const r = EN.runTests({ tests: q.t }, GD.duzelt(ed.get())); runs++;
+        K.unlockAudio(); const r = EN.runTests({ tests: q.t }, GD.duzelt(ed.get())); runs++; if (!r.passed && !r.compileError && ed.get() !== sonKod) { deneme++; sonKod = ed.get(); }
         ed.mark(r.compileError ? r.compileError.line : (r.results.find(x => x.line) || {}).line);
         $('.kres', host).innerHTML = r.compileError ? `<div class="errbox"><b>Satır ${r.compileError.line}</b><p>${esc(r.compileError.msg)}</p></div>` : `<ul class="tests">${r.results.map(x => `<li class="${x.ok ? 'ok' : 'no'}"><span class="mk">${x.ok ? '✓' : '✗'}</span><div><code>${esc(x.label)}</code>${x.ok ? '' : `<p class="e">${esc(x.err || x.ipucu || x.msg || x.exp + ' olmalıydı, ' + x.got + ' çıktı')}</p>`}</div></li>`).join('')}</ul>`;
         if (!r.passed && q.hint) $('.kres', host).insertAdjacentHTML('afterbegin', `<p class="neden" role="status">${codeify(q.hint)}</p>`);
@@ -225,6 +225,8 @@ function Views(ctx) {
       $('.ksol', host).onclick = () => { peek = true; $('.kres', host).innerHTML = `<pre class="kod">${root.Editor.hl(q.z)}</pre><p class="muted">Çözüme baktığın için daha az puan alırsın. Şimdi kendin yazıp çalıştır.</p>`; };
     }
   }
+  /* üç yanlış denemeden sonra çözülen konu yakında yine gelir (game.js answer), nedeni burada yazar */
+  const yakinda = (f, id, zorla) => { const s = g().srs[id]; if (!zorla || !s || s.t - K.dnum(K.today()) > 3) return; const p = document.createElement('p'); p.className = 'muted'; p.textContent = T('Uğraştırdı, o yüzden bu konu birkaç gün içinde yine gelecek.'); f.append(p); };
   const xpFor = (tp, first) => (first ? (tp === 'k' ? 10 : 5) : 2);
 
   /* ---------- günlük ve tekrar ---------- */
@@ -238,8 +240,8 @@ function Views(ctx) {
     const h = $('#kart'), sch = L_.find(l => l.id === D.q[0][1]).ch;
     if (i === undefined) return bitti(h, 'Üçü de tamam', 'Yarın yenileri gelir.', `<a class="btn big" href="#${du ? 'tekrar' : ''}">${du ? du + ' konuyu tekrar et' : 'Ana sayfa'}</a>${du ? '<a class="btn ghost" href="#">Ana sayfa</a>' : ''}`, sch);
     const [tp, id] = D.q[i];
-    card(h, id, tp, (first, f) => {
-      let son = null; reward(() => { K.answer(P(), id, tp, first); const a = K.addXp(P(), xpFor(tp, first)); son = K.dailyDone(P(), i); return son ? { n: a.n + son.n, up: son.up || a.up } : a; });
+    card(h, id, tp, (first, f, zorla) => {
+      let son = null; reward(() => { K.answer(P(), id, tp, first, zorla); const a = K.addXp(P(), xpFor(tp, first)); son = K.dailyDone(P(), i); return son ? { n: a.n + son.n, up: son.up || a.up } : a; }); yakinda(f, id, zorla);
       { const y = $('#ydyol'); if (y) y.style.width = K.daily(P()).ok.length / 3 * 100 + '%'; } if (son) K.confetti(120);
       btn(f, son ? 'Bitir' : 'Sonraki soru', daily);
     });
@@ -251,7 +253,7 @@ function Views(ctx) {
     if (!du.length) { const n = K.pool(p).map(l => G.srs[l.id]).filter(Boolean).map(s => s.t).sort((a, b) => a - b)[0]; const m = `${n ? 'Sıradaki tekrar ' + tarih(n) + '.' : 'Bitirdiğin dersler buraya düşer.'} Bildiğin konu 1, 3, 7, sonra 21 gün arayla gelir. Takıldığın konuyu ertesi gün yine sorarız.`; if (tur) { main.innerHTML = YG.ust('', '', { oran: 100 }) + '<section><h1 class="sr">Tekrar</h1><div id="kart"></div></section>'; bitti($('#kart'), tur + ' konuyu tazeledin', m, '<a class="btn big" href="#">Ana sayfa</a>', 't'); K.confetti(70); } else main.innerHTML = `${YG.ust('Tekrar', '')}<section class="band"><h1>Bekleyen tekrar yok</h1><p>${m}</p><a class="btn big" href="#">Ana sayfa</a></section>`; tur = 0; return; }
     const id = du[0].id, tp = K.tur(p, id);
     main.innerHTML = `${YG.ust('', '', { oran: tur / Math.max(1, tur + du.length) * 100 })}<section class="band"><h1 class="sr">Tekrar</h1><p class="muted">${du.length} konu kaldı</p><div id="kart"></div></section>`;
-    card($('#kart'), id, tp, (first, f) => { tur++; reward(() => { K.answer(P(), id, tp, first); return K.addXp(P(), xpFor(tp, first)); }); btn(f, 'Devam', review); });
+    card($('#kart'), id, tp, (first, f, zorla) => { tur++; reward(() => { K.answer(P(), id, tp, first, zorla); return K.addXp(P(), xpFor(tp, first)); }); yakinda(f, id, zorla); btn(f, 'Devam', review); });
   }
   function bonus(id) {
     const L = L_.find(l => l.id === id); ctx.updateTop(); chrome(null);

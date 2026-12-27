@@ -320,7 +320,7 @@ const editor = window.Editor;
 let sekAc = null;
 /* geniş ekranda kod solda, görev ve sahne sağda durur, sekme olmaz. Pencere sınırı geçince ders yeniden çizilir, kod kayıtlı olduğu için kaybolmaz. */
 const GENIS = window.PX.genis;
-for (const m of [GENIS, window.PX.uc]) m.addEventListener('change', () => { if ($('.ye-ilk') || /^(harita|oyunum|koleksiyon|istatistik|kavramlar|projeler|godot|proje-.*)$/.test(window.YOL.simdi()) || /^(ders|zor|ekstra)-/.test(window.YOL.simdi()) && $('.yd-ders') && $('#win').hidden) { route(); scrollTo(0, 0); } });
+for (const m of [GENIS, window.PX.uc]) m.addEventListener('change', () => { if ($('.ye-ilk') || /^(harita|oyunum|koleksiyon|istatistik|kavramlar|projeler|godot|proje-.*)$/.test(window.YOL.simdi()) || /^(ders|zor|ekstra)-/.test(window.YOL.simdi()) && $('.yd-ders') && $('#win').hidden) { const e = $('.ed textarea') && window.Editor.son, d = e && e.durum(); route(); scrollTo(0, 0); if (d && $('.ed textarea') && window.Editor.son !== e) window.Editor.son.don(d); } });
 function yanKur(L) {
   const kap = $('#gerisi'), yan = document.createElement('div'), son = $('.yd-alt'); yan.className = 'yd-yan'; $('.yd-ders').classList.add('genis');
   const boss = $('.yd-ders>.vis'); for (const x of [boss, ...kap.children]) if (x && x !== son && !x.classList.contains('edwrap')) yan.append(x);
@@ -660,7 +660,7 @@ function renderFree() {
     const r = EN.runFree(duzelt(ed));
     $('#ressec').hidden = false;
     ed.mark(r.line || 0);
-    $('#res').innerHTML = `<pre class="console">${esc(r.out.join('\n') || '(ekrana bir şey yazılmadı)')}</pre>${r.agac ? '<h3>Scene tree</h3><pre class="agac">' + esc(r.agac.join('\n')) + '</pre>' : ''}${r.err ? `<div class="errbox"><b>${r.line ? r.line + '. satırda hata var' : 'Hata var'}</b><p>${esc(r.err)}</p></div>` : ''}`;
+    $('#res').innerHTML = `<pre class="console">${esc(r.out.join('\n') || T('(ekrana bir şey yazılmadı)'))}</pre>${r.agac ? '<h3>Scene tree</h3><pre class="agac">' + esc(r.agac.join('\n')) + '</pre>' : ''}${r.err ? `<div class="errbox"><b>${r.line ? r.line + '. satırda hata var' : 'Hata var'}</b><p>${esc(r.err)}</p></div>` : ''}`;
   };
 }
 
@@ -859,11 +859,20 @@ function loop(stepFn, draw) {
   raf = requestAnimationFrame(f);
   return () => { on = false; cancelAnimationFrame(raf); };
 }
+/* Tab ile gelinen düğmede boşluk tuşu düğmeye basar. Fareyle basılan düğmede (Oyna gibi) boşluk oyunda zıplatır. */
+let tabla = false; addEventListener('keydown', e => { if (e.key === 'Tab') tabla = true; }, true); addEventListener('pointerdown', () => { tabla = false; }, true);
 function keyHeld(held, map) {
-  const kd = e => { if (e.target.closest && e.target.closest('textarea,input')) return; const a = map[e.key]; if (a) { held.add(a); e.preventDefault(); } };
-  const ku = e => { const a = map[e.key]; if (a) held.delete(a); };
-  window.addEventListener('keydown', kd); window.addEventListener('keyup', ku);
-  return () => { window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); };
+  const bul = e => map[e.key] || map[e.key.length === 1 ? e.key.toLowerCase() : e.key], bas = new Map();
+  const kd = e => {
+    if (e.ctrlKey || e.metaKey || e.altKey || !e.key) return; const h = e.target.closest ? e.target : null;
+    if (h && (h.closest('textarea,input,select,dialog') || e.key === ' ' && tabla && h.closest('button,a,summary,[role=button]'))) return;
+    const a = bul(e); if (a) { bas.set(e.code || e.key, a); held.add(a); e.preventDefault(); }
+  };
+  /* tuş, basıldığı andaki işiyle bırakılır: arada Shift'e basılması hareketi takılı bırakmaz */
+  const ku = e => { const c = e.code || e.key, a = bas.get(c); if (!a) return; bas.delete(c); if (![...bas.values()].includes(a)) held.delete(a); };
+  const birak = () => { bas.forEach(a => held.delete(a)); bas.clear(); };
+  window.addEventListener('keydown', kd); window.addEventListener('keyup', ku); window.addEventListener('blur', birak);
+  return () => { birak(); window.removeEventListener('keydown', kd); window.removeEventListener('keyup', ku); window.removeEventListener('blur', birak); };
 }
 /* col verilirse düşman, yoksa oyuncunun seçtiği karakter */
 function drawHero(c, x, y, w, h, face, dusman, squash) {

@@ -498,7 +498,7 @@ The table shows the population on days 0, 10, 20 and 30.`,
 });
 
 D('koloniotuz', {
-yazi: { '# üç oyuncu, üç ayrı ölçü': '# three players, three different measures', '"tarla"': '"farm"', '"odun"': '"wood"', 'odun\ntarla': 'wood\nfarm' },
+yazi: { '# üç oyuncu, üç ayrı ölçü': '# three players, three different measures', '"tarla"': '"farm"', '"odun"': '"wood"', 'odun\ntarla': 'wood\nfarm', 'tarla\nodun': 'farm\nwood' },
 b: { s: 'You tried two tactics in the village, ten times each. The first left 14 people on average, but four of the ten villages fell apart. The second left 11 people on average, and none fell apart. Which tactic is better?',
   o: ['It depends on what the player wants', 'The first, its average is higher', 'The second, none fell apart'],
   n: ['The average is high, but the village fell apart in four games out of ten. Not everyone wants that risk.', 'It\'s safe, but the village stays smaller. Someone who wants a big village might not choose it.'],

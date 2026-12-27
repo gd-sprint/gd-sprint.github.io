@@ -83,7 +83,7 @@ The tests don't check a line that just touches the edge of a pillar. The guard a
 });
 
 D('ganimet', {
-yazi: { 'Yaklaşık 5': 'About 5', 'Hiçbiri, 20 sandıkta bir çıkar': 'None, it drops once every 20 chests', 'Yaklaşık 40': 'About 40', '# 0 .... altın .... 70 . iksir . 95 kılıç 100': '# 0 .... gold .... 70 . potion . 95 sword 100', '# altın bölgesini geç, geriye ne kaldı?': '# skip the gold zone. what\'s left?', '"ok"': '"arrow"', 'boş': 'empty' },
+yazi: { '=ok': 'arrow', 'Yaklaşık 5': 'About 5', 'Hiçbiri, 20 sandıkta bir çıkar': 'None, it drops once every 20 chests', 'Yaklaşık 40': 'About 40', '# 0 .... altın .... 70 . iksir . 95 kılıç 100': '# 0 .... gold .... 70 . potion . 95 sword 100', '# altın bölgesini geç, geriye ne kaldı?': '# skip the gold zone. what\'s left?', '"ok"': '"arrow"', 'boş': 'empty' },
 b: { s: 'Every chest has a 5% chance to drop the legendary sword. 100 players each opened 60 chests. How many of them still haven\'t seen the sword?',
   o: ['About 5', 'None, it drops once every 20 chests', 'About 40'],
   n: ['Once every 20 chests is only the average. No chest ever says "it\'s my turn". The chance is 5% every time.', 'After 20 chests, about 36 players would have nothing. These players opened 60.'],

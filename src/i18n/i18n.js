@@ -76,9 +76,9 @@
     const L = root.LESSONS.find(l => l.id === id), Z = (root.ZOR || {})[id], md = root.DERSMD, sat = s => md(s).replace(/^<p>|<\/p>$/g, '');
     if (!L) throw new Error('Çevirinin karşılığı yok: ' + id);
     const cift = Object.entries(o.yazi || {}).sort((a, b) => b[0].length - a[0].length), kul = new Set();
-    /* tek geçiş: çevrilmiş parça ikinci kez çevrilmez */
+    /* tek geçiş: çevrilmiş parça ikinci kez çevrilmez. '=ok' gibi yazılan anahtar yalnızca metnin tamamı buysa uygulanır. */
     const re = cift.length ? new RegExp(cift.map(([a]) => a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|'), 'g') : null, harita = new Map(cift);
-    const kod = s => (re ? s.replace(re, m => { kul.add(m); return harita.get(m); }) : s), gor = new Set(); DIL.dersKod[id] = kod;
+    const kod = s => (harita.has('=' + s) ? (kul.add('=' + s), harita.get('=' + s)) : re ? s.replace(re, m => { kul.add(m); return harita.get(m); }) : s), gor = new Set(); DIL.dersKod[id] = kod;
     const gez = (x, acik) => {
       if (!nesne(x) || gor.has(x)) return; gor.add(x);
       for (const k of Object.keys(x)) {
