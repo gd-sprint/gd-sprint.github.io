@@ -282,6 +282,7 @@ Go to line 14 first and look at what's to the left of [[.text]]. That's the empt
 ### When the message isn't enough
 - **Make it happen again.** Find the shortest way to trigger the bug every time.
 - **Guess, then look.** Say "health should be 30 here". Then print it, or put a breakpoint (F9) on the line.
+- **Write down what you're sure of.** [[assert(health >= 0)]] stops the game on that exact line when the condition is false. It only runs while you're developing and gets skipped in the released game, so don't put one of the game's rules inside [[assert]].
 - **Cut it in half.** If the value is right at the start and wrong at the end, check the middle. That tells you which half the bug is in.
 - **Change one thing at a time.** Otherwise you won't know what fixed it.
 

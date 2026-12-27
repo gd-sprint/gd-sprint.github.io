@@ -48,7 +48,7 @@ Write the path once at the top, then use [[box]] everywhere else in the code. If
 
 ### A common mistake
 
-If you get the path wrong, [[$Missing]] gives you [[null]]. The line that uses it then fails with a "null instance" error. When you see that error, check the path first.`,
+If you get the path wrong, [[$Missing]] gives you [[null]], which means "nothing there". The line that uses it then fails with a "null instance" error. When you see that error, check the path first.`,
 gorev: `Bullets should come out of the tip of the muzzle, and the health text should show the right number. Here's the scene:
 
 ~~~

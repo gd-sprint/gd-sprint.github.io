@@ -359,6 +359,10 @@ d: `You can write types for variables too: [[var health: int = 100]]. If you put
 
 **When should you split a function?** If you need the word "and" to name it, it's probably doing two jobs. Write two separate functions and not one [[deal_damage_and_play_sound]].
 
+**Give a parameter a starting value.** With [[func heal(health, amount = 10)]], [[amount]] is 10 when you call [[heal(50)]] and 20 when you call [[heal(50, 20)]]. Parameters with a starting value go last.
+
+**What's a method?** A function that belongs to something is called a method, and you call it after a dot. [[Input.get_axis()]] calls a method of [[Input]]. [[move_and_slide()]] is a method of the character. The script is attached to the character itself, so you don't write anything in front of it.
+
 **How long does a variable live?** Below, [[doubled]] is created inside the function. It's deleted when the function ends and worked out again on every call. [[total]] is at the very top, so it keeps its value between calls. The first call adds 6 to it, the second adds 8. If [[total]] were created inside the function too, it would start from 0 on every call.`,
 gorev: `The player takes damage. [[take_damage(health, damage)]] should give back the health that's left.
 
@@ -489,7 +493,7 @@ d: `**The narrowest condition goes first.** If [[health < 50]] comes first, the 
 
 **Early return:** Instead of nesting three [[if]] lines, rule out the cases that can't work at the start. [[return]] ends the function, so the lines after it don't run. The code below rules out the dead first, then anyone without enough mana. If it gets to the fire line, both checks have passed.
 
-**[[and]] stops at the first false.** It checks conditions from left to right. That's why [[target != null and target.health > 0]] is safe: if there's no target, it never looks at the second part. Write it the other way round and you get an error when there's no target.`,
+**[[and]] stops at the first false.** It checks conditions from left to right. That's why [[target != null and target.health > 0]] is safe: if there's no target, it never looks at the second part. Write it the other way round and you get an error when there's no target. [[null]] here means "nothing there". 0 is a number, but [[null]] says there's no value at all.`,
 gorev: `The end of the level should show a letter based on the score, but two letters are missing. And the weapon fires even when it's out of bullets. Fix both.
 
 - [[grade(score)]]: [["A"]] for 90 and up, [["B"]] for 70 and up, [["C"]] for 50 and up, [["F"]] for the rest.

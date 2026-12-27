@@ -27,7 +27,7 @@ velocity.x = move_toward(velocity.x, target, ACCELERATION * delta)
 
 ### Why multiply the step by delta?
 
-[[delta]] is the time that has passed since the previous frame. If the acceleration is 600, the speed grows by 600 in one second. When the game runs at 60 frames per second, each frame's share is 600 / 60, which is 10. [[ACCELERATION * delta]] works out that share. This way the character takes the same time to speed up on a fast phone and on a slow one.
+[[delta]] is the time that has passed since the previous frame. If the acceleration is 600, the speed grows by 600 in one second. When the game runs at 60 frames per second, each frame's share is 600 / 60, which is 10. [[ACCELERATION * delta]] works out that share. This way you can always think of acceleration per second. Even if the number of frames per second changes, the character takes the same time to speed up.
 
 ### Play with the numbers
 

@@ -452,7 +452,7 @@ Yolu en üste bir kez yaz, sonra kodun geri kalanında hep [[box]] kullan. Node'
 
 ### Sık yapılan hata
 
-Yolu yanlış yazarsan [[$Yok]] sana [[null]] verir. Onu kullanan satırda da "null instance" hatası çıkar. Bu hatayı görünce önce yola bak.`,
+Yolu yanlış yazarsan [[$Yok]] sana [[null]] verir, yani "orada bir şey yok" der. Onu kullanan satırda da "null instance" hatası çıkar. Bu hatayı görünce önce yola bak.`,
 c: [
   ['`position` parent\'a göre, `global_position` haritaya göre ölçülür. Parent 10\'da, çocuk ondan 5 sağda olduğu için haritada 15 eder.', ['İkisi yer değiştirmiş. Önce `position` yazdırılıyor.', 'Parent 10 piksel sağda duruyor. Haritadaki yer bunu da içerir.']],
   ['`get_child_count()` sadece doğrudan çocukları sayar. Senin tek çocuğun silah, silahın ise iki çocuğu var.', ['Silahın altındaki iki node senin doğrudan çocuğun değil.', 'Sayılar ters. Önce senin çocukların, sonra silahınkiler sayılıyor.', 'Silahın altına iki node eklendi, onun sayısı 0 değil.']],

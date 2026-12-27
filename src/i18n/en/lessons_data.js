@@ -462,6 +462,8 @@ func _ready():
 - [[d.hit(30)]] only lowers the health of the enemy called [[d]].
 - [[d.health]] reads that enemy's health.
 
+Functions inside a class, like [[hit]], are called methods. Building code out of classes and objects like this is called object-oriented programming, or OOP for short. Search for that name and you'll find the same topic.
+
 Each object has its own variables. If you make a second bat, its health is still 100.
 
 ### A common mistake

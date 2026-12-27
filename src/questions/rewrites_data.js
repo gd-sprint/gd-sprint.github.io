@@ -363,6 +363,8 @@ func _ready():
 - [[d.hit(30)]] sadece [[d]] adlı düşmanın canını azaltır.
 - [[d.health]] o düşmanın canını okur.
 
+[[hit]] gibi sınıfın içinde duran fonksiyonlara metot denir. Kodu böyle sınıflar ve nesnelerle kurmanın adı da nesne yönelimli programlamadır, kısaca OOP. İnternette bu adla ararsan aynı konuyu bulursun.
+
 Her nesnenin değişkenleri kendine aittir. İkinci bir yarasa yaparsan onun canı hâlâ 100 olur.
 
 ### Sık yapılan hata

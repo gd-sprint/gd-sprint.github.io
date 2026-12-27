@@ -6,6 +6,7 @@ const oku = s => Object.fromEntries(s.trim().split(/\s+/).map(x => x.split('='))
 const SAYFA = oku('harita=map oyunum=my-game koleksiyon=collection istatistik=progress kavramlar=concepts dosyalar=game-files gunluk=daily tekrar=review serbest=sandbox oda=room-builder projeler=projects godot=godot-basics gizlilik=privacy lisans=license bildir=report');
 const TUR = oku('ders=lesson zor=hard ekstra=extra bonus=bonus pratik=practice proje=project dosya=game-file');
 const DERS = oku(`
+  kare=one-frame girdi=reading-keys
   uyandir=wake-up paralar=coins yerde=grounded firlat=launch oda-kapi=room-rusty-robot oda-vida=room-screws merhaba=first-script oda-ters=bug-wrong-turn kutu=variables oda-sifre=room-keep-in-mind
   ziplasec=jump-height degisken=functions oda-merdiven=room-stairs ara-satir=missing-lines ara-ay=moonwalk bos-t=first-character kosul=conditions oda-catal=room-fork dongu=for-loop oda-koridor=room-corners
   while=while-loop oda-karanlik=room-dark-corridor oda-sayim=room-stocktaking intfloat=int-and-float metin=strings oda-atla=bug-count-is-off match=match oda-oklar=room-arrows oda-labirent=room-maze bos-u=night-tower
@@ -31,7 +32,7 @@ const LISTE = { ders: DERS, zor: DERS, bonus: DERS, pratik: DERS, proje: PROJE, 
 const TL = new Map(Object.values(LISTE).map(o => [o, ters(o)])), TS = ters(SAYFA), TT = ters(TUR);
 const al = (o, k) => (Object.hasOwn(o, k) ? o[k] : null);
 /* pratik adresinin sonunda alıştırmanın sırası durur: pratik-zipla-2 */
-const cevir = (o, id, tur) => { const m = tur === 'pratik' && /^(.+)(-\d+)$/.exec(id); return m ? (al(o, m[1]) || m[1]) + m[2] : al(o, id) || id; };
+const cevir = (o, id, tur) => { const m = tur === 'pratik' && /^(.+)(-\d+|-break|-fix)$/.exec(id); return m ? (al(o, m[1]) || m[1]) + m[2] : al(o, id) || id; };
 const bol = (h, turler) => { const t = Object.keys(turler).find(t => h.startsWith(t + '-')); return t && [t, h.slice(t.length + 1)]; };
 const Y = root.YOL = {
   SAYFA, DERS, PROJE, DOSYA,

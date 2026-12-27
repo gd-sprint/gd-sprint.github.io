@@ -639,6 +639,7 @@ on a base object of type 'null instance'.
 
 - **Hatayı yeniden çıkar.** Onu her seferinde çıkaran en kısa yolu bul.
 - **Tahmin et, sonra bak.** "Burada can 30 olmalı" de. Sonra [[print]] ile yazdır ya da satıra kesme noktası (breakpoint, F9) koy.
+- **Emin olduğun şeyi yaz.** [[assert(health >= 0)]] şart yanlış çıkarsa oyunu tam o satırda durdurur. Sadece sen geliştirirken çalışır, yayınladığın oyunda atlanır. Bu yüzden oyunun bir kuralını [[assert]] içine yazma.
 - **İkiye böl.** Değer başta doğru, sonda yanlışsa ortasına bak. Hatanın hangi yarıda olduğunu böyle bulursun.
 - **Her seferinde tek şey değiştir.** Yoksa neyin düzelttiğini bilemezsin.
 

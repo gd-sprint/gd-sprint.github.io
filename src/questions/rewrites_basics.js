@@ -267,6 +267,10 @@ d: `Değişkenlere de tip yazabilirsin: [[var health: int = 100]]. Buraya yanlı
 
 **Bir fonksiyonu ne zaman bölmeli?** Adını yazarken "ve" demen gerekiyorsa büyük ihtimalle iki iş yapıyordur. [[deal_damage_and_play_sound]] yerine iki ayrı fonksiyon yaz.
 
+**Parametreye başlangıç değeri ver.** [[func heal(health, amount = 10)]] yazarsan [[heal(50)]] çağrısında [[amount]] 10 olur, [[heal(50, 20)]] çağrısında 20. Başlangıç değeri olan parametreler en sona yazılır.
+
+**Metot nedir?** Bir şeye ait fonksiyona metot denir, noktadan sonra çağrılır. [[Input.get_axis()]] yazınca [[Input]]'un bir metodunu çağırırsın. [[move_and_slide()]] de karakterin metodudur. Script karakterin kendisine bağlı olduğu için başına bir şey yazmazsın.
+
 **Değişken ne kadar yaşar?** Aşağıdaki [[doubled]] fonksiyonun içinde açılıyor. Fonksiyon bitince silinir ve her çağrıda baştan hesaplanır. [[total]] ise en üstte olduğu için çağrılar arasında değerini korur. İlk çağrı ona 6, ikincisi 8 ekler. [[total]] da fonksiyonun içinde açılsaydı her çağrıda yeniden 0'dan başlardı.`,
 c: [
   ['100 - 30 = 70, sonra 70 + 5 = 75. `-=` ve `+=` sonucu yine aynı değişkene koyar.', ['Son satırda işaret `+=`, yani oyuncu 5 can kazanıyor.', 'Can iki kez değişti. `-=` ve `+=` sonucu `health` içine geri yazar.']],
@@ -324,7 +328,7 @@ d: `**En dar şart en üste.** [[health < 50]] önce gelirse [[health < 10]] sat
 
 **Erken çıkış:** İç içe üç [[if]] açmak yerine olmayacak durumları baştan ele. [[return]] fonksiyonu bitirdiği için kalan satırlar çalışmaz. Aşağıdaki kod önce ölüyü, sonra manası yetmeyeni eliyor. Ateş satırına gelindiyse iki şart da sağlanmıştır.
 
-**[[and]] ilk yanlışta durur.** Şartlara soldan sağa bakar. [[target != null and target.health > 0]] bu yüzden güvenlidir: hedef yoksa ikinci kısma hiç bakmaz. Ters yazarsan hedef yokken hata verir.`,
+**[[and]] ilk yanlışta durur.** Şartlara soldan sağa bakar. [[target != null and target.health > 0]] bu yüzden güvenlidir: hedef yoksa ikinci kısma hiç bakmaz. Ters yazarsan hedef yokken hata verir. Buradaki [[null]], "hiçbir şey yok" demektir. 0 bir sayıdır, [[null]] ise ortada değer olmadığını söyler.`,
 c: [
   ['`if` ve `elif` içinde sadece ilk tutan bölüm çalışır. Sonrakilere bakılmaz.', ['30, 10\'dan da büyük ama "yaralı" yazıldıktan sonra kalan `elif` atlanır.', 'Önce 20 sınırına bakılıyor ve 30 orada tutuyor.']],
   ['İki `if` birbirinden ayrı iki soru ve 80 ikisinde de tutuyor. İkincisi `elif` olsaydı sadece "koş" yazardı.', ['İkinci satır `elif` olsaydı böyle olurdu. Ayrı bir `if` ise her durumda sorulur.', '`else` hemen üstündeki `if` tutmazsa çalışır. 80, 20\'den büyük olduğu için o tuttu.']],

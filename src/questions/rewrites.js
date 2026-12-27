@@ -122,7 +122,7 @@ velocity.x = move_toward(velocity.x, target, ACCELERATION * delta)
 
 ### Adım neden delta ile çarpılıyor?
 
-[[delta]], önceki kareden bu yana geçen süredir. İvme 600 ise hız bir saniyede 600 artar. Oyun saniyede 60 kare çalışıyorsa bir kareye 600 / 60, yani 10 düşer. [[ACCELERATION * delta]] bu payı hesaplar. Böylece karakter hızlı telefonda da yavaş telefonda da aynı sürede hızlanır.
+[[delta]], önceki kareden bu yana geçen süredir. İvme 600 ise hız bir saniyede 600 artar. Oyun saniyede 60 kare çalışıyorsa bir kareye 600 / 60, yani 10 düşer. [[ACCELERATION * delta]] bu payı hesaplar. Böylece ivmeyi hep saniyelik düşünürsün. Saniyedeki kare sayısı değişse de karakter aynı sürede hızlanır.
 
 ### Sayılarla oyna
 

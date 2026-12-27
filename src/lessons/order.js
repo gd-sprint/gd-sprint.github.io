@@ -3,7 +3,7 @@
 (function (root) {
 'use strict';
 const SIRA = {
-  t: 'uyandir paralar yerde firlat oda-kapi oda-vida merhaba oda-ters kutu oda-sifre ziplasec degisken oda-merdiven ara-satir ara-ay bos-t',
+  t: 'uyandir paralar yerde firlat kare oda-kapi oda-vida merhaba oda-ters kutu oda-sifre ziplasec degisken oda-merdiven girdi ara-satir ara-ay bos-t',
   u: 'kosul oda-catal dongu oda-koridor while oda-karanlik oda-sayim intfloat metin oda-atla match oda-oklar oda-labirent bos-u ara-duvar boss-t',
   m: 'yuru zipla vektor oda-ev dash duvar sinyal oda-adres toplama hasar bos-m',
   n: 'sampiyon kararkur sandikbedel beklenen birdalis sikiciarena boss-n',
@@ -33,7 +33,7 @@ for (let i = root.CHAPTERS.length - 1; i >= 0; i--) if (!out.some(l => l.ch === 
 const YAN = 'oda-iz oda-fiyat oda-ortalama oda-bozukkutu oda-emir oda-devriye oda-gece oda-supurge oda-bant oda-ikirobot ' +
   'oda-enagir kabarcik oda-raf ikili oda-kat ozyineleme oda-magara oda-kestirme astar oda-toplayici bos-a ' +
   'komut oda-gerial oda-telgraf oda-kurye fsm buyuko bellek oncelik izgara ' +
-  'oda-karanlik oda-oklar ozellik kalitim bilesen kaynak boss-s otoyol kolonidongu koni cantaistek bos-b stil oda-rekor envanter oda-uzunsalon duzenle oda-kayitnoktasi';
+  'oda-karanlik oda-oklar ozellik kaynak boss-s otoyol kolonidongu koni cantaistek bos-b stil oda-rekor envanter oda-uzunsalon duzenle oda-kayitnoktasi';
 const bul = id => { const L = out.find(l => l.id === id); if (!L) throw new Error('order: ' + id + ' yok'); return L; };
 for (const id of YAN.split(' ')) bul(id).secmeli = true;
 
