@@ -80,6 +80,9 @@ c: [
   ['`position` is measured from the parent, `global_position` from the map. The parent is at 10 and the child is 5 to the right of it, so on the map it\'s at 15.', ['These two are swapped. `position` is printed first.', 'The parent is 10 pixels to the right. The place on the map includes that too.']],
   ['`get_child_count()` only counts direct children. Your only child is the weapon, and the weapon has two children.', ['The two nodes under the weapon aren\'t your direct children.', 'The numbers are the wrong way round. Your children are counted first, then the weapon\'s.', 'Two nodes were added under the weapon, so its count isn\'t 0.']],
   ['Hand\'s parent is Arm. The path starts from your node, so if you skip the Arm in between, Hand can\'t be found.', ['Hand isn\'t your direct child. The path would have to be `Arm/Hand`.', '`get_parent()` gives the node one level up, not Hand itself.', 'The name printed is the parent\'s. And you can\'t reach Hand without going through Arm.']]],
+hg: ['The text is inside the box. The code looks for it but can\'t find it.',
+  'The character stands at 100, and the tip of its gun is 20 pixels ahead. The bullet should start at 120, but it starts at 20.',
+  'The health text should be on the screen when the game opens. The game gives an error at the start, and the text never shows up.'],
 h: [
   ['Which node was `tag` added under? Does the path go through it?', 'Text isn\'t your direct child, it\'s inside Box. The path starts from the node that has the script, so it has to go through Box.'],
   ['The player is at 100 on the map and the muzzle is 20 ahead. What is the value in the code measured from?', '`position` is measured from the parent. A bullet placed at (20, 0) would appear far from the player, near the start of the map.'],
@@ -176,6 +179,9 @@ c: [
   ['`_init` runs first. `_ready` runs in the children first, then in the parent.', ['The parent waits until its children are ready.', 'The child is created inside `_init`, and "init" is printed before that.']],
   ['The order you write the functions in the file doesn\'t matter. Godot calls `_init` first, then `_enter_tree`, and `_ready` last.', ['That\'s the order in the file. Godot doesn\'t look at it.', 'A node has to enter the tree before it can be ready.', 'A node has to be created before it can enter the tree.']],
   ['`queue_free()` puts the node in line to be deleted, and that happens at the end of the frame. Until then the orc is still around.', ['The orc hasn\'t been deleted yet. It\'s waiting for the end of the frame.', 'The request is recorded right away. Only the deletion itself waits.', 'Both answers are the wrong way round. The orc still exists, and it\'s waiting to be deleted.']]],
+hg: ['An enemy with no health should be removed and print nothing more. This one still prints its health on the way out.',
+  'The orc you were targeting is gone, so the game should say "no target". It gives an error while checking the removed orc.',
+  'The character should move 120 pixels per second. It covered 1200 in one second.'],
 h: [
   ['After `queue_free()` runs, what happens to the rest of the function?', '`queue_free()` doesn\'t end the function. Without a `return` after it, the dead enemy still printed its message.'],
   ['`target` was deleted, but the variable is still there. Does the code check that the target still exists?', 'After the target is deleted, the variable keeps pointing at an object that\'s no longer valid. Ask `is_instance_valid` before you use it.'],
@@ -265,6 +271,9 @@ c: [
   ['The group only counts nodes with the tag, and `get_child_count()` counts every child. When `i` is 1, no tag was given.', ['The middle node didn\'t get a tag, so the group has two nodes.', 'All three nodes were added to the tree. One without a tag is still a child.']],
   ['`call_group` only reaches nodes with that tag. The first orc isn\'t in the group, so it took no damage.', ['The first orc has no tag, so the hit didn\'t reach it.', 'For the second orc `i` is 1, which is greater than 0. It\'s in the group too.', 'It\'s the other way round. The first orc is the one that isn\'t in the group.']],
   ['A node can be in many groups, and taking it out of one doesn\'t touch the others. The orc no longer counts as an enemy, but it still flies.', ['Only the "enemy" tag was removed. "flying" is still there.', 'The "enemy" tag was removed with `remove_from_group`.', 'The group that was removed is "enemy", not "flying".']]],
+hg: ['When the enemy dies, the game should print 10 points. There\'s an error before the enemy even dies.',
+  'There are two orcs in the scene. The game misses one.',
+  'Three enemies are still standing. The game says there are none left.'],
 h: [
   ['Is the function inside the parentheses of `connect` being called there, or are you only giving its name?', 'With parentheses, the function runs right then, and Godot tries to connect its result. When you connect, write only the name.'],
   ['When the second orc is added, is its name still "Orc"?', 'Two nodes under the same parent can\'t both be "Orc", so Godot renames the second one. Don\'t use the name to find out whether it\'s an orc. Check the group.'],
@@ -365,6 +374,9 @@ c: [
   ['`await` only makes its own function wait. `_ready` carries on without waiting, so 2 is printed before 3.', ['While `work()` waits, `_ready` doesn\'t stop. It moves on to the "2" line.', '`print("1")` comes before the wait, so it runs right away.']],
   ['`_ready` starts both and carries on without waiting. After that, whichever time runs out first prints first.', ['Both dishes are waiting, but "stove on" is printed right away.', 'The soup went on first, but it takes 0.3 seconds. The egg takes 0.1.', '`_ready` doesn\'t wait for the food, so the stove message comes first.']],
   ['The first call set `busy` to true and started waiting. The second one saw that and left right away. The chest can\'t open twice.', ['On the second call `busy` is true, so it never gets to the "opened" line.', '"opened" comes 0.1 seconds later. "busy" is printed without any wait.', 'When the first call came, `busy` was still false, so it went through.']]],
+hg: ['The game should start when loading is done. This one starts without waiting.',
+  'The platform\'s position should be printed after it slides 50 pixels and stops. It\'s printed before it even moves.',
+  'The game should start when the map is ready. It starts before that.'],
 h: [
   ['There\'s a wait inside `load_game`. Does `_ready` wait for it to finish?', 'The game started before the map was loaded. If you want a function that waits to finish first, write `await` in front of the call too.'],
   ['Is the movement over when the position is printed? Look for a line that really waits.', 'Writing the signal\'s name isn\'t enough to wait for it. Without `await`, the code carried on and read the position before the movement started.'],
@@ -447,6 +459,9 @@ c: [
   ['`_ready` ran as soon as `add_child` was called, and it saved the old value. The 9 came later. Set things up before you add the node.', ['`first` was saved inside `_ready`, and `d` was still 1 then.', '`d` became 9 on the line before the last, and the second number reads it.']],
   ['The bullet is your child, so when you walked, it slid to 30 on the map with you. This is why you put bullets under a separate node, outside the player.', ['`position` is measured from you. The bullet never moved relative to you.', 'The parent moved 30 pixels, and the child\'s place on the map moves with it.', 'These two are swapped. The first line prints the place relative to you.']],
   ['When the limit is reached, no new ones are added. Deleting one makes room, the next call fills it, and the count is 2 again.', ['Three of the five calls ran into the limit.', '`spawn()` was called once more after the deletion.', 'The `>= max_count` check doesn\'t let the count go above 2.']]],
+hg: ['Three copies of the mold should be added to the scene. The first one goes in, but the second one gives an error.',
+  'Three slimes should stand 40 pixels apart. They\'re all on top of each other.',
+  'All bullets should go under the `Bullets` node. Four were made, but there are none in there.'],
 h: [
   ['The loop runs three times. Does `add_child` get a different node each time?', 'You can\'t add the same node twice, because a node has only one parent. `duplicate()` gives you a new copy each time.'],
   ['How is the position of the three slimes worked out? Does the loop counter come into it?', 'The three slimes were on top of each other, so it looked like there was only one on the screen. Multiply the position by the loop counter and they line up side by side.'],
@@ -526,6 +541,9 @@ c: [
   ['More than one listener can connect to a signal. They run in the order they were connected.', ['The sound was connected first, so it also gets the signal first.', 'The second connection doesn\'t replace the first one. Both run.']],
   ['`disconnect` removes a single listener, and the others keep listening. The text is no longer connected, so only the sound runs.', ['The text was disconnected before the signal was sent.', 'The text is what was disconnected. The sound is still listening.', 'The text isn\'t moved to the end. Once it\'s disconnected, it never gets the signal.']],
   ['A signal doesn\'t keep old messages. Nobody was listening the first time, so only the second one was heard.', ['When the first signal went out, the connection hadn\'t been made yet.', 'The connected function runs as soon as the signal is sent. It doesn\'t wait for the "end" line.', 'The connection was made before the second signal, so that one was heard.']]],
+hg: ['The list should be completely empty when the level changes. One item is left behind.',
+  'You shouldn\'t be able to buy a 50-gold item with 30. The game sold it to you, and your gold went below zero.',
+  'The quest asks for two slimes. You beat three in one hit, but the quest isn\'t done.'],
 h: [
   ['While the loop goes through the list, it deletes elements from the same list. When "a" is deleted, which position does "b" move to?', 'When you delete from the list you\'re going through, the next element slides forward and gets skipped. Go through a copy of the list, or make a new list with `filter`.'],
   ['You can buy a 50 gold sword with 30 gold. Does the check look at the price?', 'The code asked, "Am I in debt?" It should have asked, "Do I have enough?" The player bought the 50 gold sword with 30 gold and dropped to -20.'],
@@ -626,6 +644,9 @@ c: [
   ['When 250 was written, the limit was still 100, so the bar stayed at 100. Set `max_value` first, then `value`.', ['The limit was 100 at that moment. The 300 came one line later.', 'A larger limit doesn\'t fill the bar, it only gives it more room to fill.']],
   ['Each button got its own number with `bind`. `get_child(1)` is the second button, and its number is 2.', ['Children are counted from 0. Child number 1 is the second button.', 'The third button would be `get_child(2)`.', 'The loop only connected the buttons. Just one of them was pressed.']],
   ['When you hide the menu, everything in it disappears from the screen, but the `visible` settings inside don\'t change. When the menu opens again, they go back to how they were.', ['The menu is what was hidden. Nobody touched the button\'s own `visible`.', 'If a button\'s parent is hidden, the button doesn\'t show on the screen either.', 'The answers are swapped. The button\'s own setting is printed first.']]],
+hg: ['Pressing the button should pick item number 2. Right now nothing gets picked, and you get an error.',
+  'The score should show up in the text on the screen. The text doesn\'t change, and you get an error.',
+  'The bar should turn red at 25 percent health. It\'s red even with 60 out of 100.'],
 h: [
   ['`pick` expects a value. When the button is pressed, is anything sent to it?', '`pressed` doesn\'t send a value along, and `pick` expects one. You give it with `bind(2)` when you connect.'],
   ['What type of value does `text` want, and what type is `score`?', '`text` wants a string, and Godot refuses the assignment if you give it a number. `str()` turns the number into a string.'],

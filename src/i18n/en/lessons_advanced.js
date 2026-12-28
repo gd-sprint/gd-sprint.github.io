@@ -61,6 +61,9 @@ c: [
   ['Nested loops multiply (10 × 10), and loops one after the other add up (+ 10).', ['There\'s one more loop after the nested ones, and it adds 10.', 'The inner loop starts over on every pass of the outer one. You multiply 10 by 10, you don\'t add them.']],
   ['You check every pair of the 6 enemies once: 5 + 4 + 3 + 2 + 1. The work dropped to less than half, but it\'s still O(n²). When the enemies double, the work grows about four times.', ['It would be 36 if the inner loop started at 0. It starts at `i + 1`.', 'You get 30 by counting every pair twice. Here, once A has checked B, B doesn\'t check A again.', 'You get 21 by also pairing each enemy with itself. `i + 1` skips that.']],
   ['When everyone checks everyone, doubling the size makes the work 4 times bigger, and tripling it makes it 9 times bigger. That\'s why a game suddenly stutters when enemies pile up.', ['That would be right for a single loop. Here two loops grow at once.', 'The first number is right. When the size triples, both loops triple: 3 × 3.', 'These are the differences between the sizes. The code divides one amount of work by the other.']]],
+hg: ['There are two "a"s in the list. The code counts one.',
+  'Two of three objects are in the same place, so there\'s one collision. The code counts five.',
+  'You only have the red key. The blue door should stay shut and the red one should open. There\'s an error at the blue door, so you never get to the red one.'],
 h: [
   ['When "a" shows up a second time, what happens to its count in the dictionary?', 'It wrote 1 every time. To count, you add to the previous number. `get` gives 0 the first time something shows up.'],
   ['There\'s one collision, but it counts 5. Who does the first enemy get compared with?', 'Everyone collided with themselves too, and every pair was counted twice. Starting from `i + 1` fixes both, and cuts the work to less than half.'],
@@ -145,6 +148,9 @@ c: [
   ['Without `notes` it would take 15 calls. Thanks to the dictionary, each value is worked out only once.', ['15 is how many calls it would make if no results were saved.', '8 is the next number, `f(6)`. The sequence goes 0, 1, 1, 2, 3, 5.']],
   ['The array `t` becomes `[0, 3, 4, 8, 9, 14]`. Now the sum of the last three numbers is a single subtraction: 14 - 4. That\'s what you gain by working out the sums once and saving them.', ['14 is the sum of all the numbers. The first two, which add up to 4, get subtracted.', '5 is only the last number. The 4 and the 1 before it are part of the sum too.', 'You get 6 by subtracting 8 from 14. But 8 is `t[3]`, and the code uses `t[2]`.']],
   ['Always taking the largest gives 5 + 1 + 1 + 1. 4 + 4 would do it with two coins, but this method (greedy) can\'t see that. Filling a table finds it.', ['4 + 4 is the best, but the code tries 5 first, and 5 fits.', 'Three 1s come after the 5. The 5 at the start is a coin too.', 'It would be 8 if they were all 1s. The code starts with the largest coin.']]],
+hg: ['You\'re packing one item, with a weight of 2 and a value of 10, into a bag that holds 6. The value should be 10, but the code packs the same item three times.',
+  'You can\'t open two chests next to each other. The best total should be 10 gold, but the code opens them all.',
+  'You\'re paying 9 gold with coins of 2 and 5. It takes at least 3 coins, but the code says 0.'],
 h: [
   ['There\'s one item in the bag and it\'s worth 10. How many times was it taken to get 30?', 'Going through the capacity from small to large took the same item three times. When there\'s one of each item, go from large to small.'],
   ['20 is the total of all four chests. If you open this chest, which total are you allowed to add it to?', '`last` may already include the previous chest. If you open this one, you have to add it to the answer from two chests back, which is `before`. The right answer is 5 + 5.'],
@@ -227,6 +233,9 @@ c: [
   ['The parent of index 4 is at (4 - 1) / 2 = 1, and that\'s 5. The left child of index 1 is at index 3, and that\'s 9.', ['3 is the value at index 2. (4 - 1) / 2 is 1 once the decimals are dropped.', 'The 3 you get from the second calculation is an index. The code prints the value at that index.']],
   ['The 1 added at the end first passes its parent 7, then the 4 at the top. That\'s how the most urgent job reaches the top in two swaps.', ['After the first swap, the 1 is at index 1. The 4 above it is still larger, so there\'s one more swap.', 'The 1 doesn\'t jump straight to the top. It swaps with 7 first, so 7 is the one that ends up at the bottom.', 'The 1 added at the end doesn\'t stay there. It\'s smaller than its parent, so it moves up.']],
   ['100 → 49 → 24 → 11 → 5 → 2 → 0. In a heap of 101 elements, it\'s 6 steps from the very bottom to the top. Compare that with scanning the whole list.', ['A step doesn\'t take away two. It cuts the remaining number in half.', 'You\'d get a number like that by going back one element at a time. The code jumps to the parent at each step.', 'For 10 steps, the heap would need more than a thousand elements.']]],
+hg: ['In a heap, no number should be smaller than the one above it. The first list follows this rule, but the code says it doesn\'t.',
+  'The code should give the position of the smaller number, out of 4 and 2. Right now it gives the position of the larger one.',
+  'Jobs with a lower number are more urgent, so the enemy should run first. This one eats first.'],
 h: [
   ['The first heap follows the rule, but it prints false. At which index is the parent of element 2?', 'In an array that starts at 0, the parent is at `(i - 1) / 2`. `i / 2` is for arrays that start at 1.'],
   ['The children\'s values are 4 and 2. Whose index does the function give?', 'On the way down, you swap with the smaller child. If you move the larger one up, the parent is larger than its smaller sibling and the rule breaks.'],
@@ -304,6 +313,9 @@ c: [
   ['`floor` rounds down and turns -0.2 into -1. `int` drops the decimals and turns -0.2 into 0.', ['-10 is to the left of zero. `floor` takes -0.2 down to -1, not up to 0.', '`int` doesn\'t round down, it only drops the decimals. That leaves 0.']],
   ['The circle reaches from 70 to 130, so it touches cells 1 and 2. Both ends count, so you need the + 1.', ['130 / 50 = 2.6. `floor` rounds that to 2, not 3.', '2 - 1 is 1, but there are two cells. That leaves out the + 1 at the end.', 'The center is where cell 2 begins, but the left end of the circle is at 70, and that\'s in cell 1.']],
   ['For an empty cell, `get` returns the empty array you gave it but doesn\'t add it to the dictionary. Searching the map doesn\'t make the dictionary grow.', ['`get` only reads. The function that adds a new entry is `get_or_add`.', 'The orc is in cell (0, 0). The code checks cell (1, 0), and nobody\'s there.', 'The cell it checks is empty, and nothing gets added to the dictionary.']]],
+hg: ['There are two enemies on tile 0. The code finds one.',
+  'Each tile is 32 pixels. An enemy left of zero should be on tile -1, but the code puts it on 0.',
+  'The orc moved from one tile to another. It still shows up on the old one.'],
 h: [
   ['First "a" and then "b" arrive in cell 0. What happens to "a" when "b" arrives?', 'Every add wrote the cell\'s list from scratch. `get_or_add` gives you the list if there is one, and a new one if there isn\'t.'],
   ['-10 and 10 are on opposite sides of zero, but they landed in the same cell. What\'s -10 / 32, and what happens to it next?', '`int` drops the decimals, so both sides of zero landed in the same cell. `floor` always rounds down, so the left side becomes -1.'],
@@ -471,6 +483,7 @@ mesaj: {
 ozet: 'In Godot, you split this code into separate scenes: Player, Enemy, Bullet, Camera2D, TileMap. The next job is to build the game in the editor.',
 c: [
   ['The level has 5 columns and 3 rows, and each tile is 32 pixels: 160 × 96. `find` starts counting at 0, so X is at 3.', ['The first calculation uses the length of a row, which is the width. The height comes second.', 'It would be 4 if counting started at 1. The first character is number 0.']]],
+hg: ['After a wall jump, the arrow keys should do nothing for a moment. Time isn\'t up yet, but the character turns back to the wall.'],
 h: [['The lock starts at 0.25 seconds. Is the condition true for that value?', 'The lock is less than 0.5, so it never worked, and the direction key wiped out the knockback. For it to last until the time runs out, you check whether it\'s greater than 0.']],
 g: [['How many coins are in your level? `level` is made of rows. `count_items` should find how many times the character `tile` appears in it. For example, in `["#C#", "CC."]`, `"C"` appears 3 times.', 'Go through the rows first, then the characters of each row. You need two nested loops.']],
 zor: { title: 'Overheating gun',
@@ -545,6 +558,7 @@ mesaj: { '40 kişilik dalga': 'Wave of 40', 'Tek düşman': 'A single enemy', '7
 ozet: 'Split over 10 frames, all 40 enemies arrive in a sixth of a second. To the player, it still looks like they all came at once.',
 c: [
   ['The average is 26 ms, but what the player sees is the 80 ms freeze. `max` gives the longest frame.', ['8 is the most common time. The average counts the 80 too: 104 / 4 = 26.', '`max` doesn\'t give the average. It finds the largest number in the array.']]],
+hg: ['10 enemies are waiting, and up to 4 should appear each frame. After the first 4, the rest never come.'],
 h: [['10 enemies are waiting, and 4 of them spawn on the first frame. What should `waiting` be after that?', 'When four enemies spawned, the other six were wiped out too. If you only subtract the ones that spawned, the rest wait for the next frames.']],
 g: [['`frames_needed` should find how many frames a job is spread over. There are `count` jobs, and at most `per_frame` of them get done in a frame. 41 jobs, four at a time, take 11 frames.', 'Even if only one job is left for the last frame, that frame counts too. The division you have now drops the decimals.']],
 kav: { ne: 'The time in which everything in a frame has to be done. For 60 frames per second, that\'s 16.7 ms.', ara: 'Find a spot in a game where the screen freezes for a moment. What could be loading or spawning right then?' },

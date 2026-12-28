@@ -330,7 +330,7 @@ DIL.ekle({
 'Sözlükte ya hep "anahtar": değer ya hep anahtar = değer yaz; ikisi karışamaz.': 'In a dictionary, use "key": value everywhere or key = value everywhere. You can\'t mix them.', 'Sözlükte her anahtardan sonra ":" ve değer gelmeli: {"can": 100}': 'In a dictionary, every key needs ":" and a value: {"health": 100}', 'Satır yarım kalmış: "{0}" sonrasında bir değer gelmeli.': 'The line is unfinished. A value must come after "{0}".',
 '"{0}" bir sonuç vermedi: return yazmayı unutmuş olabilirsin.': '"{0}" gave no result. You may have forgotten return.', 'print sadece ekrana yazar, return ise değeri geri verir.': 'print only writes to the screen, while return gives the value back.', 'Hesapladığın değeri return ile geri ver.': 'Give back the value you worked out with return.', 'yield Godot 3\'te kaldı; Godot 4\'te await kullan.': 'yield was in Godot 3. In Godot 4, use await.', 'GDScript\'te input() yok.': 'GDScript has no input().', 'Tuşları Input.is_action_pressed(...) ile okuyabilirsin.': 'You can read keys with Input.is_action_pressed(...).', '"{0}" bir değer ister, parantezin içi boş.': '"{0}" needs a value, but the parentheses are empty.', '{0} değer ister, parantezin içi boş.': '{0} needs a value, but the parentheses are empty.', '{0} {1} değer ister, parantezin içi boş.': '{0} needs {1} values, but the parentheses are empty.',
 /* while running */
-'Çok fazla adım ({0}) — sonsuz döngü ya da çok yavaş bir algoritma olabilir.': 'Too many steps ({0}). It could be an infinite loop or a very slow algorithm.', '{0}() sayı bekliyor, {1} verildi': '{0}() needs a number, but got {1}', '"{0}" zaten hazır bir özellik ({1} içinde var); yeniden tanımlama.': '"{0}" is already a built-in property ({1} has it). Don\'t define it again.', '{0} bekleniyordu ama {1} verildi.': '{0} was expected, but got {1}.', 'tipsiz bir Array': 'an untyped Array', 'Elemanları kopyalamak için hedef.assign(kaynak) kullan': 'To copy the elements, use target.assign(source)',
+'Çok fazla adım ({0}) — sonsuz döngü ya da çok yavaş bir algoritma olabilir.': 'Too many steps ({0}). It could be an infinite loop or a very slow algorithm.', '{0}() sayı bekliyor, {1} verildi': '{0}() needs a number, but got {1}', '"{0}" zaten hazır bir özellik ({1} içinde var); yeniden tanımlama.': '"{0}" is already a built-in property ({1} has it). Don\'t define it again.', '{0} bekleniyordu ama {1} verildi.': '{0} was expected, but got {1}.', '{0} bekleniyordu, {1} verildi': '{0} was expected, but got {1}', 'tipsiz bir Array': 'an untyped Array', 'Elemanları kopyalamak için hedef.assign(kaynak) kullan': 'To copy the elements, use target.assign(source)',
 'Metnin sıra numarası int olmalı, {0} verildi': 'A String\'s index must be an int, but it\'s {0}', 'Metnin bir harfine String atanır, {0} verildi': 'Only a String can go into a letter of a String, but got {0}', '{0} üzerinde "{1}" atanamaz': 'You can\'t set "{1}" on {0}', '{0} üzerinde "{1}" özelliği yok — metot ise sonuna () koy': '{0} has no property "{1}". If it\'s a method, add () at the end', '{0} üzerinde "{1}" yok': '{0} has no "{1}"', '{0} içinde "{1}" diye bir özellik yok': '{0} has no property called "{1}"', '{0} içinde "{1}()" diye bir fonksiyon yok': '{0} has no function called "{1}()"', '{0} içinde "{1}" diye bir static değişken yok': '{0} has no static variable called "{1}"', '{0} sınıfında "{1}" yok': 'The class {0} has no "{1}"', '{0} içinde "{1}" yok (x ya da y)': '{0} has no "{1}" (use x or y)', '{0} çağrılabilir bir şey değil': '{0} isn\'t something you can call', 'Geçici bir vektörün component\'i değiştirilemez': 'You can\'t change a component of a temporary vector', '{0} negatif yapılamaz': '{0} can\'t be negated', '{0} bir tip değil': '{0} isn\'t a type',
 'İndeks dışında: {0} (boyut {1}).': 'Index out of range: {0} (size {1}).', 'Dizi boş.': 'The array is empty.', 'Vektör indeksi 0 ya da 1 olmalı': 'A vector\'s index must be 0 or 1', '{0} ile {1} karşılaştırılamaz; ikisi aynı tipte olmalı.': 'You can\'t compare {0} and {1}. Both must be the same type.', 'int(...) ya da str(...) ile çevir.': 'Convert one with int(...) or str(...).', '{0} ile {1} arasında "{2}" kullanılamaz.': 'You can\'t use "{2}" between {0} and {1}.', 'String içinde arama için sol taraf da String olmalı': 'To search in a String, the left side must be a String too',
 'Biçim metninde değerden fazla % yer tutucusu var': 'The format string has more % placeholders than values', 'Biçim metnine verilen değer sayısı % yer tutucularından fazla': 'There are more values than % placeholders in the format string', 'Biçim genişliği çok büyük': 'The format width is too big', 'Kaydırma işleminde sayılar eksi olamaz': 'Bit shifts can\'t use negative numbers', 'Sıfıra göre mod': 'Remainder by zero', 'posmod: sıfıra göre mod': 'posmod: remainder by zero', '{0}() 1 argüman alır': '{0}() takes 1 argument', 'range çok büyük': 'The range is too big', 'int() {0} çeviremez': 'int() can\'t convert {0}', 'float() {0} çeviremez': 'float() can\'t convert {0}', 'min() en az 2 değer alır (dizi için dizi.min() kullan)': 'min() takes at least 2 values (for an array, use array.min())', 'max() en az 2 değer alır (dizi için dizi.max() kullan)': 'max() takes at least 2 values (for an array, use array.max())',
@@ -510,6 +510,8 @@ ozet: 'You\'ll do this a lot when you make games: change a number, run it, try i
 c: [
   ['200 goes where it says `SPEED`. The second line adds 50 to it and prints 250.', ['`SPEED` isn\'t in quotes, so its value gets printed, not its name.', 'Both are numbers, so `+` adds them. It doesn\'t put them side by side.']],
   ['The names are replaced by their values, which gives 3 × 20.', ['You\'d get 320 by writing 3 and 20 next to each other. `*` multiplies.', 'There are no quotes, so you get the result, not the calculation itself.']]],
+hg: ['The character should walk at 300 pixels per second. Right now it doesn\'t move at all.',
+  'The character should walk at 100 and run at 250. Right now running is no faster than walking.'],
 h: [
   ['The value on the screen is `SPEED`. Which line gives it that value?', 'The `print` line is fine. It prints whatever `SPEED` is. Change the 0 to 300 and the output is right too.'],
   ['The walking speed is correct, only the running speed is wrong. Which constant holds that number?', '`SPEED` is the walking speed and `RUN` is the running speed. Both were 100, so the run key didn\'t change anything.']],
@@ -578,6 +580,9 @@ c: [
   ['`print` writes the values between the commas side by side, with no space in between. The space here comes from inside the text `"Health: "`. `2 + 3` has no quotes, so it gets worked out.', ['`2 + 3` isn\'t in quotes, so it gets worked out.', 'The comma is there to separate the two values. It isn\'t printed.']],
   ['A line that starts with `#` is a note, so Godot skips it. The multiplication is outside the quotes, so it gets worked out.', ['The trap line starts with `#`, so it doesn\'t run.', '`4 * 5` is outside the quotes, so its result is printed.']],
   ['`print` writes values side by side with no space. `prints`, with an s at the end, puts a space between them.', ['Only `prints` adds the space. The first line uses `print`, and there\'s no space at the end of the text "Wave".', 'Commas separate the values. They don\'t show up on the screen.']]],
+hg: ['When the game opens, it should say "Ready" and then "Go". It stops with an error at the second one.',
+  'When the game opens, the screen should say "Game ready". The game opens, but the screen stays empty.',
+  'A critical hit triples 8 damage. The screen shows the calculation instead of the result.'],
 h: [
   ['Compare the two `print` lines. In which one can\'t Godot tell that the word is text?', 'Text goes in quotes. Without them, Godot took the word `Go` for a variable name and couldn\'t find a variable called that.'],
   ['There\'s no error message, but "Game ready" wasn\'t printed either. So nobody is calling the function. What name does Godot look for at the start?', 'Godot looks for the name `_ready`, underscore included. If you write `ready`, Godot shows no error, but nobody calls the function.'],
@@ -693,6 +698,9 @@ c: [
   ['The speed becomes -400, -300, -200, -100 and 0. That\'s five frames.', ['The loop stops when the speed reaches 0 on the fifth frame. The sixth never runs.', 'After four frames the speed is still -100, so the character is going up.']],
   ['The first two presses use up both jumps. On the third there are 0 left, so nothing happens. A double jump is written with a counter like this.', ['With 0 jumps left, the `if` isn\'t true, and the counter doesn\'t go below zero.', 'There\'s no jump left for a third one.']],
   ['The speed becomes 650, 700 and 700 again. `min` gives the smaller of two numbers, so 700 becomes the limit.', ['Adding 50 three times would make 750, but `min` doesn\'t let it go above 700.', '650 is the speed on the first frame. The loop runs three times.']]],
+hg: ['You should be able to jump for 0.1 seconds after leaving a platform. That time is up, but the game still lets you.',
+  'To jump, you need to have just pressed the key and just left the ground. Right now you jump without pressing anything.',
+  'Letting go early should halve your speed on the way up and leave falling alone. Right now it\'s the other way around.'],
 h: [
   ['How does `coyote` change while the character is in the air?', 'The timer was going up in the air, so it never ran out. Subtract the time passed and it ends after 0.1 seconds.'],
   ['Why is the result true when `buffer` is 0? Look at the word between the two conditions.', 'With `or`, one true condition is enough. `and` needs both, so the character doesn\'t jump by itself.'],
@@ -776,6 +784,8 @@ ozet: 'A button is pressed, something enters an area, a timer runs out. Godot te
 c: [
   ['When the first signal was sent, `bell` wasn\'t connected yet. Signals don\'t keep old messages, so only the second one arrives.', ['Nobody was listening when message 1 was sent.', '`bell` was connected before the second message, so it hears that one.']],
   ['Each `emit` runs the connected function once: 10 - 3 - 4 = 3.', ['`decrease` is connected to the signal, so the health goes down when it\'s sent.', 'You only subtracted the second hit. The first one took 3 health too.']]],
+hg: ['Each coin is worth 10 points, and the screen should show the total. You took a second coin, but it still says 10.',
+  'You should get 100 points once when the enemy dies. Hit it again after that, and you get them again.'],
 h: [
   ['`write` prints the number it\'s sent. Where does that number come from?', 'The signal always carried 10. The total is in `score`, and that\'s what it should send.'],
   ['What\'s the health after the second hit? Is the condition that sends the death signal true for that number too?', 'After the second hit the health is -10, so `<= 0` was true again. `== 0` is only true for the hit that ends the health.']],
@@ -848,6 +858,7 @@ testler: { 'Sandığı görmezden gelmek kaybettiriyor': 'Ignoring chests loses'
 ozet: 'Think of a sword that\'s strong but slow. The player gains power and gives up speed.',
 ayar: ['Light the chest burns', 'Gold in the chest'],
 c: [['The chest opens on the first try and `chest` becomes false. On the other two tries the condition isn\'t true.', ['To get 70, the chest would have to open three times. `chest` becomes false after the first.', 'On the first try the chest was still closed, so you got 20 gold.']]],
+hg: ['You have 5 mana, and the fire spell uses 3. You should get to cast it once, but the game lets you do it twice.'],
 h: [['How much mana should be left after the first spell? Look at the line that changes the mana.', 'The code didn\'t lower the mana, it set it to the price of the spell. The mana stayed at 3, so you could cast forever.']],
 g: [['A heavy attack uses 30 stamina. `heavy_attack(stamina)` should return what\'s left. If there isn\'t enough, there\'s no attack and `stamina` stays as it is.', 'Exactly 30 stamina is enough for the attack and leaves 0.']],
 s: { s: 'You have two turns left and can do one thing per turn. The mine holds 30 gold, but it collapses at the end of this turn. The chest holds 40 gold, and it will wait. How much gold does it cost you to open the chest this turn?',
@@ -916,6 +927,8 @@ ozet: 'Health, bullets, gold and time are all variables. When you see a number c
 c: [
   ['10 is added to 5 twice: 15, then 25.', ['The score starts at 5, not 0.', '`+=` doesn\'t erase the old score, it adds to it.']],
   ['`print` only shows the value, it doesn\'t change it. The line that subtracts runs once, so both lines say 7.', ['Nothing is subtracted again before the second `print` line.', 'The subtraction happens before the first `print` line.']]],
+hg: ['Each coin is worth 10 points. You collected two, but your score is still 10.',
+  'Stepping on a spike should cost you one health. In this game, it gives you one instead.'],
 h: [
   ['`coins` runs twice. What happens to the old score the second time?', '`=` erased the old score and wrote 10 in its place. `+=` adds to the old score.'],
   ['Which line changes the health? Look at the sign there.', 'The spike raised the health by 1. To lower it you write `-=`, and the health goes from 3 to 2.']],
@@ -975,6 +988,8 @@ ozet: 'If you have the key, the door opens. If you have enough mana, the spell w
 c: [
   ['Health is 3, so the condition isn\'t true and the line inside is skipped. The last line is outside the `if`, so it always runs.', ['For the first message to appear, health would have to be 0. Here it\'s 3.', 'If the condition were true, the first message would appear, but even then the last line wouldn\'t be skipped.']],
   ['30 is greater than 20, so both lines inside ran: you bought the sword and your gold went down to 10.', ['The line that lowers the gold is inside the `if` too. If you got the sword, you also paid for it.', '30 gold is more than 20, so the condition is true and you buy the sword.']]],
+hg: ['You have a key, so the door should open. You\'re standing in front of it, but nothing happens.',
+  'The game should end when your health reaches zero. You have none left, but the game goes on.'],
 h: [
   ['How many keys does the player have? Is the condition true for that number?', 'The door should open when there\'s a key, but the condition was waiting for the keys to be 0.'],
   ['Read the condition to yourself with health at 0. Is the answer yes or no?', 'The game ends when health runs out, but the condition wanted health above 0. To ask "are they equal?" you write two `=` signs.']],
@@ -1030,6 +1045,8 @@ ozet: 'A trampoline and an explosion can both call the same <code>jump</code> fu
 c: [
   ['The function was called twice. Each time, the text in the parentheses took the place of `name`.', ['`name` is just the name for the text that comes in. What gets printed is the "Orc" and "Elf" inside it.', 'The function is called a second time, with "Elf".']],
   ['Each call added its own number: 10 + 5 + 1.', ['After the first call, health is 15. The second call adds 1 more.', 'The 5 health from the first call is still there. The 1 goes on top of it.']]],
+hg: ['The enemy hits with a power of 4, so you should lose 4 health. You only lost 1.',
+  'The bomb should go off after the countdown. Instead, a word shows up on the screen.'],
 h: [
   ['The orc hits with a power of 4. Once that number reaches the function, where is it used?', 'The function never used the power it was given. It took 1 health on every hit.'],
   ['The countdown is right, but the function that says BOOM never ran. Is there a line that calls it?', '`"explode"` in quotes is just text. To call the function, write its name without quotes and with parentheses.']],
@@ -1111,6 +1128,8 @@ ozet: 'It\'s the same order in a shop and in a health bar: first the variable ch
 c: [
   ['`b` took the value `a` had at that moment. When `a` changed later, `b` stayed at 3.', ['`b = a` doesn\'t tie the two together. It copies the 3 that\'s there at that moment. Only `a` goes up.', 'The line `a += 1` runs before the `print` line, so `a` is 4.']],
   ['`armor` was 2 at the moment of the addition. Setting it to 0 later doesn\'t change the sword back.', ['The addition happened before the armor became 0. The sword got 2 power from it.', 'The line after the addition sets the armor to 0.']]],
+hg: ['You had 40 health and drank a potion that gives 25. Your health still shows 40.',
+  'Running should be twice as fast as walking. The character still runs at walking speed.'],
 h: [
   ['The healing is worked out, but the health on the screen is still 40. Where does the result go?', '`health + 25` was worked out, but the result didn\'t go anywhere. `+=` puts it back into `health`.'],
   ['The running speed is the same as the walking speed. Once it\'s doubled, who keeps the result?', 'The multiplication happened, but the result didn\'t go anywhere. You need to put it back into `running`.']],
@@ -1178,6 +1197,7 @@ mesaj: { 'JUMP_SPEED {0}. Bu yolu zıplamayı küçülterek zorlaştır.': 'JUMP
 ozet: 'In Celeste\'s settings, you can slow the game down. The game stays the same, and the player picks how hard it is.',
 ayar: ['Jump'],
 c: [['`JUMP_SPEED - 50` works out a new number. The constant itself doesn\'t change.', ['The result of the subtraction was only printed. It wasn\'t put into `JUMP_SPEED`.', 'The subtraction is on the first `print` line, so 400 comes first.']]],
+hg: ['You get three tries. You fell once, but the counter still shows 0.'],
 h: [['The player died once, but the counter still says 0. Once the death is added, where does the result go?', '`deaths + 1` was worked out, but the result didn\'t go anywhere. `+=` writes it back into the counter.']],
 g: [['You\'re counting how many times the player dies. Each time `fail()` is called, `deaths` should go up by one.', 'After three calls the counter should be 3. Keep the old number and add to it.']],
 s: { s: '20 people played your level. 12 passed on the first try, and 5 took two or three tries. The other 3 died 15 times and quit. The average is 3.5 tries. What do you do?',
@@ -1265,6 +1285,9 @@ c: [
   ['100 - 30 = 70, then 70 + 5 = 75. `-=` and `+=` put the result back into the same variable.', ['The sign on the last calculation is `+=`, so the player gains 5 health.', 'The health changed twice. `-=` and `+=` write the result back into `health`.']],
   ['`old` copies the value `gold` has at that moment and stays there. When `gold` goes up later, `old` isn\'t affected.', ['`old` was saved before the increase, so it stayed at 20.', '15 is only the amount added. `gold` builds on the old 20.']],
   ['The function gets a copy of the number. To make the sword stronger, you need to hand back the new value with `return` and write it back into `sword`.', ['The one that became 15 is `power` inside the function, and it was deleted when the function ended.', '5 is only the amount added. The sword\'s power has been 10 all along.']]],
+hg: ['You had 50 health and got 20 more, so it should be 70. Your health hasn\'t changed.',
+  'You have 100 health and take 30 damage. You should have 70 left, but the game says minus 70.',
+  'You started with 10 gold, then found 5, then 20. You should have 35, but some of it is gone.'],
 h: [
   ['Does the function work out the healing? Is the number it works out the same as the one it gives back?', 'The healed value is in `new_value`. The function returned the old health, so the healing was lost.'],
   ['Someone with 100 health was supposed to take 30 damage, but the result is negative. Which number goes into the function first?', 'The function expects the health first, then the damage. The other way round, you hit someone with 30 health for 100 and got -70.'],
@@ -1400,6 +1423,9 @@ c: [
   ['In an `if` and `elif` chain, only the first part that\'s true runs. The code doesn\'t look at the rest.', ['30 is greater than 10 too, but after "hurt" is printed, the remaining `elif` is skipped.', 'The limit of 20 is checked first, and 30 is above it.']],
   ['The two `if` lines are separate questions, and 80 passes both. If the second one were `elif`, it would only print "run".', ['That would happen if the second one were `elif`. A separate `if` is always checked.', '`else` runs when the `if` right above it isn\'t true. 80 is greater than 20, so that one was true.']],
   ['For `or`, one true condition is enough, and `and` needs both. The last `print` is outside the conditions, so it always runs.', ['For `and`, the character would have to be on the ground at the same time.', 'The character isn\'t on the ground, but it has a wing. That\'s enough for `or`, so "jumped" is printed too.']]],
+hg: ['An unlocked door should open for anyone. A locked one should open only if you have the key. Right now, neither opens.',
+  'The sword costs 50 gold, and you have exactly 50. The shop won\'t sell it to you.',
+  'Only the left and right keys should count as horizontal. The game counts the up key too.'],
 h: [
   ['Someone with a key is stuck at a locked door. Do both conditions have to be true for the door to open?', 'The door opens if you have a key or if it isn\'t locked in the first place. `and` needs both conditions, for `or` one is enough.'],
   ['You have 50 gold, and the item costs 50 gold. What does the comparison say when the two numbers are equal?', 'You should be able to buy it with exactly the right amount of money too. `>` left out the equal case, `>=` includes it.'],
@@ -1488,6 +1514,9 @@ c: [
   ['`range(1, 4)` leaves out the last value: 1 + 2 + 3 = 6.', ['It would be 10 if 4 were added too. `range` stops before the end number.', '3 is how many times the loop runs. This code doesn\'t count the turns, it adds up the values of `i`.']],
   ['For each turn of the outer loop, the inner one runs all 4 of its turns. 3 rows × 4 columns makes 12 boxes. You\'d use the same structure to fill a map with tiles.', ['You added 3 and 4. The inner loop starts over for every row.', 'For 4 × 4 you\'d need four rows. `range(3)` gives three.', 'That\'s only the boxes in one row. There are three rows.']],
   ['It starts at 0, goes up by 5, and stops when it reaches 20. The end number isn\'t part of the loop.', ['20 is the end number, and the loop stops before it.', 'The first number is 0. The step is only added after the first turn.']]],
+hg: ['Four power-ups multiply your damage by 1, 2, 3 and 4. Together they should make it 24 times stronger, but the result is 0.',
+  'You landed three hits: 5, 8 and 2. The total should be 15, but the game says 5.',
+  'There are five levels with 3 stars each, which makes 15. The game counts 12.'],
 h: [
   ['1, 2, 3 and 4 are multiplied, but the result is 0. Which number does the multiplication start with?', 'Whatever you multiply by 0, you get 0. Start at 0 when you add, and at 1 when you multiply.'],
   ['Only the first hit was counted. What ends the loop before the second turn?', 'With `return` inside the loop, the function ends on the first turn and only returns 5. Move it back one tab and the loop runs to the end.'],
@@ -1569,6 +1598,9 @@ c: [
   ['20 → 10 → 5 → 2 → 1. Both numbers are whole, so 5 / 2 is 2. The loop runs 4 times.', ['You see five numbers, but the first one is the start. Count the divisions in between.', 'When `x` is 2 the condition is still true, so there\'s one more division.']],
   ['When the elevator reaches floor 4, `break` cuts the loop right there. The `print` line below it doesn\'t get a turn.', ['`break` runs before "Floor 4" is printed.', 'On each turn, the floor number goes up by 1 before it\'s printed, so the first one is 1.']],
   ['`while` checks its condition before the very first turn. If the tank is empty, the code never goes inside and the car doesn\'t move.', ['For even one turn, the fuel would have to be greater than 0. The condition is checked before the turn starts.', 'No line in the code lowers the distance. `path` either goes up or stays the same.']]],
+hg: ['The enemy has 10 health and loses 3 every turn. It should be beaten on turn four, but the fight never ends.',
+  'There are five steps, and the third is a trap. The character should skip it and go on, but it stops there.',
+  'You have 60 mana and a spell uses 20. You should get three spells, but the game stops you at two.'],
 h: [
   ['For the loop to end, the health has to go down. What is `health` after one turn?', '`health - 3` was worked out, but the result wasn\'t stored anywhere. The health never went down, so the loop went on forever.'],
   ['The walk ended at step 2. When you reach the trap, should the whole loop stop, or should only that turn be skipped?', '`break` ends the whole walk. To skip a single turn and carry on, write `continue`.'],
@@ -1646,6 +1678,9 @@ c: [
   ['Dividing two ints throws away the fraction. If one side is a float, the result is a float too.', ['On the first line both numbers are whole, so the half is thrown away.', 'Dividing whole numbers doesn\'t round up, it drops everything after the decimal point.']],
   ['There are 4 slots: 0, 1, 2, 3. Moving on from the last one gives 4 % 4 = 0, and the weapon selection goes back to the start.', ['4 is only the result in the parentheses. After that, the remainder of dividing by 4 is taken.', 'Slots are counted from 0, so the first number after going round is 0.']],
   ['0.5 is a float, so the result is a float too. `int()` doesn\'t round, it drops everything after the decimal point.', ['`int()` doesn\'t round 4.5 up to 5, it leaves 4.', 'On the first line `damage` hasn\'t been turned into an int yet, so 4.5 is printed.']]],
+hg: ['You have one of your four health left. A quarter of the health bar should be full, but it\'s empty.',
+  'A critical hit should do 1.5 times the damage. 20 should turn into 30, but it\'s still 20.',
+  'You\'ve played for 135 seconds. The clock should show 2 minutes 15 seconds, but it says 15 minutes.'],
 h: [
   ['1 of the 4 health is still there, but the bar is completely empty. What type are the two numbers being divided?', '1 and 4 are ints, so the division gave 0 and the health bar looked empty. Turn one into a float and you get 0.25.'],
   ['The critical hit came out the same as a normal hit. Which number is the damage really multiplied by?', '`int(1.5)` is 1, so a critical hit is the same as a normal one. Multiply first, and convert to a whole number last.'],
@@ -1722,6 +1757,9 @@ c: [
   ['`%s` and `%d` are filled in order with the values in the square brackets: first "Slime", then 3.', ['These symbols aren\'t printed. The values take their place.', '`name` isn\'t in quotes, so the "Slime" inside it is used and not its name.']],
   ['With strings `+` sticks them together, with numbers it adds. `str(5)` is a string now, so it gets stuck on too.', ['"5" and "3" in quotes count as strings, so they aren\'t added.', '`str(5)` turned the number into a string. The last line joins two strings as well.']],
   ['`%04d` fills the number up to four digits with zeros at the front, like an arcade score. `%.1f` leaves one digit after the decimal point.', ['The 04 and the .1 in the string do something: one fills in digits, the other shortens the part after the decimal point.', 'The zeros go at the front. If they went at the end, the score would change.', 'The part after the decimal point isn\'t dropped completely, `.1` leaves one digit.']]],
+hg: ['The corner of the screen should show the score: "Score: 40". The game gives an error while putting that text together.',
+  'The screen should show the bullets you have left and the full magazine: 6/30. The text never shows up.',
+  'The character\'s speed is 4.5. The screen doesn\'t show the part after the point.'],
 h: [
   ['Read the error message: the code is trying to join a string and a number. Which variable is the string, and which is the number?', 'You can\'t join a string and a number with `+`. The score has to be turned into a string with `str()` first.'],
   ['How many empty places are there in the string, and how many values are given?', 'Two `%d` need two values. You give more than one value inside square brackets, in order. The 30 was forgotten here.'],
@@ -1808,6 +1846,9 @@ c: [
   ['`match` runs the first part that fits and leaves. The underscore only runs if none of them fit.', ['`_` doesn\'t run every time. Once a part for the bow is found, it doesn\'t get a turn.', 'The first part is for the sword and the axe, and you have a bow.']],
   ['"E" and "e" are different strings, so none of the parts fit. There\'s no `_` part either, so `match` is passed over without a message.', ['The letter that came in is a capital "E", but the part says lowercase "e".', 'You didn\'t take the item, because the letters don\'t match. The last `print` is outside `match`, so it always runs.', 'The "q" part only runs for "q", and "E" doesn\'t fit that one either.']],
   ['In Godot y grows downward, and `Vector2.UP` is (0, -1). Going up makes y smaller.', ['You\'d get 60 by going down. `Vector2.UP` makes y smaller.', 'The "up" part does run, and it changes the position by 10 pixels.']]],
+hg: ['A potion costs 25 gold in the shop. The shopkeeper says it costs 0.',
+  'In the menu, 1 starts the game and 2 quits. You pressed 2, but the menu didn\'t recognize it.',
+  'Pressing up should move the character up. This one goes down.'],
 h: [
   ['`match` looks from top to bottom. When "potion" comes in, which part is the first that fits?', '`_` fits everything. If it\'s at the top, the parts below it never get a turn. Move it to the end, or write a specific value in its place.'],
   ['A "2" came from the keyboard, but no part was found for it. Compare how the two parts are written.', 'A key from the keyboard is a string: `"2"`. The part had the number 2. `match` looks at the type too, and it doesn\'t treat these two as equal.'],
@@ -1948,6 +1989,8 @@ mesaj: { 'Karakter yerinden kıpırdamıyor. Hızı yazdın, onu yürüten satı
 ozet: 'Everything that moves in a game works in this order: work out the speed, then move. Bullets, enemies and sliding platforms all take a small step in every frame too.',
 c: [['Each frame added 25 to the speed the last frame left.', ['`+=` doesn\'t throw away the old value. In the second frame, `fall` was already 25.', '`print` is inside the function too, so it writes a line in every frame.']],
   ['Setting the speed doesn\'t move the box. It only moves 3 pixels when a frame runs.', ['No frame has run yet at the first `print`.', 'On the first line, the box is still where it started. `frame()` is what moves it.']]],
+hg: ['The balloon should rise 5 pixels every frame. This one is sinking to the ground.',
+  'The box should move 180 pixels per second, and the game draws 60 frames per second. After just two frames, it has moved 360 pixels.'],
 h: [['The balloon should have gone up, but it came down. When something goes up on the screen, does its `y` get bigger or smaller?', 'In Godot, `y` grows downward. For the balloon to rise, `y` has to get smaller.'],
   ['The box crossed half the screen in two frames. How long should 180 pixels take?', '`SPEED` is a speed per second. With 60 frames in a second, one frame gets 180 / 60 = 3 pixels.']],
 g: [['The car is braking. Its speed should drop by 10 in every frame, but it shouldn\'t roll backward once it stops.', 'What happens if this line runs again after the speed reaches 0?'],
@@ -2005,6 +2048,8 @@ mesaj: { 'Dash basılıyken bir saniyede {0} piksel gitti. 320 olmalı.': 'With 
 ozet: 'Opening a door, switching weapons and opening a menu take a single press. Running, aiming and drawing a bow are held.',
 c: [['You get -1 when only left is down and 1 when only right is down. When both are down, they cancel out and the character stands still. `Input.get_axis` works the same way.', ['The function doesn\'t add the two keys. It subtracts left from right.', 'On the last line, both keys are down: 1 - 1.']],
   ['The key stayed down for three frames, so the bow was drawn three times. By the fourth frame, the key was released.', ['It was a single press, but the key stayed down for three frames. The code asks again in every frame.', 'The key wasn\'t down in the last frame, so the power didn\'t go up.']]],
+hg: ['Each press should throw one bomb. You held the key a little longer and all three are gone.',
+  'Holding the key should draw the bow, and letting go should shoot one arrow. Right now it shoots three while you\'re still holding.'],
 h: [['The player pressed the key once and three bombs were gone. Which of the two values is `true` only in the first frame?', 'The key stayed down for three frames, but it was a single press. For one bomb per press, ask whether it was pressed just now.'],
   ['Three arrows came out while the bow was being drawn. What should the player do to fire the arrow?', 'The arrow should fire when the key is released. The code fired in every frame while the key was down.']],
 g: [['Draw the bow by 2 in every frame while the key is held.', 'Right now, the bow is only drawn in the first frame. Which value stays `true` while the key is held?'],
@@ -2069,6 +2114,8 @@ mesaj: { 'pick_animation({0}, Vector2({1}, {2})) "{3}" vermeliydi, "{4}" verdi.'
 ozet: 'With separate jump and fall animations, players can sense when they\'ll land without looking at the ground. That\'s why most platformers draw the two separately.',
 c: [['Setting the speed doesn\'t lift the character. Whether it\'s on the floor is updated when `move()` runs.', ['`move()` hasn\'t run yet at the first `print`.', '`move()` sees a negative speed. What does `on_floor` become?']],
   ['When the same animation was requested again, it carried on from the same picture. When the name changed, it started over. Godot\'s `play` works this way too.', ['When the second `play("run")` came, `current` was already `"run"`. What does the function do there?', '`"jump"` is a new name, so `picture` went back to 0.']]],
+hg: ['The character should play the jump animation going up and the fall animation coming down. They\'re swapped.',
+  'A character with no health should play the death animation, even in the air. This one stays on the jump animation.'],
 h: [['The two animations are swapped. On the way up, is `speed_y` negative or positive?', '`y` grows downward, so a character going up has a negative `y` speed.'],
   ['The character was hit in the air and its health is 0, but it still looks like it\'s jumping. Does the first condition check its health?', 'A character with no health left should play the death animation, even in the air. The jump is now only for a character that has health.']],
 g: [['The character should face the way it walks. When it stops, it should keep facing the way it last walked.', 'The direction it faces shouldn\'t change while `direction` is 0.'],
@@ -2132,7 +2179,9 @@ testler: { 'Duvar yerinde duruyor': 'The wall stays in place', 'Paranın içinde
 ozet: 'In Angry Birds, physics moves the birds and the boxes. In Super Mario Bros., the game\'s code works out every step Mario takes.',
 c: [['Code raises the lava, but it doesn\'t block the way, so the player can fall in. That\'s why that question comes first.', ['Lava doesn\'t block the way. The function answers at the very first condition.', 'Physics moves the ball.']],
   ['`body_entered` comes once for each time something enters. The player entered twice, so health went from 3 to 1.', ['When something leaves, `body_exited` comes. No function is connected to it.', 'The player left and came back in, so the signal came a second time.']]],
-h: [['The enemy didn\'t get the coin, but the rolling barrel did! Who should be able to pick up the coin?', 'Instead of listing who can\'t take the coin, ask who can. Then the code won\'t break when you add something new.'],
+hg: ['Only the player should be able to pick up gold. A rolling barrel picks it up too.',
+  'You pushed the barrel with 50, then 30, so its speed should be 80. It only remembers the last push.'],
+h: [['The enemy didn\'t get the coin, but the rolling barrel did. Who should be able to pick up the coin?', 'Instead of listing who can\'t take the coin, ask who can. Then the code won\'t break when you add something new.'],
   ['You pushed the rolling barrel from behind once more, and it slowed down. Where did the speed from the first push go?', 'Each push adds to the speed the barrel already has. `apply_impulse()` on a RigidBody2D works this way too.']],
 g: [['The hot spring is an Area2D. While the player is inside, each `tick()` should give 5 health. Outside, it shouldn\'t give any.', 'Change `inside` when the player enters and leaves. `tick` should check it before giving health.'],
   ['The door should stay open as long as something is on the floor button. Right now, the player and a crate are both on it, and the door closes when the player steps off. Fix it.', '`true` or `false` can\'t tell you how many things are on the button. What could you store instead?']] });
@@ -2191,8 +2240,10 @@ testler: { 'Mermi düşmanı vurmuyor': 'The bullet doesn\'t hit the enemy', 'Me
 ozet: 'In many games, enemies aren\'t hurt by each other\'s bullets. In Doom, some monsters can hit each other, and then they start fighting among themselves!',
 c: [['The coin looks at layer 2, and the player is on it. The player doesn\'t look at the coin, but that isn\'t needed to pick it up.', ['The player only looks at layer 1. Which layer is the coin on?', 'The first line asks whether the coin sees the player. Look at the coin\'s `mask` list.']],
   ['Layer 1 has the value 1, and layer 2 has the value 2. Together they make 3. Layer 3 has the value 4.', ['The layers\' values go 1, 2, 4. Which of them add up to 3?', 'If layer 3 were on too, the number would be 1 + 2 + 4 = 7.']]],
+hg: ['The enemy\'s bullets should hit you, and yours should hit the enemy. Theirs pass right through you.',
+  'The ghost should pass through the wall, but it should stay a wall for everyone else. This code takes the wall away for everyone, and the ghost still looks for walls.'],
 h: [['Enemy bullets go right through you. Which list should have the player in it?', 'An enemy\'s bullet should look at the player, and it was looking at enemies. Your own bullet was already looking at the right place.'],
-  ['You wanted the ghost to go through walls. Now the player goes through them too! Whose setting should have changed?', 'If you take the wall off its layer, nobody bumps into it. If only the ghost should pass, change the layers the ghost looks at.']],
+  ['You wanted the ghost to go through walls. Now the player goes through them too. Whose setting should have changed?', 'If you take the wall off its layer, nobody bumps into it. If only the ghost should pass, change the layers the ghost looks at.']],
 g: [['When the player drinks the ghost potion, they should pass through enemies. When it wears off, they should bump into them again. Enemies are on layer 3, and walls are on layer 1.', 'It shouldn\'t look at layer 3 while `on` is true. What does `not on` give you?'],
   ['Your bullet should look at walls (layer 1) and enemies (layer 3). Right now, it hits the player on layer 2, which is you.', '`collision_mask = 3` turns on two layers: 1 and 2. Use the function that turns on a layer by its number.']] });
 
@@ -2251,6 +2302,8 @@ testler: { 'Açılışta menü görünür, dünya durur': 'The menu shows at the
 ozet: 'In Super Meat Boy, the level restarts in less than a second when you die. There\'s no waiting, so you try once more.',
 c: [['The second game started with the first game\'s score. `start` only resets health.', ['Is there a line that resets the score?', '`start` ran a second time and set health to 3.']],
   ['You can\'t lose in the menu, so the first switch didn\'t happen. The same switch worked during play.', ['On the first call, `screen` is still `"menu"`. The condition stops that switch.', 'By the last `go("lost")`, the screen was `"play"`, so the condition was false.']]],
+hg: ['Your score should only go up while you\'re playing. You\'re still earning points on the game over screen.',
+  'Starting over should reset your score and keep your best. Your best is gone, and the score is still there.'],
 h: [['You lost, but your score keeps going up. On which screen should it go up?', 'The score should only go up during play. This condition stays right even if you add a new screen.'],
   ['You restarted, and your best score is gone, but the old score is still there. Which one should have stayed?', 'In a new game, the score goes back to 0 and the best score stays.']],
 g: [['There are 3 coins in the level. When the third one is picked up, `screen` should become `"won"`. After that, coins shouldn\'t count.', 'First, check whether the game is in play. After counting the coin, ask whether there are 3.'],
@@ -2308,6 +2361,8 @@ testler: { 'Kapalı döngü: -1': 'Closed loop: -1', 'İlk adım kopuk: 0': 'Fir
 ozet: 'In Stardew Valley, you sell your crops and buy seeds and tools with the money. A better tool gets the same work done sooner, and you spend the rest of the day on something else.',
 c: [['The first sword took two rounds, and the second took one. Getting stronger made the next round easier, so the loop sped up.', ['In the third round, damage is 2, so you get 20 gold. That\'s enough for another sword.', 'At the end of the second round, you had 20 gold and spent it on a sword.']],
   ['A dive gives 5 gold, and rope costs 8. The steps connect, but the numbers don\'t, so the player gets stuck.', ['Could the player buy rope before the second dive?', 'Nothing was spent, because there wasn\'t enough gold.']]],
+hg: ['A longer rope should let you dive deeper. You bought one, but you still only got to 5 meters.',
+  'Your new sword raised your damage from 10 to 20, so enemies should take fewer hits. It still takes 3.'],
 h: [['The player bought rope and went down to the same depth again. Does diving check the rope?', 'The rope got longer, but diving never looked at it. A loop closes when what you buy changes the next round.'],
   ['You got a new sword, and the enemy still takes 3 hits. What cancels out the sword?', 'When the enemy grows at the same rate as the player, the new sword makes no difference. Make the enemy grow more slowly.']],
 g: [['`next_step` should return the step that comes after the given one in the loop. After the last step comes the first.', '`find` gives the step\'s index. The last step\'s index is 2. Adding 1 makes 3, but the array has no index 3.'],
@@ -2368,7 +2423,9 @@ testler: { 'Zıplama J tuşuna geçer, Boşluk boşta kalır': 'Jump moves to J 
 ozet: 'Celeste is a hard game, but in Assist Mode you can lower the game speed or turn on infinite stamina. You still get to see the whole story.',
 c: [['The first press turned running on, and it stayed on after the key was released. The second press turned it off. There\'s no need to hold the key.', ['When the key is released, `just_pressed` is false and `running` doesn\'t change.', '`not running` turns `true` into `false`.']],
   ['The game runs at half speed, so the bullet covers half the distance in the same time. The player has more time to get away.', ['Does multiplying by 0.5 make a number bigger or smaller?', 'On the second line, the game speed changed, and the distance is multiplied by it.']]],
-h: [['The player changed the dash key, but the jump key changed instead! Which action\'s key does the function write?', 'The key that changes should belong to the action `rebind` was called for. Its name is in the `action` parameter.'],
+hg: ['You set dash to L, so jump should stay on J. It\'s the jump key that changed.',
+  'Sound is off and captions are on. The footsteps behind you should show up as text, but you get no warning.'],
+h: [['The player changed the dash key, but the jump key changed instead. Which action\'s key does the function write?', 'The key that changes should belong to the action `rebind` was called for. Its name is in the `action` parameter.'],
   ['Someone playing with the sound off never noticed the enemy. When does the text that warns them appear?', 'Captions need their own setting. They should appear with the sound off, and also for a player who has it on but can\'t hear it.']],
 g: [['Let the player set the screen shake. At `shake_scale` 1, the shake stays the same, at 0 there\'s none, and at 0.5 it\'s half.', 'In which operation does 1 leave a number as it is, and 0 turn it into zero?'],
   ['The player can parry a hit up to 0.2 seconds before it lands. When `help` is on, that time should be 0.4.', 'First, check whether help is on. The limit is different in the two cases.']] });
@@ -2449,6 +2506,9 @@ c: [
   ['The speed becomes 40, 80 and 100. Only 20 is left on the last step, so `move_toward` stops at the target.', ['40 three times makes 120. But `move_toward` doesn\'t go past the target, it stops at 100.']],
   ['The speed drops from 100 to 50, then to 0. The character stops before it turns around, and that\'s where the short slide comes from.', ['-100 is the target speed. It needs two more steps to get there.', '50 is the speed after the first step.']],
   ['`1.0 / fps` is how long one frame lasts, so it\'s delta. Twice as many frames means each one is half as long. The distance covered in one second stays the same.', ['Each step isn\'t 120. It\'s 120 times the length of one frame.', 'These are the distances covered in a single frame. The loop adds up all of them.', 'With more frames, each step gets shorter.']]],
+hg: ['The character should speed up bit by bit and only reach a speed of 60 after 0.1 seconds. This one jumps straight to top speed.',
+  'When you let go of the key, the character should slow down and stop. Right now it slides backwards instead.',
+  'The character moves 200 pixels per second. It should cover 100 in half a second, but it only covered 50.'],
 h: [
   ['The acceleration is the change over one second. How much time passed in this frame?', 'A whole second of acceleration was being used in one frame. Multiply by `delta` and you get 600 × 0.1, which is 60.'],
   ['What\'s left when you take 30 away from 20? Find the line that does the math.', 'Plain subtraction turned 20 into -10. `move_toward` stops when it reaches 0.'],
@@ -2524,6 +2584,9 @@ c: [
   ['The length is the square root of 9 + 16, which is 5. `a.x` is the first number of the vector, 3, and twice that is 6.', ['The length isn\'t 3 plus 4. Add their squares, then take the square root.', '`a.x` is 3. The one that\'s 4 is `a.y`.']],
   ['`Vector2.RIGHT` means (1, 0). Multiply it by 5 and you get (5, 0), so only x changes.', ['The y of `RIGHT` is 0. Multiplied by 5, it\'s still 0.', 'What gets multiplied by 5 is the direction, not the position. The result is then added to the position.', 'The 5 was added to the wrong number. Going right increases x, and y is the vertical position.']],
   ['`normalized()` keeps the direction and makes the length 1. A zero vector has no direction, so it stays zero. That\'s also why the character stands still when you press nothing.', ['The direction is kept, so the minus sign doesn\'t disappear.', '8 is the vector\'s old length. `normalized()` brings it down to 1.', 'A zero vector has no direction, and `normalized()` doesn\'t make one up.']]],
+hg: ['The target is to the enemy\'s right, so the enemy should walk right. This one walks away from it.',
+  'The character should move at 100 in every direction. It goes faster diagonally.',
+  'The enemy is 40 pixels away from you. The game says 50.'],
 h: [
   ['The player is on the right. Does the subtraction give a positive x or a negative one?', 'The direction to a target is "target minus me." Written the other way round, it made the enemy run away from the player.'],
   ['How long is the vector (1, 1)? How long would it be if you only went right?', 'The vector (1, 1) is about 1.41 long, so the character ran diagonally at a speed of 141. Make the length of the direction 1 first, then multiply by the speed.'],
@@ -2626,6 +2689,9 @@ c: [
   ['The time goes down by 0.125 every frame. After two frames it\'s 0 and the loop stops.', ['After two frames the time is exactly 0, so the condition `> 0` is no longer true.', 'After the first frame there are still 0.125 seconds left.']],
   ['The dash lasts for the first two frames, 60 + 60. When the time runs out, the other two are normal running, 20 + 20. That makes 160.', ['You counted all four frames as dashing. The time runs out on the second one.', 'You counted three frames as dashing. By the third, `remaining` is already 0.', 'You counted all four frames as normal running. On the first two it moves 60.']],
   ['When the key is released, `direction` becomes 0, but `facing` doesn\'t change. It keeps the last direction. If you dash while standing still, that\'s the way you go.', ['The one that\'s 0 is `direction`. The `if` keeps that value out of `facing`.', '1 was the direction at the start. The -1 in the middle changed it.']]],
+hg: ['You need to wait 0.4 seconds between dashes. The wait isn\'t over, but the character dashes anyway.',
+  'If you dash while standing still, the character should dash the way it\'s facing. It\'s facing left, but it doesn\'t move.',
+  'You should get your dash back when you land. Right now you get it back in the air.'],
 h: [
   ['With 0.4 seconds left on the cooldown, the condition shouldn\'t be true. What if it were 0 and not 0.4?', 'A dash should only start when the cooldown is over. `>=` did the exact opposite, so the character dashed during the cooldown.'],
   ['No key is pressed right now. Which of the two variables still holds a direction?', 'With no key pressed, `direction` is 0 and the dash goes nowhere. `facing` holds the last direction the character faced.'],
@@ -2720,6 +2786,9 @@ c: [
   ['`min` gives the smaller of two numbers. A character falling fast is brought down to 90, and one falling at 50 stays the same.', ['400 is the bigger number. `min` picks the smaller one.', '50 is already less than 90. The limit doesn\'t speed up a character that\'s falling slowly.']],
   ['The normal points out of the wall. If it points left, the wall is on your right and you launch to the left.', ['The direction is right, but the wall is on the wrong side. If the normal points left, the wall is on the other side.', 'The x of `Vector2.LEFT` is -1. Multiplied by 300, it comes out negative.']],
   ['The lock lasts two frames, and the speed doesn\'t change during that time. On the third frame the lock is over and the key sets the speed to 200.', ['On the second frame the lock still has 0.25 seconds left.', 'The lock starts out full. The key can\'t change the speed on the first frame.', 'The lock ends after two frames. On the third, the `else` part runs.']]],
+hg: ['The wall is on your left. A wall jump should send the character right, but it goes into the wall.',
+  'You should jump normally on the ground, and off the wall in the air. Standing next to a wall, you still jump off it.',
+  'After a wall jump, the arrow keys should do nothing for 0.2 seconds. Right now the character turns back right away.'],
 h: [
   ['If `normal_x` is 1, the wall is on the left. Which way should the character go?', 'The wall\'s normal already points out of the wall. The minus sign pushed the player into the wall.'],
   ['On the first try the character is in a corner, on the ground and on the wall. Which of the two does the condition check?', 'In a corner you touch both the ground and the wall, and what you want is a normal jump. Godot\'s `is_on_wall_only()` checks for this too.'],
@@ -2802,6 +2871,9 @@ c: [
   ['The combo goes up by 1 with every coin: 10 + 20 + 30 = 60.', ['You counted every coin as 10 points. `combo` grows with each coin.', 'You counted all three coins as 30 points. The first gives 10 and the second gives 20.']],
   ['The combo goes 1, 2. Then 2 seconds pass before the third coin, so it resets and counts 1, 2 again.', ['You put all four coins in the same combo. One of the gaps is longer than 1.5 seconds.', 'It\'s 1 at the third coin, and there\'s one more coin after that.', 'You counted as if the combo never went back to 0. The last combo only has two coins.']],
   ['Nobody is listening to the signal, but `emit` doesn\'t give an error and the code goes on. That\'s why the game works even before you add sound or UI.', ['The line that adds the coins doesn\'t depend on the signal. It runs by itself inside `collect`.', 'The code doesn\'t stop when nobody is listening, so the second `collect` runs too.']]],
+hg: ['You took your first coin, so the screen should say 10. The text is one step behind and shows 0.',
+  'Each coin should set the combo timer back to 1.5 seconds. Collecting coins in a row keeps making it longer.',
+  'A coin should only count once. Touch the same one twice and you get points twice.'],
 h: [
   ['What\'s `score` at the moment the signal is sent?', 'The signal was sent before the score went up, so the screen would show the old score. Here the increased score is sent. Swapping the two lines works too.'],
   ['When the second coin comes, the time should still be 1.5. What happens now?', 'Every coin added more time on top. A player who picked up ten coins would have 15 seconds. A new coin should restart the time.'],
@@ -2906,6 +2978,9 @@ c: [
   ['The first hit brings the health to 2 and starts the protection. The next two calls end at the `return` line.', ['You counted all three hits. After the first one, `invincible` is greater than 0.', 'When the first hit came, the protection hadn\'t started yet.']],
   ['The shield absorbs 3 of the 5 damage and is used up. The other 2 go to the health, which drops to 8.', ['You took all of the damage from the health. The shield absorbed 3 of it.', 'A shield can only absorb as much as it has, and it doesn\'t go negative. The rest of the damage goes to the health.', 'This would be the result with no shield at all. Damage comes off the shield first.']],
   ['The health runs out on the second hit and "you died" is printed. The hits after that are stopped by the check at the top. Without it, the health would keep going down below zero.', ['Hits that come after the health reaches 0 end before they get to the text.', 'The text is printed the right number of times, but the health stays at 0. The `return` at the top blocks the later hits from lowering it.']]],
+hg: ['You had 5 health and took 2 damage. You should have 3 left, but one hit killed you.',
+  'On a critical hit, armor comes off first and what\'s left is doubled. The damage should be 12, but it\'s 2.',
+  'Armor should block 25 percent of the damage. You put it on, but you take just as much.'],
 h: [
   ['Take 2 from 5 health and 3 is left. Which one gets picked, 3 or 0?', '`min` picks the smaller one, so the health became 0 on the first hit. To stay at 0 or above, use `max`.'],
   ['The attack is 10 and the armor is 4. Which operation does the code do first?', 'Multiplication happens before subtraction, so only the armor was doubled. With parentheses, the armor is subtracted first and what\'s left is multiplied by two.'],
@@ -3003,6 +3078,7 @@ mesaj: { 'Dalış başına ortalama {0} altın getirdi. Daha iyisi mümkün: {1}
   '4. kattasın, 1 ışığın ve 200 altının var. Bir kat daha inersen meşale kesin söner ama kodun iniyor.': 'You\'re on floor 4 with 1 light and 200 gold. One more floor is sure to put the torch out, but your code goes down.' },
 ozet: 'If the same attack always wins in a fighting game, players never touch the other buttons.',
 c: [['5 and 8 are greater than 4, so they pass the condition. 3 doesn\'t.', ['You only counted one of them. 5 is greater than 4 too.', '3 light isn\'t greater than 4, so the counter doesn\'t go up on that try.']]],
+hg: ['With plenty of torch left, you should keep digging. At 3 or less, you should turn back. The code says the opposite.'],
 h: [['With 10 light in the torch, the player should go down. Is the `if` true for that number?', 'The comparison was the wrong way round. The player went home with plenty of light and went one floor deeper when it was about to run out.']],
 g: [['This player looks at both the floor and the light. `wants_to_dig(depth, torch)` should return `true` if it\'s before floor 8 and `torch` is greater than 2, and `false` otherwise.', 'Both conditions have to be true. At exactly floor 8, or with exactly 2 light, the player stops going down.']],
 s: { s: 'The sword hits every enemy for 10. The spear hits enemies on the ground for 10, flying ones for 9 and armored ones for 8. The hammer hits armored enemies for 18 and the rest for 4. Which weapon will players stop using after a while?',
@@ -3094,6 +3170,7 @@ mesaj: { 'Kodun {0}, en iyi ezberci ({1}. katta dönen) {2} altın getirdi.': 'Y
 ozet: 'In some card games you stop and think, "Should I take one more card?" There too, you look at your hand and decide how much risk to take.',
 ayar: ['Torch', 'Most light one floor burns'],
 c: [['The torch goes from 2 to -1. The condition is true and the bag is emptied.', ['The torch is at -1, so `<= 0` is true. The bag doesn\'t stay as it was.', 'The 3 came off the light, not the gold. The only line that changes the bag is inside the `if`.']]],
+hg: ['A floor burns up to 3 torch. You\'re only safe with more than that. The code says 3 is safe too.'],
 h: [['You went down with 3 light and, in the worst case, 3 burned. How much is left?', 'If you go down with 3 light and burn 3, the torch goes out. To be safe, you need more light than `MAX_BURN`.']],
 g: [['Is one more floor worth it? `worth_it(chance, reward, bag)` should return `true` if going down pays off on average. The gain is `chance * reward` and the loss is `(1.0 - chance) * bag`. The gain has to be greater than the loss.', 'Put the two results in separate variables and compare them. If they\'re equal, the answer is `false`.']],
 s: { s: 'There are two doors. The left one always gives 20 gold. The right one takes half your health and gives 50 gold. After the room, everyone\'s health is refilled for free. In testing, everyone picks the right door. Which change makes the player think?',
@@ -3164,6 +3241,7 @@ mesaj: { 'SAFE 20, RISK_CHANCE 0.25, RISK_LOSE -20 kalmalıydı. Sadece RISK_WIN
   'RISK_WIN {0} iken ortalama {1} altın. En çok {2} olmalı, yoksa sağlam sandığa kimse bakmaz.': 'With RISK_WIN at {0}, the average is {1} gold. It should be at most {2}, or nobody will look at the safe chest.' },
 ozet: 'In role-playing games, a weapon\'s damage per second is found the same way: you work out the average hit with the chance of a critical hit included.',
 c: [['The part that pays out is 0.2 × 50 = 10. The part that doesn\'t is 0.8 × (-10) = -8. The total is 2.', ['Taking 10 away from 50 ignores the chances. The chest only pays out on two tries out of ten.', '10 is only the winning part. You need to add the losing part too.']]],
+hg: ['The chest has a 25 percent chance of 40 gold. Otherwise you lose 20. It costs you gold in the long run, but the code says it pays off.'],
 h: [['Which chance is `lose` multiplied by? If the chest pays out 25% of the time, how often doesn\'t it?', 'The loss was multiplied by 25% too. The chest doesn\'t pay out 75% of the time, so it should be multiplied by `1.0 - chance`.']],
 g: [['A hit deals `damage`, and a critical hit deals double. `crit_chance` is between 0 and 1. `average_damage(damage, crit_chance)` should find the average damage per hit. For example, with 10 damage and a chance of 0.5, it\'s 15.', 'The extra damage from a critical hit is also `damage`. How often does a hit get that extra?']],
 s: { s: 'The enemy has 10 health and you have a single hit left. Sword A always deals 10. Sword B deals 24 half the time and 0 the other half. Which one do you pick?',
@@ -3263,6 +3341,7 @@ mesaj: { 'Bazı oyuncular ilk meşaleyi hiç alamadı.': 'Some players never got
   '20 dalışta ortalama {0} meşale alındı. 7 ile 9 arasında olmalı.': 'Players bought {0} torches in 20 dives on average. It should be between 7 and 9.', 'En uzun bekleyiş ortalama {0} dalış sürdü, en çok 3 olmalı.': 'The longest wait was {0} dives on average. It should be 3 at most.', 'Bir dönüşte {0} meşale alındı.': 'One trip bought {0} torches.' },
 ozet: 'In RPGs, leveling up takes more and more points. The game uses a function to work out how many you need.',
 c: [['First 50 gold goes, then 100, and 10 is left. The next price is 150, so the loop stops.', ['The third purchase needs 150 gold. The vault has 10.', 'After the first purchase there\'s 110 gold left. The next price is 100, so it\'s enough for that too.']]],
+hg: ['The upgrade costs 40 gold, and you have 40. You tried to buy it, but your level didn\'t change.'],
 h: [['How much gold is in the vault, and what\'s the price? Is the condition true for those two numbers?', 'The gold in the vault was exactly equal to the price, but `>` doesn\'t count equal. The player had enough and still couldn\'t get the torch.']],
 g: [['Each upgrade should cost more than the last. `price(level)`: 80 gold at the first level, then 30 more gold than the previous one at each level.', 'At level 1 there\'s no increase, at level 2 there\'s one. How many increases have there been by level 5?']],
 s: { s: 'On a farm, each harvest gives 100 gold. The second field costs 500 gold and raises the harvest to 200. The third field costs 5,000 gold. Most players buy the second field and quit. What\'s the most likely reason?',
@@ -3374,6 +3453,7 @@ mesaj: { 'Hiç dokunmayan': 'Never touches the screen', 'Daire çizen': 'Runs in
   '3 saniyede bir düşman vurdum ama seri bozuldu. Süre her vuruşta baştan saysın.': 'I killed an enemy every 3 seconds, but the streak broke. The time should start over with each kill.' },
 ozet: 'In Brotato and Vampire Survivors, the weapon fires by itself too. But to pick up what the enemies drop, you have to get close to danger.',
 c: [['60 isn\'t less than 60, so it counts as far. One close kill gives 50 points and two far ones give 20.', ['You counted 60 as close. `<` doesn\'t include exactly 60.', 'You counted all three kills as close. 60 and 90 don\'t meet the condition.']]],
+hg: ['Getting hit should reset your combo and leave your score alone. In this game, your score is wiped and the combo goes on.'],
 h: [['After a hit, the score should stay and the combo should end. What happens to each when `on_hit` runs?', 'Getting hit was supposed to reset the combo, but it wiped the whole score. The combo stayed where it was, so the next enemy gave 30 points.']],
 g: [['Reward players for getting close to the enemy. `kill_score(distance)` should return 40 if it\'s closer than 50, 20 if it\'s between 50 and 100 (50 included, 100 not), and 10 if it\'s 100 or further.', 'Check the closest range first, then the middle one. Which range do exactly 50 and exactly 100 fall into?']],
 s: { s: 'In a shooter, a kill gives 10 points and dying costs 20. The players are equally good. Everyone waits in a corner. If you raise the reward from 10 to 15, what do players who care about their score do?',
@@ -3494,6 +3574,7 @@ mesaj: { 'Karakterin en büyük çıkışı {0} kare. Daha yükseğe de çıkabi
   'Kodda {0} yok. "Baştan" ile ilk haline dönebilirsin.': '{0} is missing from the code. Use "Start over" to go back to how it was.', 'Kodda {0} oda yok. "Baştan" ile ilk haline dönebilirsin.': 'The code doesn\'t have {0} rooms. Use "Start over" to go back to how it was.', '{0} bozulmuş: 11 satır, her satırda 16 karakter olmalı, kenarları # olmalı, bir P ve bir X bulunmalı.': '{0} is broken. It needs 11 rows of 16 characters each, # around the edges, one P and one X.' },
 ozet: 'In platformers, gaps are drawn to fit the character\'s jump. If you change the jump later, you have to fix the levels too.',
 c: [['`count` tells you how many times a character appears in the string. There are four dots here, so the pit is 4 tiles wide.', ['8 is the number of `#` characters. The code counts the dots.', '12 is the number of all characters in the row. `count` only counts the one you\'re looking for.']]],
+hg: ['The character can cross gaps up to 5 tiles wide. The code says no to 4 tiles and yes to 7.'],
 h: [['A pit 4 tiles wide should be clearable. Does 4 meet this condition?', 'The character can clear at most 5 tiles. The comparison was the wrong way round, so it only allowed pits that were too wide.']],
 g: [['Let the code count how many tiles wide the pit in a row is. `gap_width(row)` should return the number of `.` characters in the row.', 'A row is a string. Strings have a built-in function that counts how many times a character appears.']],
 s: { s: 'On flat ground, the character can jump at most 5 tiles far and at most 3 tiles high. The pit is 5 tiles wide, and the far side is 2 tiles higher. Can it get across without a dash?',
@@ -3558,6 +3639,7 @@ mesaj: { 'Odada {0} para var.': 'Coins in the room: {0}.', 'Boşluğun üstünde
   'Yaylardan birini kaldırınca da oda geçiliyor. {0}. sütundaki yaya gerek yok.': 'You can still clear the room with one spring gone. The spring in column {0} isn\'t needed.', 'Karakter çıkışa giderken {0} para alıyor.': 'Coins the character gets on the way to the exit: {0}.', 'Yayla bile ulaşılamayan para var.': 'There\'s a coin you can\'t reach even with a spring.', '{0} paraya yay olmadan da ulaşılıyor.': 'Coins you can reach without a spring: {0}.' },
 ozet: 'Look at the first rooms of Portal. Each one teaches a single thing, and a mistake doesn\'t kill you.',
 c: [['The first element of an array is number 0. `-1` gives the first one from the end, which is `"twist"`.', ['`"test"` is the middle element, and its number is 1.', '`steps[0]` is printed first, and that\'s the first element.']]],
+hg: ['On the map, `^` is a spike and `X` is the exit. The room has two spikes, but the game counts one.'],
 h: [['Which symbol does the code look for in the map?', 'The code was counting the exit, not the spikes. A spike is written as `^`.']],
 g: [['Can you die in this room? `is_safe(rows)` should return `true` if none of the rows has a spike, which is `^`.', 'A single row with a spike is enough to make it unsafe. You need to have checked every row before you say `true`.']],
 s: { s: 'The new piece is a floor that breaks when you step on it. You have three rooms. A: when the floor breaks, you fall to the level below and nothing happens. B: there are spikes underneath. C: you have to break the floor on purpose to get down. What order do you put them in?',
@@ -3630,6 +3712,7 @@ mesaj: { 'Güvenli yol kayboldu.': 'The safe path is gone.', 'Sadece hızlı yol
   'Güvenli yol {0}, hızlı yol {1} saniye. {2} katı.': 'The safe path takes {0} seconds, the fast one {1}. That\'s {2} times as long.', 'Sadece hızlı yoldan gidenin aldığı {0} para var.': 'Coins you can only get on the fast path: {0}.', 'Sadece güvenli yoldan gidenin aldığı para yok.': 'There\'s no coin you can only get on the safe path.' },
 ozet: 'In Sonic, the upper path is faster. But if you fall, you end up on the slow path below.',
 c: [['The safe path takes twice as long. Both numbers are `float`, so the result is written as 2.0.', ['1.5 is the difference between the two times. `/` divides.', '4.5 is the two times added together. The code divides one by the other.']]],
+hg: ['A player on their last life should take the safe path, and one with lives to spare the risky one. The code has them swapped.'],
 h: [['Which path should a player with one life left take? Is the condition true when `lives` is 1?', 'A player with one life left should have taken the safe path. The comparison was the wrong way round, so they went down the risky one.']],
 g: [['The player only takes the risky path if the reward is big enough. `is_worth_it(risky_coins, safe_coins)` should return `true` if the risky path has at least 2 more coins.', 'Find the difference in coins between the two paths first. If it\'s exactly 2, the result should be `true`.']],
 s: { s: 'The main path takes 30 seconds. The shortcut takes 20, but if you fall you lose another 20. A good player falls once in ten tries, a beginner falls six times in ten. On average, who saves time with the shortcut?',
@@ -3703,6 +3786,7 @@ mesaj: { 'Başlangıcın dibinde tehlike var.': 'There\'s danger right next to t
   'Checkpoint\'ten sonra {0} gergin yer kalıyor. Sadece sonuncusu kalmalı.': 'Tense parts left after the checkpoint: {0}. Only the last one should be left.', 'Checkpoint\'ten sonra hiç tehlike kalmıyor.': 'There\'s no danger left after the checkpoint.' },
 ozet: 'In Resident Evil, calm music plays in the save room. The player rests there, and the tension is back the moment they step outside.',
 c: [['The loop adds up the numbers in the list. There are two 1s, so the result is 2, which means there are two tense parts.', ['4 is the number of all the parts in the list. The calm ones add 0.', 'You only counted the first 1. There\'s another one at the end of the list.']]],
+hg: ['In this room, 0 is a calm tile and 1 is a dangerous one. The longest calm stretch should be 3 tiles, but the game says 4.'],
 h: [['When danger comes, what should be reset: the current counter or the best result?', 'The `now` counter was the one that should reset when danger came. The best result was wiped, so two separate rests got added together.']],
 g: [['How many tense parts does a level have? In the list, tense parts are `1` and calm parts are `0`. `count_tense(tempo)` should return the number of `1`s in the list.', 'You can go through the list and count. Lists also have a built-in function that counts a value.']],
 s: { s: 'In a horror game, the tension of six rooms out of 10 goes like this: 8, 8, 9, 9, 8, 9. Testers say, "After a while I stopped being scared." You can change a single room. Which change do you try?',
@@ -3796,6 +3880,7 @@ mesaj: { 'Başlangıç ya da çıkış yer değiştirmiş.': 'The start or the e
   'Duvarın dibinde zıplayıp durdular': 'They kept jumping at the wall', 'Oda onlara zor geldi': 'The room was hard for them', 'Yayı beğenmediler': 'They didn\'t like the spring', 'Göremediler': 'They didn\'t see it', 'Anlamadılar': 'They didn\'t understand it', 'Yapamadılar': 'They couldn\'t do it' },
 ozet: 'While making its games, Valve has people play them every week and watches. Then it changes the spots where they get stuck.',
 c: [['`count(9)` counts how many 9s are in the list. Three players got stuck in the same place.', ['9 is the number you\'re looking for. `count` gives how many times it appears.', 'There are 4 players, but one got stuck somewhere else, in column 4.']]],
+hg: ['The time limit is 10 seconds. Two of the three players finished before that, but the code counts one.'],
 h: [['The limit is 10 seconds. Does a player who finishes in 4 seconds count as having made it?', 'Players whose time is under the limit should have counted. The comparison was the wrong way round, so only the one who took 14 seconds did.']],
 g: [['If most of the players get stuck in the same place, the room needs fixing. `needs_fix(stuck, players)` should return `true` if more than half of the players got stuck.', 'Exactly half isn\'t enough. Dividing whole numbers drops the fraction, so watch out for that when you work out half of 5 players.']],
 s: { s: 'Five friends played your game, and three of them walked past the key without seeing it. Afterward they all said, "It was nice, I had no trouble." You moved the key. Who do you test with to find out whether a first-time player notices it now?',
@@ -3887,6 +3972,7 @@ mesaj: { 'Henüz bir oda çıkarmadın.': 'You haven\'t taken a room out yet.', 
   'ORDER içinde A ile J arası harfler olmalı.': 'ORDER should contain letters from A to J.' },
 ozet: 'In Super Mario games, the castle level comes at the end of the world. The first level of the next world is easy again.',
 c: [['The biggest number is 2. `find` gives its position, and since counting starts at 0, that\'s 3.', ['It\'s fourth in line, but the first element is number 0.', 'The two lines are swapped. The biggest value is printed first, then its position.']]],
+hg: ['24 players died 36 times in this room. That\'s 1.5 deaths each, but the table says 1.'],
 h: [['What is 36 / 24 really? Look at the type of the two numbers being divided.', 'Dividing two whole numbers drops the fraction. Turn one of them into a `float` and you get 1.5.']],
 g: [['If nobody can clear a room on the first try, it may be unfair. `is_unfair(first_try)` should return `true` if the number of players who cleared it on the first try is 0.', 'If even one player cleared it, the result is `false`. A comparison already gives you `true` or `false`.']],
 s: { s: 'Average deaths per level: 1, 2, 9, 3, 4, 5. 40% of players quit at level 3. That level teaches the double jump, and the ones after it use it too. What do you try first?',
@@ -4006,6 +4092,9 @@ c: [
   ['`append` adds 16 to the end, so the array has 4 elements. `-1` gives you the last element, which is now 16.', ['That\'s how it was before 16 was added. `print` runs after that.', 'The last element is right, but adding 16 brought the count up to 4.']],
   ['When the first element goes, the others move up one place. A turn-based game answers "whose turn is it?" this way.', ['The orc was at index 0, and `remove_at(0)` removed it.', 'The slime did move to the front. But the orc is gone, so there are 2 enemies left.', 'The ogre moved up one, but it\'s still behind the slime, at index 1.']],
   ['`c` is a copy of the number, so changing it doesn\'t touch the array. To change the array, you\'d write `healths[i] -= 5`.', ['`c` is what goes down. The new value is never written back to the array.', 'The loop treats both elements the same way. Nothing is written to the array for the first one either.']]],
+hg: ['Three enemies have 7, 3 and 9 health. The weakest should come out as 3, but the code says 0.',
+  'You saved at levels 3, 6 and 9. The game should continue from the last one, but that save won\'t load.',
+  'You saved your bag, then put a bomb in it. The save should only have the rope, but the bomb is in there too.'],
 h: [
   ['Is any of 3, 7 and 9 less than 0? Where does `best` get its first value?', 'All the numbers are greater than 0, so `best` never changed. Start the search with the first element of the array and it finds 3.'],
   ['There are three saves, and the first one has index 0. What\'s the index of the last one?', 'An array of three elements has the indexes 0, 1 and 2. There\'s no `d[3]`, so the game gave an error. `d[-1]` is a shorter way to write it.'],
@@ -4080,6 +4169,9 @@ c: [
   ['The potion was already there, so its number became 3. `"arrow"` is a new entry, so the dictionary has 2 keys.', ['1 was added to the potions, and `print` runs after that.', '`"arrow"` got a new entry of its own. `size()` counts that one too.']],
   ['`get` only looks. It can\'t find the arrows, so it gives you 5, but it doesn\'t add anything to the dictionary.', ['5 is only the answer you were given. The dictionary still has one entry, the rope.', 'The second value says what to give when the name is missing. Here that\'s 5, not 0.', 'You\'d get null if there were no second value. Here it\'s 5.']],
   ['The loop goes through the keys. The same name is looked up in both the bag and the prices: 2 × 20 + 3 × 5 = 55.', ['25 would be right if you had one of each item. The bag has 2 potions and 3 arrows.', 'The 5 items don\'t all cost the same. Each item\'s count is multiplied by its own price.', '5 is the number of items in the bag. The code multiplies by the prices too.']]],
+hg: ['You have 3 arrows in your bag and no potions. The total should be 3, but the game gives an error while looking for potions.',
+  'You have 4 potions and 6 arrows in your bag. That makes 10 items, but the count fails right at the start.',
+  'You turned the sound down from 80 to 30. The game still plays at 80.'],
 h: [
   ['Does the bag have an entry for potions? How is the number of potions being read?', 'Reading a missing key with square brackets gives an error. `get("potion", 0)` gives 0 when there\'s no entry, and the game goes on.'],
   ['What is `name` on the first pass of the loop, a number or a string?', 'On a dictionary, `for` gives you the key, which is the string "potion". To get how many there are, write `env[name]`.'],
@@ -4194,6 +4286,12 @@ c: [
   ['The lambda takes a copy of `n` as it is at that moment, so the `n` outside doesn\'t change. If you want to share the number, keep it in an array, a dictionary or a class variable.', ['The lambda ran twice, but it increased its own copy.', 'The first call doesn\'t touch the `n` outside either.']],
   ['`bind(7)` adds the value at the end, so `power` is always 7. You give the target on each call.', ['The value from `bind` comes after the one you give, not before it.', '`attack` is called twice, and the second target is the slime.', '"slime" is the target of a separate call. In the first call, `power` is 7.']],
   ['First 5 is filtered out, leaving 12 and 8. `reduce` starts adding from the 100 you gave it: 100 + 12 + 8.', ['12 + 8 is right, but the addition starts from 100, not from 0.', '5 isn\'t greater than 6, so it never gets added.', '100 is only the start. The two remaining hits are added on top.']]],
+hg: ['Enemies with no health left should leave the list. The middle one is dead but still on it.',
+  'The power-up should double every damage value. 5 and 10 should become 10 and 20, but there are no numbers left at all.',
+  'Swords with no durability left should be thrown away. You\'re left with only the broken one.',
+  'The list should go from smallest to largest. After sorting, it\'s still mixed up.',
+  'The power-up should double damage values of 4 and 5. Right now there\'s an error, and neither one changes.',
+  'Every price in the shop should triple. After the raise, the prices are gone.'],
 h: [
   ['`filter` found the ones that are alive, but where did the result go?', '`filter` doesn\'t touch the array you have, it gives you a new one. Store that in `healths` and the printed list changes too.'],
   ['The array has null where the numbers should be. Does the lambda give back the result it calculates?', 'A lambda is a function too. Without `return` it gives back null, so both elements of the array became null.'],
@@ -4270,6 +4368,9 @@ c: [
   ['Each letter is counted twice. `print` writes the two values with no space in between, so you see 22 on the screen.', ['A comma doesn\'t add the numbers, it prints them side by side.', '`print` doesn\'t add a space by itself. If you want one, put in `" "`.']],
   ['The double space creates an empty piece as well. The `false` at the end drops it, which is what you want when you count words.', ['The line with `false` drops the empty piece. The smaller number comes from that line.', 'There\'s no `false` on the second line, so the empty piece is counted too.', '`split` doesn\'t merge identical words. The two "hit"s are counted separately.']],
   ['On a tie, `>` keeps the first one it found. The rope also has 7, so it can\'t beat the bomb. With `>=`, the last one would win.', ['The rope has 7 too, but for `>` equal isn\'t enough. It has to be larger.', '7 is the number in `many`. The code prints the name in `best`.', 'The arrow led on the first pass, but then the bomb beat it with 7.']]],
+hg: ['You beat two slimes. The game counted three.',
+  'You beat two orcs. The game counted one.',
+  'You beat 4 slimes and 2 orcs, which makes 6. You get an error instead of the total.'],
 h: [
   ['When a slime is seen for the first time, what does the code take as its old count?', 'Something you haven\'t seen yet has a count of 0. With 1 as the default, every count came out one too high.'],
   ['When the second orc comes, what happens to the old number in the dictionary?', 'Every orc set the number back to 1. Get the old number with `get`, add 1 to it, and you get 2.'],
@@ -4377,6 +4478,9 @@ c: [
   ['When you remove from the end, the elements that move are ones you\'ve already looked at. None get skipped, and both even numbers are removed.', ['4 is the first element checked, because the loop starts at the end. It\'s even, so it\'s removed too.', 'The condition picks what gets removed. The even numbers go, they don\'t stay.']],
   ['The key is held for six frames, but the weapon fires once every three: on frames 0 and 3. `wait` sets the speed of an automatic weapon.', ['After each shot, `wait` becomes 3. The weapon stays silent until it\'s down to 0.', 'The third shot would be on frame 6, but the loop ends at 5.', 'On frame 3, `wait` is 0 again and the weapon fires once more.']],
   ['`i` is -1, 0 and 1 in turn. A shotgun spreads its pellets like this: one goes straight, the other two go to the sides.', ['`range(-1, 2)` starts at -1, not at 0.', '`range` stops before the second number, so there\'s no 2.']]],
+hg: ['The bullet should travel 500 pixels per second. A second has passed, but it\'s only halfway there.',
+  'Bullets that run out of time should be removed. Two of the three have, but the game gives an error halfway through.',
+  'You have two bullets and only moved one. They both moved.'],
 h: [
   ['The bullet moved 250 pixels twice. What happens to its old position on the second frame?', '`=` set the bullet\'s position to 250 on every frame. `+=` adds the distance covered to the old position.'],
   ['When the first bullet is removed, which position does the second one move to? Does the loop look there again?', 'Removing from the start made the second bullet move up and get skipped. The array also got shorter, so at the end the loop looked at an index that wasn\'t there and gave an error. Going from the end to the start avoids both.'],
@@ -4463,6 +4567,9 @@ c: [
   ['Each object has its own variables. `increase()` was called twice on `a`, and `b` stayed where it was.', ['`b` was made with a separate `Box.new()`. It doesn\'t share a counter with `a`.', 'The two calls aren\'t split between the boxes. Both were made on `a`.']],
   ['With numbers, the loop variable is a copy. With objects, `s` points to the slime itself, so its health really goes down.', ['That\'s how it would be with the numbers from the array lesson. Here `s` is the slime itself, not a copy.', 'The two hits don\'t go to the same slime. The loop moves to the next one on each pass.', 'The loop gets to the second slime too, and its health also goes down by 2.']],
   ['A door toggled twice is closed again. The third `toggle()` opens it and returns its new state.', ['The door starts closed: toggle it once and it\'s open, twice and it\'s closed.', 'The `toggle()` inside `print` runs too, and flips the door once more.', 'The second `toggle()` closed the door again. That\'s the state printed first.']]],
+hg: ['You made an enemy with 50 health. It came out with 10.',
+  'A new chest should hold 25 gold. The game can\'t find any gold in it and gives an error.',
+  'You beat one of two enemies. The other one ran out of health too.'],
 h: [
   ['The value 50 does reach `_init`. Which `health` changes there?', 'With `var` in front, a new `health` was made inside the function. The object\'s own health stayed at 10.'],
   ['The blueprint for the chest is ready. Was a chest ever made from it?', '`Chest` is only the name of the blueprint. To have a real chest, write `Chest.new()`.'],
@@ -4617,6 +4724,9 @@ c: [
   ['`enum` values are numbers that start at 0. `B` is second, so it\'s 1. `D.keys()` gives you its name.', ['`print(d)` prints the number behind the name, not the name.', 'Counting starts at 0, so number 1 is `B`, not `A`.']],
   ['On the second call the character is in the air, so the function returns right away. `AIRBORNE` is second in the list, so the last line prints 1.', ['The first jump set the state to `AIRBORNE`. The second call returns at the first condition.', 'The jump part is right, but `print(d)` prints the state\'s number, not its name.', '0 means on the ground. The state changed when the character jumped.']],
   ['`match` runs one branch and leaves. Even though the state changes inside it, the new branch wouldn\'t run until the next frame.', ['`match` doesn\'t start over because the state changed. The attack branch doesn\'t run in this call.', 'The last line of the first branch sets the state to `ATTACK`, and its number is 1.', 'The state starts as `SLEEP`, so `match` goes into that branch.']]],
+hg: ['Switching to running should count as one entry, and none if it\'s already running. Right now it doesn\'t count at all.',
+  'A dead enemy should stay dead. This one took the final hit and only ended up stunned.',
+  'The character is running, so its speed should be 300. The code gives an error when it checks the character\'s state.'],
 h: [
   ['The code asks for the `RUN` state, but the entry count stays at 0. When does the function return early?', 'The condition was backwards. You should return if you\'re already in that state, and make the change if a different one is asked for.'],
   ['The enemy should die, but it ends up stunned. Does the function check the state being asked for, or the current one?', 'The rule should be "a dead enemy can\'t change state", so you check the current state. The old code made dying forbidden, and the enemy was immortal.'],
@@ -4724,6 +4834,9 @@ c: [
   ['This code makes one change per call at most. `CHASE` is second, so its number is 1.', ['`elif` is skipped when the first condition is true. It takes one more frame to get to the attack.', '20 is less than 100, so the enemy leaves the patrol.']],
   ['It reaches 100 on the first frame and its direction flips. Then it goes to 90 and 80. A patrol that turns around at a cliff edge walks like this too.', ['At 100 the direction becomes -1, so the enemy doesn\'t keep going right.', '100 is where it turns around. It doesn\'t stop there, it walks back.', '90 is its position on the second frame. The loop runs three times.']],
   ['`sign` only gives you the sign. If the player is on the left it\'s -1. If the enemy is right on top of the player it\'s 0, and the enemy stands still.', ['-20 is the difference. `sign` only keeps the fact that it\'s negative.', '30 is less than 50. The target is on the left, so the sign is negative.', 'When the two positions are the same, the difference is 0. `sign(0)` is 0 too.']]],
+hg: ['The enemy should chase you. You\'re on its right, but it goes left.',
+  'The enemy should only see you if you\'re close both horizontally and vertically. You\'re far below, but it still sees you.',
+  'The enemy should notice you within 160 pixels. You\'re 800 pixels to its left, and it noticed you.'],
 h: [
   ['The player is at 300 and the enemy is at 100. Which way should the enemy go, and in what order is the difference taken?', 'To find a direction, you subtract your own position from the target. 300 - 100 is positive, so the enemy goes right.'],
   ['The first player is 300 pixels down, on the floor below, and the enemy still sees them. How many of the conditions have to be true?', 'With `or`, being close horizontally was enough, so the enemy saw a player on the floor below. `and` needs both: close by and on the same floor.'],
@@ -4809,6 +4922,7 @@ ozet: 'In Dark Souls, a boss raises its sword and holds it for a moment. Players
 ayar: ['Warning time'],
 yan: ['No warning', 'Warning'],
 c: [['The first one adds up to 0.45 seconds, which isn\'t enough for a 0.5 second reaction. The second one has 0.65 seconds, and that\'s enough.', ['Even with 0.25 added, 0.2 only makes 0.45. That\'s less than half a second.', 'If you only look at the warning, 0.4 seems too short. The code adds another 0.25 to it.']]],
+hg: ['The enemy should warn you for half a second, then strike. Time\'s up, but the warning never ends.'],
 h: [['`warn` is called six times. What is `time` after each call?', 'The time has to add up. With `=` it was set to 0.1 again each time. With `+=` the times are added together.']],
 g: [['The enemy should warn first, then lunge. `enemy_action(time, warn)` should return `"warn"` if `time` is less than `warn`, and `"lunge"` if not.', 'When the time is exactly `warn`, the warning is over. What does your comparison say at that moment?']],
 s: { s: 'A boss\'s eye flashes for 0.3 seconds before it strikes. The player needs 0.25 seconds to notice and 0.2 seconds to dodge. Testers say "I see it, but I can\'t dodge in time." What do you do?',
@@ -4881,6 +4995,7 @@ mesaj: { 'Isınma': 'Warm-up', 'Orta': 'Medium', 'Zor': 'Hard', 'Başlangıç': 
   'Kodda LEVEL yok. Yardım\'daki "Baştan" ile ilk haline dönebilirsin.': 'There\'s no LEVEL in the code. "Start over" under Help brings the original back.', 'LEVEL bozulmuş: 11 satır, her satırda 16 karakter olmalı, kenarları # olmalı.': 'LEVEL is broken: it needs 11 rows of 16 characters, with # along the edges.', 'Kodda {0} oda yok. "Baştan" ile ilk haline dönebilirsin.': 'The code doesn\'t have {0} rooms. "Start over" brings the original back.', '{0} bozulmuş: 11 satır, her satırda 16 karakter olmalı, kenarları # olmalı, bir P ve bir X bulunmalı.': '{0} is broken: it needs 11 rows of 16 characters, with # along the edges, one P and one X.' },
 ozet: 'In Resident Evil 4, the same villagers are terrifying in a cramped house and easier to handle in a wide square.',
 c: [['The code counts the empty tiles between the ceiling and the floor. Each tile the ceiling comes down leaves one less tile to jump in.', ['Subtracting the row numbers isn\'t enough. The `- 1` at the end also takes off the ceiling\'s own tile.', '12 and 13 are the two numbers added together. For the gap between them, you subtract one from the other.']]],
+hg: ['12 of 24 bots got past this enemy, so half of them. The table says 200 percent.'],
 h: [['12 out of 24 bots made it, and that\'s half. In what order is the division done?', 'To get a percentage, you divide the ones who made it by the total. Divided the wrong way round, 12 out of 24 came out as 200 percent.']],
 g: [['`difficulty(passed, total)` should say how hard the room is. If fewer than half made it, return `"hard"`. If not, return `"easy"`.', 'If exactly half made it, the room counts as easy. When the total is an odd number, be careful not to lose the fraction when you halve it.']],
 s: { s: 'An enemy has a shield in front, so you can only hit it from behind. It turns slowly. Without touching its code, which place makes it hardest?',
@@ -4988,6 +5103,9 @@ c: [
   ['`lerp` finds the value from a ratio, and `inverse_lerp` finds the ratio from a value. `remap` converts 50 from the range 0-100 to the range 0-1.', ['50 is halfway between 0 and 100. The new range goes from 0 to 1, so you get its middle, 0.5.', '3.0 is only the distance covered. `lerp` starts at 10, so the result is 13.0.']],
   ['Halfway through the time, only a quarter of the distance is covered, because 0.5 × 0.5 = 0.25. The movement starts slowly and speeds up at the end.', ['To get 40 in the middle, the ratio would have to be plain `t`. Here it\'s `t * t`.', '60 would be the middle of a movement that starts fast and ends slowly. `t * t` is slow at the start.']],
   ['`lerp` doesn\'t stop by itself. If `t` goes above 1, the result goes past the target too. Limit `t` with `clampf` so the panel doesn\'t slide off the screen when the time is up.', ['Nothing sets a limit on the first line, so 1.5 is used as it is.', 'On the second line, `clampf` brings 1.5 down to 1.0.']]],
+hg: ['The waterfall should be loudest up close and silent 200 pixels away. This one gets louder as you leave.',
+  'The panel should slide 300 pixels in 2 seconds. After one second it should be halfway, but it\'s off the screen.',
+  'Each step, the camera should cover a quarter of the way left to the target. It covers three quarters on the first step.'],
 h: [
   ['What should the volume be at a distance of 0? What number does `remap` turn 0 into?', 'The sound got louder as you moved away. Write the new range from 1.0 to 0.0, and a nearby sound is at full volume while a distant one is silent.'],
   ['You\'re one second into a two-second movement. What should the ratio be, and what does the code get?', 'The ratio is the time passed divided by the total time, which is 0.5 here. Divided the wrong way round it gave 2, and the panel shot off the screen.'],
@@ -5089,6 +5207,9 @@ c: [
   ['Each turn covers half of the distance that\'s left: first 50, then 75. That\'s why the camera slows down as it gets close to its target.', ['The second step is 25, not 50, because the distance left has been cut in half.', '50 is the position after the first step. The loop runs twice.']],
   ['The left edge of the screen is at 180 in the level, and the player is 440 pixels to the right of it. You do this calculation when you draw a health bar above an enemy.', ['120 is the player\'s distance from the center of the screen. The code measures from the left edge.', '300 comes from subtracting 320 from the player. To find the left edge, you subtract 320 from the camera.', '620 is the player\'s position in the level. The position on the screen depends on the camera.']],
   ['Squaring the shake cuts half strength down to a quarter. Small hits stay light, and big ones really shake the screen.', ['You\'d get 7 by multiplying by half the strength once. The code multiplies by it twice.', 'The second strength is 0.5. The result should be smaller than the first.']]],
+hg: ['The camera should stop at the right edge of the level so you never see past it. Half the screen is 320 pixels. Right now you can see outside.',
+  'The camera should show a bit ahead of where you\'re going. You\'re running right, but it lags behind.',
+  'Screen shake should never go over 1. If the screen is already shaking, a new explosion takes it past that.'],
 h: [
   ['The level is 1600 pixels wide, and the camera stops at exactly 1600. What shows up on the right half of the screen?', 'There\'s half a screen to the right of the camera, so 320 more pixels. The camera can go to width - 320 at most, or you\'d see outside the level.'],
   ['The player is at 100 with a speed of 200, so they\'re running right. Which way did the camera shift?', 'The camera shifted behind the player, and they couldn\'t see what was ahead. Add half the speed, and the camera shifts the way they\'re running.'],
@@ -5166,6 +5287,7 @@ mesaj: { 'Listede {0} checkpoint var.': 'Number of checkpoints in the list: {0}.
 ozet: 'In Super Meat Boy, you start again the moment you die. The levels are very hard, but you never wait.',
 yan: ['Always from the start', 'Checkpoint'],
 c: [['A player who got to 900 has passed 300 and 700. The loop keeps the last one, so it prints 700.', ['After 300, 700 meets the condition too and changes `x`.', 'The player stopped at 900 and never reached 1200.']]],
+hg: ['When you die, you should start from the last checkpoint you reached. You got to 900, but the game puts you at 1200, where you\'ve never been.'],
 h: [['The player got to 900 at most, but they respawn at 1200. Which checkpoints does the condition pick?', 'The comparison was backwards, so it picked the checkpoints the player hadn\'t reached. `c <= farthest` only takes the ones they passed, and the farthest of those is 700.']],
 g: [['A player who dies walks from the checkpoint back to where they died. `walk_back(death_x, checkpoint_x, speed)` should return how many seconds that takes.', 'First find how many pixels are in between. The speed tells you how many pixels are covered in one second.']],
 s: { s: 'A boss fight takes 40 seconds, and walking to its door takes 60. Players win in 8 tries on average. Which of these cuts the most wasted time and leaves the fight as it is?',
@@ -5319,6 +5441,12 @@ c: [
   ['1 on the way up, 0.5 near the top, 2 on the way down. 20 meets the first condition, so it never gets to the falling check.', ['20 is a falling speed, but it\'s smaller than 50. The apex condition is checked first.', 'You mixed up the rise and the fall. A negative speed goes up.']],
   ['The speed becomes 850, then stops at 900. `min` doesn\'t let it go past the limit.', ['Adding 150 three times makes 1150. But `min` brings the result down to 900 on every round.', '1000 is what you\'d get on the second round if there were no limit.']],
   ['The first condition is true, so `elif` isn\'t checked. If you want the apex multiplier, that condition has to come first.', ['20 meets the apex condition too, but the first one was true, so its turn never came.', '1.0 is the starting value. It changed because `vy > 0` was true.']]],
+hg: ['A jump should take the character up, and in Godot, up is negative. This one shoots toward the ground.',
+  'To rise 100 pixels and reach the top in half a second, gravity should be 800. The code gets 200.',
+  'The game draws 60 frames per second. 21 frames should be 0.35 seconds, but the code says 0.',
+  'Gravity should double while falling and stay the same while rising. Right now the character gets heavier on the way up.',
+  'Falling speed should never go over 900. A slow fall is pushed up to 900, and a fast one isn\'t limited.',
+  'The character counts as being at the top when it\'s moving slower than 50, up or down. The code says so even when it\'s rising at 300.'],
 h: [
   ['The character should go up. What sign does an upward speed have in Godot?', 'In Godot, y grows downward. To go up, the speed has to be negative.'],
   ['Work through `2.0 * h / t * t` from left to right, one step at a time. Is `t` still in the result?', 'Without parentheses, you divide by `t` first and then multiply by `t`. The duration drops out of the calculation completely.'],
@@ -5403,6 +5531,9 @@ c: [
   ['The width is 1 divided by the height, so their product is always 1. The character stretches but doesn\'t grow.', ['1.25 is only the height. The code prints the width times the height.', '0.80 is only the width. You still need to multiply it by the height.']],
   ['One long frame and two frames half as long end up in the same place. That\'s why you use `exp`.', ['The second step takes its share of what\'s left of the way. Work out both steps together and the total is the same.', '`is_equal_approx` doesn\'t give you a number. It checks whether two numbers are equal.']],
   ['`min` holds the ratio at 1. However fast you fall, the width never goes above 1.4.', ['1800 / 900 is 2, but `min` brings it down to 1.', '0.4 is how much wider it can get. It\'s added to the normal width, which is 1.']]],
+hg: ['After landing, a squashed character should slowly go back to its normal shape. This one stays squashed.',
+  'When the character gets wider, it should get shorter, so its area stays the same. This one grows when squashed.',
+  'The character landed once. The landing effect should play once, but it plays three times.'],
 h: [
   ['After the `lerp` line runs, where is the new value?', '`lerp` returns a new vector. If you don\'t assign it to anything, the character never recovers.'],
   ['The character\'s width becomes 1.25. What should its height be to make the product 1?', 'When both get bigger, the character grows and doesn\'t squash. The height should be 1 divided by the width.'],
@@ -5484,6 +5615,9 @@ c: [
   ['The timer goes to 0.03, then 0.01, then below 0. It ends on the third frame.', ['After two frames there\'s still 0.01 seconds left, so the loop runs once more.', 'It goes down by 0.02 every frame, not 0.01.']],
   ['`=` sets the time from scratch and doesn\'t add to it. Even after four hits, the game stops for 0.06 seconds.', ['You\'d need `+=` to get 0.24.', 'No line in this code lowers the timer, so the last time it was given is still there.']],
   ['While there\'s time on the timer, the function returns early. Once it\'s 0, the movement code runs again.', ['On the second call the timer is 0. The condition `> 0` isn\'t true for 0.', 'On the first call there are 0.03 seconds left, so the freeze is still on.']]],
+hg: ['Each hit should freeze the game for 0.06 seconds. With five quick hits, the time adds up and the game looks stuck.',
+  'The game should freeze for a moment on a hit, and then the character walks on. This one never freezes.',
+  'If you press a little early, the game should remember it for 0.12 seconds. Right now it forgets right away.'],
 h: [
   ['Five hits came one after another. What does each one do to the timer?', 'If you add up the time, five hits freeze the game for 0.3 seconds. Setting the timer to 0.06 on every hit is enough.'],
   ['`x` went up on all five steps, so the character never stopped. Which lines run when the timer is 0.05?', 'You have to wait while the timer is greater than 0. With the condition reversed, the game never freezes.'],
@@ -5567,6 +5701,9 @@ c: [
   ['At half trauma, the screen shakes at a quarter of the strength. That\'s why small impacts don\'t bother anyone.', ['0.5 is trauma itself. It still gets multiplied by itself.', 'You\'d have to add to get 1.0. The sign here multiplies.']],
   ['It reaches 0 in two rounds. On the third, `max` doesn\'t let it go negative.', ['The subtraction gives a negative number, but `max` picks 0.0 over it.', '0.25 is the value after the first round. The loop runs three times.']],
   ['The total would be 1.25, but `min` holds it at 1.', ['That\'s all three impacts added up. `min` doesn\'t let it go above 1.0.', '0.5 is only the last impact. Each one is added to the ones before.']]],
+hg: ['Shake should stop at 1, even with several explosions in a row. After five, it\'s at 2.5.',
+  'Small hits should barely shake the screen, so the power should be the trauma squared. Half trauma shakes it at full power.',
+  'Shake should fade over time and stop at 0. Right now it ends at once, and sometimes drops below zero.'],
 h: [
   ['After five impacts trauma is 2.5, but it can be 1 at most. Is that limit written anywhere in the code?', 'Without a limit, five explosions take trauma to 2.5. Square that and the screen shakes 6 times as hard.'],
   ['Half the trauma should give a quarter of the strength. What\'s twice 0.5, and what\'s 0.5 squared?', 'The code doubled the number where it should have squared it. Squaring makes numbers between 0 and 1 smaller.'],
@@ -5675,6 +5812,9 @@ c: [
   ['The first request spends 0.5 and leaves 0.5. The second asks for 0.75 but gets the 0.5 that\'s left.', ['0.75 is the power it asked for. The budget didn\'t have that much left.', '0.25 is the part of the request that couldn\'t be paid. The power it got is 0.5.']],
   ['The `if` lines are separate. As the power grows, new effects are added on top of the earlier ones.', ['The list doesn\'t start empty. `"squish"` is in it from the beginning.', '0.9 is greater than both 0.2 and 0.4. Both conditions are true, and both add something.']],
   ['The budget is full after two frames. From then on, `min` doesn\'t let it go above 1.0.', ['Adding 0.25 ten times makes 3.0. But `min` applies the limit every frame.', '0.75 is the value on the first frame. The loop runs ten times.']]],
+hg: ['Effects in the same frame should share a budget of 1. The first one took 0.75, so the second should get 0.25.',
+  'Shake should grow with speed but never go over 0.5. A slow crash gives too much, and a fast one has no limit.',
+  'Effects over 0.2 should be medium, and over 0.6 big. An explosion of 0.9 comes out as medium.'],
 h: [
   ['How much should be left in `budget` after the first request? Check whether the variable really changes.', 'The subtraction ran, but its result wasn\'t stored anywhere. The budget never ran out, so every effect played at full strength.'],
   ['The slow landing should get 0.25. Which one was picked, 0.25 or 0.5?', 'If you want 0.5 at most, you need `min`. With `max`, even the softest landing gets 0.5.'],
@@ -5766,6 +5906,7 @@ mesaj: { 'Renksiz': 'No color', '{0} fonksiyonu duruyor olmalı.': 'The {0} func
 ozet: 'Limbo is almost entirely black, white and gray. The character\'s eyes are two small white dots, so you can find them even in the dark.',
 ayar: ['Sky', 'Decorations and ground', 'Character', 'Slime', 'Coin'],
 c: [['The first one is 1.0 / 0.1, which is 10. The second is a little above 1.', ['The pair that\'s far apart is the first one: 0.95 is almost white, 0.05 is almost black.', '0.5 and 0.4 are very close. Their contrast is about 1.2.']]],
+hg: ['A slime stands out from the background when the contrast is at least 4.5. Here it\'s 7, but the code says you can\'t see it.'],
 h: [['The contrast is 7, so it\'s above the limit. Why does the code say you can\'t see it?', 'The higher the contrast, the easier it is to see. The comparison was the wrong way round.']],
 g: [['Every kind of thing on the map should have a color. `color_of(kind)`: if `kind` is `"spike"`, return `"red"`. If it\'s `"coin"`, return `"yellow"`. For anything else, return `"white"`.', 'Write the two kinds separately. Where should the line go that runs when neither of them matches?']],
 kav: { ne: 'Choosing what catches the player\'s eye first and what comes next. The gap in brightness does most of the work.', ara: 'Squint at a screenshot of a game. What\'s the first thing you can still make out?' },
@@ -5870,6 +6011,7 @@ mesaj: { 'choose, listede olmayan "{0}" sesini döndürdü.': 'choose returned "
   'add_sound fonksiyonu yok.': 'There\'s no add_sound function.', 'add_sound bir liste döndürmeli.': 'add_sound must return a list.', 'add_sound kendisine verilen playing listesini değiştirdi. Yeni bir liste döndürmeli.': 'add_sound changed the playing list it was given. It should return a new list.', 'PRIORITY içinde "coin" ve "jump" birer sayı olmalı.': 'In PRIORITY, "coin" and "jump" must both be numbers.' },
 ozet: 'In Godot, <code>AudioStreamPlayer</code> uses <code>max_polyphony</code> to limit how many copies play at once. When the limit is full, the oldest copy is cut off.',
 c: [['The only sound that wasn\'t in the list was `"step"`, so only that one was added.', ['To get five, all of them would have to be added. `"coin"` and `"hit"` were already in the list.', 'It started with two sounds, but `"step"` wasn\'t in the list, so it was added.']]],
+hg: ['Other sounds should get quieter while the boss sound plays. There\'s no boss here, but the coin sound is quiet.'],
 h: [['The boss isn\'t playing, there\'s only a coin. Which of the two conditions is true?', 'With `or`, the coin got quieter even when the boss wasn\'t playing. Both conditions have to be true together to turn it down.']],
 g: [['Two sounds were asked for at once, so find the louder one. `loudest(a, b)`: `a` and `b` are dictionaries. Return the `name` of the one with the larger `volume`. If they\'re equal, `a` wins.', '`b` only wins if it\'s louder than `a`. Watch what happens when they\'re equal.']],
 kav: { ne: 'When many sounds are asked for at once, choosing which ones play by how important they are. Turning the others down while an important one plays is called ducking.', ara: 'Close your eyes during a crowded fight. Which sound do you still hear?' },
@@ -5969,6 +6111,7 @@ mesaj: { 'Karakter yürümüyor.': 'The character isn\'t walking.', 'Karakter z�
 ozet: 'In Overwatch, you walk with the same keys as Reinhardt and as Tracer, but one feels very heavy and the other very light.',
 ayar: ['Speed', 'Acceleration', 'Jump height', 'Time to the top', 'Fall multiplier'], yan: ['Old', 'Yours'],
 c: [['The speed is divided by the acceleration. The first character needs half a second to speed up and feels heavy, the second is much more nimble.', ['You divided the wrong way round. The speed goes on top and the acceleration below.', 'The second character, with an acceleration of 3000, speeds up in less time.']]],
+hg: ['For a jump that rises 100 pixels in half a second, gravity should be 800. The code gives 400, so the character gets to the top late.'],
 h: [['The duration is half a second. The result should be 800, not 400. So what should 200 be divided by?', 'The gravity formula squares the duration. If you forget the square, the character doesn\'t reach the height you chose.']],
 g: [['Let the code say whether a character feels heavy. `feels_heavy(speed_up_time, fall_multiplier)`: return `true` if speeding up takes at least 0.3 seconds and the fall multiplier is at least 1.5. Otherwise return `false`.', '"At least" includes the limit itself, so 0.3 and 1.5 are heavy too. Both conditions have to be true together.']],
 kav: { ne: 'How heavy or light a character seems to the player. It depends most on how long the character takes to speed up, stop and fall.', ara: 'Pick two characters and only watch how they stop. Which one takes longer?' },
@@ -6115,6 +6258,7 @@ mesaj: Object.assign(feels, FEEL, { 'Çöken zemin': 'Collapsing floor', 'Kamp k
   '{0} günlük planda "{1}" dışarıda kalmış. Söze uyuyor, gerekeni planda, yeri de vardı.': 'The {0}-day plan leaves out "{1}". It fits the promise, what it needs is in the plan, and there was room for it.', 'const {0} yerinde dursun.': 'Keep the const {0} line.' }),
 c: [
   ['`feel` is "fight" first, then "dark". Only "dark" is in the promise list. The sword idea will wait for your next game.', ['"fight" isn\'t in `PROMISE`, so the first line can\'t be true.', 'The answers are swapped. The loop asks about "fight" first.']]],
+hg: ['You have 10 days to finish the game. The work so far takes 8, so another 5 won\'t fit. The code says it will.'],
 h: [
   ['The plan has 10 days, and 8 are taken. Does the code look at how many days the new job takes?', '8 days were taken and the new job needs 5. The check never counted the new job\'s days, so the plan would have reached 13.']],
 g: [
@@ -6207,6 +6351,9 @@ c: [
   ['In each call, the first `return` that\'s reached ends the function and the lines below don\'t run. You get "low" for 5, "negative" for -5 and "high" for 50.', ['The first call is `f(5)`. The negative number comes second.', '50 isn\'t less than 10. Neither condition is true, so it falls to the last line.']],
   ['`return` only ends the function it\'s in. `_ready` carries on from where it was, and the second potion gets drunk.', ['`return` doesn\'t end `_ready`. There are two more lines there.', 'At full health `return` runs, so that call never reaches the "glug glug" line.', 'Health is 60 in the second call, so the potion gets drunk.']],
   ['A `return` inside a loop ends both the loop and the function, so you get the index of the first empty slot. If there isn\'t one, the code falls through to -1 at the bottom.', ['Slot 2 is empty too, but the code leaves the moment it finds 1.', 'The second bag has no empty slot. Slot 1 has a bow in it.', 'One call returns one value. It stops looking once it finds 1.']]],
+hg: ['Players aged 12 and under get 50 percent off. A player who is exactly 12 doesn\'t get it.',
+  'If you don\'t have enough mana, the spell shouldn\'t happen and your mana should stay the same. The game says it\'s not enough, but takes it anyway.',
+  'A character under 50 health should be hurt, and one with none left dead. The game calls a character with 0 health hurt too.'],
 h: [
   ['Which of the two `if` lines does a 12-year-old match?', '12-year-olds were meant to get the discount too, but `<` left them out. Always try the number right at the edge.'],
   ['Does the function stop after it prints "not enough mana", or does the next line run too?', '`pass` does nothing. The code went on and took the mana anyway. You need `return` to leave the function when something is in the way.'],
@@ -6300,6 +6447,9 @@ c: [
   ['When you divide two `int` values, the fraction is dropped, so 7 / 2 is 3. Make one of them a `float` and the fraction stays.', ['In the first division both numbers are `int`, so the fraction is dropped.', 'In the second division `b` becomes a `float` first, so the fraction stays.']],
   ['The value is converted to the variable\'s type. As a `float`, 10 is printed as 10.0. When 7.9 goes into an `int`, the fraction is dropped. It isn\'t rounded.', ['The two types are swapped. `speed` is the `float` and `amount` is the `int`.', '`int` doesn\'t round. It drops everything after the point.', '`speed` is a `float`, so it\'s printed as 10.0.']],
   ['If you write `var box = 5` without a type, anything can go in the box later. With `:=`, Godot would have stopped you on the second line.', ['5 was the first value. The second line replaced it with "key".', '"key" is text in quotes, so it\'s a `String`.', '5 isn\'t in the box anymore. The true also shows that there\'s a string inside.']]],
+hg: ['Every value should go up by 1. The game gives an error when it puts the result into a list of `int`s.',
+  'Four frames of 0.25 seconds should add up to 1 second. The timer stays at 0.',
+  'The game should read 12 from the save and add 1. It gives an error while it\'s still reading the number.'],
 h: [
   ['The error message mentions two array types. Which one does `map` give, and which one does `b` expect?', '`map` returns an untyped array, so you can\'t assign it straight to a typed variable. `assign` copies the elements into the typed array.'],
   ['Adding 0.25 four times should make 1. Can `duration` hold a number with a fraction?', '`:= 0` makes the type `int`. The fraction of the 0.25 added on each frame was dropped, so the time stayed at 0. If you\'re tracking time, start with 0.0.'],
@@ -6379,6 +6529,9 @@ c: [
   ['`b` is a second name for the same dictionary, while `c` is a separate copy. The 5 you set through `b` shows up when you read it through `a` too.', ['`b` isn\'t a new dictionary. A change you make through it shows up in `a` too.', '`c` was copied before the health became 5, so it stayed at 10.']],
   ['An array is passed by reference, so the potion added inside shows up outside too. A number is copied. The function only raised its own copy.', ['Gold is a number. Adding 50 inside doesn\'t reach the outside.', 'The bag is an array. The potion added inside goes into the bag outside too.', 'It\'s the other way round: the array is shared, the number is a copy.']],
   ['`d = []` only points the inner name at a new array, so the bullets outside stay. `clear()` empties the shared array itself.', ['`new_list` doesn\'t delete the bullets. It gives the name `d` to another array.', '`clear()` doesn\'t create a new array. It empties the one it has.']]],
+hg: ['You made a new map from a template and changed one tile. The template changed too.',
+  'The character should leave a trail as it walks, with a point for each step. All the points are in the same place.',
+  'The player should move 10 pixels to the right. The code runs, but the player stays put.'],
 h: [
   ['Changing one cell in the copy changes the template too. Were the inner rows copied as well?', 'Plain `duplicate()` only makes a new outer array, so the inner rows are still shared. `duplicate(true)` copies them too.'],
   ['All three positions in the trail are the same. Were three separate arrays added to the list, or the same array three times?', 'The same array went into the trail three times, so every entry showed the last position. To keep the position at that moment, add a copy.'],
@@ -6456,6 +6609,9 @@ c: [
   ['The starting value doesn\'t go through the setter, so it stays 1. The next assignment does, and 5 is multiplied by two.', ['`:= 1` is the starting value. The setter doesn\'t run there.', '`x = 5` goes through the setter, where it\'s multiplied by two.']],
   ['A getter doesn\'t store the value. It checks again on every read. When health drops to 25, `wounded` becomes true by itself.', ['`wounded` doesn\'t remember the first answer. On the second read, health is 25.', 'On the first read health is 40, which isn\'t less than 30.', 'It\'s the other way round: you\'re wounded when health gets low. It\'s false at 40 and true at 25.']],
   ['`+=` goes through the setter too. The tank would reach 120 but stops at 100, then loses 5.', ['You subtracted 5 from 120. The tank couldn\'t go above 100.', 'The last change used up another 5 fuel.', '90 is the fuel at the start. The tank filled up in between, then lost 5.']]],
+hg: ['When you have 50 gold, the screen should say 50. It shows the old amount.',
+  'Speed can\'t go over 300. Setting it to 450 should give 300, but it stayed at 0.',
+  'The level text should only update when the level changes. Setting it to 1 when it\'s already 1 sends a signal too.'],
 h: [
   ['At the moment the signal is sent, does `gold` have its new value yet?', 'The signal went out with the old gold, before the new value was assigned. Sending `v`, the new value, fixes it. It\'s tidier to assign first and send the signal after.'],
   ['450 gets limited to 300. But where is that 300 written?', 'The limited number stayed in `v`, and nothing wrote it to `speed`. If you don\'t assign to the variable itself inside the setter, its value never changes.'],
@@ -6540,6 +6696,9 @@ c: [
   ['`greeting()` is written in the parent class, but the object is a B. The call to `name()` goes to the version in the object\'s own class.', ['`greeting()` is written in A, but the object calling it is a B. The name comes from B too.', 'Once B writes its own `name()`, the one in A doesn\'t run. The two don\'t get joined.']],
   ['A plain enemy gives 10. The golden one gets 10 from `super()`, adds 25 and gives 35. That\'s 45 in total.', ['35 is only the golden enemy\'s reward. There\'s a plain enemy in the list too.', 'You left out the extra 25 that the golden enemy gives.', 'You added 25 to both enemies. A plain one only gives 10.']],
   ['Every Boss is an Enemy, but not every Enemy is a Boss. `is` is true for the parent class too.', ['Boss extends Enemy, and `is` counts that.', 'It only goes one way. `d` was created as a plain Enemy.', 'You have the questions the wrong way round. The first one asks whether the Boss is an Enemy.']]],
+hg: ['An orc chief should have 5 more power than a normal orc. This one has half as much.',
+  'The axe should have a power of 12. The one in the game hits with 1.',
+  'A trap chest should give you a bomb. This one gives you gold.'],
 h: [
   ['The chief\'s power should be 10 + 5. Which class has the 10, and does the chief use it?', 'The chief should have 5 more power than a normal orc. When you write a new function with the same name, the parent\'s doesn\'t run by itself. You call it with `super()`.'],
   ['`Weapon` gets its power when it\'s created. Does the axe give it a number when it\'s created?', 'When a child class has its own `_init`, you have to call the parent\'s yourself. Nobody did, so the power stayed at 1, and Godot didn\'t give an error either.'],
@@ -6616,6 +6775,9 @@ c: [
   ['`emit` runs the connected functions right away. First "stop" is printed, then the code carries on from where it was and prints "done".', ['A connected function isn\'t saved for the end. It runs on the `emit` line.', 'The function was connected when the signal was sent, so "stop" is printed too.']],
   ['Each enemy creates its own `Health` object. The first one\'s health drops to 6, and the second one\'s stays at 10.', ['That\'s what you\'d get if they shared their health. Here each enemy creates its own `Health.new()` object.', 'The first enemy lost 4 health.', 'The damage went to `a`, and its health is printed first.']],
   ['`Safe.new()` was called once, and both players use that safe. That\'s right if you want a shared safe. If you wanted separate ones, you\'d give each player a new one.', ['Ece\'s gold went into the same safe.', 'That\'s only the gold Ece put in.', 'Both players put gold in the safe.']]],
+hg: ['A character with no health should die once. It dies again with every extra hit.',
+  'When the barrel runs out of health, it should explode. You broke it, but nothing happened.',
+  'You dealt 3 damage to one of two orcs. The one you didn\'t touch lost health too.'],
 h: [
   ['What is `d` after four hits? For which of those hits is the condition that sends the signal true?', 'After 0, `d` becomes -1 and -2, and `<= 0` was true for all of them. `== 0` is only true once.'],
   ['`barrel` sends the signal. Whose signal is the barrel\'s message connected to?', 'The barrel\'s message was connected to the orc\'s signal too. Nobody was listening to the barrel.'],
@@ -6702,6 +6864,9 @@ c: [
   ['`b` is a second name for the same Resource as `a`, so it prints 3. `duplicate()` gave you a separate object, and its health stayed at 10.', ['`b = a` doesn\'t make a copy. Both point to the same object.', '`c` was copied as a separate object before the health became 3.']],
   ['Each `new()` creates a separate Resource. Fields you don\'t fill in keep the starting value written in the class.', ['That\'s what you\'d get if the name and price were shared. Here `new()` was called twice.', 'The name was never set for `b`, so it\'s still the starting value "?".', '`a.name` was changed, so the first line says "potion".']],
   ['`health` is a number copied when the slime was created, so it stays at 30. `data` points to the shared object and reads the 50 there.', ['`health` is a number. A later change to `max_value` doesn\'t affect it.', '`data` isn\'t a copy. When `v` becomes 50, you read 50 there too.', 'The slime\'s own health is printed first, then the shared data.']]],
+hg: ['You fired your weapon once. The bullet count in the weapon\'s recipe went down too, so the next weapons will come out short.',
+  'You hit a 40-health orc for 15, so it should be at 25/40. Its health is the same, but its maximum went down.',
+  'The boss\'s data file says 500 health. It enters the scene with 10.'],
 h: [
   ['Are the gun that uses up bullets and the template two separate objects?', 'Your gun was the same object as the template. Take your own copy with `duplicate()` and the template keeps its 6 bullets. Keeping the bullet count in a separate variable would work too.'],
   ['The health bar shows 40/25. Which of the two numbers did the hit change?', 'The damage was written to the shared data, on the maximum health. That number should stay fixed, and the orc should keep its changing health in its own `health` variable.'],
@@ -6863,6 +7028,9 @@ c: [
   ['`position` is measured from the parent, `global_position` from the map. The parent is at 10 and the child is 5 to the right of it, so on the map it\'s at 15.', ['These two are swapped. `position` is printed first.', 'The parent is 10 pixels to the right. The place on the map includes that too.']],
   ['`get_child_count()` only counts direct children. Your only child is the weapon, and the weapon has two children.', ['The two nodes under the weapon aren\'t your direct children.', 'The numbers are the wrong way round. Your children are counted first, then the weapon\'s.', 'Two nodes were added under the weapon, so its count isn\'t 0.']],
   ['Hand\'s parent is Arm. The path starts from your node, so if you skip the Arm in between, Hand can\'t be found.', ['Hand isn\'t your direct child. The path would have to be `Arm/Hand`.', '`get_parent()` gives the node one level up, not Hand itself.', 'The name printed is the parent\'s. And you can\'t reach Hand without going through Arm.']]],
+hg: ['The text is inside the box. The code looks for it but can\'t find it.',
+  'The character stands at 100, and the tip of its gun is 20 pixels ahead. The bullet should start at 120, but it starts at 20.',
+  'The health text should be on the screen when the game opens. The game gives an error at the start, and the text never shows up.'],
 h: [
   ['Which node was `tag` added under? Does the path go through it?', 'Text isn\'t your direct child, it\'s inside Box. The path starts from the node that has the script, so it has to go through Box.'],
   ['The player is at 100 on the map and the muzzle is 20 ahead. What is the value in the code measured from?', '`position` is measured from the parent. A bullet placed at (20, 0) would appear far from the player, near the start of the map.'],
@@ -6959,6 +7127,9 @@ c: [
   ['`_init` runs first. `_ready` runs in the children first, then in the parent.', ['The parent waits until its children are ready.', 'The child is created inside `_init`, and "init" is printed before that.']],
   ['The order you write the functions in the file doesn\'t matter. Godot calls `_init` first, then `_enter_tree`, and `_ready` last.', ['That\'s the order in the file. Godot doesn\'t look at it.', 'A node has to enter the tree before it can be ready.', 'A node has to be created before it can enter the tree.']],
   ['`queue_free()` puts the node in line to be deleted, and that happens at the end of the frame. Until then the orc is still around.', ['The orc hasn\'t been deleted yet. It\'s waiting for the end of the frame.', 'The request is recorded right away. Only the deletion itself waits.', 'Both answers are the wrong way round. The orc still exists, and it\'s waiting to be deleted.']]],
+hg: ['An enemy with no health should be removed and print nothing more. This one still prints its health on the way out.',
+  'The orc you were targeting is gone, so the game should say "no target". It gives an error while checking the removed orc.',
+  'The character should move 120 pixels per second. It covered 1200 in one second.'],
 h: [
   ['After `queue_free()` runs, what happens to the rest of the function?', '`queue_free()` doesn\'t end the function. Without a `return` after it, the dead enemy still printed its message.'],
   ['`target` was deleted, but the variable is still there. Does the code check that the target still exists?', 'After the target is deleted, the variable keeps pointing at an object that\'s no longer valid. Ask `is_instance_valid` before you use it.'],
@@ -7048,6 +7219,9 @@ c: [
   ['The group only counts nodes with the tag, and `get_child_count()` counts every child. When `i` is 1, no tag was given.', ['The middle node didn\'t get a tag, so the group has two nodes.', 'All three nodes were added to the tree. One without a tag is still a child.']],
   ['`call_group` only reaches nodes with that tag. The first orc isn\'t in the group, so it took no damage.', ['The first orc has no tag, so the hit didn\'t reach it.', 'For the second orc `i` is 1, which is greater than 0. It\'s in the group too.', 'It\'s the other way round. The first orc is the one that isn\'t in the group.']],
   ['A node can be in many groups, and taking it out of one doesn\'t touch the others. The orc no longer counts as an enemy, but it still flies.', ['Only the "enemy" tag was removed. "flying" is still there.', 'The "enemy" tag was removed with `remove_from_group`.', 'The group that was removed is "enemy", not "flying".']]],
+hg: ['When the enemy dies, the game should print 10 points. There\'s an error before the enemy even dies.',
+  'There are two orcs in the scene. The game misses one.',
+  'Three enemies are still standing. The game says there are none left.'],
 h: [
   ['Is the function inside the parentheses of `connect` being called there, or are you only giving its name?', 'With parentheses, the function runs right then, and Godot tries to connect its result. When you connect, write only the name.'],
   ['When the second orc is added, is its name still "Orc"?', 'Two nodes under the same parent can\'t both be "Orc", so Godot renames the second one. Don\'t use the name to find out whether it\'s an orc. Check the group.'],
@@ -7148,6 +7322,9 @@ c: [
   ['`await` only makes its own function wait. `_ready` carries on without waiting, so 2 is printed before 3.', ['While `work()` waits, `_ready` doesn\'t stop. It moves on to the "2" line.', '`print("1")` comes before the wait, so it runs right away.']],
   ['`_ready` starts both and carries on without waiting. After that, whichever time runs out first prints first.', ['Both dishes are waiting, but "stove on" is printed right away.', 'The soup went on first, but it takes 0.3 seconds. The egg takes 0.1.', '`_ready` doesn\'t wait for the food, so the stove message comes first.']],
   ['The first call set `busy` to true and started waiting. The second one saw that and left right away. The chest can\'t open twice.', ['On the second call `busy` is true, so it never gets to the "opened" line.', '"opened" comes 0.1 seconds later. "busy" is printed without any wait.', 'When the first call came, `busy` was still false, so it went through.']]],
+hg: ['The game should start when loading is done. This one starts without waiting.',
+  'The platform\'s position should be printed after it slides 50 pixels and stops. It\'s printed before it even moves.',
+  'The game should start when the map is ready. It starts before that.'],
 h: [
   ['There\'s a wait inside `load_game`. Does `_ready` wait for it to finish?', 'The game started before the map was loaded. If you want a function that waits to finish first, write `await` in front of the call too.'],
   ['Is the movement over when the position is printed? Look for a line that really waits.', 'Writing the signal\'s name isn\'t enough to wait for it. Without `await`, the code carried on and read the position before the movement started.'],
@@ -7230,6 +7407,9 @@ c: [
   ['`_ready` ran as soon as `add_child` was called, and it saved the old value. The 9 came later. Set things up before you add the node.', ['`first` was saved inside `_ready`, and `d` was still 1 then.', '`d` became 9 on the line before the last, and the second number reads it.']],
   ['The bullet is your child, so when you walked, it slid to 30 on the map with you. This is why you put bullets under a separate node, outside the player.', ['`position` is measured from you. The bullet never moved relative to you.', 'The parent moved 30 pixels, and the child\'s place on the map moves with it.', 'These two are swapped. The first line prints the place relative to you.']],
   ['When the limit is reached, no new ones are added. Deleting one makes room, the next call fills it, and the count is 2 again.', ['Three of the five calls ran into the limit.', '`spawn()` was called once more after the deletion.', 'The `>= max_count` check doesn\'t let the count go above 2.']]],
+hg: ['Three copies of the mold should be added to the scene. The first one goes in, but the second one gives an error.',
+  'Three slimes should stand 40 pixels apart. They\'re all on top of each other.',
+  'All bullets should go under the `Bullets` node. Four were made, but there are none in there.'],
 h: [
   ['The loop runs three times. Does `add_child` get a different node each time?', 'You can\'t add the same node twice, because a node has only one parent. `duplicate()` gives you a new copy each time.'],
   ['How is the position of the three slimes worked out? Does the loop counter come into it?', 'The three slimes were on top of each other, so it looked like there was only one on the screen. Multiply the position by the loop counter and they line up side by side.'],
@@ -7309,6 +7489,9 @@ c: [
   ['More than one listener can connect to a signal. They run in the order they were connected.', ['The sound was connected first, so it also gets the signal first.', 'The second connection doesn\'t replace the first one. Both run.']],
   ['`disconnect` removes a single listener, and the others keep listening. The text is no longer connected, so only the sound runs.', ['The text was disconnected before the signal was sent.', 'The text is what was disconnected. The sound is still listening.', 'The text isn\'t moved to the end. Once it\'s disconnected, it never gets the signal.']],
   ['A signal doesn\'t keep old messages. Nobody was listening the first time, so only the second one was heard.', ['When the first signal went out, the connection hadn\'t been made yet.', 'The connected function runs as soon as the signal is sent. It doesn\'t wait for the "end" line.', 'The connection was made before the second signal, so that one was heard.']]],
+hg: ['The list should be completely empty when the level changes. One item is left behind.',
+  'You shouldn\'t be able to buy a 50-gold item with 30. The game sold it to you, and your gold went below zero.',
+  'The quest asks for two slimes. You beat three in one hit, but the quest isn\'t done.'],
 h: [
   ['While the loop goes through the list, it deletes elements from the same list. When "a" is deleted, which position does "b" move to?', 'When you delete from the list you\'re going through, the next element slides forward and gets skipped. Go through a copy of the list, or make a new list with `filter`.'],
   ['You can buy a 50 gold sword with 30 gold. Does the check look at the price?', 'The code asked, "Am I in debt?" It should have asked, "Do I have enough?" The player bought the 50 gold sword with 30 gold and dropped to -20.'],
@@ -7409,6 +7592,9 @@ c: [
   ['When 250 was written, the limit was still 100, so the bar stayed at 100. Set `max_value` first, then `value`.', ['The limit was 100 at that moment. The 300 came one line later.', 'A larger limit doesn\'t fill the bar, it only gives it more room to fill.']],
   ['Each button got its own number with `bind`. `get_child(1)` is the second button, and its number is 2.', ['Children are counted from 0. Child number 1 is the second button.', 'The third button would be `get_child(2)`.', 'The loop only connected the buttons. Just one of them was pressed.']],
   ['When you hide the menu, everything in it disappears from the screen, but the `visible` settings inside don\'t change. When the menu opens again, they go back to how they were.', ['The menu is what was hidden. Nobody touched the button\'s own `visible`.', 'If a button\'s parent is hidden, the button doesn\'t show on the screen either.', 'The answers are swapped. The button\'s own setting is printed first.']]],
+hg: ['Pressing the button should pick item number 2. Right now nothing gets picked, and you get an error.',
+  'The score should show up in the text on the screen. The text doesn\'t change, and you get an error.',
+  'The bar should turn red at 25 percent health. It\'s red even with 60 out of 100.'],
 h: [
   ['`pick` expects a value. When the button is pressed, is anything sent to it?', '`pressed` doesn\'t send a value along, and `pick` expects one. You give it with `bind(2)` when you connect.'],
   ['What type of value does `text` want, and what type is `score`?', '`text` wants a string, and Godot refuses the assignment if you give it a number. `str()` turns the number into a string.'],
@@ -7799,6 +7985,7 @@ mesaj: {
   '{0} fonksiyonu silinmiş, oyun onu çağırıyor.': 'The {0} function is gone, but the game calls it.', 'Ev neredeyse bedava, bir günde sonu gelmeyen ev kuruldu.': 'Homes are almost free, so an endless number was built in one day.', 'Nüfus sınırsız büyüdü: {0}.': 'The population grew without limit: {0}.' },
 ozet: 'In games like Banished and RimWorld, the player does the same math: how many people produce, and how many consume?',
 c: [['Every day 3 comes in and 4 goes out. The barn drops by 1 a day: 4, 3, 2.', ['To stay at 5, what comes in would have to equal what goes out.', 'The food doesn\'t drop by 3 a day. 4 gets eaten, but 3 comes in too.']]],
+hg: ['There are 3 meals for 5 people. 2 should be hungry, but the table says minus 2.'],
 h: [['The barn had 3, and five people ate. What was `food` after the subtraction?', 'The barn dropped to -2. The number of hungry people is the positive version of that. Otherwise the village has "minus two hungry people".']],
 g: [['One farmer feeds 3 people. `farmers_needed(people)` should return the smallest number of farmers that leaves nobody hungry. `ceil()` rounds up.', '4 people need 2 farmers. If you divide two whole numbers, the fraction is lost before you can round it.']],
 s: { s: 'In an online game, everyone earns 100 gold a day and spends 60. Prices go up every week. Which of these really reduces the gold in the game?',
@@ -7897,6 +8084,7 @@ mesaj: Object.assign(GUNLER, {
   'Üç gün üst üste birer kişi aç kaldı. Kervan 12 yemek getirmeliydi, ambarda {0} var.': 'One person went hungry three days in a row. The caravan should have brought 12 food, but the barn has {0}.', 'Kervandan sonraki gün herkes doymalı ve 6 yemek kalmalıydı. {0} kişi aç, ambarda {1} yemek var.': 'The day after the caravan, everyone should eat and 6 food should be left. Hungry people: {0}. Food in the barn: {1}.' }),
 ozet: 'In chess, losing a piece makes everything harder. But you can resign whenever you like, and village games usually don\'t offer that.',
 c: [['The power halves every day: 4, 2, 1.', ['2 is the power at the end of the second day. There\'s one more day.', 'Halving doesn\'t take 8 to 0 in three days. On the last day, 2 is divided by two.']]],
+hg: ['If two of four people are hungry, the colony should work at half power. Right now, hunger doesn\'t slow it down.'],
 h: [['What does `2 / 4` give? Notice that both are whole numbers.', 'Dividing two whole numbers dropped the fraction, so 2 / 4 became zero. With half the village hungry, the power never went down.']],
 g: [['Give a struggling player time to recover. `enemy_damage(player_health)`: hit a player below 30 health for 5, and everyone else for 10.', 'A player with exactly 30 health takes 10 damage. Which comparison leaves 30 out?']],
 s: { s: 'In a strategy game, whoever loses the first battle has 30% less income until the end of the match. 90% of the players who lose the first battle also lose the match. You want losing to hurt, but you don\'t want the match to end there. Which one fits?',
@@ -7984,6 +8172,7 @@ mesaj: {
   'Arkadaki köy 30. günde {0} kişi.': 'On day 30 the village behind has {0} people.', 'Öndeki köy 30. günde {0} kişi.': 'On day 30 the village ahead has {0} people.', '{0} evi olan köy {1}, {2} evi olan {3} odun ödüyor.': 'A village with {0} homes pays {1} wood, and one with {2} homes pays {3}.' },
 ozet: 'In Monopoly, a player who builds hotels early collects more rent every turn. It gets harder and harder for everyone else.',
 c: [['The number that doubles reached 32 in five days, and the one that goes up by 3 stopped at 25. A snowball starts small.', ['1 doesn\'t go up by 2 every day, it doubles: 2, 4, 8, 16, 32.', '`b` goes up by 3 on all five days, not just once.']]],
+hg: ['Each new house costs 1 more wood than the last. Going up to 5 houses with 30 wood should use it all, but there\'s 6 left.'],
 h: [['The price on the sign goes up with the number of homes. Does the wood taken from the barn go up every time too?', 'The price looked like it was rising, but the barn always paid the price of the first home.']],
 g: [['Help the players who are behind in a race. `item_chance(place)`: first place gets a chance of 10, second 20, third 30 and so on, but nobody goes above 60.', 'A simple multiplication connects place and chance. What does it give for eighth place, and what should it be?']],
 s: { s: 'Two cities both start with an income of 100. City A\'s income grows by 10% every turn, and city B\'s by 15 every turn. In a five-turn test, B finished ahead: 175 to 161. But real matches last 15 turns. What do you do?',
@@ -8068,6 +8257,7 @@ mesaj: {
 ozet: 'In Frostpunk, stocking up on coal can be right, and so can sending people out to explore. You look at the cold that\'s coming and choose.',
 ayar: ['One farmer\'s harvest', 'Harvest on a stormy day', 'Chance of a storm'],
 c: [['On the first day the barn gains 2 and reaches 12. The two stormy days take 4 each, which leaves 4.', ['To have 10, there\'d have to be a harvest on one of the stormy days too.', 'There\'s no storm on the first day, and you left out that day\'s 6 food.']]],
+hg: ['With a storm coming, people should go to the field if there are fewer than 2 meals each, and get wood if not. The colony does the opposite.'],
 h: [['The village with 50 food goes to the field, and the one with 5 food chops wood. Which one needs the field?', 'With a storm coming, the village with a full barn ran to the field and the one with an empty barn chopped wood. The comparison is the wrong way around.']],
 g: [['Check the barn before the storm. `days_left(food, people)` should return how many full days the food will last. If nobody lives in the village, return 0.', '20 food lasts 6 people 3 full days. What happens if you divide when the village is empty?']],
 s: { s: 'Your game has three races. Their win rates are 52%, 49% and 51%. But players pick the first race in 80% of matches. What does that tell you?',
@@ -8261,6 +8451,9 @@ c: [
   ["One pass carries the largest element to the end: 3 swaps with 1 first, then with 2.", ["The loop runs twice. After the first swap, 3 is compared with 2 as well.", "3 is greater than 1, so they swap on the very first step."]],
   ["On the first pass, 3 moves right twice: `[2, 1, 3]`. On the second pass, only 2 and 1 swap. An array in reverse order like this one needs the most swaps.", ["That's only the swaps of the first pass. When the second pass starts, 2 is still ahead of 1.", "There are 4 comparisons, but in the last one 2 and 3 are already in order, so nothing swaps.", "3 alone needs two swaps to get to the end."]],
   ["After each pass, one more element at the end is in place, so the next pass checks one fewer: 3 + 2 + 1. For an array of 4 elements, that's all the work there is.", ["You'd get 9 if the inner loop ran 3 times on every pass. It gets shorter as `pass_no` grows.", "Those are only the comparisons of the first pass.", "Elements already in place are skipped, and even the longest pass has only 3 comparisons."]]],
+hg: ['The two numbers should swap: 5 and 8 should become 8 and 5. The 5 is gone, and there\'s an 8 in both places.',
+  'The code should go through the list once and put neighbors in order. It gives an error at the end of the list.',
+  'The passes should go on until the list is sorted. It quits after the first one, and the list is still mixed up.'],
 h: [
   ["8 shows up twice and 5 is gone. Before the old spot of 5 was changed, where was 5 saved?", "`d[i]` had already been overwritten. The old value is in the temporary variable `g`, and that's the one to put back."],
   ["The error message names element 3, which isn't in the array. When does `i + 1` become 3?", "There's nothing to the right of the last element, so `d[i + 1]` went outside the array. A loop that looks at the neighbor on the right runs one time fewer."],
@@ -8336,6 +8529,9 @@ c: [
   ["The range halves on every pass: 50, 25, 12, 6, 3, 1. This is where binary search gets its speed.", ["50 is the value of `right` after the first pass. The question is how many passes there are.", "You'd get 99 if `right` went down by one each time. Here it's cut in half."]],
   ["The middle value, 11, is too small, so the left half is gone. The middle of the right half, 17, is too big, and 14 is the only one left.", ["After 11, the numbers left are 14, 17 and 20. The middle one isn't 14.", "That's what you'd see if it went through the array from the start. This search begins in the middle.", "17 is bigger than 14, the target. The next place to look is to the left of 17, not the right."]],
   ["The boss has 70 health and each arrow does 15 damage. The code asks how many arrows are enough. 4 arrows do 60 and 5 arrows do 75. The range closes right at that boundary.", ["4 arrows do 60 damage, and the boss is still standing with 10 health.", "10 is the upper limit where the search starts. Fewer arrows are enough.", "7 arrows do 105 damage, which is enough. But you want the smallest number that's enough."]]],
+hg: ['6 is at position 2 in the list. The search ends without finding it.',
+  'There\'s no 8 in the list, so the search should give -1. Right now you get an error instead.',
+  'The list goes from smallest to largest, and 40 is at the end. The search can\'t find it and says -1.'],
 h: [
   ["6 is in the array but it isn't found. When there's one element left in the range, what are `left` and `right`?", "When `left == right`, there's still one element to check. With `<`, the loop ended without looking at it."],
   ["The array has 3 elements, but the code looked at element 3. How did `o` get to that value?", "The last index is `size() - 1`. When you searched for a large number, `o` went outside the array and the game gave an error. With small numbers you'd never notice."],
@@ -8419,6 +8615,9 @@ c: [
   ["4 + 3 + 2 + 1 + 0 = 10. Each call waits for the result of the next smaller one and adds its own number.", ["4 is only what the first call adds. The results of the inner calls come back too.", "You'd get 24 if the numbers were multiplied. The code has a `+`."]],
   ["The line after a call runs when the inner call has finished. The last one in is the first one out, so the way back is in reverse order.", ["On the way back up from the ground, the call for floor 1 finishes first, because it started last.", "Right after `in 2` is printed, it goes down. \"out 2\" waits for the whole descent to finish.", "`return` only ends the call at the ground. The ones waiting above pick up where they left off."]],
   ["When there's an array inside the array, the function asks itself for that one's total too. It doesn't matter how deep it goes: 1 + 5 + 4.", ["The inner arrays aren't skipped, `sum_all(x)` adds their totals.", "The innermost 4 is missing. It's two arrays deep, but the function gets there too.", "3 is the number of elements in the outer array. The code adds up the numbers themselves."]]],
+hg: ['Multiplying five 2s together should give 32. The code gives 0.',
+  'There are boxes inside the box, four in total with the outer one. The code only counts the outer one.',
+  'Moving only right and down, there are 10 ways to reach the corner. The code finds 12.'],
 h: [
   ["Why is the result exactly 0? The deepest call returns a value. What does that value get multiplied by on the way up?", "The deepest call returned 0, so every multiplication above it became 0 too. Any number to the power of 0 is 1, so that's what it should return."],
   ["The inner boxes do get counted. But where do those counts go?", "The code found the number of inner boxes but never added it to anything. If you don't use the value a function returns, it's lost."],
@@ -8501,6 +8700,9 @@ c: [
   ["`g[row][column]`: column 0 of row 2 holds 4. There are 3 rows and 2 columns.", ["1 is in the first row. The `[2]` at the front picks the last row, which is the array `[4, 5]`.", "`g.size()` counts the rows, `g[0].size()` counts the tiles in one row. These two are swapped."]],
   ["At the left edge, `x - 1` becomes -1, and GDScript gives the last element of the same row. There's no error, and an enemy would see the far side of the map.", ["-1 doesn't go to the previous row. It goes to the end of the same row.", "x and y are swapped here. The first brackets hold `h.y`, which is the row.", "`e` is the neighbor on the right. The code subtracts 1 from x."]],
   ["In the corner, 5 of the 9 tiles fall outside the map. One of the 4 that are left is the tile itself, so skip that one too if you're counting neighbors.", ["You'd get 9 without the boundary check. Tiles with a negative x or y aren't counted.", "3 is the number of neighbors. The code counts tile (0, 0) itself as well.", "8 is how many neighbors a tile in the middle of the map has. You're in a corner here."]]],
+hg: ['The map is two tiles wide, and tiles are counted from 0. Tile 2 is outside the map, but the code says it\'s inside.',
+  'The map has one row. Tiles are counted from 0, and the stone is on tile 2. The code gives an error when it looks there.',
+  'On the map, 1 means a wall. The character should stop in front of it, but it walks in.'],
 h: [
   ["The map has 2 columns. What's the number of the last one?", "With 2 columns, the valid x values are 0 and 1. `<=` let one extra through."],
   ["The map has a single row, and the robot is in column 2. Which one does the code pick first?", "In the array, the row comes first, and that's y. On a square map this bug can stay hidden, but on a map with one row it shows up right away."],
@@ -8574,6 +8776,9 @@ c: [
   ["In a queue, the first one in is the first one out: you take from the front and add to the end.", ["3 is at the end of the array. To take that one, you'd write `pop_back()`.", "`pop_front()` doesn't just show you the element, it also takes it out of the array."]],
   ["You take from the front, so 1's neighbors, 2 and 3, are finished first, and 4 comes after them. If you took from the end, you'd go to the bottom of one corridor first.", ["When 4 got into the queue, 3 was already waiting, so 3 goes first.", "2 got into the queue before 3.", "4 isn't a neighbor of 1. You only see it when you enter 2."]],
   ["The water starts at 0, flows to 1 and 2, and stops at the wall at 3. Tile 4 behind it is empty, but nothing reaches it.", ["There are four empty tiles on the map, but the last one is behind the wall.", "Water can't go through the wall, so neither the wall nor what's behind it counts.", "Tile 0, where the water starts, is in `seen` too."]]],
+hg: ['Three rooms are connected, and all of them should be visited. The code never leaves the first one.',
+  'There are two rooms, and each should be counted once. The code counts three.',
+  'The nearest chest is right next door, in room 2. The code goes to room 4, which is farther away.'],
 h: [
   ["The search never leaves the place it started. When it looks from 1 to 2, has 2 been seen before?", "Only places you haven't seen go into the queue. The `not` was missing, so the search never spread anywhere."],
   ["There are two rooms, but it counts three. Which room gets into the queue a second time?", "The start room wasn't marked, so its neighbor put it back in the queue and it was counted twice. Every room that goes into the queue must be marked, the first one included."],
@@ -8647,6 +8852,9 @@ c: [
   ["The `came_from` chain walks back from the target. For the right order, you need `reverse()` at the end.", ["This is the walking order. No line in the code reverses the array.", "The value of A is `null`, but A itself isn't. So it gets added to the array too."]],
   ["You can get to 4 from both 2 and 3. 2 came up first, so it saw 4 first. By the time it was 3's turn, 4 was already written down.", ["3 looks at 4 too, but `has` finds it in the dictionary, so the record doesn't change.", "There's no door straight from 1 to 4. You go through another room.", "Only the start, which is 1, has the value `null`."]],
   ["If you can jump one or three tiles per move, it takes at least 3 moves to get to 7: 3 + 3 + 1. The first time BFS reaches a tile, it writes the smallest number of moves.", ["You'd get 7 by always going one tile. You can jump three as well.", "Two jumps of three tiles get you to 6. How many moves are left?", "Two moves cover 6 tiles at most, which isn't enough for 7."]]],
+hg: ['The code should start at the target and trace the path back. It gets stuck and never ends.',
+  'On the way from A to C, the first step should be B. The code gives A, where you started.',
+  'You can get to room 3 straight from room 1. The code writes down the longer way through 2.'],
 h: [
   ["The loop never ends. What value does `a` get on each pass?", "When you walk back, look each time at where the tile you're on came from. With `target` there, it kept going back to the same place."],
   ["A is where the enemy is already standing. What should the loop check to stop one tile earlier?", "The loop went back all the way to the start and told the enemy to stay where it was. The first step is the tile right after the start."],
@@ -8725,6 +8933,9 @@ c: [
   ["On every pass, Dijkstra picks the one with the lowest cost. Here that's `\"grass\"`, which costs 1.", ["`\"path\"` costs 2 energy, and there's something cheaper.", "`\"swamp\"` is the most expensive. The comparison uses `<`, so it's looking for the smallest."]],
   ["There were three different ways to B. The record only changes when a cheaper one comes: 7 is written, 4 replaces it, and 6 can't.", ["6 came last, but it costs more than 4, so it isn't written.", "7 was the first record. A cheaper way came after it.", "These are separate paths, so their costs aren't added together."]],
   ["A* looks at the sums: x is 11, y is 8, z is 10. Dijkstra only looks at what's been spent, so it would open x and waste time on the tile that seems farthest from the target.", ["Getting to x is the cheapest, but its estimate to the target is another 9, for a total of 11.", "The total for z is 10. Is there a lower one?"]]],
+hg: ['Getting to a tile cost 5 energy, then a path that costs 3 turned up. The code sticks with the old, more expensive one.',
+  'Grass costs 1 energy and mud costs 5. A path of grass, mud, grass should cost 7, but the code says 1.',
+  '0 means a wall you can\'t go through. The cheapest way should be up, but the code picks the wall.'],
 h: [
   ["`a` had 5 written down, and a path with 3 energy was found. When does the code change the record?", "The record should change when a cheaper path is found. `>` only accepted more expensive ones."],
   ["The path has grass, mud and grass. Which tile's cost is the 1 in the output?", "Only the cost of the last tile was kept, so a path through mud looked like it cost 1 energy. The cost has to add up along the path."],
@@ -8828,6 +9039,9 @@ c: [
   ["Each row is a separate array, so only column 2 of row 1 changes.", ["Both rows would change only if they were the same array. `var s = []` makes a new array on every pass.", "Columns are counted from 0 too, so number 2 is the third column."]],
   ["The room starts at x = 2 and is 5 tiles wide. 5 / 2 divides two `int` values, so it's 2, and the center falls exactly on a tile.", ["2.5 isn't rounded up. Dividing `int` values drops the fraction.", "You'd get (3, 3) if you added first and divided after. Division comes before addition.", "Dividing two `int` values never gives a fraction, and `Vector2i` only holds whole numbers."]],
   ["`range` leaves out the last number, so tile 4 is still a wall. The corridor stops one tile short of the room, and that's why you add `+ 1`.", ["`range(1, 4)` gives 1, 2 and 3. 4 isn't included.", "`a` is bigger, but `min` and `max` put the two in order, so the loop does run.", "The digging doesn't start at 0. It starts at the smaller of the two numbers, which is 1."]]],
+hg: ['Only one tile was dug in the dungeon. The same tile is open in the row below too.',
+  'The corridor should be dug from right to left, from 3 to 1. The code digs nothing.',
+  'The room starts at tile 3 and is 2 tiles wide. The code never opens it.'],
 h: [
   ["One tile was changed, but it shows up in both rows. How many times is `row` created?", "The same array had been added twice, so the two rows were really one array. `duplicate()` gives each row its own copy."],
   ["The corridor goes from 3 to 1. Which tiles does `range` give with these two numbers?", "When the second room is on the left, the range was empty and the corridor was never dug. If your map is sometimes split in two, look here first."],
@@ -8959,6 +9173,9 @@ c: [
   ['Opposite directions give -1, and directions at a right angle give 0.', ['You get 1 when both arrows point the same way. Right and left are opposites.', 'You swapped the two. The opposite directions are printed first, then the ones at a right angle.']],
   ['3 × 2 + 0 × 5 = 6. When the directions don\'t have a length of 1, the result can go past 1 and you can\'t compare it with a cosine. Normalize both first.', ['1 is only the upper limit for directions with a length of 1. These are longer.', 'x is multiplied by x, and y by y. 3 and 5 don\'t get multiplied.', 'You\'d get 0 if the directions were at a right angle. Both of these point partly to the right.']],
   ['In Godot 2D, up is negative y. (3, -9) is up, so it\'s in front. (3, 9) is down, so it\'s behind.', ['You took positive y as up. On the screen, y grows as you go down.', 'The second target\'s y is positive, so it\'s below. That\'s behind someone looking up.', 'The first target\'s y is negative, so it\'s above. That\'s exactly where they\'re looking.']]],
+hg: ['The enemy is facing right, and you\'re on its left. It thinks you\'re in front of it.',
+  'The guard should see up to 60 degrees to each side of where it\'s facing. You\'re straight above it, but it sees you.',
+  'The victim is facing right and you\'re on the left, so you\'re behind them. The game doesn\'t count it as a backstab.'],
 h: [
   ['The target is at 50 and you\'re at 100. Does the code take your position into account?', 'The code used the target\'s position, but it needs the direction from you to the target. `direction_to` gives you that.'],
   ['What unit does `cos` expect? Is 60 in degrees here, or in radians?', '`cos` expects radians. The cosine of 60 radians is about -0.95, and with that limit the guard can see almost everything behind him. Convert the degrees with `deg_to_rad`.'],
@@ -9046,8 +9263,11 @@ c: [
   ['12 isn\'t less than 10. Subtract 10 and 2 is left. 2 < 5, so b is picked.', ['a\'s share goes from 0 to 10. 12 is past it.', 'To get "?", the number would have to reach the total, which is 15.']],
   ['Gold\'s share starts at 0 and ends when it gets to 70. With 70, the weight is subtracted and the 0 that\'s left falls in the potion\'s share.', ['`<` doesn\'t include 70 in gold\'s share. 70 isn\'t less than 70.', '69.9 is still less than 70, so you get gold.', 'The 0 left after 70 is less than the potion\'s 30. The potion is found.']],
   ['Every empty chest raises the chance by 0.1. At the third chest the chance is 0.3 and the dice is 0.25, so the sword dropped. If the chance had stayed at 0.1, all four chests would have been empty.', ['The sword dropped at the third chest and `break` ended the loop. The fourth chest was never opened.', 'The first dice is 0.5 and the chance is 0.1. The dice isn\'t less than the chance.', 'At the second chest the chance is 0.2 and the dice is 0.35. Close, but not enough.']]],
+hg: ['0 to 49 should give a, 50 to 89 should give b, and 90 and up should give c. You rolled 60, but the code gives c, not b.',
+  'The chest has 30 shares of arrows and 10 of bows, so it can never be empty. This one is.',
+  'After two empty chests, the third should always have a sword, and then the count starts over. Six chests should give 2 swords, but gave 4.'],
 h: [
-  ['60 is past a\'s share. When the code gets to b, what should `roll` be?', 'The weight of the item you passed wasn\'t subtracted from the number. 60 isn\'t less than any of the weights, so you always got the last item.'],
+  ['60 is past a\'s share. When the code gets to b, what should `roll` be?', 'The weight of the item you passed was added to the number instead of subtracted. 60 went up to 110, which isn\'t less than any of the weights, so you got the last item.'],
   ['What do the weights in the table add up to? How big can the roll get?', 'The weights add up to 40, but the roll went up to 100. More than half of the rolls landed outside the table. Multiply the dice by the total.'],
   ['What should `misses` be after the sword drops? Follow its value over six chests.', 'The counter wasn\'t reset after the prize, so every chest from the third one on gave a sword.']],
 g: [
@@ -9133,6 +9353,9 @@ c: [
   ['c was undone first, then b. `pop_back` gives you the last one added, so the first one to redo is b.', ['c was the first one undone, but then b was added after it. `pop_back` takes the last one.', '`pop_back` also removes the element from the array. b isn\'t in `history` anymore.']],
   ['"right" was undone, then a new move came in and `upcoming` was emptied. That leaves "left" and "stop".', ['The new move calls `upcoming.clear()`, so "right" doesn\'t stay there.', '`revert` took "right" out of `history`.', '"right" was first taken out of `history`, then cleared from `upcoming`. It\'s in neither of them.']],
   ['`history` holds the old colors: blue, red, green. The first undo brings back green, the second one red.', ['That\'s the color after the first undo. There\'s one more.', 'You\'d need one more undo to get back to the blue you started with.', 'Yellow is the color before the undos.']]],
+hg: ['You moved 5 steps, then 3, and undid the last move. You should be at 5, but you\'re back at the start.',
+  'You moved 4 steps, then 1. Undo should take back the last move, but this code takes back the first.',
+  'You painted a blue wall red, then undid it. The wall is still red.'],
 h: [
   ['Which numbers are in `history` after two moves? Can the undo subtract 3?', 'The code wrote the place you arrived at into `history`, not the step. It stored 5 and 8 instead of 5 and 3, so the undo subtracted 8.'],
   ['The last move was 1 step. How many steps did the undo take off?', '`pop_front` takes the oldest move. Ctrl+Z undoes the last thing you did, so you need `pop_back`.'],
@@ -9234,6 +9457,9 @@ c: [
   ['A number that comes from JSON becomes a float, so it prints 10.0. "mana" isn\'t in the save, so you get the 3 you gave it, and that one stays an int.', ['`health` was read from text. Numbers from JSON become floats.', '`get` returns its second value when the key isn\'t there. That value is 3.']],
   ['Every number from JSON becomes a float, even the ones inside an array. To avoid showing "7.0 gold" on the screen, convert it with `int()`.', ['The text says 3 and 4, but once they\'re read they become 3.0 and 4.0.', 'These are numbers, not text. `+` adds them, it doesn\'t put them side by side.', 'When you add two floats, the result is a float too.']],
   ['In JSON, a key is always text. You save it as 1 and it comes back as "1". That\'s why a save that uses level numbers as keys can look like it lost its data.', ['The key in the first dictionary was 1. It changed when it was turned into text and read back.', '1 and "1" don\'t count as the same key, and only one of them is in the dictionary.', 'The data isn\'t lost. Its key is there, as text.']]],
+hg: ['When the save opens, it should say "Level 4". There\'s an extra ".0" after it.',
+  'Old saves have no version in them, so the game should treat them as version 1. Right now an old save won\'t open.',
+  'You turned the music off and saved. When you open the game, the music is playing again.'],
 h: [
   ['`level` was saved as 4. What type does it have once it\'s read from text?', 'JSON gives you numbers as floats. Convert it with `int()` before you print it, and you\'ll see 4.'],
   ['Which keys does this old save have? Which one is the code looking for?', 'The old save has no "version", so reading it with square brackets stopped the game at startup. Use `get` and give it a value for when the key isn\'t found.'],
@@ -9326,6 +9552,7 @@ mesaj: { 'iksir': 'potion', 'kılıç': 'sword', 'anahtar': 'key', 'elmas': 'gem
   'Çantada {0} {1} olmalıydı, count {2} diyor.': 'The bag\'s {1} count should be {0}, but count says {2}.', 'Sandıkta {0} {1} olmalıydı, {2} var.': 'The chest\'s {1} count should be {0}, but it\'s {2}.', '{0} göz dolu olmalıydı, used {1} diyor.': 'The number of full slots should be {0}, but used says {1}.', 'Kesede {0} altın olmalıydı, {1} var.': 'The purse should have {0} gold, but it has {1}.' },
 c: [
   ['5 items fit in one slot, and the sixth opens a new one. With no items, no slot is used.', ['6 / 5 = 1.2. `ceil` rounds that up to 2, because the one item left over needs a slot too.', 'With 0 items the division gives 0, and `ceil` doesn\'t turn that into 1.']]],
+hg: ['The bag should hold 2 items at most. This one took 3.'],
 h: [
   ['There are 2 keys in the bag and a third one comes in. Is the condition true at that moment?', 'Three keys went into a bag with two slots. The check only said "full" after the limit had already been passed.']],
 g: [
@@ -9424,6 +9651,7 @@ mesaj: { 'Kılıç gidince bir göz açılıyordu. Çekiç ona sığmalıydı.':
   'Eklenen eşya çantada duruyor: {0}': 'An added item stays in the bag: {0}', 'Dolu çantaya yeni eşya girmiyor: {0}': 'A full bag takes no new item: {0}', 'Olmayan eşya çıkarılamıyor: {0}': 'You can\'t take out an item that isn\'t there: {0}', 'Çıkarınca yer açılıyor: {0}': 'Taking something out makes room: {0}' },
 c: [
   ['There was no room, so the function returned without touching the chest. The item is still where it was.', ['`room` is 0, so the first condition was true and the function ended there.', 'Once `return false` runs, the code never gets to the `chest -= 1` line below.']]],
+hg: ['The potion costs 30 gold, and you have 10. The shop sells it anyway, and your gold drops below zero.'],
 h: [
   ['A player with 10 gold is trying to buy a potion that costs 30. Does the condition that should stop them look at the price?', 'The condition didn\'t look at the price. It only asked whether the gold was below zero. A player with 10 gold bought a 30-gold potion on credit.']],
 g: [
@@ -9534,6 +9762,9 @@ c: [
   ['In total, 4 × 0.3 = 1.2 seconds add up. That holds two full 0.5s, with 0.2 left over.', ['0.1 seconds are left over from the first time. Add 0.3 twice more and the timer passes 0.5 again.', 'Each step adds 0.3, and that alone isn\'t enough for 0.5.']],
   ['Each bullet goes back to the pool when it\'s done, and the next shot takes it. One bullet was enough for three shots.', ['The pool was only empty on the first shot. The later ones took the bullet that was there.', 'The pool was empty on the first shot, so one bullet had to be made.', 'The first bullet was back in the pool before the second shot, so no new one was made.']],
   ['3 × 1.0 + 2 × 2.5 = 8.0. When the waves are a list, you can work out how many seconds the level takes without playing it.', ['You only added the intervals. Each interval repeats as many times as there are enemies.', 'That\'s only the length of the second wave. The first one takes another 3 seconds.', 'You added up the enemies and the intervals separately, then multiplied. Multiply each wave by its own interval.']]],
+hg: ['0.4 of an enemy builds up each frame, and one should appear at every 1. Ten frames should give 4 enemies, but gave 3.',
+  'The boss should come after the slime and orc waves. The waves end, but you get an error instead of the boss.',
+  'An enemy should appear every 0.4 seconds. 90 frames is 1.5 seconds, but you got 90 enemies instead of 3.'],
 h: [
   ['10 steps take 4 seconds. When the timer gets to 1.2, what happens to the extra 0.2 seconds?', 'It should happen 4 times in 4 seconds. Resetting the timer wiped out the 0.2 seconds left over each time.'],
   ['What are the index numbers of the two waves? How high does `order` get?', 'There are two waves, at index 0 and 1. `<=` tried to read a third one, and the game stopped before the boss came.'],
@@ -9630,6 +9861,7 @@ mesaj: { 'Bu hâlâ ilk oyun. Sahnedeki "Yeni oyun" düğmesine bas.': 'This is 
   '"Dördüncü odada telefonu bıraktım."': '"I put my phone down in the fourth room."', '"Dövüşleri sevdim ama oyun bana yavaş geldi."': '"I liked the fights, but the game felt slow to me."', '"Bütün dövüşler birbirine benziyor."': '"All the fights feel the same."', '"Bitirdim ama ne yaptığımı hatırlamıyorum."': '"I finished it, but I don\'t remember what I did."', '"Biraz amaçsız geldi."': '"It felt a bit pointless."', '"Tek kalple yürüdüm, çok gerildim. Sonra da öldüm."': '"I walked around with one heart and got really tense. Then I died."', '"İlk iki oda çok iyiydi."': '"The first two rooms were great."', '"Sonlara doğru esnemeye başladım."': '"I started yawning toward the end."', '"Bu oyun çok zor."': '"This game is too hard."', '"Dikkat ettim ama yine öldüm."': '"I was careful and still died."' },
 c: [
   ['The total is 100 seconds, and 60 of them are walking. To find a share, you divide by the whole time.', ['You get 150 by dividing the walking time by the fighting time. The number to divide by is the sum of the two.', '40 is the share of fighting. The function was given the walking time.']]],
+hg: ['Players used the bow 9 times and the sword 4 times. The code says the sword was used most.'],
 h: [
   ['The bow was used 9 times. When it\'s the sword\'s turn, what is `top`?', 'The record always stayed at 1, so the last weapon with more than 1 won. When you find a new leader, save its count too.']],
 g: [
@@ -9792,6 +10024,9 @@ c: [
   ['`health -= 3` calls the setter, and so does the next line, so you get two lines. The 5 at the start doesn\'t go through the setter.', ['The `maxi` in the setter keeps health from going below 0.', 'The setter doesn\'t run for the starting value, so "set 5" isn\'t printed.']],
   ['The first hit kills the player, and the second one is turned away by the `is_dead()` check. Nothing in this code limits health, so it stays at -2. That\'s worth noticing as you read, too.', ['The player was already dead when the second hit came, so health didn\'t drop again.', 'Health was 10 at the first hit. The player was alive, so the hit counted.', 'To get 0 you\'d need a limit like `maxi` or `clampi`, and this code has none.']],
   ['The first shot starts the cooldown. The second comes right after it, so `can_shoot()` gives false and no bullet is used.', ['No time passed between the two shots. `_cooldown` is still 0.5.', 'On the first shot there was ammo and the cooldown was 0. That shot went off.', 'One bullet was used. Going below zero would take three shots that all count.']]],
+hg: ['There\'s a key in the bag and no sword. The code should give the right answer for both, but it gives an error.',
+  'Your health went down from 50 to 30. The screen shows it going up from 30 to 50.',
+  'The character\'s speed should be 250. You set it, but it\'s still 100.'],
 h: [
   ['`has_item` should give true or false. What does `find` give?', '`find` tells you the position of the item: 0 if it\'s first in the list, -1 if it isn\'t there. Used as a bool, that would come out backwards, because 0 counts as false and -1 as true. `has` gives you true or false directly.'],
   ['Which value comes first in the signal\'s definition? Compare it with the order they\'re sent in.', 'The signal expects the old health first, then the new one. Godot doesn\'t complain if you swap them, but the health bar would fill up when you take damage.'],
@@ -9869,6 +10104,9 @@ c: [
   ['`and` looks at its left side first. It sees null and stops, so `stack.count` is never read and there\'s no error.', ['Reading `null.count` would be an error. But when the left side fails, `and` doesn\'t look at the right.', '1 is only the number it\'s compared with. The value returned is `stack.count`, which is 3.']],
   ['The first slot has room for 1 and the second for 5. The 2 that comes back is the number of potions left on the ground.', ['6 is how many potions went into the bag. The function returns the `amount` that\'s left.', 'A slot holds 5 at most. `mini` won\'t put 7 in the second one.', 'There was room for one in the first slot and five in the second.']],
   ['`resize(4)` opens four empty slots, all null. The bag\'s size stays fixed, and you check for null to see whether a slot is taken.', ['`size` counts every slot, including the empty ones. The sword isn\'t in slot 0 either.', 'An empty slot holds null, not 0.', '`resize` opened four slots at the start. Putting the sword in slot 1 doesn\'t make the bag shorter.']]],
+hg: ['If the bag has no free slot, the code should give -1. The bag is full, but it says slot 0 is free.',
+  'A slot should hold 10 potions at most. Adding 6 to a stack of 7 made it 13.',
+  'Only the middle one of three slots is filled, with 3 potions. The total should be 3, but the code gives an error.'],
 h: [
   ['There\'s no empty slot in the bag. Which slot does 0 point to for the code that called this?', 'Returning 0 when nothing is empty means "the first slot is empty", and the item there gets overwritten. -1 is the usual way to say "not found".'],
   ['There are already 7 items in the slot. How many more can fit?', 'The code worked out what fits without counting the 7 items already there. The free space is 10 - 7 = 3.'],
@@ -9957,6 +10195,9 @@ c: [
   ['Jump has its own `enter`, but it also calls the parent\'s with `super()`. Fall never wrote one, so the parent\'s runs.', ['The `super()` line runs the parent\'s `enter` before "jump" is printed.', 'Fall looks empty, but it inherits `enter` from State.']],
   ['On the first switch there\'s no state to leave. On the second, the old state\'s `exit()` runs first, then the new one\'s `enter()`.', ['`change_state` calls `exit()` first, then `enter()`. This has them the wrong way around.', '`current` is empty at the start, so `exit()` isn\'t called on the first switch.', 'The second switch leaves the "idle" state, and that prints a line too.']],
   ['An empty string means "stay where you are". The state only changes when the character touches the ground.', ['On the third round `on_floor` is true, so it returns "Idle".', 'On the second round the character is still in the air, so it returned an empty string.', 'The character starts in the jump state and is in the air for the first two rounds.']]],
+hg: ['A dash should last 0.2 seconds. The second one ends as soon as it starts.',
+  'Running doubles the speed, and it should go back to 150 after. The character stays faster than before.',
+  'Pressing the key should make the character run at 200. The code can\'t find the speed and gives an error.'],
 h: [
   ['What is `left` when the first dash ends? Does the second `enter()` change it?', 'The same object is used again. If `left` isn\'t set back to 0.2 on the way in, the second dash ends right away.'],
   ['The speed starts at 150. What is it after `enter`, and after `exit`?', '`enter` doubled the speed, but `exit` subtracted 100. At a speed of 100 both give the same result, so you wouldn\'t notice the bug. `exit` should do the exact opposite of what `enter` did.'],
@@ -10033,6 +10274,9 @@ c: [
   ['When you delete from the end, only the elements to the right of the deleted one shift. You\'ve already checked those.', ['The loop starts from the 4 at the end. 4 is even, so it\'s removed.', 'Going from the start, the loop could look at an index that no longer exists. Going from the end, the ones you haven\'t checked stay in place.']],
   ['Strings are compared letter by letter. The one that starts with "9" comes after the ones that start with "1" and "2". If your score table is sorted strangely, check whether the numbers are strings.', ['That\'s how numbers would be sorted. These are in quotes, so they count as text.', '`sort` goes from smallest to largest. Even the other way around, "9" would come first.']],
   ['A computer can\'t store 0.1 exactly. Add it three times and you\'re a tiny bit off 0.3. Compare floats with `is_equal_approx` instead of `==`.', ['`==` wants an exact match. The total is very slightly too big.', 'You have the two swapped. `is_equal_approx` is the one that accepts a small difference.', 'The difference is so small that `is_equal_approx` treats them as equal.']]],
+hg: ['25 armor should bring 50 damage down to 40. In the game, it goes down to 0.',
+  'The explosion should take 10 health from all three enemies. Nothing happened to the last one.',
+  'Red and orange are warm colors, and blue isn\'t. The code says blue is warm too.'],
 h: [
   ['What does the part in parentheses come to? Look at the types of the two numbers being divided.', '100 and 125 are ints, so the division dropped the decimals and left 0. Once one of them is a float, the result is 0.8.'],
   ['There are three enemies in the list. How many times does the loop run?', '`range` already leaves out the number you give it. Subtracting 1 more meant the loop never got to the last enemy, and it walked away from the explosion unhurt.'],
@@ -10107,6 +10351,7 @@ mesaj: { '{0} hayalet kaçtı. İlki için ipucu: {1}': 'Ghosts that got away: {
 ozet: 'The "I have 0 health but I\'m still walking" bug usually comes from a single equals sign.',
 c: [
   ['Only -5 is less than 0. A player with exactly 0 health doesn\'t count as dead. If you\'d only tried -5 and 5, you\'d never have seen this bug.', ['The code has `<`, not `<=`, so 0 doesn\'t meet the condition.', '-5 is less than 0, so the first result is true.']]],
+hg: ['A score of 90 or more should get an A. Exactly 90 gets a B.'],
 h: [
   ['The first letter is the wrong one, the one for exactly 90. Which line turns that score away?', '`>` left out exactly 90. To say "90 or more", write `>=`.']],
 g: [
@@ -10188,6 +10433,9 @@ c: [
   ['"normal" isn\'t in the table. `get` gives back the 1.0 you passed instead, and the damage stays 10.', ['To get 0, the second value in `get` would have to be 0.', '`RATES["normal"]` would be an error. `get` doesn\'t give one.']],
   ['3 × 1.5 = 4.5. The first line drops the decimals twice: 4 + 4 = 8. The second adds first, so there\'s nothing to drop and you get 9. If `int` moves while you shorten code, the result can change too.', ['On the first line, each 4.5 goes down to 4 on its own.', 'On the second line, 6 × 1.5 is exactly 9, so there are no decimals to drop.', 'You have the lines swapped. The first one drops the decimals twice.']],
   ['Each tag multiplies the result. Two "crit" tags turn 10 into 40. The second one is 10 × 2 × 0.5 = 10, and "fire", which isn\'t in the table, counts as 1.0.', ['"crit" is in the list twice, and both multiply.', '"fire" isn\'t in the table, but `get` gives 1.0 for it, not 0.', 'You\'d get 25 by adding the multipliers together. The code multiplies by them one after the other.']]],
+hg: ['The carpet costs 3 gold per square meter. A 4 by 5 meter one should be 60 gold, but the code says 19.',
+  'A sword is worth 50 gold, a bow 40 and a potion 5. The whole bag should be worth 110, but the code gets 95.',
+  'With no ammo, the gun should only click. You\'re out, but it still fires.'],
 h: [
   ['Each tile of a 4 by 5 area costs 3 gold. What\'s the area, and what should the price be?', 'The area was worked out a second time, and wrongly: 4 + 5 × 3 = 19. Call the `area` function that\'s already there and you get 60.'],
   ['You get 95 instead of 110. Which item is missing, and which one is counted twice?', 'The line was copied and the price was changed, but the item\'s name stayed the same. With the prices in a table and a loop to add them up, this wouldn\'t have happened.'],
@@ -10265,6 +10513,7 @@ mesaj: { 'ilk yüklemede çanta {0} oldu, kayıtta {1} vardı.': 'After the firs
 ozet: 'Save bugs make players angrier than anything else, because they wipe out hours of play.',
 c: [
   ['`b` is a second name for the same array, so the 3 was added to it too. `c` is a different array, split off earlier.', ['`b = a` doesn\'t make a new array. When `a` grows, so does `b`.', '`c` was copied before the 3 was added, and it stayed separate.']]],
+hg: ['You made a backup of the player, then the player took 4 damage. The health in the backup went down too.'],
 h: [
   ['The backup should show 10 health. Why does it change when `player` takes damage?', 'What looked like a backup was the player itself. When the player took damage, so did the backup. `duplicate()` gives you a separate dictionary.']],
 g: [
@@ -10385,6 +10634,9 @@ c: [
   ['Nested loops multiply (10 × 10), and loops one after the other add up (+ 10).', ['There\'s one more loop after the nested ones, and it adds 10.', 'The inner loop starts over on every pass of the outer one. You multiply 10 by 10, you don\'t add them.']],
   ['You check every pair of the 6 enemies once: 5 + 4 + 3 + 2 + 1. The work dropped to less than half, but it\'s still O(n²). When the enemies double, the work grows about four times.', ['It would be 36 if the inner loop started at 0. It starts at `i + 1`.', 'You get 30 by counting every pair twice. Here, once A has checked B, B doesn\'t check A again.', 'You get 21 by also pairing each enemy with itself. `i + 1` skips that.']],
   ['When everyone checks everyone, doubling the size makes the work 4 times bigger, and tripling it makes it 9 times bigger. That\'s why a game suddenly stutters when enemies pile up.', ['That would be right for a single loop. Here two loops grow at once.', 'The first number is right. When the size triples, both loops triple: 3 × 3.', 'These are the differences between the sizes. The code divides one amount of work by the other.']]],
+hg: ['There are two "a"s in the list. The code counts one.',
+  'Two of three objects are in the same place, so there\'s one collision. The code counts five.',
+  'You only have the red key. The blue door should stay shut and the red one should open. There\'s an error at the blue door, so you never get to the red one.'],
 h: [
   ['When "a" shows up a second time, what happens to its count in the dictionary?', 'It wrote 1 every time. To count, you add to the previous number. `get` gives 0 the first time something shows up.'],
   ['There\'s one collision, but it counts 5. Who does the first enemy get compared with?', 'Everyone collided with themselves too, and every pair was counted twice. Starting from `i + 1` fixes both, and cuts the work to less than half.'],
@@ -10469,6 +10721,9 @@ c: [
   ['Without `notes` it would take 15 calls. Thanks to the dictionary, each value is worked out only once.', ['15 is how many calls it would make if no results were saved.', '8 is the next number, `f(6)`. The sequence goes 0, 1, 1, 2, 3, 5.']],
   ['The array `t` becomes `[0, 3, 4, 8, 9, 14]`. Now the sum of the last three numbers is a single subtraction: 14 - 4. That\'s what you gain by working out the sums once and saving them.', ['14 is the sum of all the numbers. The first two, which add up to 4, get subtracted.', '5 is only the last number. The 4 and the 1 before it are part of the sum too.', 'You get 6 by subtracting 8 from 14. But 8 is `t[3]`, and the code uses `t[2]`.']],
   ['Always taking the largest gives 5 + 1 + 1 + 1. 4 + 4 would do it with two coins, but this method (greedy) can\'t see that. Filling a table finds it.', ['4 + 4 is the best, but the code tries 5 first, and 5 fits.', 'Three 1s come after the 5. The 5 at the start is a coin too.', 'It would be 8 if they were all 1s. The code starts with the largest coin.']]],
+hg: ['You\'re packing one item, with a weight of 2 and a value of 10, into a bag that holds 6. The value should be 10, but the code packs the same item three times.',
+  'You can\'t open two chests next to each other. The best total should be 10 gold, but the code opens them all.',
+  'You\'re paying 9 gold with coins of 2 and 5. It takes at least 3 coins, but the code says 0.'],
 h: [
   ['There\'s one item in the bag and it\'s worth 10. How many times was it taken to get 30?', 'Going through the capacity from small to large took the same item three times. When there\'s one of each item, go from large to small.'],
   ['20 is the total of all four chests. If you open this chest, which total are you allowed to add it to?', '`last` may already include the previous chest. If you open this one, you have to add it to the answer from two chests back, which is `before`. The right answer is 5 + 5.'],
@@ -10551,6 +10806,9 @@ c: [
   ['The parent of index 4 is at (4 - 1) / 2 = 1, and that\'s 5. The left child of index 1 is at index 3, and that\'s 9.', ['3 is the value at index 2. (4 - 1) / 2 is 1 once the decimals are dropped.', 'The 3 you get from the second calculation is an index. The code prints the value at that index.']],
   ['The 1 added at the end first passes its parent 7, then the 4 at the top. That\'s how the most urgent job reaches the top in two swaps.', ['After the first swap, the 1 is at index 1. The 4 above it is still larger, so there\'s one more swap.', 'The 1 doesn\'t jump straight to the top. It swaps with 7 first, so 7 is the one that ends up at the bottom.', 'The 1 added at the end doesn\'t stay there. It\'s smaller than its parent, so it moves up.']],
   ['100 → 49 → 24 → 11 → 5 → 2 → 0. In a heap of 101 elements, it\'s 6 steps from the very bottom to the top. Compare that with scanning the whole list.', ['A step doesn\'t take away two. It cuts the remaining number in half.', 'You\'d get a number like that by going back one element at a time. The code jumps to the parent at each step.', 'For 10 steps, the heap would need more than a thousand elements.']]],
+hg: ['In a heap, no number should be smaller than the one above it. The first list follows this rule, but the code says it doesn\'t.',
+  'The code should give the position of the smaller number, out of 4 and 2. Right now it gives the position of the larger one.',
+  'Jobs with a lower number are more urgent, so the enemy should run first. This one eats first.'],
 h: [
   ['The first heap follows the rule, but it prints false. At which index is the parent of element 2?', 'In an array that starts at 0, the parent is at `(i - 1) / 2`. `i / 2` is for arrays that start at 1.'],
   ['The children\'s values are 4 and 2. Whose index does the function give?', 'On the way down, you swap with the smaller child. If you move the larger one up, the parent is larger than its smaller sibling and the rule breaks.'],
@@ -10628,6 +10886,9 @@ c: [
   ['`floor` rounds down and turns -0.2 into -1. `int` drops the decimals and turns -0.2 into 0.', ['-10 is to the left of zero. `floor` takes -0.2 down to -1, not up to 0.', '`int` doesn\'t round down, it only drops the decimals. That leaves 0.']],
   ['The circle reaches from 70 to 130, so it touches cells 1 and 2. Both ends count, so you need the + 1.', ['130 / 50 = 2.6. `floor` rounds that to 2, not 3.', '2 - 1 is 1, but there are two cells. That leaves out the + 1 at the end.', 'The center is where cell 2 begins, but the left end of the circle is at 70, and that\'s in cell 1.']],
   ['For an empty cell, `get` returns the empty array you gave it but doesn\'t add it to the dictionary. Searching the map doesn\'t make the dictionary grow.', ['`get` only reads. The function that adds a new entry is `get_or_add`.', 'The orc is in cell (0, 0). The code checks cell (1, 0), and nobody\'s there.', 'The cell it checks is empty, and nothing gets added to the dictionary.']]],
+hg: ['There are two enemies on tile 0. The code finds one.',
+  'Each tile is 32 pixels. An enemy left of zero should be on tile -1, but the code puts it on 0.',
+  'The orc moved from one tile to another. It still shows up on the old one.'],
 h: [
   ['First "a" and then "b" arrive in cell 0. What happens to "a" when "b" arrives?', 'Every add wrote the cell\'s list from scratch. `get_or_add` gives you the list if there is one, and a new one if there isn\'t.'],
   ['-10 and 10 are on opposite sides of zero, but they landed in the same cell. What\'s -10 / 32, and what happens to it next?', '`int` drops the decimals, so both sides of zero landed in the same cell. `floor` always rounds down, so the left side becomes -1.'],
@@ -10795,6 +11056,7 @@ mesaj: {
 ozet: 'In Godot, you split this code into separate scenes: Player, Enemy, Bullet, Camera2D, TileMap. The next job is to build the game in the editor.',
 c: [
   ['The level has 5 columns and 3 rows, and each tile is 32 pixels: 160 × 96. `find` starts counting at 0, so X is at 3.', ['The first calculation uses the length of a row, which is the width. The height comes second.', 'It would be 4 if counting started at 1. The first character is number 0.']]],
+hg: ['After a wall jump, the arrow keys should do nothing for a moment. Time isn\'t up yet, but the character turns back to the wall.'],
 h: [['The lock starts at 0.25 seconds. Is the condition true for that value?', 'The lock is less than 0.5, so it never worked, and the direction key wiped out the knockback. For it to last until the time runs out, you check whether it\'s greater than 0.']],
 g: [['How many coins are in your level? `level` is made of rows. `count_items` should find how many times the character `tile` appears in it. For example, in `["#C#", "CC."]`, `"C"` appears 3 times.', 'Go through the rows first, then the characters of each row. You need two nested loops.']],
 zor: { title: 'Overheating gun',
@@ -10869,6 +11131,7 @@ mesaj: { '40 kişilik dalga': 'Wave of 40', 'Tek düşman': 'A single enemy', '7
 ozet: 'Split over 10 frames, all 40 enemies arrive in a sixth of a second. To the player, it still looks like they all came at once.',
 c: [
   ['The average is 26 ms, but what the player sees is the 80 ms freeze. `max` gives the longest frame.', ['8 is the most common time. The average counts the 80 too: 104 / 4 = 26.', '`max` doesn\'t give the average. It finds the largest number in the array.']]],
+hg: ['10 enemies are waiting, and up to 4 should appear each frame. After the first 4, the rest never come.'],
 h: [['10 enemies are waiting, and 4 of them spawn on the first frame. What should `waiting` be after that?', 'When four enemies spawned, the other six were wiped out too. If you only subtract the ones that spawned, the rest wait for the next frames.']],
 g: [['`frames_needed` should find how many frames a job is spread over. There are `count` jobs, and at most `per_frame` of them get done in a frame. 41 jobs, four at a time, take 11 frames.', 'Even if only one job is left for the last frame, that frame counts too. The division you have now drops the decimals.']],
 kav: { ne: 'The time in which everything in a frame has to be done. For 60 frames per second, that\'s 16.7 ms.', ara: 'Find a spot in a game where the screen freezes for a moment. What could be loading or spawning right then?' },

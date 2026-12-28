@@ -76,6 +76,7 @@ mesaj: Object.assign(feels, FEEL, { 'Çöken zemin': 'Collapsing floor', 'Kamp k
   '{0} günlük planda "{1}" dışarıda kalmış. Söze uyuyor, gerekeni planda, yeri de vardı.': 'The {0}-day plan leaves out "{1}". It fits the promise, what it needs is in the plan, and there was room for it.', 'const {0} yerinde dursun.': 'Keep the const {0} line.' }),
 c: [
   ['`feel` is "fight" first, then "dark". Only "dark" is in the promise list. The sword idea will wait for your next game.', ['"fight" isn\'t in `PROMISE`, so the first line can\'t be true.', 'The answers are swapped. The loop asks about "fight" first.']]],
+hg: ['You have 10 days to finish the game. The work so far takes 8, so another 5 won\'t fit. The code says it will.'],
 h: [
   ['The plan has 10 days, and 8 are taken. Does the code look at how many days the new job takes?', '8 days were taken and the new job needs 5. The check never counted the new job\'s days, so the plan would have reached 13.']],
 g: [
@@ -168,6 +169,9 @@ c: [
   ['In each call, the first `return` that\'s reached ends the function and the lines below don\'t run. You get "low" for 5, "negative" for -5 and "high" for 50.', ['The first call is `f(5)`. The negative number comes second.', '50 isn\'t less than 10. Neither condition is true, so it falls to the last line.']],
   ['`return` only ends the function it\'s in. `_ready` carries on from where it was, and the second potion gets drunk.', ['`return` doesn\'t end `_ready`. There are two more lines there.', 'At full health `return` runs, so that call never reaches the "glug glug" line.', 'Health is 60 in the second call, so the potion gets drunk.']],
   ['A `return` inside a loop ends both the loop and the function, so you get the index of the first empty slot. If there isn\'t one, the code falls through to -1 at the bottom.', ['Slot 2 is empty too, but the code leaves the moment it finds 1.', 'The second bag has no empty slot. Slot 1 has a bow in it.', 'One call returns one value. It stops looking once it finds 1.']]],
+hg: ['Players aged 12 and under get 50 percent off. A player who is exactly 12 doesn\'t get it.',
+  'If you don\'t have enough mana, the spell shouldn\'t happen and your mana should stay the same. The game says it\'s not enough, but takes it anyway.',
+  'A character under 50 health should be hurt, and one with none left dead. The game calls a character with 0 health hurt too.'],
 h: [
   ['Which of the two `if` lines does a 12-year-old match?', '12-year-olds were meant to get the discount too, but `<` left them out. Always try the number right at the edge.'],
   ['Does the function stop after it prints "not enough mana", or does the next line run too?', '`pass` does nothing. The code went on and took the mana anyway. You need `return` to leave the function when something is in the way.'],
@@ -261,6 +265,9 @@ c: [
   ['When you divide two `int` values, the fraction is dropped, so 7 / 2 is 3. Make one of them a `float` and the fraction stays.', ['In the first division both numbers are `int`, so the fraction is dropped.', 'In the second division `b` becomes a `float` first, so the fraction stays.']],
   ['The value is converted to the variable\'s type. As a `float`, 10 is printed as 10.0. When 7.9 goes into an `int`, the fraction is dropped. It isn\'t rounded.', ['The two types are swapped. `speed` is the `float` and `amount` is the `int`.', '`int` doesn\'t round. It drops everything after the point.', '`speed` is a `float`, so it\'s printed as 10.0.']],
   ['If you write `var box = 5` without a type, anything can go in the box later. With `:=`, Godot would have stopped you on the second line.', ['5 was the first value. The second line replaced it with "key".', '"key" is text in quotes, so it\'s a `String`.', '5 isn\'t in the box anymore. The true also shows that there\'s a string inside.']]],
+hg: ['Every value should go up by 1. The game gives an error when it puts the result into a list of `int`s.',
+  'Four frames of 0.25 seconds should add up to 1 second. The timer stays at 0.',
+  'The game should read 12 from the save and add 1. It gives an error while it\'s still reading the number.'],
 h: [
   ['The error message mentions two array types. Which one does `map` give, and which one does `b` expect?', '`map` returns an untyped array, so you can\'t assign it straight to a typed variable. `assign` copies the elements into the typed array.'],
   ['Adding 0.25 four times should make 1. Can `duration` hold a number with a fraction?', '`:= 0` makes the type `int`. The fraction of the 0.25 added on each frame was dropped, so the time stayed at 0. If you\'re tracking time, start with 0.0.'],
@@ -340,6 +347,9 @@ c: [
   ['`b` is a second name for the same dictionary, while `c` is a separate copy. The 5 you set through `b` shows up when you read it through `a` too.', ['`b` isn\'t a new dictionary. A change you make through it shows up in `a` too.', '`c` was copied before the health became 5, so it stayed at 10.']],
   ['An array is passed by reference, so the potion added inside shows up outside too. A number is copied. The function only raised its own copy.', ['Gold is a number. Adding 50 inside doesn\'t reach the outside.', 'The bag is an array. The potion added inside goes into the bag outside too.', 'It\'s the other way round: the array is shared, the number is a copy.']],
   ['`d = []` only points the inner name at a new array, so the bullets outside stay. `clear()` empties the shared array itself.', ['`new_list` doesn\'t delete the bullets. It gives the name `d` to another array.', '`clear()` doesn\'t create a new array. It empties the one it has.']]],
+hg: ['You made a new map from a template and changed one tile. The template changed too.',
+  'The character should leave a trail as it walks, with a point for each step. All the points are in the same place.',
+  'The player should move 10 pixels to the right. The code runs, but the player stays put.'],
 h: [
   ['Changing one cell in the copy changes the template too. Were the inner rows copied as well?', 'Plain `duplicate()` only makes a new outer array, so the inner rows are still shared. `duplicate(true)` copies them too.'],
   ['All three positions in the trail are the same. Were three separate arrays added to the list, or the same array three times?', 'The same array went into the trail three times, so every entry showed the last position. To keep the position at that moment, add a copy.'],
@@ -417,6 +427,9 @@ c: [
   ['The starting value doesn\'t go through the setter, so it stays 1. The next assignment does, and 5 is multiplied by two.', ['`:= 1` is the starting value. The setter doesn\'t run there.', '`x = 5` goes through the setter, where it\'s multiplied by two.']],
   ['A getter doesn\'t store the value. It checks again on every read. When health drops to 25, `wounded` becomes true by itself.', ['`wounded` doesn\'t remember the first answer. On the second read, health is 25.', 'On the first read health is 40, which isn\'t less than 30.', 'It\'s the other way round: you\'re wounded when health gets low. It\'s false at 40 and true at 25.']],
   ['`+=` goes through the setter too. The tank would reach 120 but stops at 100, then loses 5.', ['You subtracted 5 from 120. The tank couldn\'t go above 100.', 'The last change used up another 5 fuel.', '90 is the fuel at the start. The tank filled up in between, then lost 5.']]],
+hg: ['When you have 50 gold, the screen should say 50. It shows the old amount.',
+  'Speed can\'t go over 300. Setting it to 450 should give 300, but it stayed at 0.',
+  'The level text should only update when the level changes. Setting it to 1 when it\'s already 1 sends a signal too.'],
 h: [
   ['At the moment the signal is sent, does `gold` have its new value yet?', 'The signal went out with the old gold, before the new value was assigned. Sending `v`, the new value, fixes it. It\'s tidier to assign first and send the signal after.'],
   ['450 gets limited to 300. But where is that 300 written?', 'The limited number stayed in `v`, and nothing wrote it to `speed`. If you don\'t assign to the variable itself inside the setter, its value never changes.'],
@@ -501,6 +514,9 @@ c: [
   ['`greeting()` is written in the parent class, but the object is a B. The call to `name()` goes to the version in the object\'s own class.', ['`greeting()` is written in A, but the object calling it is a B. The name comes from B too.', 'Once B writes its own `name()`, the one in A doesn\'t run. The two don\'t get joined.']],
   ['A plain enemy gives 10. The golden one gets 10 from `super()`, adds 25 and gives 35. That\'s 45 in total.', ['35 is only the golden enemy\'s reward. There\'s a plain enemy in the list too.', 'You left out the extra 25 that the golden enemy gives.', 'You added 25 to both enemies. A plain one only gives 10.']],
   ['Every Boss is an Enemy, but not every Enemy is a Boss. `is` is true for the parent class too.', ['Boss extends Enemy, and `is` counts that.', 'It only goes one way. `d` was created as a plain Enemy.', 'You have the questions the wrong way round. The first one asks whether the Boss is an Enemy.']]],
+hg: ['An orc chief should have 5 more power than a normal orc. This one has half as much.',
+  'The axe should have a power of 12. The one in the game hits with 1.',
+  'A trap chest should give you a bomb. This one gives you gold.'],
 h: [
   ['The chief\'s power should be 10 + 5. Which class has the 10, and does the chief use it?', 'The chief should have 5 more power than a normal orc. When you write a new function with the same name, the parent\'s doesn\'t run by itself. You call it with `super()`.'],
   ['`Weapon` gets its power when it\'s created. Does the axe give it a number when it\'s created?', 'When a child class has its own `_init`, you have to call the parent\'s yourself. Nobody did, so the power stayed at 1, and Godot didn\'t give an error either.'],
@@ -577,6 +593,9 @@ c: [
   ['`emit` runs the connected functions right away. First "stop" is printed, then the code carries on from where it was and prints "done".', ['A connected function isn\'t saved for the end. It runs on the `emit` line.', 'The function was connected when the signal was sent, so "stop" is printed too.']],
   ['Each enemy creates its own `Health` object. The first one\'s health drops to 6, and the second one\'s stays at 10.', ['That\'s what you\'d get if they shared their health. Here each enemy creates its own `Health.new()` object.', 'The first enemy lost 4 health.', 'The damage went to `a`, and its health is printed first.']],
   ['`Safe.new()` was called once, and both players use that safe. That\'s right if you want a shared safe. If you wanted separate ones, you\'d give each player a new one.', ['Ece\'s gold went into the same safe.', 'That\'s only the gold Ece put in.', 'Both players put gold in the safe.']]],
+hg: ['A character with no health should die once. It dies again with every extra hit.',
+  'When the barrel runs out of health, it should explode. You broke it, but nothing happened.',
+  'You dealt 3 damage to one of two orcs. The one you didn\'t touch lost health too.'],
 h: [
   ['What is `d` after four hits? For which of those hits is the condition that sends the signal true?', 'After 0, `d` becomes -1 and -2, and `<= 0` was true for all of them. `== 0` is only true once.'],
   ['`barrel` sends the signal. Whose signal is the barrel\'s message connected to?', 'The barrel\'s message was connected to the orc\'s signal too. Nobody was listening to the barrel.'],
@@ -663,6 +682,9 @@ c: [
   ['`b` is a second name for the same Resource as `a`, so it prints 3. `duplicate()` gave you a separate object, and its health stayed at 10.', ['`b = a` doesn\'t make a copy. Both point to the same object.', '`c` was copied as a separate object before the health became 3.']],
   ['Each `new()` creates a separate Resource. Fields you don\'t fill in keep the starting value written in the class.', ['That\'s what you\'d get if the name and price were shared. Here `new()` was called twice.', 'The name was never set for `b`, so it\'s still the starting value "?".', '`a.name` was changed, so the first line says "potion".']],
   ['`health` is a number copied when the slime was created, so it stays at 30. `data` points to the shared object and reads the 50 there.', ['`health` is a number. A later change to `max_value` doesn\'t affect it.', '`data` isn\'t a copy. When `v` becomes 50, you read 50 there too.', 'The slime\'s own health is printed first, then the shared data.']]],
+hg: ['You fired your weapon once. The bullet count in the weapon\'s recipe went down too, so the next weapons will come out short.',
+  'You hit a 40-health orc for 15, so it should be at 25/40. Its health is the same, but its maximum went down.',
+  'The boss\'s data file says 500 health. It enters the scene with 10.'],
 h: [
   ['Are the gun that uses up bullets and the template two separate objects?', 'Your gun was the same object as the template. Take your own copy with `duplicate()` and the template keeps its 6 bullets. Keeping the bullet count in a separate variable would work too.'],
   ['The health bar shows 40/25. Which of the two numbers did the hit change?', 'The damage was written to the shared data, on the maximum health. That number should stay fixed, and the orc should keep its changing health in its own `health` variable.'],

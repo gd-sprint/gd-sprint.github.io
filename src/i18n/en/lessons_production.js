@@ -61,6 +61,9 @@ c: [
   ['Opposite directions give -1, and directions at a right angle give 0.', ['You get 1 when both arrows point the same way. Right and left are opposites.', 'You swapped the two. The opposite directions are printed first, then the ones at a right angle.']],
   ['3 × 2 + 0 × 5 = 6. When the directions don\'t have a length of 1, the result can go past 1 and you can\'t compare it with a cosine. Normalize both first.', ['1 is only the upper limit for directions with a length of 1. These are longer.', 'x is multiplied by x, and y by y. 3 and 5 don\'t get multiplied.', 'You\'d get 0 if the directions were at a right angle. Both of these point partly to the right.']],
   ['In Godot 2D, up is negative y. (3, -9) is up, so it\'s in front. (3, 9) is down, so it\'s behind.', ['You took positive y as up. On the screen, y grows as you go down.', 'The second target\'s y is positive, so it\'s below. That\'s behind someone looking up.', 'The first target\'s y is negative, so it\'s above. That\'s exactly where they\'re looking.']]],
+hg: ['The enemy is facing right, and you\'re on its left. It thinks you\'re in front of it.',
+  'The guard should see up to 60 degrees to each side of where it\'s facing. You\'re straight above it, but it sees you.',
+  'The victim is facing right and you\'re on the left, so you\'re behind them. The game doesn\'t count it as a backstab.'],
 h: [
   ['The target is at 50 and you\'re at 100. Does the code take your position into account?', 'The code used the target\'s position, but it needs the direction from you to the target. `direction_to` gives you that.'],
   ['What unit does `cos` expect? Is 60 in degrees here, or in radians?', '`cos` expects radians. The cosine of 60 radians is about -0.95, and with that limit the guard can see almost everything behind him. Convert the degrees with `deg_to_rad`.'],
@@ -148,8 +151,11 @@ c: [
   ['12 isn\'t less than 10. Subtract 10 and 2 is left. 2 < 5, so b is picked.', ['a\'s share goes from 0 to 10. 12 is past it.', 'To get "?", the number would have to reach the total, which is 15.']],
   ['Gold\'s share starts at 0 and ends when it gets to 70. With 70, the weight is subtracted and the 0 that\'s left falls in the potion\'s share.', ['`<` doesn\'t include 70 in gold\'s share. 70 isn\'t less than 70.', '69.9 is still less than 70, so you get gold.', 'The 0 left after 70 is less than the potion\'s 30. The potion is found.']],
   ['Every empty chest raises the chance by 0.1. At the third chest the chance is 0.3 and the dice is 0.25, so the sword dropped. If the chance had stayed at 0.1, all four chests would have been empty.', ['The sword dropped at the third chest and `break` ended the loop. The fourth chest was never opened.', 'The first dice is 0.5 and the chance is 0.1. The dice isn\'t less than the chance.', 'At the second chest the chance is 0.2 and the dice is 0.35. Close, but not enough.']]],
+hg: ['0 to 49 should give a, 50 to 89 should give b, and 90 and up should give c. You rolled 60, but the code gives c, not b.',
+  'The chest has 30 shares of arrows and 10 of bows, so it can never be empty. This one is.',
+  'After two empty chests, the third should always have a sword, and then the count starts over. Six chests should give 2 swords, but gave 4.'],
 h: [
-  ['60 is past a\'s share. When the code gets to b, what should `roll` be?', 'The weight of the item you passed wasn\'t subtracted from the number. 60 isn\'t less than any of the weights, so you always got the last item.'],
+  ['60 is past a\'s share. When the code gets to b, what should `roll` be?', 'The weight of the item you passed was added to the number instead of subtracted. 60 went up to 110, which isn\'t less than any of the weights, so you got the last item.'],
   ['What do the weights in the table add up to? How big can the roll get?', 'The weights add up to 40, but the roll went up to 100. More than half of the rolls landed outside the table. Multiply the dice by the total.'],
   ['What should `misses` be after the sword drops? Follow its value over six chests.', 'The counter wasn\'t reset after the prize, so every chest from the third one on gave a sword.']],
 g: [
@@ -235,6 +241,9 @@ c: [
   ['c was undone first, then b. `pop_back` gives you the last one added, so the first one to redo is b.', ['c was the first one undone, but then b was added after it. `pop_back` takes the last one.', '`pop_back` also removes the element from the array. b isn\'t in `history` anymore.']],
   ['"right" was undone, then a new move came in and `upcoming` was emptied. That leaves "left" and "stop".', ['The new move calls `upcoming.clear()`, so "right" doesn\'t stay there.', '`revert` took "right" out of `history`.', '"right" was first taken out of `history`, then cleared from `upcoming`. It\'s in neither of them.']],
   ['`history` holds the old colors: blue, red, green. The first undo brings back green, the second one red.', ['That\'s the color after the first undo. There\'s one more.', 'You\'d need one more undo to get back to the blue you started with.', 'Yellow is the color before the undos.']]],
+hg: ['You moved 5 steps, then 3, and undid the last move. You should be at 5, but you\'re back at the start.',
+  'You moved 4 steps, then 1. Undo should take back the last move, but this code takes back the first.',
+  'You painted a blue wall red, then undid it. The wall is still red.'],
 h: [
   ['Which numbers are in `history` after two moves? Can the undo subtract 3?', 'The code wrote the place you arrived at into `history`, not the step. It stored 5 and 8 instead of 5 and 3, so the undo subtracted 8.'],
   ['The last move was 1 step. How many steps did the undo take off?', '`pop_front` takes the oldest move. Ctrl+Z undoes the last thing you did, so you need `pop_back`.'],
@@ -336,6 +345,9 @@ c: [
   ['A number that comes from JSON becomes a float, so it prints 10.0. "mana" isn\'t in the save, so you get the 3 you gave it, and that one stays an int.', ['`health` was read from text. Numbers from JSON become floats.', '`get` returns its second value when the key isn\'t there. That value is 3.']],
   ['Every number from JSON becomes a float, even the ones inside an array. To avoid showing "7.0 gold" on the screen, convert it with `int()`.', ['The text says 3 and 4, but once they\'re read they become 3.0 and 4.0.', 'These are numbers, not text. `+` adds them, it doesn\'t put them side by side.', 'When you add two floats, the result is a float too.']],
   ['In JSON, a key is always text. You save it as 1 and it comes back as "1". That\'s why a save that uses level numbers as keys can look like it lost its data.', ['The key in the first dictionary was 1. It changed when it was turned into text and read back.', '1 and "1" don\'t count as the same key, and only one of them is in the dictionary.', 'The data isn\'t lost. Its key is there, as text.']]],
+hg: ['When the save opens, it should say "Level 4". There\'s an extra ".0" after it.',
+  'Old saves have no version in them, so the game should treat them as version 1. Right now an old save won\'t open.',
+  'You turned the music off and saved. When you open the game, the music is playing again.'],
 h: [
   ['`level` was saved as 4. What type does it have once it\'s read from text?', 'JSON gives you numbers as floats. Convert it with `int()` before you print it, and you\'ll see 4.'],
   ['Which keys does this old save have? Which one is the code looking for?', 'The old save has no "version", so reading it with square brackets stopped the game at startup. Use `get` and give it a value for when the key isn\'t found.'],
@@ -428,6 +440,7 @@ mesaj: { 'iksir': 'potion', 'kılıç': 'sword', 'anahtar': 'key', 'elmas': 'gem
   'Çantada {0} {1} olmalıydı, count {2} diyor.': 'The bag\'s {1} count should be {0}, but count says {2}.', 'Sandıkta {0} {1} olmalıydı, {2} var.': 'The chest\'s {1} count should be {0}, but it\'s {2}.', '{0} göz dolu olmalıydı, used {1} diyor.': 'The number of full slots should be {0}, but used says {1}.', 'Kesede {0} altın olmalıydı, {1} var.': 'The purse should have {0} gold, but it has {1}.' },
 c: [
   ['5 items fit in one slot, and the sixth opens a new one. With no items, no slot is used.', ['6 / 5 = 1.2. `ceil` rounds that up to 2, because the one item left over needs a slot too.', 'With 0 items the division gives 0, and `ceil` doesn\'t turn that into 1.']]],
+hg: ['The bag should hold 2 items at most. This one took 3.'],
 h: [
   ['There are 2 keys in the bag and a third one comes in. Is the condition true at that moment?', 'Three keys went into a bag with two slots. The check only said "full" after the limit had already been passed.']],
 g: [
@@ -526,6 +539,7 @@ mesaj: { 'Kılıç gidince bir göz açılıyordu. Çekiç ona sığmalıydı.':
   'Eklenen eşya çantada duruyor: {0}': 'An added item stays in the bag: {0}', 'Dolu çantaya yeni eşya girmiyor: {0}': 'A full bag takes no new item: {0}', 'Olmayan eşya çıkarılamıyor: {0}': 'You can\'t take out an item that isn\'t there: {0}', 'Çıkarınca yer açılıyor: {0}': 'Taking something out makes room: {0}' },
 c: [
   ['There was no room, so the function returned without touching the chest. The item is still where it was.', ['`room` is 0, so the first condition was true and the function ended there.', 'Once `return false` runs, the code never gets to the `chest -= 1` line below.']]],
+hg: ['The potion costs 30 gold, and you have 10. The shop sells it anyway, and your gold drops below zero.'],
 h: [
   ['A player with 10 gold is trying to buy a potion that costs 30. Does the condition that should stop them look at the price?', 'The condition didn\'t look at the price. It only asked whether the gold was below zero. A player with 10 gold bought a 30-gold potion on credit.']],
 g: [
@@ -636,6 +650,9 @@ c: [
   ['In total, 4 × 0.3 = 1.2 seconds add up. That holds two full 0.5s, with 0.2 left over.', ['0.1 seconds are left over from the first time. Add 0.3 twice more and the timer passes 0.5 again.', 'Each step adds 0.3, and that alone isn\'t enough for 0.5.']],
   ['Each bullet goes back to the pool when it\'s done, and the next shot takes it. One bullet was enough for three shots.', ['The pool was only empty on the first shot. The later ones took the bullet that was there.', 'The pool was empty on the first shot, so one bullet had to be made.', 'The first bullet was back in the pool before the second shot, so no new one was made.']],
   ['3 × 1.0 + 2 × 2.5 = 8.0. When the waves are a list, you can work out how many seconds the level takes without playing it.', ['You only added the intervals. Each interval repeats as many times as there are enemies.', 'That\'s only the length of the second wave. The first one takes another 3 seconds.', 'You added up the enemies and the intervals separately, then multiplied. Multiply each wave by its own interval.']]],
+hg: ['0.4 of an enemy builds up each frame, and one should appear at every 1. Ten frames should give 4 enemies, but gave 3.',
+  'The boss should come after the slime and orc waves. The waves end, but you get an error instead of the boss.',
+  'An enemy should appear every 0.4 seconds. 90 frames is 1.5 seconds, but you got 90 enemies instead of 3.'],
 h: [
   ['10 steps take 4 seconds. When the timer gets to 1.2, what happens to the extra 0.2 seconds?', 'It should happen 4 times in 4 seconds. Resetting the timer wiped out the 0.2 seconds left over each time.'],
   ['What are the index numbers of the two waves? How high does `order` get?', 'There are two waves, at index 0 and 1. `<=` tried to read a third one, and the game stopped before the boss came.'],
@@ -732,6 +749,7 @@ mesaj: { 'Bu hâlâ ilk oyun. Sahnedeki "Yeni oyun" düğmesine bas.': 'This is 
   '"Dördüncü odada telefonu bıraktım."': '"I put my phone down in the fourth room."', '"Dövüşleri sevdim ama oyun bana yavaş geldi."': '"I liked the fights, but the game felt slow to me."', '"Bütün dövüşler birbirine benziyor."': '"All the fights feel the same."', '"Bitirdim ama ne yaptığımı hatırlamıyorum."': '"I finished it, but I don\'t remember what I did."', '"Biraz amaçsız geldi."': '"It felt a bit pointless."', '"Tek kalple yürüdüm, çok gerildim. Sonra da öldüm."': '"I walked around with one heart and got really tense. Then I died."', '"İlk iki oda çok iyiydi."': '"The first two rooms were great."', '"Sonlara doğru esnemeye başladım."': '"I started yawning toward the end."', '"Bu oyun çok zor."': '"This game is too hard."', '"Dikkat ettim ama yine öldüm."': '"I was careful and still died."' },
 c: [
   ['The total is 100 seconds, and 60 of them are walking. To find a share, you divide by the whole time.', ['You get 150 by dividing the walking time by the fighting time. The number to divide by is the sum of the two.', '40 is the share of fighting. The function was given the walking time.']]],
+hg: ['Players used the bow 9 times and the sword 4 times. The code says the sword was used most.'],
 h: [
   ['The bow was used 9 times. When it\'s the sword\'s turn, what is `top`?', 'The record always stayed at 1, so the last weapon with more than 1 won. When you find a new leader, save its count too.']],
 g: [

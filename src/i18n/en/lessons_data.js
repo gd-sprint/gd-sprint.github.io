@@ -58,6 +58,9 @@ c: [
   ['`append` adds 16 to the end, so the array has 4 elements. `-1` gives you the last element, which is now 16.', ['That\'s how it was before 16 was added. `print` runs after that.', 'The last element is right, but adding 16 brought the count up to 4.']],
   ['When the first element goes, the others move up one place. A turn-based game answers "whose turn is it?" this way.', ['The orc was at index 0, and `remove_at(0)` removed it.', 'The slime did move to the front. But the orc is gone, so there are 2 enemies left.', 'The ogre moved up one, but it\'s still behind the slime, at index 1.']],
   ['`c` is a copy of the number, so changing it doesn\'t touch the array. To change the array, you\'d write `healths[i] -= 5`.', ['`c` is what goes down. The new value is never written back to the array.', 'The loop treats both elements the same way. Nothing is written to the array for the first one either.']]],
+hg: ['Three enemies have 7, 3 and 9 health. The weakest should come out as 3, but the code says 0.',
+  'You saved at levels 3, 6 and 9. The game should continue from the last one, but that save won\'t load.',
+  'You saved your bag, then put a bomb in it. The save should only have the rope, but the bomb is in there too.'],
 h: [
   ['Is any of 3, 7 and 9 less than 0? Where does `best` get its first value?', 'All the numbers are greater than 0, so `best` never changed. Start the search with the first element of the array and it finds 3.'],
   ['There are three saves, and the first one has index 0. What\'s the index of the last one?', 'An array of three elements has the indexes 0, 1 and 2. There\'s no `d[3]`, so the game gave an error. `d[-1]` is a shorter way to write it.'],
@@ -132,6 +135,9 @@ c: [
   ['The potion was already there, so its number became 3. `"arrow"` is a new entry, so the dictionary has 2 keys.', ['1 was added to the potions, and `print` runs after that.', '`"arrow"` got a new entry of its own. `size()` counts that one too.']],
   ['`get` only looks. It can\'t find the arrows, so it gives you 5, but it doesn\'t add anything to the dictionary.', ['5 is only the answer you were given. The dictionary still has one entry, the rope.', 'The second value says what to give when the name is missing. Here that\'s 5, not 0.', 'You\'d get null if there were no second value. Here it\'s 5.']],
   ['The loop goes through the keys. The same name is looked up in both the bag and the prices: 2 × 20 + 3 × 5 = 55.', ['25 would be right if you had one of each item. The bag has 2 potions and 3 arrows.', 'The 5 items don\'t all cost the same. Each item\'s count is multiplied by its own price.', '5 is the number of items in the bag. The code multiplies by the prices too.']]],
+hg: ['You have 3 arrows in your bag and no potions. The total should be 3, but the game gives an error while looking for potions.',
+  'You have 4 potions and 6 arrows in your bag. That makes 10 items, but the count fails right at the start.',
+  'You turned the sound down from 80 to 30. The game still plays at 80.'],
 h: [
   ['Does the bag have an entry for potions? How is the number of potions being read?', 'Reading a missing key with square brackets gives an error. `get("potion", 0)` gives 0 when there\'s no entry, and the game goes on.'],
   ['What is `name` on the first pass of the loop, a number or a string?', 'On a dictionary, `for` gives you the key, which is the string "potion". To get how many there are, write `env[name]`.'],
@@ -246,6 +252,12 @@ c: [
   ['The lambda takes a copy of `n` as it is at that moment, so the `n` outside doesn\'t change. If you want to share the number, keep it in an array, a dictionary or a class variable.', ['The lambda ran twice, but it increased its own copy.', 'The first call doesn\'t touch the `n` outside either.']],
   ['`bind(7)` adds the value at the end, so `power` is always 7. You give the target on each call.', ['The value from `bind` comes after the one you give, not before it.', '`attack` is called twice, and the second target is the slime.', '"slime" is the target of a separate call. In the first call, `power` is 7.']],
   ['First 5 is filtered out, leaving 12 and 8. `reduce` starts adding from the 100 you gave it: 100 + 12 + 8.', ['12 + 8 is right, but the addition starts from 100, not from 0.', '5 isn\'t greater than 6, so it never gets added.', '100 is only the start. The two remaining hits are added on top.']]],
+hg: ['Enemies with no health left should leave the list. The middle one is dead but still on it.',
+  'The power-up should double every damage value. 5 and 10 should become 10 and 20, but there are no numbers left at all.',
+  'Swords with no durability left should be thrown away. You\'re left with only the broken one.',
+  'The list should go from smallest to largest. After sorting, it\'s still mixed up.',
+  'The power-up should double damage values of 4 and 5. Right now there\'s an error, and neither one changes.',
+  'Every price in the shop should triple. After the raise, the prices are gone.'],
 h: [
   ['`filter` found the ones that are alive, but where did the result go?', '`filter` doesn\'t touch the array you have, it gives you a new one. Store that in `healths` and the printed list changes too.'],
   ['The array has null where the numbers should be. Does the lambda give back the result it calculates?', 'A lambda is a function too. Without `return` it gives back null, so both elements of the array became null.'],
@@ -322,6 +334,9 @@ c: [
   ['Each letter is counted twice. `print` writes the two values with no space in between, so you see 22 on the screen.', ['A comma doesn\'t add the numbers, it prints them side by side.', '`print` doesn\'t add a space by itself. If you want one, put in `" "`.']],
   ['The double space creates an empty piece as well. The `false` at the end drops it, which is what you want when you count words.', ['The line with `false` drops the empty piece. The smaller number comes from that line.', 'There\'s no `false` on the second line, so the empty piece is counted too.', '`split` doesn\'t merge identical words. The two "hit"s are counted separately.']],
   ['On a tie, `>` keeps the first one it found. The rope also has 7, so it can\'t beat the bomb. With `>=`, the last one would win.', ['The rope has 7 too, but for `>` equal isn\'t enough. It has to be larger.', '7 is the number in `many`. The code prints the name in `best`.', 'The arrow led on the first pass, but then the bomb beat it with 7.']]],
+hg: ['You beat two slimes. The game counted three.',
+  'You beat two orcs. The game counted one.',
+  'You beat 4 slimes and 2 orcs, which makes 6. You get an error instead of the total.'],
 h: [
   ['When a slime is seen for the first time, what does the code take as its old count?', 'Something you haven\'t seen yet has a count of 0. With 1 as the default, every count came out one too high.'],
   ['When the second orc comes, what happens to the old number in the dictionary?', 'Every orc set the number back to 1. Get the old number with `get`, add 1 to it, and you get 2.'],
@@ -429,6 +444,9 @@ c: [
   ['When you remove from the end, the elements that move are ones you\'ve already looked at. None get skipped, and both even numbers are removed.', ['4 is the first element checked, because the loop starts at the end. It\'s even, so it\'s removed too.', 'The condition picks what gets removed. The even numbers go, they don\'t stay.']],
   ['The key is held for six frames, but the weapon fires once every three: on frames 0 and 3. `wait` sets the speed of an automatic weapon.', ['After each shot, `wait` becomes 3. The weapon stays silent until it\'s down to 0.', 'The third shot would be on frame 6, but the loop ends at 5.', 'On frame 3, `wait` is 0 again and the weapon fires once more.']],
   ['`i` is -1, 0 and 1 in turn. A shotgun spreads its pellets like this: one goes straight, the other two go to the sides.', ['`range(-1, 2)` starts at -1, not at 0.', '`range` stops before the second number, so there\'s no 2.']]],
+hg: ['The bullet should travel 500 pixels per second. A second has passed, but it\'s only halfway there.',
+  'Bullets that run out of time should be removed. Two of the three have, but the game gives an error halfway through.',
+  'You have two bullets and only moved one. They both moved.'],
 h: [
   ['The bullet moved 250 pixels twice. What happens to its old position on the second frame?', '`=` set the bullet\'s position to 250 on every frame. `+=` adds the distance covered to the old position.'],
   ['When the first bullet is removed, which position does the second one move to? Does the loop look there again?', 'Removing from the start made the second bullet move up and get skipped. The array also got shorter, so at the end the loop looked at an index that wasn\'t there and gave an error. Going from the end to the start avoids both.'],
@@ -515,6 +533,9 @@ c: [
   ['Each object has its own variables. `increase()` was called twice on `a`, and `b` stayed where it was.', ['`b` was made with a separate `Box.new()`. It doesn\'t share a counter with `a`.', 'The two calls aren\'t split between the boxes. Both were made on `a`.']],
   ['With numbers, the loop variable is a copy. With objects, `s` points to the slime itself, so its health really goes down.', ['That\'s how it would be with the numbers from the array lesson. Here `s` is the slime itself, not a copy.', 'The two hits don\'t go to the same slime. The loop moves to the next one on each pass.', 'The loop gets to the second slime too, and its health also goes down by 2.']],
   ['A door toggled twice is closed again. The third `toggle()` opens it and returns its new state.', ['The door starts closed: toggle it once and it\'s open, twice and it\'s closed.', 'The `toggle()` inside `print` runs too, and flips the door once more.', 'The second `toggle()` closed the door again. That\'s the state printed first.']]],
+hg: ['You made an enemy with 50 health. It came out with 10.',
+  'A new chest should hold 25 gold. The game can\'t find any gold in it and gives an error.',
+  'You beat one of two enemies. The other one ran out of health too.'],
 h: [
   ['The value 50 does reach `_init`. Which `health` changes there?', 'With `var` in front, a new `health` was made inside the function. The object\'s own health stayed at 10.'],
   ['The blueprint for the chest is ready. Was a chest ever made from it?', '`Chest` is only the name of the blueprint. To have a real chest, write `Chest.new()`.'],

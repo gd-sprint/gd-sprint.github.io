@@ -543,10 +543,11 @@ func pick(t, roll):
 	for e in t:
 		if roll < e[1]:
 			return e[0]
+		roll += e[1]
 	return t[-1][0]
 
 func _ready():
-	print(pick([["a", 50], ["b", 40], ["c", 10]], 60))`, 4, '\t\t\treturn e[0]\n\t\troll -= e[1]', 'b', 'Geçilen elemanın ağırlığı atıştan çıkarılmıyordu; ortadaki elemanlar hiç seçilemez.'],
+	print(pick([["a", 50], ["b", 40], ["c", 10]], 60))`, 5, '\t\troll -= e[1]', 'b', 'Geçilen elemanın ağırlığı atıştan çıkarılacağına ekleniyordu; ortadaki elemanlar hiç seçilemez.'],
 k: ['Bag yöntemi: [[class Bag]], [[_init(e: Array)]]; [[pull() -> Variant]] sondan bir eleman çıkarır, torba boşalınca baştaki içerikle yeniden dolar. (Karıştırma yok.)', 'class Bag:\n\tfunc _init(e: Array):\n\t\tpass\n\tfunc pull() -> Variant:\n\t\treturn null', 'class Bag:\n\tvar original: Array\n\tvar remaining: Array\n\tfunc _init(e: Array):\n\t\toriginal = e.duplicate()\n\tfunc pull() -> Variant:\n\t\tif remaining.is_empty():\n\t\t\tremaining = original.duplicate()\n\t\treturn remaining.pop_back()', [['var t = Bag.new([1, 2, 3])\nreturn [t.pull(), t.pull(), t.pull(), t.pull()]', '[3, 2, 1, 3]', 'Boşalınca yeniden dolar'], ['var a = [1, 2]\nvar t = Bag.new(a)\nt.pull()\nreturn a', '[1, 2]', 'Verilen dizi aynı kaldı']]] } });
 
 D('komut', 'b', 'Command pattern: geri al, yinele', {

@@ -368,7 +368,7 @@ var gold := 0:
 
 func _ready():
 	changed.connect(func(v): print(v))
-	gold = 50`, 5, '\t\tchanged.emit(v)', '50', 'Signal, değer atanmadan önce eski değeri yayıyordu. Yeni değeri yay (daha da iyisi: önce ata, sonra yay).'],
+	gold = 50`, 5, '\t\tchanged.emit(v)', '50', 'Signal, değer atanmadan önce eski değeri yayıyordu. Yeni değeri yay (daha da iyisi: önce ata, sonra yay).', 6],
 k: ['[[var sound := 0.5]]: setter değeri 0.0 ile 1.0 arasında tutsun. [[var silent: bool]]: getter, ses 0 ise true.', 'var sound := 0.5\n\nvar silent: bool', 'var sound := 0.5:\n\tset(v):\n\t\tsound = clampf(v, 0.0, 1.0)\n\nvar silent: bool:\n\tget:\n\t\treturn sound == 0.0', [['sound = 3.0\nreturn sound', '1.0', 'Üst sınır'], ['sound = -1.0\nreturn silent', 'true', 'Sessiz'], ['silent', 'false']]] } });
 
 D('kalitim', 's', 'Inheritance: extends, super, is', {

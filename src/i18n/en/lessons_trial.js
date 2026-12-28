@@ -31,6 +31,8 @@ ozet: 'You\'ll do this a lot when you make games: change a number, run it, try i
 c: [
   ['200 goes where it says `SPEED`. The second line adds 50 to it and prints 250.', ['`SPEED` isn\'t in quotes, so its value gets printed, not its name.', 'Both are numbers, so `+` adds them. It doesn\'t put them side by side.']],
   ['The names are replaced by their values, which gives 3 × 20.', ['You\'d get 320 by writing 3 and 20 next to each other. `*` multiplies.', 'There are no quotes, so you get the result, not the calculation itself.']]],
+hg: ['The character should walk at 300 pixels per second. Right now it doesn\'t move at all.',
+  'The character should walk at 100 and run at 250. Right now running is no faster than walking.'],
 h: [
   ['The value on the screen is `SPEED`. Which line gives it that value?', 'The `print` line is fine. It prints whatever `SPEED` is. Change the 0 to 300 and the output is right too.'],
   ['The walking speed is correct, only the running speed is wrong. Which constant holds that number?', '`SPEED` is the walking speed and `RUN` is the running speed. Both were 100, so the run key didn\'t change anything.']],
@@ -99,6 +101,9 @@ c: [
   ['`print` writes the values between the commas side by side, with no space in between. The space here comes from inside the text `"Health: "`. `2 + 3` has no quotes, so it gets worked out.', ['`2 + 3` isn\'t in quotes, so it gets worked out.', 'The comma is there to separate the two values. It isn\'t printed.']],
   ['A line that starts with `#` is a note, so Godot skips it. The multiplication is outside the quotes, so it gets worked out.', ['The trap line starts with `#`, so it doesn\'t run.', '`4 * 5` is outside the quotes, so its result is printed.']],
   ['`print` writes values side by side with no space. `prints`, with an s at the end, puts a space between them.', ['Only `prints` adds the space. The first line uses `print`, and there\'s no space at the end of the text "Wave".', 'Commas separate the values. They don\'t show up on the screen.']]],
+hg: ['When the game opens, it should say "Ready" and then "Go". It stops with an error at the second one.',
+  'When the game opens, the screen should say "Game ready". The game opens, but the screen stays empty.',
+  'A critical hit triples 8 damage. The screen shows the calculation instead of the result.'],
 h: [
   ['Compare the two `print` lines. In which one can\'t Godot tell that the word is text?', 'Text goes in quotes. Without them, Godot took the word `Go` for a variable name and couldn\'t find a variable called that.'],
   ['There\'s no error message, but "Game ready" wasn\'t printed either. So nobody is calling the function. What name does Godot look for at the start?', 'Godot looks for the name `_ready`, underscore included. If you write `ready`, Godot shows no error, but nobody calls the function.'],
@@ -214,6 +219,9 @@ c: [
   ['The speed becomes -400, -300, -200, -100 and 0. That\'s five frames.', ['The loop stops when the speed reaches 0 on the fifth frame. The sixth never runs.', 'After four frames the speed is still -100, so the character is going up.']],
   ['The first two presses use up both jumps. On the third there are 0 left, so nothing happens. A double jump is written with a counter like this.', ['With 0 jumps left, the `if` isn\'t true, and the counter doesn\'t go below zero.', 'There\'s no jump left for a third one.']],
   ['The speed becomes 650, 700 and 700 again. `min` gives the smaller of two numbers, so 700 becomes the limit.', ['Adding 50 three times would make 750, but `min` doesn\'t let it go above 700.', '650 is the speed on the first frame. The loop runs three times.']]],
+hg: ['You should be able to jump for 0.1 seconds after leaving a platform. That time is up, but the game still lets you.',
+  'To jump, you need to have just pressed the key and just left the ground. Right now you jump without pressing anything.',
+  'Letting go early should halve your speed on the way up and leave falling alone. Right now it\'s the other way around.'],
 h: [
   ['How does `coyote` change while the character is in the air?', 'The timer was going up in the air, so it never ran out. Subtract the time passed and it ends after 0.1 seconds.'],
   ['Why is the result true when `buffer` is 0? Look at the word between the two conditions.', 'With `or`, one true condition is enough. `and` needs both, so the character doesn\'t jump by itself.'],
@@ -297,6 +305,8 @@ ozet: 'A button is pressed, something enters an area, a timer runs out. Godot te
 c: [
   ['When the first signal was sent, `bell` wasn\'t connected yet. Signals don\'t keep old messages, so only the second one arrives.', ['Nobody was listening when message 1 was sent.', '`bell` was connected before the second message, so it hears that one.']],
   ['Each `emit` runs the connected function once: 10 - 3 - 4 = 3.', ['`decrease` is connected to the signal, so the health goes down when it\'s sent.', 'You only subtracted the second hit. The first one took 3 health too.']]],
+hg: ['Each coin is worth 10 points, and the screen should show the total. You took a second coin, but it still says 10.',
+  'You should get 100 points once when the enemy dies. Hit it again after that, and you get them again.'],
 h: [
   ['`write` prints the number it\'s sent. Where does that number come from?', 'The signal always carried 10. The total is in `score`, and that\'s what it should send.'],
   ['What\'s the health after the second hit? Is the condition that sends the death signal true for that number too?', 'After the second hit the health is -10, so `<= 0` was true again. `== 0` is only true for the hit that ends the health.']],
@@ -369,6 +379,7 @@ testler: { 'Sandığı görmezden gelmek kaybettiriyor': 'Ignoring chests loses'
 ozet: 'Think of a sword that\'s strong but slow. The player gains power and gives up speed.',
 ayar: ['Light the chest burns', 'Gold in the chest'],
 c: [['The chest opens on the first try and `chest` becomes false. On the other two tries the condition isn\'t true.', ['To get 70, the chest would have to open three times. `chest` becomes false after the first.', 'On the first try the chest was still closed, so you got 20 gold.']]],
+hg: ['You have 5 mana, and the fire spell uses 3. You should get to cast it once, but the game lets you do it twice.'],
 h: [['How much mana should be left after the first spell? Look at the line that changes the mana.', 'The code didn\'t lower the mana, it set it to the price of the spell. The mana stayed at 3, so you could cast forever.']],
 g: [['A heavy attack uses 30 stamina. `heavy_attack(stamina)` should return what\'s left. If there isn\'t enough, there\'s no attack and `stamina` stays as it is.', 'Exactly 30 stamina is enough for the attack and leaves 0.']],
 s: { s: 'You have two turns left and can do one thing per turn. The mine holds 30 gold, but it collapses at the end of this turn. The chest holds 40 gold, and it will wait. How much gold does it cost you to open the chest this turn?',

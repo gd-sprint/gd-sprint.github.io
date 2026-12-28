@@ -81,6 +81,7 @@
      yazi: { 'Merhaba, Godot!': 'Hello, Godot!' }  koddaki yazılar ve notlar. Kod, çıktı, şık ve test beklentisine birlikte uygulanır.
      title, gorev, hints, steps: [{ baslik, gorev, hints }], testler: { 'Türkçe ad': 'English' }, ozet, js: { sıra: test fonksiyonu }
      b k d c h g s kav: rewrites.js'teki YENIDEN ile aynı; h satırında "şu anki çıktı" yazılmaz, yazi'dan gelir.
+     hg: [hata avı sorularının girişi, sırayla]
      zor: { title, gorev, hints, ozet, js }, kiyas: { soru, etiket, a }, bedel: { kim, feda }, tasarim: { fikir, kaynak }, ayar: [etiket]
      mesaj: { 'Hep saldıran {0} kazandı.': '...' }  test fonksiyonlarının mesajları, sözlüğe eklenir
      plan: [], planSoru: [], sorular: [[soru, [şıklar], açıklama]], boss: ad, ara: üst yazı, adlar: [], olcer: [etiket], yan: [iki etiket]  yalnızca derste varsa. zor içinde ayar, adlar, olcer de olabilir */
@@ -112,6 +113,7 @@
     const y = {}; for (const k of ['b', 'k', 'd', 'c', 'g', 's', 'kav']) if (o[k]) y[k] = o[k]; if (o.h) y.h = o.h.map((x, i) => [x[0], x[1], q[i] && q[i].actual]);
     if (bilO && o.b && o.b.o.length !== bilO.length) throw new Error(id + ': bilmece şık sayısı');
     if (kavO && o.s && o.s.o.length !== kavO.o.length) throw new Error(id + ': kavram şık sayısı');
+    if (o.hg) { const h = q.filter(Boolean); if (h.length !== o.hg.length) throw new Error(id + ': hata avı girişi sayısı'); h.forEach((x, i) => { x.g = o.hg[i]; }); }
     if (o.k || o.b) root.YENIDEN(id, y);
     const ad = t => { if (t.label && o.testler && o.testler[t.label]) t.label = o.testler[t.label]; };
     const koy = (H, x) => {

@@ -38,7 +38,7 @@ function makeT(prog, src, L) {
     vi: (x, y) => new GD.V2(x, y, true),
     f: x => new GD.F(x),
     sim: o => new GD.Sim(prog, o),
-    agac: () => { const p = prog; const c = { rt: new GD.Runtime({}) }; c.rt.user = c.rt.load(p); c.rt.makeTree(); c.inst = c.rt.instantiate(c.rt.user); c.inst.host.p.set('name', 'Ana'); c.rt.addRoot(c.inst); return c; },
+    agac: () => { const p = prog; const c = { rt: new GD.Runtime({}) }; c.rt.user = c.rt.load(p); c.rt.makeTree(); c.inst = c.rt.instantiate(c.rt.user); c.inst.host.p.set('name', 'Main'); c.rt.addRoot(c.inst); return c; },
     taze: () => fresh(prog, 0, L),
     val: code => { const c = fresh(prog, 0, L); return GD.runIn(c.rt, c.inst, code); },
     steps: code => { const c = fresh(prog, 0, L); c.rt.steps = 0; const v = GD.runIn(c.rt, c.inst, code); return { v, steps: c.rt.steps }; },
@@ -119,7 +119,7 @@ function runFree(src) {
     const cls = rt.load(prog); rt.user = cls; rt.makeTree();
     const inst = rt.instantiate(cls, null);
     if (inst.host instanceof GD.Host && inst.host.d.props.process_mode !== undefined) {
-      inst.host.p.set('name', 'Ana'); rt.addRoot(inst);
+      inst.host.p.set('name', 'Main'); rt.addRoot(inst);
       const kare = rt.hasMethod(inst, '_process') || rt.hasMethod(inst, '_physics_process');
       for (let i = 0; i < 600 && !rt.tree.bitti && ((kare && i < 60) || rt.pending()); i++) rt.frame();
       if (inst.host.kids.length) agac = GD.agac(inst);

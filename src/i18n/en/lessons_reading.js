@@ -63,6 +63,9 @@ c: [
   ['`health -= 3` calls the setter, and so does the next line, so you get two lines. The 5 at the start doesn\'t go through the setter.', ['The `maxi` in the setter keeps health from going below 0.', 'The setter doesn\'t run for the starting value, so "set 5" isn\'t printed.']],
   ['The first hit kills the player, and the second one is turned away by the `is_dead()` check. Nothing in this code limits health, so it stays at -2. That\'s worth noticing as you read, too.', ['The player was already dead when the second hit came, so health didn\'t drop again.', 'Health was 10 at the first hit. The player was alive, so the hit counted.', 'To get 0 you\'d need a limit like `maxi` or `clampi`, and this code has none.']],
   ['The first shot starts the cooldown. The second comes right after it, so `can_shoot()` gives false and no bullet is used.', ['No time passed between the two shots. `_cooldown` is still 0.5.', 'On the first shot there was ammo and the cooldown was 0. That shot went off.', 'One bullet was used. Going below zero would take three shots that all count.']]],
+hg: ['There\'s a key in the bag and no sword. The code should give the right answer for both, but it gives an error.',
+  'Your health went down from 50 to 30. The screen shows it going up from 30 to 50.',
+  'The character\'s speed should be 250. You set it, but it\'s still 100.'],
 h: [
   ['`has_item` should give true or false. What does `find` give?', '`find` tells you the position of the item: 0 if it\'s first in the list, -1 if it isn\'t there. Used as a bool, that would come out backwards, because 0 counts as false and -1 as true. `has` gives you true or false directly.'],
   ['Which value comes first in the signal\'s definition? Compare it with the order they\'re sent in.', 'The signal expects the old health first, then the new one. Godot doesn\'t complain if you swap them, but the health bar would fill up when you take damage.'],
@@ -140,6 +143,9 @@ c: [
   ['`and` looks at its left side first. It sees null and stops, so `stack.count` is never read and there\'s no error.', ['Reading `null.count` would be an error. But when the left side fails, `and` doesn\'t look at the right.', '1 is only the number it\'s compared with. The value returned is `stack.count`, which is 3.']],
   ['The first slot has room for 1 and the second for 5. The 2 that comes back is the number of potions left on the ground.', ['6 is how many potions went into the bag. The function returns the `amount` that\'s left.', 'A slot holds 5 at most. `mini` won\'t put 7 in the second one.', 'There was room for one in the first slot and five in the second.']],
   ['`resize(4)` opens four empty slots, all null. The bag\'s size stays fixed, and you check for null to see whether a slot is taken.', ['`size` counts every slot, including the empty ones. The sword isn\'t in slot 0 either.', 'An empty slot holds null, not 0.', '`resize` opened four slots at the start. Putting the sword in slot 1 doesn\'t make the bag shorter.']]],
+hg: ['If the bag has no free slot, the code should give -1. The bag is full, but it says slot 0 is free.',
+  'A slot should hold 10 potions at most. Adding 6 to a stack of 7 made it 13.',
+  'Only the middle one of three slots is filled, with 3 potions. The total should be 3, but the code gives an error.'],
 h: [
   ['There\'s no empty slot in the bag. Which slot does 0 point to for the code that called this?', 'Returning 0 when nothing is empty means "the first slot is empty", and the item there gets overwritten. -1 is the usual way to say "not found".'],
   ['There are already 7 items in the slot. How many more can fit?', 'The code worked out what fits without counting the 7 items already there. The free space is 10 - 7 = 3.'],
@@ -228,6 +234,9 @@ c: [
   ['Jump has its own `enter`, but it also calls the parent\'s with `super()`. Fall never wrote one, so the parent\'s runs.', ['The `super()` line runs the parent\'s `enter` before "jump" is printed.', 'Fall looks empty, but it inherits `enter` from State.']],
   ['On the first switch there\'s no state to leave. On the second, the old state\'s `exit()` runs first, then the new one\'s `enter()`.', ['`change_state` calls `exit()` first, then `enter()`. This has them the wrong way around.', '`current` is empty at the start, so `exit()` isn\'t called on the first switch.', 'The second switch leaves the "idle" state, and that prints a line too.']],
   ['An empty string means "stay where you are". The state only changes when the character touches the ground.', ['On the third round `on_floor` is true, so it returns "Idle".', 'On the second round the character is still in the air, so it returned an empty string.', 'The character starts in the jump state and is in the air for the first two rounds.']]],
+hg: ['A dash should last 0.2 seconds. The second one ends as soon as it starts.',
+  'Running doubles the speed, and it should go back to 150 after. The character stays faster than before.',
+  'Pressing the key should make the character run at 200. The code can\'t find the speed and gives an error.'],
 h: [
   ['What is `left` when the first dash ends? Does the second `enter()` change it?', 'The same object is used again. If `left` isn\'t set back to 0.2 on the way in, the second dash ends right away.'],
   ['The speed starts at 150. What is it after `enter`, and after `exit`?', '`enter` doubled the speed, but `exit` subtracted 100. At a speed of 100 both give the same result, so you wouldn\'t notice the bug. `exit` should do the exact opposite of what `enter` did.'],
@@ -304,6 +313,9 @@ c: [
   ['When you delete from the end, only the elements to the right of the deleted one shift. You\'ve already checked those.', ['The loop starts from the 4 at the end. 4 is even, so it\'s removed.', 'Going from the start, the loop could look at an index that no longer exists. Going from the end, the ones you haven\'t checked stay in place.']],
   ['Strings are compared letter by letter. The one that starts with "9" comes after the ones that start with "1" and "2". If your score table is sorted strangely, check whether the numbers are strings.', ['That\'s how numbers would be sorted. These are in quotes, so they count as text.', '`sort` goes from smallest to largest. Even the other way around, "9" would come first.']],
   ['A computer can\'t store 0.1 exactly. Add it three times and you\'re a tiny bit off 0.3. Compare floats with `is_equal_approx` instead of `==`.', ['`==` wants an exact match. The total is very slightly too big.', 'You have the two swapped. `is_equal_approx` is the one that accepts a small difference.', 'The difference is so small that `is_equal_approx` treats them as equal.']]],
+hg: ['25 armor should bring 50 damage down to 40. In the game, it goes down to 0.',
+  'The explosion should take 10 health from all three enemies. Nothing happened to the last one.',
+  'Red and orange are warm colors, and blue isn\'t. The code says blue is warm too.'],
 h: [
   ['What does the part in parentheses come to? Look at the types of the two numbers being divided.', '100 and 125 are ints, so the division dropped the decimals and left 0. Once one of them is a float, the result is 0.8.'],
   ['There are three enemies in the list. How many times does the loop run?', '`range` already leaves out the number you give it. Subtracting 1 more meant the loop never got to the last enemy, and it walked away from the explosion unhurt.'],
@@ -378,6 +390,7 @@ mesaj: { '{0} hayalet kaçtı. İlki için ipucu: {1}': 'Ghosts that got away: {
 ozet: 'The "I have 0 health but I\'m still walking" bug usually comes from a single equals sign.',
 c: [
   ['Only -5 is less than 0. A player with exactly 0 health doesn\'t count as dead. If you\'d only tried -5 and 5, you\'d never have seen this bug.', ['The code has `<`, not `<=`, so 0 doesn\'t meet the condition.', '-5 is less than 0, so the first result is true.']]],
+hg: ['A score of 90 or more should get an A. Exactly 90 gets a B.'],
 h: [
   ['The first letter is the wrong one, the one for exactly 90. Which line turns that score away?', '`>` left out exactly 90. To say "90 or more", write `>=`.']],
 g: [
@@ -459,6 +472,9 @@ c: [
   ['"normal" isn\'t in the table. `get` gives back the 1.0 you passed instead, and the damage stays 10.', ['To get 0, the second value in `get` would have to be 0.', '`RATES["normal"]` would be an error. `get` doesn\'t give one.']],
   ['3 × 1.5 = 4.5. The first line drops the decimals twice: 4 + 4 = 8. The second adds first, so there\'s nothing to drop and you get 9. If `int` moves while you shorten code, the result can change too.', ['On the first line, each 4.5 goes down to 4 on its own.', 'On the second line, 6 × 1.5 is exactly 9, so there are no decimals to drop.', 'You have the lines swapped. The first one drops the decimals twice.']],
   ['Each tag multiplies the result. Two "crit" tags turn 10 into 40. The second one is 10 × 2 × 0.5 = 10, and "fire", which isn\'t in the table, counts as 1.0.', ['"crit" is in the list twice, and both multiply.', '"fire" isn\'t in the table, but `get` gives 1.0 for it, not 0.', 'You\'d get 25 by adding the multipliers together. The code multiplies by them one after the other.']]],
+hg: ['The carpet costs 3 gold per square meter. A 4 by 5 meter one should be 60 gold, but the code says 19.',
+  'A sword is worth 50 gold, a bow 40 and a potion 5. The whole bag should be worth 110, but the code gets 95.',
+  'With no ammo, the gun should only click. You\'re out, but it still fires.'],
 h: [
   ['Each tile of a 4 by 5 area costs 3 gold. What\'s the area, and what should the price be?', 'The area was worked out a second time, and wrongly: 4 + 5 × 3 = 19. Call the `area` function that\'s already there and you get 60.'],
   ['You get 95 instead of 110. Which item is missing, and which one is counted twice?', 'The line was copied and the price was changed, but the item\'s name stayed the same. With the prices in a table and a loop to add them up, this wouldn\'t have happened.'],
@@ -536,6 +552,7 @@ mesaj: { 'ilk yüklemede çanta {0} oldu, kayıtta {1} vardı.': 'After the firs
 ozet: 'Save bugs make players angrier than anything else, because they wipe out hours of play.',
 c: [
   ['`b` is a second name for the same array, so the 3 was added to it too. `c` is a different array, split off earlier.', ['`b = a` doesn\'t make a new array. When `a` grows, so does `b`.', '`c` was copied before the 3 was added, and it stayed separate.']]],
+hg: ['You made a backup of the player, then the player took 4 damage. The health in the backup went down too.'],
 h: [
   ['The backup should show 10 health. Why does it change when `player` takes damage?', 'What looked like a backup was the player itself. When the player took damage, so did the backup. `duplicate()` gives you a separate dictionary.']],
 g: [

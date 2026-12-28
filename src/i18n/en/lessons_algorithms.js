@@ -49,6 +49,9 @@ c: [
   ["One pass carries the largest element to the end: 3 swaps with 1 first, then with 2.", ["The loop runs twice. After the first swap, 3 is compared with 2 as well.", "3 is greater than 1, so they swap on the very first step."]],
   ["On the first pass, 3 moves right twice: `[2, 1, 3]`. On the second pass, only 2 and 1 swap. An array in reverse order like this one needs the most swaps.", ["That's only the swaps of the first pass. When the second pass starts, 2 is still ahead of 1.", "There are 4 comparisons, but in the last one 2 and 3 are already in order, so nothing swaps.", "3 alone needs two swaps to get to the end."]],
   ["After each pass, one more element at the end is in place, so the next pass checks one fewer: 3 + 2 + 1. For an array of 4 elements, that's all the work there is.", ["You'd get 9 if the inner loop ran 3 times on every pass. It gets shorter as `pass_no` grows.", "Those are only the comparisons of the first pass.", "Elements already in place are skipped, and even the longest pass has only 3 comparisons."]]],
+hg: ['The two numbers should swap: 5 and 8 should become 8 and 5. The 5 is gone, and there\'s an 8 in both places.',
+  'The code should go through the list once and put neighbors in order. It gives an error at the end of the list.',
+  'The passes should go on until the list is sorted. It quits after the first one, and the list is still mixed up.'],
 h: [
   ["8 shows up twice and 5 is gone. Before the old spot of 5 was changed, where was 5 saved?", "`d[i]` had already been overwritten. The old value is in the temporary variable `g`, and that's the one to put back."],
   ["The error message names element 3, which isn't in the array. When does `i + 1` become 3?", "There's nothing to the right of the last element, so `d[i + 1]` went outside the array. A loop that looks at the neighbor on the right runs one time fewer."],
@@ -124,6 +127,9 @@ c: [
   ["The range halves on every pass: 50, 25, 12, 6, 3, 1. This is where binary search gets its speed.", ["50 is the value of `right` after the first pass. The question is how many passes there are.", "You'd get 99 if `right` went down by one each time. Here it's cut in half."]],
   ["The middle value, 11, is too small, so the left half is gone. The middle of the right half, 17, is too big, and 14 is the only one left.", ["After 11, the numbers left are 14, 17 and 20. The middle one isn't 14.", "That's what you'd see if it went through the array from the start. This search begins in the middle.", "17 is bigger than 14, the target. The next place to look is to the left of 17, not the right."]],
   ["The boss has 70 health and each arrow does 15 damage. The code asks how many arrows are enough. 4 arrows do 60 and 5 arrows do 75. The range closes right at that boundary.", ["4 arrows do 60 damage, and the boss is still standing with 10 health.", "10 is the upper limit where the search starts. Fewer arrows are enough.", "7 arrows do 105 damage, which is enough. But you want the smallest number that's enough."]]],
+hg: ['6 is at position 2 in the list. The search ends without finding it.',
+  'There\'s no 8 in the list, so the search should give -1. Right now you get an error instead.',
+  'The list goes from smallest to largest, and 40 is at the end. The search can\'t find it and says -1.'],
 h: [
   ["6 is in the array but it isn't found. When there's one element left in the range, what are `left` and `right`?", "When `left == right`, there's still one element to check. With `<`, the loop ended without looking at it."],
   ["The array has 3 elements, but the code looked at element 3. How did `o` get to that value?", "The last index is `size() - 1`. When you searched for a large number, `o` went outside the array and the game gave an error. With small numbers you'd never notice."],
@@ -207,6 +213,9 @@ c: [
   ["4 + 3 + 2 + 1 + 0 = 10. Each call waits for the result of the next smaller one and adds its own number.", ["4 is only what the first call adds. The results of the inner calls come back too.", "You'd get 24 if the numbers were multiplied. The code has a `+`."]],
   ["The line after a call runs when the inner call has finished. The last one in is the first one out, so the way back is in reverse order.", ["On the way back up from the ground, the call for floor 1 finishes first, because it started last.", "Right after `in 2` is printed, it goes down. \"out 2\" waits for the whole descent to finish.", "`return` only ends the call at the ground. The ones waiting above pick up where they left off."]],
   ["When there's an array inside the array, the function asks itself for that one's total too. It doesn't matter how deep it goes: 1 + 5 + 4.", ["The inner arrays aren't skipped, `sum_all(x)` adds their totals.", "The innermost 4 is missing. It's two arrays deep, but the function gets there too.", "3 is the number of elements in the outer array. The code adds up the numbers themselves."]]],
+hg: ['Multiplying five 2s together should give 32. The code gives 0.',
+  'There are boxes inside the box, four in total with the outer one. The code only counts the outer one.',
+  'Moving only right and down, there are 10 ways to reach the corner. The code finds 12.'],
 h: [
   ["Why is the result exactly 0? The deepest call returns a value. What does that value get multiplied by on the way up?", "The deepest call returned 0, so every multiplication above it became 0 too. Any number to the power of 0 is 1, so that's what it should return."],
   ["The inner boxes do get counted. But where do those counts go?", "The code found the number of inner boxes but never added it to anything. If you don't use the value a function returns, it's lost."],
@@ -289,6 +298,9 @@ c: [
   ["`g[row][column]`: column 0 of row 2 holds 4. There are 3 rows and 2 columns.", ["1 is in the first row. The `[2]` at the front picks the last row, which is the array `[4, 5]`.", "`g.size()` counts the rows, `g[0].size()` counts the tiles in one row. These two are swapped."]],
   ["At the left edge, `x - 1` becomes -1, and GDScript gives the last element of the same row. There's no error, and an enemy would see the far side of the map.", ["-1 doesn't go to the previous row. It goes to the end of the same row.", "x and y are swapped here. The first brackets hold `h.y`, which is the row.", "`e` is the neighbor on the right. The code subtracts 1 from x."]],
   ["In the corner, 5 of the 9 tiles fall outside the map. One of the 4 that are left is the tile itself, so skip that one too if you're counting neighbors.", ["You'd get 9 without the boundary check. Tiles with a negative x or y aren't counted.", "3 is the number of neighbors. The code counts tile (0, 0) itself as well.", "8 is how many neighbors a tile in the middle of the map has. You're in a corner here."]]],
+hg: ['The map is two tiles wide, and tiles are counted from 0. Tile 2 is outside the map, but the code says it\'s inside.',
+  'The map has one row. Tiles are counted from 0, and the stone is on tile 2. The code gives an error when it looks there.',
+  'On the map, 1 means a wall. The character should stop in front of it, but it walks in.'],
 h: [
   ["The map has 2 columns. What's the number of the last one?", "With 2 columns, the valid x values are 0 and 1. `<=` let one extra through."],
   ["The map has a single row, and the robot is in column 2. Which one does the code pick first?", "In the array, the row comes first, and that's y. On a square map this bug can stay hidden, but on a map with one row it shows up right away."],
@@ -362,6 +374,9 @@ c: [
   ["In a queue, the first one in is the first one out: you take from the front and add to the end.", ["3 is at the end of the array. To take that one, you'd write `pop_back()`.", "`pop_front()` doesn't just show you the element, it also takes it out of the array."]],
   ["You take from the front, so 1's neighbors, 2 and 3, are finished first, and 4 comes after them. If you took from the end, you'd go to the bottom of one corridor first.", ["When 4 got into the queue, 3 was already waiting, so 3 goes first.", "2 got into the queue before 3.", "4 isn't a neighbor of 1. You only see it when you enter 2."]],
   ["The water starts at 0, flows to 1 and 2, and stops at the wall at 3. Tile 4 behind it is empty, but nothing reaches it.", ["There are four empty tiles on the map, but the last one is behind the wall.", "Water can't go through the wall, so neither the wall nor what's behind it counts.", "Tile 0, where the water starts, is in `seen` too."]]],
+hg: ['Three rooms are connected, and all of them should be visited. The code never leaves the first one.',
+  'There are two rooms, and each should be counted once. The code counts three.',
+  'The nearest chest is right next door, in room 2. The code goes to room 4, which is farther away.'],
 h: [
   ["The search never leaves the place it started. When it looks from 1 to 2, has 2 been seen before?", "Only places you haven't seen go into the queue. The `not` was missing, so the search never spread anywhere."],
   ["There are two rooms, but it counts three. Which room gets into the queue a second time?", "The start room wasn't marked, so its neighbor put it back in the queue and it was counted twice. Every room that goes into the queue must be marked, the first one included."],
@@ -435,6 +450,9 @@ c: [
   ["The `came_from` chain walks back from the target. For the right order, you need `reverse()` at the end.", ["This is the walking order. No line in the code reverses the array.", "The value of A is `null`, but A itself isn't. So it gets added to the array too."]],
   ["You can get to 4 from both 2 and 3. 2 came up first, so it saw 4 first. By the time it was 3's turn, 4 was already written down.", ["3 looks at 4 too, but `has` finds it in the dictionary, so the record doesn't change.", "There's no door straight from 1 to 4. You go through another room.", "Only the start, which is 1, has the value `null`."]],
   ["If you can jump one or three tiles per move, it takes at least 3 moves to get to 7: 3 + 3 + 1. The first time BFS reaches a tile, it writes the smallest number of moves.", ["You'd get 7 by always going one tile. You can jump three as well.", "Two jumps of three tiles get you to 6. How many moves are left?", "Two moves cover 6 tiles at most, which isn't enough for 7."]]],
+hg: ['The code should start at the target and trace the path back. It gets stuck and never ends.',
+  'On the way from A to C, the first step should be B. The code gives A, where you started.',
+  'You can get to room 3 straight from room 1. The code writes down the longer way through 2.'],
 h: [
   ["The loop never ends. What value does `a` get on each pass?", "When you walk back, look each time at where the tile you're on came from. With `target` there, it kept going back to the same place."],
   ["A is where the enemy is already standing. What should the loop check to stop one tile earlier?", "The loop went back all the way to the start and told the enemy to stay where it was. The first step is the tile right after the start."],
@@ -513,6 +531,9 @@ c: [
   ["On every pass, Dijkstra picks the one with the lowest cost. Here that's `\"grass\"`, which costs 1.", ["`\"path\"` costs 2 energy, and there's something cheaper.", "`\"swamp\"` is the most expensive. The comparison uses `<`, so it's looking for the smallest."]],
   ["There were three different ways to B. The record only changes when a cheaper one comes: 7 is written, 4 replaces it, and 6 can't.", ["6 came last, but it costs more than 4, so it isn't written.", "7 was the first record. A cheaper way came after it.", "These are separate paths, so their costs aren't added together."]],
   ["A* looks at the sums: x is 11, y is 8, z is 10. Dijkstra only looks at what's been spent, so it would open x and waste time on the tile that seems farthest from the target.", ["Getting to x is the cheapest, but its estimate to the target is another 9, for a total of 11.", "The total for z is 10. Is there a lower one?"]]],
+hg: ['Getting to a tile cost 5 energy, then a path that costs 3 turned up. The code sticks with the old, more expensive one.',
+  'Grass costs 1 energy and mud costs 5. A path of grass, mud, grass should cost 7, but the code says 1.',
+  '0 means a wall you can\'t go through. The cheapest way should be up, but the code picks the wall.'],
 h: [
   ["`a` had 5 written down, and a path with 3 energy was found. When does the code change the record?", "The record should change when a cheaper path is found. `>` only accepted more expensive ones."],
   ["The path has grass, mud and grass. Which tile's cost is the 1 in the output?", "Only the cost of the last tile was kept, so a path through mud looked like it cost 1 energy. The cost has to add up along the path."],
@@ -616,6 +637,9 @@ c: [
   ["Each row is a separate array, so only column 2 of row 1 changes.", ["Both rows would change only if they were the same array. `var s = []` makes a new array on every pass.", "Columns are counted from 0 too, so number 2 is the third column."]],
   ["The room starts at x = 2 and is 5 tiles wide. 5 / 2 divides two `int` values, so it's 2, and the center falls exactly on a tile.", ["2.5 isn't rounded up. Dividing `int` values drops the fraction.", "You'd get (3, 3) if you added first and divided after. Division comes before addition.", "Dividing two `int` values never gives a fraction, and `Vector2i` only holds whole numbers."]],
   ["`range` leaves out the last number, so tile 4 is still a wall. The corridor stops one tile short of the room, and that's why you add `+ 1`.", ["`range(1, 4)` gives 1, 2 and 3. 4 isn't included.", "`a` is bigger, but `min` and `max` put the two in order, so the loop does run.", "The digging doesn't start at 0. It starts at the smaller of the two numbers, which is 1."]]],
+hg: ['Only one tile was dug in the dungeon. The same tile is open in the row below too.',
+  'The corridor should be dug from right to left, from 3 to 1. The code digs nothing.',
+  'The room starts at tile 3 and is 2 tiles wide. The code never opens it.'],
 h: [
   ["One tile was changed, but it shows up in both rows. How many times is `row` created?", "The same array had been added twice, so the two rows were really one array. `duplicate()` gives each row its own copy."],
   ["The corridor goes from 3 to 1. Which tiles does `range` give with these two numbers?", "When the second room is on the left, the range was empty and the corridor was never dug. If your map is sometimes split in two, look here first."],

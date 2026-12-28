@@ -72,6 +72,9 @@ c: [
   ['The speed becomes 40, 80 and 100. Only 20 is left on the last step, so `move_toward` stops at the target.', ['40 three times makes 120. But `move_toward` doesn\'t go past the target, it stops at 100.']],
   ['The speed drops from 100 to 50, then to 0. The character stops before it turns around, and that\'s where the short slide comes from.', ['-100 is the target speed. It needs two more steps to get there.', '50 is the speed after the first step.']],
   ['`1.0 / fps` is how long one frame lasts, so it\'s delta. Twice as many frames means each one is half as long. The distance covered in one second stays the same.', ['Each step isn\'t 120. It\'s 120 times the length of one frame.', 'These are the distances covered in a single frame. The loop adds up all of them.', 'With more frames, each step gets shorter.']]],
+hg: ['The character should speed up bit by bit and only reach a speed of 60 after 0.1 seconds. This one jumps straight to top speed.',
+  'When you let go of the key, the character should slow down and stop. Right now it slides backwards instead.',
+  'The character moves 200 pixels per second. It should cover 100 in half a second, but it only covered 50.'],
 h: [
   ['The acceleration is the change over one second. How much time passed in this frame?', 'A whole second of acceleration was being used in one frame. Multiply by `delta` and you get 600 × 0.1, which is 60.'],
   ['What\'s left when you take 30 away from 20? Find the line that does the math.', 'Plain subtraction turned 20 into -10. `move_toward` stops when it reaches 0.'],
@@ -147,6 +150,9 @@ c: [
   ['The length is the square root of 9 + 16, which is 5. `a.x` is the first number of the vector, 3, and twice that is 6.', ['The length isn\'t 3 plus 4. Add their squares, then take the square root.', '`a.x` is 3. The one that\'s 4 is `a.y`.']],
   ['`Vector2.RIGHT` means (1, 0). Multiply it by 5 and you get (5, 0), so only x changes.', ['The y of `RIGHT` is 0. Multiplied by 5, it\'s still 0.', 'What gets multiplied by 5 is the direction, not the position. The result is then added to the position.', 'The 5 was added to the wrong number. Going right increases x, and y is the vertical position.']],
   ['`normalized()` keeps the direction and makes the length 1. A zero vector has no direction, so it stays zero. That\'s also why the character stands still when you press nothing.', ['The direction is kept, so the minus sign doesn\'t disappear.', '8 is the vector\'s old length. `normalized()` brings it down to 1.', 'A zero vector has no direction, and `normalized()` doesn\'t make one up.']]],
+hg: ['The target is to the enemy\'s right, so the enemy should walk right. This one walks away from it.',
+  'The character should move at 100 in every direction. It goes faster diagonally.',
+  'The enemy is 40 pixels away from you. The game says 50.'],
 h: [
   ['The player is on the right. Does the subtraction give a positive x or a negative one?', 'The direction to a target is "target minus me." Written the other way round, it made the enemy run away from the player.'],
   ['How long is the vector (1, 1)? How long would it be if you only went right?', 'The vector (1, 1) is about 1.41 long, so the character ran diagonally at a speed of 141. Make the length of the direction 1 first, then multiply by the speed.'],
@@ -249,6 +255,9 @@ c: [
   ['The time goes down by 0.125 every frame. After two frames it\'s 0 and the loop stops.', ['After two frames the time is exactly 0, so the condition `> 0` is no longer true.', 'After the first frame there are still 0.125 seconds left.']],
   ['The dash lasts for the first two frames, 60 + 60. When the time runs out, the other two are normal running, 20 + 20. That makes 160.', ['You counted all four frames as dashing. The time runs out on the second one.', 'You counted three frames as dashing. By the third, `remaining` is already 0.', 'You counted all four frames as normal running. On the first two it moves 60.']],
   ['When the key is released, `direction` becomes 0, but `facing` doesn\'t change. It keeps the last direction. If you dash while standing still, that\'s the way you go.', ['The one that\'s 0 is `direction`. The `if` keeps that value out of `facing`.', '1 was the direction at the start. The -1 in the middle changed it.']]],
+hg: ['You need to wait 0.4 seconds between dashes. The wait isn\'t over, but the character dashes anyway.',
+  'If you dash while standing still, the character should dash the way it\'s facing. It\'s facing left, but it doesn\'t move.',
+  'You should get your dash back when you land. Right now you get it back in the air.'],
 h: [
   ['With 0.4 seconds left on the cooldown, the condition shouldn\'t be true. What if it were 0 and not 0.4?', 'A dash should only start when the cooldown is over. `>=` did the exact opposite, so the character dashed during the cooldown.'],
   ['No key is pressed right now. Which of the two variables still holds a direction?', 'With no key pressed, `direction` is 0 and the dash goes nowhere. `facing` holds the last direction the character faced.'],
@@ -343,6 +352,9 @@ c: [
   ['`min` gives the smaller of two numbers. A character falling fast is brought down to 90, and one falling at 50 stays the same.', ['400 is the bigger number. `min` picks the smaller one.', '50 is already less than 90. The limit doesn\'t speed up a character that\'s falling slowly.']],
   ['The normal points out of the wall. If it points left, the wall is on your right and you launch to the left.', ['The direction is right, but the wall is on the wrong side. If the normal points left, the wall is on the other side.', 'The x of `Vector2.LEFT` is -1. Multiplied by 300, it comes out negative.']],
   ['The lock lasts two frames, and the speed doesn\'t change during that time. On the third frame the lock is over and the key sets the speed to 200.', ['On the second frame the lock still has 0.25 seconds left.', 'The lock starts out full. The key can\'t change the speed on the first frame.', 'The lock ends after two frames. On the third, the `else` part runs.']]],
+hg: ['The wall is on your left. A wall jump should send the character right, but it goes into the wall.',
+  'You should jump normally on the ground, and off the wall in the air. Standing next to a wall, you still jump off it.',
+  'After a wall jump, the arrow keys should do nothing for 0.2 seconds. Right now the character turns back right away.'],
 h: [
   ['If `normal_x` is 1, the wall is on the left. Which way should the character go?', 'The wall\'s normal already points out of the wall. The minus sign pushed the player into the wall.'],
   ['On the first try the character is in a corner, on the ground and on the wall. Which of the two does the condition check?', 'In a corner you touch both the ground and the wall, and what you want is a normal jump. Godot\'s `is_on_wall_only()` checks for this too.'],
@@ -425,6 +437,9 @@ c: [
   ['The combo goes up by 1 with every coin: 10 + 20 + 30 = 60.', ['You counted every coin as 10 points. `combo` grows with each coin.', 'You counted all three coins as 30 points. The first gives 10 and the second gives 20.']],
   ['The combo goes 1, 2. Then 2 seconds pass before the third coin, so it resets and counts 1, 2 again.', ['You put all four coins in the same combo. One of the gaps is longer than 1.5 seconds.', 'It\'s 1 at the third coin, and there\'s one more coin after that.', 'You counted as if the combo never went back to 0. The last combo only has two coins.']],
   ['Nobody is listening to the signal, but `emit` doesn\'t give an error and the code goes on. That\'s why the game works even before you add sound or UI.', ['The line that adds the coins doesn\'t depend on the signal. It runs by itself inside `collect`.', 'The code doesn\'t stop when nobody is listening, so the second `collect` runs too.']]],
+hg: ['You took your first coin, so the screen should say 10. The text is one step behind and shows 0.',
+  'Each coin should set the combo timer back to 1.5 seconds. Collecting coins in a row keeps making it longer.',
+  'A coin should only count once. Touch the same one twice and you get points twice.'],
 h: [
   ['What\'s `score` at the moment the signal is sent?', 'The signal was sent before the score went up, so the screen would show the old score. Here the increased score is sent. Swapping the two lines works too.'],
   ['When the second coin comes, the time should still be 1.5. What happens now?', 'Every coin added more time on top. A player who picked up ten coins would have 15 seconds. A new coin should restart the time.'],
@@ -529,6 +544,9 @@ c: [
   ['The first hit brings the health to 2 and starts the protection. The next two calls end at the `return` line.', ['You counted all three hits. After the first one, `invincible` is greater than 0.', 'When the first hit came, the protection hadn\'t started yet.']],
   ['The shield absorbs 3 of the 5 damage and is used up. The other 2 go to the health, which drops to 8.', ['You took all of the damage from the health. The shield absorbed 3 of it.', 'A shield can only absorb as much as it has, and it doesn\'t go negative. The rest of the damage goes to the health.', 'This would be the result with no shield at all. Damage comes off the shield first.']],
   ['The health runs out on the second hit and "you died" is printed. The hits after that are stopped by the check at the top. Without it, the health would keep going down below zero.', ['Hits that come after the health reaches 0 end before they get to the text.', 'The text is printed the right number of times, but the health stays at 0. The `return` at the top blocks the later hits from lowering it.']]],
+hg: ['You had 5 health and took 2 damage. You should have 3 left, but one hit killed you.',
+  'On a critical hit, armor comes off first and what\'s left is doubled. The damage should be 12, but it\'s 2.',
+  'Armor should block 25 percent of the damage. You put it on, but you take just as much.'],
 h: [
   ['Take 2 from 5 health and 3 is left. Which one gets picked, 3 or 0?', '`min` picks the smaller one, so the health became 0 on the first hit. To stay at 0 or above, use `max`.'],
   ['The attack is 10 and the armor is 4. Which operation does the code do first?', 'Multiplication happens before subtraction, so only the armor was doubled. With parentheses, the armor is subtracted first and what\'s left is multiplied by two.'],

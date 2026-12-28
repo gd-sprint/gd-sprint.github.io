@@ -109,7 +109,7 @@ c: [
   ['Altının payı 0\'dan başlar, 70\'e gelince biter. 70 gelirse ağırlık çıkarılır, kalan 0 iksirin payına düşer.', ['`<` işareti 70\'i altının payına almaz. 70, 70\'ten küçük değil.', '69.9 hâlâ 70\'ten küçük, yani altın çıkar.', '70\'ten sonra kalan 0, iksirin 30\'undan küçük. İksir bulunur.']],
   ['Her boş sandık şansı 0.1 artırıyor. Üçüncü sandıkta şans 0.3, zar 0.25 olduğu için kılıç çıktı. Şans 0.1\'de kalsaydı dört sandık da boş gelirdi.', ['Üçüncüde kılıç çıkınca `break` döngüyü bitirdi. Dördüncü sandık açılmadı.', 'İlk zar 0.5, şans ise 0.1. Zar şanstan küçük değil.', 'İkinci sandıkta şans 0.2, zar 0.35. Az kaldı ama yetmedi.']]],
 h: [
-  ['60 gelince a\'nın payı geçiliyor. b\'ye bakarken `roll` kaç olmalıydı?', 'Geçilen eşyanın ağırlığı sayıdan çıkarılmıyordu. 60 hiçbir ağırlıktan küçük olmadığı için hep son eşya çıkıyordu.', 'c'],
+  ['60 gelince a\'nın payı geçiliyor. b\'ye bakarken `roll` kaç olmalıydı?', 'Geçilen eşyanın ağırlığı sayıdan çıkarılacağına ekleniyordu. Sayı 60\'tan 110\'a çıktı, hiçbir ağırlıktan küçük olmadığı için de son eşya geldi.', 'c'],
   ['Tablodaki ağırlıkların toplamı kaç? Zar en fazla kaç olabiliyor?', 'Ağırlıkların toplamı 40 ama zar 100\'e göre atılmıştı. Atışların yarısından çoğu tablonun dışına düşüyordu. Zarı toplamla çarp.', 'boş'],
   ['Kılıç çıktıktan sonra `misses` kaç olmalı? Altı sandıkta değerini izle.', 'Sayaç ödülden sonra sıfırlanmıyordu, bu yüzden üçüncüden başlayarak her sandık kılıç veriyordu.', '4']],
 g: [

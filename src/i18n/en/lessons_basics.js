@@ -36,6 +36,8 @@ ozet: 'Health, bullets, gold and time are all variables. When you see a number c
 c: [
   ['10 is added to 5 twice: 15, then 25.', ['The score starts at 5, not 0.', '`+=` doesn\'t erase the old score, it adds to it.']],
   ['`print` only shows the value, it doesn\'t change it. The line that subtracts runs once, so both lines say 7.', ['Nothing is subtracted again before the second `print` line.', 'The subtraction happens before the first `print` line.']]],
+hg: ['Each coin is worth 10 points. You collected two, but your score is still 10.',
+  'Stepping on a spike should cost you one health. In this game, it gives you one instead.'],
 h: [
   ['`coins` runs twice. What happens to the old score the second time?', '`=` erased the old score and wrote 10 in its place. `+=` adds to the old score.'],
   ['Which line changes the health? Look at the sign there.', 'The spike raised the health by 1. To lower it you write `-=`, and the health goes from 3 to 2.']],
@@ -95,6 +97,8 @@ ozet: 'If you have the key, the door opens. If you have enough mana, the spell w
 c: [
   ['Health is 3, so the condition isn\'t true and the line inside is skipped. The last line is outside the `if`, so it always runs.', ['For the first message to appear, health would have to be 0. Here it\'s 3.', 'If the condition were true, the first message would appear, but even then the last line wouldn\'t be skipped.']],
   ['30 is greater than 20, so both lines inside ran: you bought the sword and your gold went down to 10.', ['The line that lowers the gold is inside the `if` too. If you got the sword, you also paid for it.', '30 gold is more than 20, so the condition is true and you buy the sword.']]],
+hg: ['You have a key, so the door should open. You\'re standing in front of it, but nothing happens.',
+  'The game should end when your health reaches zero. You have none left, but the game goes on.'],
 h: [
   ['How many keys does the player have? Is the condition true for that number?', 'The door should open when there\'s a key, but the condition was waiting for the keys to be 0.'],
   ['Read the condition to yourself with health at 0. Is the answer yes or no?', 'The game ends when health runs out, but the condition wanted health above 0. To ask "are they equal?" you write two `=` signs.']],
@@ -150,6 +154,8 @@ ozet: 'A trampoline and an explosion can both call the same <code>jump</code> fu
 c: [
   ['The function was called twice. Each time, the text in the parentheses took the place of `name`.', ['`name` is just the name for the text that comes in. What gets printed is the "Orc" and "Elf" inside it.', 'The function is called a second time, with "Elf".']],
   ['Each call added its own number: 10 + 5 + 1.', ['After the first call, health is 15. The second call adds 1 more.', 'The 5 health from the first call is still there. The 1 goes on top of it.']]],
+hg: ['The enemy hits with a power of 4, so you should lose 4 health. You only lost 1.',
+  'The bomb should go off after the countdown. Instead, a word shows up on the screen.'],
 h: [
   ['The orc hits with a power of 4. Once that number reaches the function, where is it used?', 'The function never used the power it was given. It took 1 health on every hit.'],
   ['The countdown is right, but the function that says BOOM never ran. Is there a line that calls it?', '`"explode"` in quotes is just text. To call the function, write its name without quotes and with parentheses.']],
@@ -231,6 +237,8 @@ ozet: 'It\'s the same order in a shop and in a health bar: first the variable ch
 c: [
   ['`b` took the value `a` had at that moment. When `a` changed later, `b` stayed at 3.', ['`b = a` doesn\'t tie the two together. It copies the 3 that\'s there at that moment. Only `a` goes up.', 'The line `a += 1` runs before the `print` line, so `a` is 4.']],
   ['`armor` was 2 at the moment of the addition. Setting it to 0 later doesn\'t change the sword back.', ['The addition happened before the armor became 0. The sword got 2 power from it.', 'The line after the addition sets the armor to 0.']]],
+hg: ['You had 40 health and drank a potion that gives 25. Your health still shows 40.',
+  'Running should be twice as fast as walking. The character still runs at walking speed.'],
 h: [
   ['The healing is worked out, but the health on the screen is still 40. Where does the result go?', '`health + 25` was worked out, but the result didn\'t go anywhere. `+=` puts it back into `health`.'],
   ['The running speed is the same as the walking speed. Once it\'s doubled, who keeps the result?', 'The multiplication happened, but the result didn\'t go anywhere. You need to put it back into `running`.']],
@@ -298,6 +306,7 @@ mesaj: { 'JUMP_SPEED {0}. Bu yolu zıplamayı küçülterek zorlaştır.': 'JUMP
 ozet: 'In Celeste\'s settings, you can slow the game down. The game stays the same, and the player picks how hard it is.',
 ayar: ['Jump'],
 c: [['`JUMP_SPEED - 50` works out a new number. The constant itself doesn\'t change.', ['The result of the subtraction was only printed. It wasn\'t put into `JUMP_SPEED`.', 'The subtraction is on the first `print` line, so 400 comes first.']]],
+hg: ['You get three tries. You fell once, but the counter still shows 0.'],
 h: [['The player died once, but the counter still says 0. Once the death is added, where does the result go?', '`deaths + 1` was worked out, but the result didn\'t go anywhere. `+=` writes it back into the counter.']],
 g: [['You\'re counting how many times the player dies. Each time `fail()` is called, `deaths` should go up by one.', 'After three calls the counter should be 3. Keep the old number and add to it.']],
 s: { s: '20 people played your level. 12 passed on the first try, and 5 took two or three tries. The other 3 died 15 times and quit. The average is 3.5 tries. What do you do?',
@@ -385,6 +394,9 @@ c: [
   ['100 - 30 = 70, then 70 + 5 = 75. `-=` and `+=` put the result back into the same variable.', ['The sign on the last calculation is `+=`, so the player gains 5 health.', 'The health changed twice. `-=` and `+=` write the result back into `health`.']],
   ['`old` copies the value `gold` has at that moment and stays there. When `gold` goes up later, `old` isn\'t affected.', ['`old` was saved before the increase, so it stayed at 20.', '15 is only the amount added. `gold` builds on the old 20.']],
   ['The function gets a copy of the number. To make the sword stronger, you need to hand back the new value with `return` and write it back into `sword`.', ['The one that became 15 is `power` inside the function, and it was deleted when the function ended.', '5 is only the amount added. The sword\'s power has been 10 all along.']]],
+hg: ['You had 50 health and got 20 more, so it should be 70. Your health hasn\'t changed.',
+  'You have 100 health and take 30 damage. You should have 70 left, but the game says minus 70.',
+  'You started with 10 gold, then found 5, then 20. You should have 35, but some of it is gone.'],
 h: [
   ['Does the function work out the healing? Is the number it works out the same as the one it gives back?', 'The healed value is in `new_value`. The function returned the old health, so the healing was lost.'],
   ['Someone with 100 health was supposed to take 30 damage, but the result is negative. Which number goes into the function first?', 'The function expects the health first, then the damage. The other way round, you hit someone with 30 health for 100 and got -70.'],
@@ -520,6 +532,9 @@ c: [
   ['In an `if` and `elif` chain, only the first part that\'s true runs. The code doesn\'t look at the rest.', ['30 is greater than 10 too, but after "hurt" is printed, the remaining `elif` is skipped.', 'The limit of 20 is checked first, and 30 is above it.']],
   ['The two `if` lines are separate questions, and 80 passes both. If the second one were `elif`, it would only print "run".', ['That would happen if the second one were `elif`. A separate `if` is always checked.', '`else` runs when the `if` right above it isn\'t true. 80 is greater than 20, so that one was true.']],
   ['For `or`, one true condition is enough, and `and` needs both. The last `print` is outside the conditions, so it always runs.', ['For `and`, the character would have to be on the ground at the same time.', 'The character isn\'t on the ground, but it has a wing. That\'s enough for `or`, so "jumped" is printed too.']]],
+hg: ['An unlocked door should open for anyone. A locked one should open only if you have the key. Right now, neither opens.',
+  'The sword costs 50 gold, and you have exactly 50. The shop won\'t sell it to you.',
+  'Only the left and right keys should count as horizontal. The game counts the up key too.'],
 h: [
   ['Someone with a key is stuck at a locked door. Do both conditions have to be true for the door to open?', 'The door opens if you have a key or if it isn\'t locked in the first place. `and` needs both conditions, for `or` one is enough.'],
   ['You have 50 gold, and the item costs 50 gold. What does the comparison say when the two numbers are equal?', 'You should be able to buy it with exactly the right amount of money too. `>` left out the equal case, `>=` includes it.'],
@@ -608,6 +623,9 @@ c: [
   ['`range(1, 4)` leaves out the last value: 1 + 2 + 3 = 6.', ['It would be 10 if 4 were added too. `range` stops before the end number.', '3 is how many times the loop runs. This code doesn\'t count the turns, it adds up the values of `i`.']],
   ['For each turn of the outer loop, the inner one runs all 4 of its turns. 3 rows × 4 columns makes 12 boxes. You\'d use the same structure to fill a map with tiles.', ['You added 3 and 4. The inner loop starts over for every row.', 'For 4 × 4 you\'d need four rows. `range(3)` gives three.', 'That\'s only the boxes in one row. There are three rows.']],
   ['It starts at 0, goes up by 5, and stops when it reaches 20. The end number isn\'t part of the loop.', ['20 is the end number, and the loop stops before it.', 'The first number is 0. The step is only added after the first turn.']]],
+hg: ['Four power-ups multiply your damage by 1, 2, 3 and 4. Together they should make it 24 times stronger, but the result is 0.',
+  'You landed three hits: 5, 8 and 2. The total should be 15, but the game says 5.',
+  'There are five levels with 3 stars each, which makes 15. The game counts 12.'],
 h: [
   ['1, 2, 3 and 4 are multiplied, but the result is 0. Which number does the multiplication start with?', 'Whatever you multiply by 0, you get 0. Start at 0 when you add, and at 1 when you multiply.'],
   ['Only the first hit was counted. What ends the loop before the second turn?', 'With `return` inside the loop, the function ends on the first turn and only returns 5. Move it back one tab and the loop runs to the end.'],
@@ -689,6 +707,9 @@ c: [
   ['20 → 10 → 5 → 2 → 1. Both numbers are whole, so 5 / 2 is 2. The loop runs 4 times.', ['You see five numbers, but the first one is the start. Count the divisions in between.', 'When `x` is 2 the condition is still true, so there\'s one more division.']],
   ['When the elevator reaches floor 4, `break` cuts the loop right there. The `print` line below it doesn\'t get a turn.', ['`break` runs before "Floor 4" is printed.', 'On each turn, the floor number goes up by 1 before it\'s printed, so the first one is 1.']],
   ['`while` checks its condition before the very first turn. If the tank is empty, the code never goes inside and the car doesn\'t move.', ['For even one turn, the fuel would have to be greater than 0. The condition is checked before the turn starts.', 'No line in the code lowers the distance. `path` either goes up or stays the same.']]],
+hg: ['The enemy has 10 health and loses 3 every turn. It should be beaten on turn four, but the fight never ends.',
+  'There are five steps, and the third is a trap. The character should skip it and go on, but it stops there.',
+  'You have 60 mana and a spell uses 20. You should get three spells, but the game stops you at two.'],
 h: [
   ['For the loop to end, the health has to go down. What is `health` after one turn?', '`health - 3` was worked out, but the result wasn\'t stored anywhere. The health never went down, so the loop went on forever.'],
   ['The walk ended at step 2. When you reach the trap, should the whole loop stop, or should only that turn be skipped?', '`break` ends the whole walk. To skip a single turn and carry on, write `continue`.'],
@@ -766,6 +787,9 @@ c: [
   ['Dividing two ints throws away the fraction. If one side is a float, the result is a float too.', ['On the first line both numbers are whole, so the half is thrown away.', 'Dividing whole numbers doesn\'t round up, it drops everything after the decimal point.']],
   ['There are 4 slots: 0, 1, 2, 3. Moving on from the last one gives 4 % 4 = 0, and the weapon selection goes back to the start.', ['4 is only the result in the parentheses. After that, the remainder of dividing by 4 is taken.', 'Slots are counted from 0, so the first number after going round is 0.']],
   ['0.5 is a float, so the result is a float too. `int()` doesn\'t round, it drops everything after the decimal point.', ['`int()` doesn\'t round 4.5 up to 5, it leaves 4.', 'On the first line `damage` hasn\'t been turned into an int yet, so 4.5 is printed.']]],
+hg: ['You have one of your four health left. A quarter of the health bar should be full, but it\'s empty.',
+  'A critical hit should do 1.5 times the damage. 20 should turn into 30, but it\'s still 20.',
+  'You\'ve played for 135 seconds. The clock should show 2 minutes 15 seconds, but it says 15 minutes.'],
 h: [
   ['1 of the 4 health is still there, but the bar is completely empty. What type are the two numbers being divided?', '1 and 4 are ints, so the division gave 0 and the health bar looked empty. Turn one into a float and you get 0.25.'],
   ['The critical hit came out the same as a normal hit. Which number is the damage really multiplied by?', '`int(1.5)` is 1, so a critical hit is the same as a normal one. Multiply first, and convert to a whole number last.'],
@@ -842,6 +866,9 @@ c: [
   ['`%s` and `%d` are filled in order with the values in the square brackets: first "Slime", then 3.', ['These symbols aren\'t printed. The values take their place.', '`name` isn\'t in quotes, so the "Slime" inside it is used and not its name.']],
   ['With strings `+` sticks them together, with numbers it adds. `str(5)` is a string now, so it gets stuck on too.', ['"5" and "3" in quotes count as strings, so they aren\'t added.', '`str(5)` turned the number into a string. The last line joins two strings as well.']],
   ['`%04d` fills the number up to four digits with zeros at the front, like an arcade score. `%.1f` leaves one digit after the decimal point.', ['The 04 and the .1 in the string do something: one fills in digits, the other shortens the part after the decimal point.', 'The zeros go at the front. If they went at the end, the score would change.', 'The part after the decimal point isn\'t dropped completely, `.1` leaves one digit.']]],
+hg: ['The corner of the screen should show the score: "Score: 40". The game gives an error while putting that text together.',
+  'The screen should show the bullets you have left and the full magazine: 6/30. The text never shows up.',
+  'The character\'s speed is 4.5. The screen doesn\'t show the part after the point.'],
 h: [
   ['Read the error message: the code is trying to join a string and a number. Which variable is the string, and which is the number?', 'You can\'t join a string and a number with `+`. The score has to be turned into a string with `str()` first.'],
   ['How many empty places are there in the string, and how many values are given?', 'Two `%d` need two values. You give more than one value inside square brackets, in order. The 30 was forgotten here.'],
@@ -928,6 +955,9 @@ c: [
   ['`match` runs the first part that fits and leaves. The underscore only runs if none of them fit.', ['`_` doesn\'t run every time. Once a part for the bow is found, it doesn\'t get a turn.', 'The first part is for the sword and the axe, and you have a bow.']],
   ['"E" and "e" are different strings, so none of the parts fit. There\'s no `_` part either, so `match` is passed over without a message.', ['The letter that came in is a capital "E", but the part says lowercase "e".', 'You didn\'t take the item, because the letters don\'t match. The last `print` is outside `match`, so it always runs.', 'The "q" part only runs for "q", and "E" doesn\'t fit that one either.']],
   ['In Godot y grows downward, and `Vector2.UP` is (0, -1). Going up makes y smaller.', ['You\'d get 60 by going down. `Vector2.UP` makes y smaller.', 'The "up" part does run, and it changes the position by 10 pixels.']]],
+hg: ['A potion costs 25 gold in the shop. The shopkeeper says it costs 0.',
+  'In the menu, 1 starts the game and 2 quits. You pressed 2, but the menu didn\'t recognize it.',
+  'Pressing up should move the character up. This one goes down.'],
 h: [
   ['`match` looks from top to bottom. When "potion" comes in, which part is the first that fits?', '`_` fits everything. If it\'s at the top, the parts below it never get a turn. Move it to the end, or write a specific value in its place.'],
   ['A "2" came from the keyboard, but no part was found for it. Compare how the two parts are written.', 'A key from the keyboard is a string: `"2"`. The part had the number 2. `match` looks at the type too, and it doesn\'t treat these two as equal.'],
