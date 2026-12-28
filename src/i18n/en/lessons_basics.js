@@ -532,6 +532,12 @@ c: [
   ['In an `if` and `elif` chain, only the first part that\'s true runs. The code doesn\'t look at the rest.', ['30 is greater than 10 too, but after "hurt" is printed, the remaining `elif` is skipped.', 'The limit of 20 is checked first, and 30 is above it.']],
   ['The two `if` lines are separate questions, and 80 passes both. If the second one were `elif`, it would only print "run".', ['That would happen if the second one were `elif`. A separate `if` is always checked.', '`else` runs when the `if` right above it isn\'t true. 80 is greater than 20, so that one was true.']],
   ['For `or`, one true condition is enough, and `and` needs both. The last `print` is outside the conditions, so it always runs.', ['For `and`, the character would have to be on the ground at the same time.', 'The character isn\'t on the ground, but it has a wing. That\'s enough for `or`, so "jumped" is printed too.']]],
+denetim: 'When you tap Run, the app calls your functions with different values and compares each result with the right one. Each of these tries is called a test. If the result is right, the test passes. One test isn\'t enough, because [[grade(95)]] can come out right while [[grade(75)]] is wrong.',
+sorular: [
+  ['Say [[grade]] gives "A" for every score. Which test catches this bug?', ['grade(89), should be "B"', 'grade(90), should be "A"', 'grade(95), should be "A"'], '89 should have given "B", but it gave "A". A test only catches a bug if it tries a number the code gets wrong.',
+    ['The function gives "A" for 90 too. That\'s also the right answer, so the test passes.', 'The function gives "A" for 95 too. That\'s also the right answer, so the test passes.']],
+  ['90 and up should get "A", but the code says [[score > 90]]. Which test catches this?', ['grade(90), should be "A"', 'grade(91), should be "A"', 'grade(89), should be "B"'], '[[>]] and [[>=]] only give different results at exactly 90. If a rule has a limit, one of the tests should try that exact number.',
+    ['91 is greater than 90, so the broken code gives "A" too.', '89 isn\'t greater than 90, so the broken code gives "B" too. The test passes and the bug stays hidden.']]],
 hg: ['An unlocked door should open for anyone. A locked one should open only if you have the key. Right now, neither opens.',
   'The sword costs 50 gold, and you have exactly 50. The shop won\'t sell it to you.',
   'Only the left and right keys should count as horizontal. The game counts the up key too.'],

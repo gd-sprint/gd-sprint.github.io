@@ -96,12 +96,13 @@ function visYangin(L, host, getSrc) {
 const satirli = s => { const a = s.replace(/\s+$/, '').split('\n'), h = hl(a.join('\n')).split('\n'); return `<div class="oku" tabindex="0" role="group" aria-label="Kod">${a.map((l, i) => `<div><span aria-hidden="true">${i + 1}</span><code style="--t:${/^\t*/.exec(l)[0].length}">${h[i].replace(/^\t+/, '') || ' '}</code></div>`).join('')}</div>`; };
 /* ağaç satırları: dar ekranda not kısmı alta, dalın hizasına kayar */
 const dal = (on, ic) => `<div style="--g:${on.length}">${esc(on)}${ic}</div>`;
-const okuHtml = L => (L.oku || L.sorular ? `<section class="band" id="okusec">${L.oku ? `<h2>Önce oku</h2>${satirli(L.oku)}` : ''}${L.sorular ? `<div class="osorular">${L.sorular.map((s, i) => `<fieldset data-i="${i}"><legend>${i + 1}. ${s.s}</legend><div class="siklar metin">${s.o.map((o, j) => [o, j, (j * 7 + i * 3 + L.id.length) % 5]).sort((a, b) => a[2] - b[2] || a[1] - b[1]).map(([o, j]) => `<button type="button" data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="aciklama" hidden>${s.a}</p></fieldset>`).join('')}</div>` : ''}</section>` : '');
+const okuHtml = L => (L.oku || L.sorular ? `<section class="band" id="okusec">${L.denetim ? `<h2>Testler neye bakıyor?</h2><div class="prose"><p>${L.denetim}</p></div>` : ''}${L.oku ? `<h2>Önce oku</h2>${satirli(L.oku)}` : ''}${L.sorular ? `<div class="osorular">${L.sorular.map((s, i) => `<fieldset data-i="${i}"><legend>${i + 1}. ${s.s}</legend><div class="siklar metin">${s.o.map((o, j) => [o, j, (j * 7 + i * 3 + L.id.length) % 5]).sort((a, b) => a[2] - b[2] || a[1] - b[1]).map(([o, j]) => `<button type="button" data-j="${j}">${esc(o)}</button>`).join('')}</div>${s.n ? `<div hidden>${s.n.map(n => `<p>${n}</p>`).join('')}</div>` : ''}<p class="aciklama" role="status" hidden>${s.a}</p></fieldset>`).join('')}</div>` : ''}</section>` : '');
 function okuBagla() {
   const h = document.querySelector('#okusec'); if (!h) return;
   h.addEventListener('click', e => {
     const b = e.target.closest('[data-j]'); if (!b || b.disabled) return; const f = b.closest('fieldset'), d = b.dataset.j === '0';
     b.classList.add(d ? 'ok' : 'no'); b.disabled = true; b.setAttribute('aria-label', b.textContent + (d ? ', doğru' : ', yanlış')); K.unlockAudio(); if (d) root.Efekt.dogru(b, 0, f); else K.snd('no');
+    const p = f.querySelector('.aciklama'), n = f.querySelector('div[hidden]'); if (n) { p.dogru = p.dogru || p.innerHTML; p.innerHTML = d ? p.dogru : n.children[b.dataset.j - 1].innerHTML; p.hidden = false; }
     if (d) { f.querySelectorAll('button').forEach(x => { x.disabled = true; }); f.querySelector('.aciklama').hidden = false; }
   });
 }

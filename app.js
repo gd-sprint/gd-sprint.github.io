@@ -3471,12 +3471,13 @@ function visYangin(L, host, getSrc) {
 const satirli = s => { const a = s.replace(/\s+$/, '').split('\n'), h = hl(a.join('\n')).split('\n'); return `<div class="oku" tabindex="0" role="group" aria-label="Kod">${a.map((l, i) => `<div><span aria-hidden="true">${i + 1}</span><code style="--t:${/^\t*/.exec(l)[0].length}">${h[i].replace(/^\t+/, '') || ' '}</code></div>`).join('')}</div>`; };
 /* ağaç satırları: dar ekranda not kısmı alta, dalın hizasına kayar */
 const dal = (on, ic) => `<div style="--g:${on.length}">${esc(on)}${ic}</div>`;
-const okuHtml = L => (L.oku || L.sorular ? `<section class="band" id="okusec">${L.oku ? `<h2>Önce oku</h2>${satirli(L.oku)}` : ''}${L.sorular ? `<div class="osorular">${L.sorular.map((s, i) => `<fieldset data-i="${i}"><legend>${i + 1}. ${s.s}</legend><div class="siklar metin">${s.o.map((o, j) => [o, j, (j * 7 + i * 3 + L.id.length) % 5]).sort((a, b) => a[2] - b[2] || a[1] - b[1]).map(([o, j]) => `<button type="button" data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="aciklama" hidden>${s.a}</p></fieldset>`).join('')}</div>` : ''}</section>` : '');
+const okuHtml = L => (L.oku || L.sorular ? `<section class="band" id="okusec">${L.denetim ? `<h2>Testler neye bakıyor?</h2><div class="prose"><p>${L.denetim}</p></div>` : ''}${L.oku ? `<h2>Önce oku</h2>${satirli(L.oku)}` : ''}${L.sorular ? `<div class="osorular">${L.sorular.map((s, i) => `<fieldset data-i="${i}"><legend>${i + 1}. ${s.s}</legend><div class="siklar metin">${s.o.map((o, j) => [o, j, (j * 7 + i * 3 + L.id.length) % 5]).sort((a, b) => a[2] - b[2] || a[1] - b[1]).map(([o, j]) => `<button type="button" data-j="${j}">${esc(o)}</button>`).join('')}</div>${s.n ? `<div hidden>${s.n.map(n => `<p>${n}</p>`).join('')}</div>` : ''}<p class="aciklama" role="status" hidden>${s.a}</p></fieldset>`).join('')}</div>` : ''}</section>` : '');
 function okuBagla() {
   const h = document.querySelector('#okusec'); if (!h) return;
   h.addEventListener('click', e => {
     const b = e.target.closest('[data-j]'); if (!b || b.disabled) return; const f = b.closest('fieldset'), d = b.dataset.j === '0';
     b.classList.add(d ? 'ok' : 'no'); b.disabled = true; b.setAttribute('aria-label', b.textContent + (d ? ', doğru' : ', yanlış')); K.unlockAudio(); if (d) root.Efekt.dogru(b, 0, f); else K.snd('no');
+    const p = f.querySelector('.aciklama'), n = f.querySelector('div[hidden]'); if (n) { p.dogru = p.dogru || p.innerHTML; p.innerHTML = d ? p.dogru : n.children[b.dataset.j - 1].innerHTML; p.hidden = false; }
     if (d) { f.querySelectorAll('button').forEach(x => { x.disabled = true; }); f.querySelector('.aciklama').hidden = false; }
   });
 }
@@ -5123,7 +5124,7 @@ function yanKur(L) {
   kap.insertBefore(yan, son);
   /* yer varsa görev kendi sütununa çıkar, Defter de yanında durur */
   const uc = window.PX.uc.matches && !L.kur && !!(L.vis || L.vis2);
-  if (uc) { const g = document.createElement('div'), d = $('#defter'); g.className = 'yd-gor'; g.append(...['#okusec', '.gorev', '#plan'].map(q => $(q, yan)).filter(Boolean)); if (d) g.append(d); kap.prepend(g); $('.yd-ders').classList.add('uc'); }
+  if (uc) { const g = document.createElement('div'), d = $('#defter'); g.className = 'yd-gor'; g.append(...(L.denetim ? ['.gorev', '#okusec', '#plan'] : ['#okusec', '.gorev', '#plan']).map(q => $(q, yan)).filter(Boolean)); if (d) g.append(d); kap.prepend(g); $('.yd-ders').classList.add('uc'); }
   /* seviye kurma derslerinde asıl iş odada: oda sola geçer */
   if (L.kur) { const sol = document.createElement('div'), ed = $('.edwrap'); sol.className = 'yd-sol'; kap.insertBefore(sol, yan); sol.append($(L.vis2 ? '#dene2' : '#vissec'), ed); }
   /* kod alanını genişletme: düğme sağ tarafı gizler, aradaki çizgi sürüklenir. Çizginin yeri bu cihazda kalır. */
@@ -5205,8 +5206,8 @@ function renderLesson(L) {
     ustte: L.boss ? '<section class="band vis" id="vissec"><div id="vis"></div></section>' : '', soru: bil && !bilOk ? bilHtml(L) : '', ipucu: ipB, son: sonB,
     menu: `${adimB}${defterB}${qaB}${bil && bilOk ? `<details class="konu band"><summary>Sence? <small>cevapladın, yine bak</small></summary><div class="bil" id="bil">${bilHtml(L, true)}</div></details>` : ''}<div class="acts"><button class="btn ghost" id="reset" type="button">${P.done[L.id] && !isX && !(K.G(P).st[L.id] & 2) ? 'Yıldız için baştan' : 'Baştan'}</button><button class="btn ghost" id="onceki" type="button" hidden>Önceki kodum</button></div><div class="confirm" id="cf" hidden></div><p class="bildirl"><a href="#bildir">${T('Bir şey bozuksa bildir')}</a></p>`,
     govde: sek ? `<div class="sekme" role="tablist">${sekB('g', 'Görev')}${sekB('k', 'Kod')}${!L.ust && visHtml ? sekB('d', 'Dene') : ''}</div>
-      ${pane('g', okuB + gorevB + (L.ust ? visHtml : '') + dene2 + planB)}${pane('k', '<details class="ozgorev band" id="ozgorev"><summary></summary><div class="prose"></div></details>' + edB)}${visHtml && !L.ust ? pane('d', visHtml) : ''}`
-      : `${okuB}${gorevB}${L.kur ? '' : dene2}${planB}${L.kur ? visHtml + dene2 : ''}${L.ust ? visHtml : ''}${edB}${L.ust || L.kur ? '' : visHtml}` });
+      ${pane('g', (L.denetim ? gorevB + okuB : okuB + gorevB) + (L.ust ? visHtml : '') + dene2 + planB)}${pane('k', '<details class="ozgorev band" id="ozgorev"><summary></summary><div class="prose"></div></details>' + edB)}${visHtml && !L.ust ? pane('d', visHtml) : ''}`
+      : `${!L.denetim ? okuB + gorevB : genis ? gorevB + okuB : gorevB}${L.kur ? '' : dene2}${planB}${L.kur ? visHtml + dene2 : ''}${L.ust ? visHtml : ''}${edB}${L.denetim && !genis ? okuB : ''}${L.ust || L.kur ? '' : visHtml}` });
 
   if (genis) { yanKur(L); if (bil && !bilOk) YG.fon(L.ch, P); }
   YG.dersKur();

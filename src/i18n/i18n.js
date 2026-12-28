@@ -84,7 +84,7 @@
      hg: [hata avı sorularının girişi, sırayla]
      zor: { title, gorev, hints, ozet, js }, kiyas: { soru, etiket, a }, bedel: { kim, feda }, tasarim: { fikir, kaynak }, ayar: [etiket]
      mesaj: { 'Hep saldıran {0} kazandı.': '...' }  test fonksiyonlarının mesajları, sözlüğe eklenir
-     plan: [], planSoru: [], sorular: [[soru, [şıklar], açıklama]], boss: ad, ara: üst yazı, adlar: [], olcer: [etiket], yan: [iki etiket]  yalnızca derste varsa. zor içinde ayar, adlar, olcer de olabilir */
+     plan: [], planSoru: [], sorular: [[soru, [şıklar], açıklama, (varsa yanlışların açıklaması)]], denetim: "Testler neye bakıyor?" notu, boss: ad, ara: üst yazı, adlar: [], olcer: [etiket], yan: [iki etiket]  yalnızca derste varsa. zor içinde ayar, adlar, olcer de olabilir */
   DIL.dersKod = {}; /* derste sonradan üretilen kodu çevirmek için: DIL.dersKod[id](kod) */
   DIL.ders = (id, o) => { DIL.dersler.push([id, o]); };
   const KODLU = new Set(['starter', 'cozum', 's', 'd', 'z', 'out', 'actual', 'eq', 'run', 'ex', 'kod', 'cikti', 'parca', 'o', 'v', 'oku', 'ornek']);
@@ -146,7 +146,8 @@
     etiketle(L, o); if (o.zor) etiketle(Z, o.zor);
     if (o.plan) L.plan = dizi('plan', L.plan, o.plan);
     if (o.planSoru) L.planSoru = dizi('planSoru', L.planSoru, o.planSoru);
-    if (o.sorular) L.sorular = dizi('sorular', L.sorular, o.sorular).map(([s, k, a], i) => Object.assign({}, L.sorular[i], { s: sat(s), o: dizi('sorular şık', L.sorular[i].o, k).map(sat), a: sat(a) }));
+    if (o.sorular) L.sorular = dizi('sorular', L.sorular, o.sorular).map(([s, k, a, n], i) => Object.assign({}, L.sorular[i], { s: sat(s), o: dizi('sorular şık', L.sorular[i].o, k).map(sat), a: sat(a) }, n && { n: dizi('sorular yanlış', L.sorular[i].n, n).map(sat) }));
+    if (o.denetim) L.denetim = sat(o.denetim);
     if (o.boss) L.boss = Object.assign({}, L.boss, { ad: o.boss });
     if (o.ara) L.bos = Object.assign({}, L.bos, { ara: o.ara });
     if (o.kiyas) Object.assign(root.KIYAS[id], o.kiyas);
@@ -181,8 +182,9 @@
   const ic = (x, kat) => { x = x.replace(/^%(\d+(?:,\d+)?)$/, '$1%').replace(/^(-?\d+),(\d+)(%?)$/, '$1.$2$3'); if (kat > 2 || !HARF.test(x)) return x; const c = bak(x.trim(), kat + 1); return c === null ? x : x.replace(x.trim(), () => c); };
   function bak(k, kat) {
     if (Object.prototype.hasOwnProperty.call(DIL.sozluk, k)) return DIL.sozluk[k];
+    /* 'can {0}' yalnızca sayıyla: İngilizce "can come" metnindeki can da ona uyuyordu */
     if (!kalip) kalip = Object.keys(DIL.sozluk).filter(x => /\{\d\}/.test(x)).sort((a, b) => b.replace(/\{\d\}/g, '').length - a.replace(/\{\d\}/g, '').length)
-      .map(x => [new RegExp('^' + x.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\d)\}/g, '([^]+?)') + '$'), [...x.matchAll(/\{(\d)\}/g)].map(y => +y[1]), DIL.sozluk[x]]);
+      .map(x => [new RegExp('^' + x.replace(/[.*+?^$()|[\]\\]/g, '\\$&').replace(/\{(\d)\}/g, x === 'can {0}' ? '(-?\\d[^ ]*)' : '([^]+?)') + '$'), [...x.matchAll(/\{(\d)\}/g)].map(y => +y[1]), DIL.sozluk[x]]);
     for (const [r, sira, e] of kalip) { const b = r.exec(k); if (!b) continue; const d = []; let ok = 1; sira.forEach((n, i) => { const y = b[i + 1]; d[n] = ic(y, kat); if (d[n] === y && /[.!?] \S/.test(y)) ok = 0; }); if (ok) return e.replace(/\{(\d)\}/g, (x, n) => d[n]); }
     /* arka arkaya yazılmış cümleler: hepsinin çevirisi varsa birleştirilir */
     if (kat < 2) { const c = k.split(/(?<=[.!?:]) (?=[A-ZÇĞİÖŞÜ"\d(]|\S+ m[ıiuü] demek)/); if (c.length > 1) { const y = c.map(x => bak(x, kat + 1)); if (y.every(x => x !== null)) return y.join(' '); } }

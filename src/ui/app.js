@@ -338,7 +338,7 @@ function yanKur(L) {
   kap.insertBefore(yan, son);
   /* yer varsa görev kendi sütununa çıkar, Defter de yanında durur */
   const uc = window.PX.uc.matches && !L.kur && !!(L.vis || L.vis2);
-  if (uc) { const g = document.createElement('div'), d = $('#defter'); g.className = 'yd-gor'; g.append(...['#okusec', '.gorev', '#plan'].map(q => $(q, yan)).filter(Boolean)); if (d) g.append(d); kap.prepend(g); $('.yd-ders').classList.add('uc'); }
+  if (uc) { const g = document.createElement('div'), d = $('#defter'); g.className = 'yd-gor'; g.append(...(L.denetim ? ['.gorev', '#okusec', '#plan'] : ['#okusec', '.gorev', '#plan']).map(q => $(q, yan)).filter(Boolean)); if (d) g.append(d); kap.prepend(g); $('.yd-ders').classList.add('uc'); }
   /* seviye kurma derslerinde asıl iş odada: oda sola geçer */
   if (L.kur) { const sol = document.createElement('div'), ed = $('.edwrap'); sol.className = 'yd-sol'; kap.insertBefore(sol, yan); sol.append($(L.vis2 ? '#dene2' : '#vissec'), ed); }
   /* kod alanını genişletme: düğme sağ tarafı gizler, aradaki çizgi sürüklenir. Çizginin yeri bu cihazda kalır. */
@@ -420,8 +420,8 @@ function renderLesson(L) {
     ustte: L.boss ? '<section class="band vis" id="vissec"><div id="vis"></div></section>' : '', soru: bil && !bilOk ? bilHtml(L) : '', ipucu: ipB, son: sonB,
     menu: `${adimB}${defterB}${qaB}${bil && bilOk ? `<details class="konu band"><summary>Sence? <small>cevapladın, yine bak</small></summary><div class="bil" id="bil">${bilHtml(L, true)}</div></details>` : ''}<div class="acts"><button class="btn ghost" id="reset" type="button">${P.done[L.id] && !isX && !(K.G(P).st[L.id] & 2) ? 'Yıldız için baştan' : 'Baştan'}</button><button class="btn ghost" id="onceki" type="button" hidden>Önceki kodum</button></div><div class="confirm" id="cf" hidden></div><p class="bildirl"><a href="#bildir">${T('Bir şey bozuksa bildir')}</a></p>`,
     govde: sek ? `<div class="sekme" role="tablist">${sekB('g', 'Görev')}${sekB('k', 'Kod')}${!L.ust && visHtml ? sekB('d', 'Dene') : ''}</div>
-      ${pane('g', okuB + gorevB + (L.ust ? visHtml : '') + dene2 + planB)}${pane('k', '<details class="ozgorev band" id="ozgorev"><summary></summary><div class="prose"></div></details>' + edB)}${visHtml && !L.ust ? pane('d', visHtml) : ''}`
-      : `${okuB}${gorevB}${L.kur ? '' : dene2}${planB}${L.kur ? visHtml + dene2 : ''}${L.ust ? visHtml : ''}${edB}${L.ust || L.kur ? '' : visHtml}` });
+      ${pane('g', (L.denetim ? gorevB + okuB : okuB + gorevB) + (L.ust ? visHtml : '') + dene2 + planB)}${pane('k', '<details class="ozgorev band" id="ozgorev"><summary></summary><div class="prose"></div></details>' + edB)}${visHtml && !L.ust ? pane('d', visHtml) : ''}`
+      : `${!L.denetim ? okuB + gorevB : genis ? gorevB + okuB : gorevB}${L.kur ? '' : dene2}${planB}${L.kur ? visHtml + dene2 : ''}${L.ust ? visHtml : ''}${edB}${L.denetim && !genis ? okuB : ''}${L.ust || L.kur ? '' : visHtml}` });
 
   if (genis) { yanKur(L); if (bil && !bilOk) YG.fon(L.ch, P); }
   YG.dersKur();
