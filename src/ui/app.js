@@ -381,7 +381,7 @@ function renderLesson(L) {
   let cur = steps ? ulas() : 0;
   const S = () => (steps ? steps[cur] : L);
   const hk = () => (steps ? L.id + ':' + cur : L.id);
-  const bil = !isX && L.bilmece, bilOk = !!(P.bil || {})[L.id] || !!P.done[L.id], gAd = L.oda ? (L.oda.ariza ? 'Arıza kaydı' : 'Hedef') : L.boss ? 'Savaş' : L.bos ? 'Ne olsun?' : 'Bulmaca';
+  const bil = !isX && L.bilmece, nasYarim = !!bil && !P.done[L.id] && !!(P.nas || {})[L.id] && !!(window.NASIL || {})[L.id], bilOk = !nasYarim && (!!(P.bil || {})[L.id] || !!P.done[L.id]), gAd = L.oda ? (L.oda.ariza ? 'Arıza kaydı' : 'Hedef') : L.boss ? 'Savaş' : L.bos ? 'Ne olsun?' : 'Bulmaca';
   const konu = isX && !L.zor ? '' : L.bos ? window.BOSDEFTER(L) : L.konu.replace(/<div class="derin"><h3>Derine in<\/h3>([^]*)<\/div>$/, '<details class="derin" id="derin"><summary>Derine in <small>istersen, ders bitince</small></summary>$1</details>');
   const dene2 = L.vis2 ? `<section class="band vis" id="dene2"><h2 class="${L.kur ? '' : 'sr'}">${L.kur ? 'Odalar' : 'Dene'}</h2><div id="vis2"></div></section>` : '';
   const visHtml = L.vis && !L.boss ? `<section class="band vis" id="vissec"><h2 class="${L.kur ? '' : 'sr'}">${/^(plat|cooldown|chase|signal|stage|agac|yangin|maden|arena|koloni|canta|avci|soz|kare|egri|okunur|sesler)$/.test(L.vis.kind) ? 'Dene' : L.oda || L.kur ? 'Oda' : 'Kodunu izle'}</h2><div id="vis"></div></section>` : '';
@@ -432,12 +432,14 @@ function renderLesson(L) {
   function fonk(v) { const f = $('#fgit'); if (!f) return; const l = v.split('\n').map((x, i) => [i + 1, (/^[ \t]*(?:static )?(func|class) +(\w+)/.exec(x) || []).slice(1).join(' ')]).filter(x => x[1]); f.parentNode.hidden = l.length < 3; const h = '<option value="">Fonksiyona git</option>' + l.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join(''); if (f.dataset.h !== h) { f.dataset.h = h; f.innerHTML = h; } }
   if ($('#fgit')) { fonk(ed.get()); $('#fgit').onchange = e => { const l = +e.target.value; e.target.value = ''; if (l) ed.goto(l); }; }
   /* Silinen kod bir kez geri alınabilir */
-  const sakla = () => { const v = ed.get(); if (v.trim() === L.starter.trim() || v === (P.eski || {})[L.id]) return; P.eski = P.eski || {}; P.eski[L.id] = v; save(); $('#onceki').hidden = false; };
+  const sakla = () => { const v = ed.get(); if (v.trim() === L.starter.trim() || v === (P.eski || {})[L.id]) return; P.eski = P.eski || {}; P.eski[L.id] = v; if (P.geri) delete P.geri[L.id]; save(); $('#onceki').hidden = false; };
   $('#onceki').hidden = !(P.eski || {})[L.id];
-  $('#onceki').onclick = () => { const v = P.eski[L.id], simdi = ed.get(); if (v === simdi) return; P.eski[L.id] = simdi; ed.set(v); save(); };
+  $('#onceki').onclick = () => { const v = P.eski[L.id], simdi = ed.get(); if (v === simdi) return; P.eski[L.id] = simdi; ed.set(v);
+    const r = steps && (P.geri || {})[L.id]; if (r) { delete P.geri[L.id]; P.step[L.id] = Math.max(P.step[L.id] || 0, r.s); if (!r.y && P.yine) delete P.yine[L.id]; adimaGit(Math.min(r.a, N - 1)); } /* "Kodu sıfırla"dan önceki adım */
+    save(); };
   let lastRes = null, visApi = null;
   if (L.oda) { ed.sona(); const k = $('.komutlar'); k.onmousedown = e => e.preventDefault(); k.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.sil) ed.sil(); else ed.ekle(L.oda.kom[+b.dataset.p]); }; }
-  if (bil) bilBagla(L);
+  if (bil) bilBagla(L, nasYarim);
   if (L.plan) planBagla(L, ed);
   if (L.vis && L.vis.ayar) L.vis.yaz = m => { const r = window.sabitYaz(ed.get(), m); ed.set(r.src); return r.eksik; };
   if (L.vis && L.vis.ab) L.vis.defter = {
@@ -498,6 +500,7 @@ function renderLesson(L) {
   };
   /* kod ilk haline, adımlı ders ilk adıma döner. İpuçlarına dokunmaz. */
   const kodBas = () => {
+    if (P.geri) delete P.geri[L.id]; P.bas = Object.assign(P.bas || {}, { [L.id]: Date.now() });
     kosuBitir(); sakla(); ed.set(L.starter); ed.mark(0);
     if (steps) { cur = 0; if (P.done[L.id]) P.yine = Object.assign(P.yine || {}, { [L.id]: 1 }); P.xs = Object.assign(P.xs || {}, { [L.id]: P.done[L.id] ? N : Math.max((P.xs || {})[L.id] || 0, P.step[L.id] || 0) }); P.step[L.id] = 0; }
     save(); lastRes = null; $('#win').hidden = $('#ressec').hidden = true; renderStep();
@@ -505,10 +508,10 @@ function renderLesson(L) {
   /* Yardım'daki "Baştan": ders yıldız için yeniden çözülür, ipuçları da sıfırlanır */
   $('#reset').onclick = () => confirmBox($('#reset').parentNode, (L.kur ? 'Oda' : 'Kodun') + ' ilk haline dönsün mü? Şimdiki kodunu "Önceki kodum" ile geri alabilirsin. ' + (steps ? 'İlk adıma dönersin, i' : 'İ') + 'puçları da sıfırlanır.' + (isX ? '' : ' Bu sefer ipucusuz çözersen ikinci yıldızı alırsın.'), 'Evet, baştan başla', () => {
     for (const k of Object.keys(P.hints)) if (k === L.id || k.startsWith(L.id + ':')) delete P.hints[k];
-    const g = K.G(P); delete g.sol[L.id]; delete g.tries[L.id]; kodBas();
+    P.bas = Object.assign(P.bas || {}, { [L.id + ':i']: Date.now() }); const g = K.G(P); delete g.sol[L.id]; delete g.tries[L.id]; kodBas();
   });
   /* editörün üstündeki "Kodu sıfırla": yalnızca kod. İlerlemiş adım varsa önce sorar. */
-  { const sifirla = (yer, sonra) => { const yap = () => { kodBas(); if (!$('#onceki').hidden) sonra(); }; if (cur) confirmBox(yer.closest('.yd-gen') || yer, T('Kodun ilk haline dönsün mü? İlk adıma dönersin. Şimdiki kodunu "Önceki kodum" ile geri alabilirsin.'), T('Evet, sıfırla'), yap); else yap(); };
+  { const sifirla = (yer, sonra) => { const yap = () => { const v = ed.get(), r = { a: cur, s: P.step[L.id] || 0, y: (P.yine || {})[L.id] ? 1 : 0 }; kodBas(); if (steps && (P.eski || {})[L.id] === v) { P.geri = Object.assign(P.geri || {}, { [L.id]: r }); save(); } if (!$('#onceki').hidden) sonra(); }; if (cur) confirmBox(yer.closest('.yd-gen') || yer, T('Kodun ilk haline dönsün mü? İlk adıma dönersin. Şimdiki kodunu "Önceki kodum" ile geri alabilirsin.'), T('Evet, sıfırla'), yap); else yap(); };
     const r = ed.sifirKur({ sor: sifirla, geri: () => $('#onceki').click() }), u = $('.edwrap .yd-gen'); if (u) { const k = $('#kodgen'); if (k) u.insertBefore(r, k); else u.append(r); } }
   $('#showsol').onclick = () => {
     const sol = $('#sol');
@@ -580,12 +583,15 @@ function bilHtml(L, eski) {
     <div class="siklar metin">${op.map(([o, i]) => `<button type="button" data-i="${i}" ${ok ? 'disabled' : ''} class="${ok && !i ? 'ok' : ok && c === i + 1 ? 'no' : ''}">${o}</button>`).join('')}</div>
     ${ok ? `<div class="aciklama"><div class="prose">${c === 1 ? '<p><b>Bildin.</b></p>' : c ? (b.n && b.n[c - 2] ? `<p class="neden">${b.n[c - 2]}</p>` : '<p><b>Böyle değilmiş.</b></p>') : ''}${b.a}</div></div>${N ? P.done[L.id] || eski ? YG.nasilHtml(N) : '' : b.parca ? `<div class="elde"><h3>Eline geçen parça</h3><pre class="kod">${editor.hl(b.parca)}</pre></div>` : ''}` : '<p class="muted"></p>'}`;
 }
-function bilBagla(L) {
+function bilBagla(L, yarim) {
   const h = $('#bil'); if (!h) return; /* bilmecesi olmayan ders */
+  const N = (window.NASIL || {})[L.id], bitti = () => { if (P.nas && P.nas[L.id]) { delete P.nas[L.id]; save(); } };
+  const adimda = i => { if ((P.nas || {})[L.id] === i) return; P.nas = Object.assign(P.nas || {}, { [L.id]: i }); save(); }; /* pencere ya da sayfa değişirse aynı adımdan sürer */
+  if (yarim) return YG.bildi(h, N, bitti, adimda, P.nas[L.id]);
   h.onclick = e => {
     const b = e.target.closest('.siklar button'); if (!b || b.disabled) return;
-    P.bil = P.bil || {}; P.bil[L.id] = +b.dataset.i + 1; save(); K.unlockAudio(); K.snd(b.dataset.i === '0' ? 'ok' : 'tik', 4);
-    h.innerHTML = bilHtml(L); return YG.bildi(h, (window.NASIL || {})[L.id]);
+    P.bil = P.bil || {}; P.bil[L.id] = +b.dataset.i + 1; if (N) P.nas = Object.assign(P.nas || {}, { [L.id]: 1 }); save(); K.unlockAudio(); K.snd(b.dataset.i === '0' ? 'ok' : 'tik', 4);
+    h.innerHTML = bilHtml(L); return YG.bildi(h, N, bitti, adimda);
   };
 }
 /* ---------- boss planı: önce sen böl, sonra yaz ---------- */
@@ -880,7 +886,7 @@ function keyHeld(held, map) {
   const bul = e => map[e.key] || map[e.key.length === 1 ? e.key.toLowerCase() : e.key], bas = new Map();
   const kd = e => {
     if (e.ctrlKey || e.metaKey || e.altKey || !e.key) return; const h = e.target.closest ? e.target : null;
-    if (h && (h.closest('textarea,input,select,dialog') || e.key === ' ' && tabla && h.closest('button,a,summary,[role=button]'))) return;
+    if (h && (h.closest('textarea,input,select,dialog') || e.key === ' ' && (tabla && h.closest('button,a,summary,[role=button]') || h.closest('#bil button')))) return;
     const a = bul(e); if (a) { bas.set(e.code || e.key, a); held.add(a); e.preventDefault(); }
   };
   /* tuş, basıldığı andaki işiyle bırakılır: arada Shift'e basılması hareketi takılı bırakmaz */

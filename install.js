@@ -18,7 +18,8 @@
     /* Ayarlar sayfasındaki bölüm */
     koy(h) {
       if (ekranda) { h.innerHTML = ''; return; }
-      h.innerHTML = `<h2>${T('Telefonuna ekle')}</h2><p>${T('Ana ekrana eklersen tam ekran açılır ve internetsiz de çalışır.')}</p>${ios ? `<ol><li>${T('Safari\'de Paylaş düğmesine dokun.')}</li><li>${T('"Ana Ekrana Ekle"yi seç.')}</li></ol><p class="muted">${T('Ana ekrandaki uygulama ilerlemeni Safari\'den ayrı tutar. Burada ders bitirdiysen önce yedeğini al, orada geri yükle.')}</p>` : '<button type="button" class="btn ghost" hidden></button>'}`;
+      const pc = !ios && matchMedia('(hover: hover) and (pointer: fine)').matches;
+      h.innerHTML = `<h2>${pc ? T('Bilgisayarına ekle') : T('Telefonuna ekle')}</h2><p>${pc ? T('Eklersen kendi penceresinde açılır ve internetsiz de çalışır.') : T('Ana ekrana eklersen tam ekran açılır ve internetsiz de çalışır.')}</p>${ios ? `<ol><li>${T('Safari\'de Paylaş düğmesine dokun.')}</li><li>${T('"Ana Ekrana Ekle"yi seç.')}</li></ol><p class="muted">${T('Ana ekrandaki uygulama ilerlemeni Safari\'den ayrı tutar. Burada ders bitirdiysen önce yedeğini al, orada geri yükle.')}</p>` : '<button type="button" class="btn ghost" hidden></button>'}`;
       const b = h.querySelector('button'); if (!b) return;
       ciz = () => { if (!istem || !b.isConnected) return; b.hidden = false; b.textContent = T('Ekle'); b.onclick = () => { istem.prompt(); istem = null; b.hidden = true; }; }; ciz();
     }

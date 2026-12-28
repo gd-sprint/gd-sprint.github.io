@@ -63,7 +63,7 @@ function icBosluk(host) {
   s.remove(); t.remove(); return Math.max(icBos, 0);
 }
 function Editor(host, code, onChange, onRun, ders) {
-  host.innerHTML = `<div class="edbar"><div class="sugr"><div class="sug" aria-label="Öneriler"></div>${onRun ? '<button type="button" class="ekrun" aria-label="Kodu çalıştır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500l12 7.500-12 7.500z" fill="currentColor"/></svg></button>' : ''}</div><div class="syms" role="toolbar" aria-label="Simgeler">${SYMS.map((s, i) => `<button type="button" data-i="${i}" aria-label="${esc(s[2] || s[0])}">${esc(s[0])}</button>`).join('')}</div></div>
+  host.innerHTML = `<div class="edbar"><div class="sugr"><div class="sug" data-dil="yok" aria-label="Öneriler"></div>${onRun ? '<button type="button" class="ekrun" aria-label="Kodu çalıştır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500l12 7.500-12 7.500z" fill="currentColor"/></svg></button>' : ''}</div><div class="syms" role="toolbar" aria-label="Simgeler">${SYMS.map((s, i) => `<button type="button" data-i="${i}" aria-label="${esc(s[2] || s[0])}">${esc(s[0])}</button>`).join('')}</div></div>
     <div class="ed"><pre class="gut" aria-hidden="true"></pre><div class="edc"><div class="errln" hidden></div><pre class="hl" aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Kod editörü. Çıkmak için Escape, sonra Tab. Çalıştırmak için Ctrl ve Enter."></textarea></div></div><p class="edmsg" role="status" hidden></p>`;
   const $ = s => host.querySelector(s), ta = $('textarea'), gut = $('.gut'), pre = $('.hl'), errEl = $('.errln'), msg = $('.edmsg'), sug = $('.sug');
   ta.value = code;

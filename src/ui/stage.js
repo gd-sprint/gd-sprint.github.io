@@ -175,12 +175,12 @@ function Stage(L, host, getSrc) {
     stop = A.loop(tick, draw);
   }
   function help() {
-    const parts2 = ['Tuşlar: ' + btns.map(b => root.T(LABELS[b])).join(' ') + (root.matchMedia && matchMedia('(hover: hover)').matches ? ' (klavye: oklar, boşluk, Shift/X dash, Z ateş).' : '.')];
+    const klavye = root.matchMedia && matchMedia('(hover: hover)').matches, parts2 = [!btns.length ? klavye ? 'Klavye: oklar, boşluk, Shift/X dash, Z ateş.' : '' : 'Tuşlar: ' + btns.map(b => root.T(LABELS[b])).join(' ') + (klavye ? ' (klavye: oklar, boşluk, Shift/X dash, Z ateş).' : '.')];
     if (ornekMod) parts2.unshift('Şu an bitmiş kod çalışıyor.');
     if (kisitli && (sim.has('shake') || sim.has('camera_shake_offset'))) parts2.push('Cihazında "hareketi azalt" açık, bu yüzden ekranı sallamıyorum; sayılar yine hesaplanıyor.');
     if (coins.length && !O.yenile) parts2.push('Paraları topla.');
     if (lv && lv.exit) parts2.push('Çıkış kapısına ulaş.');
-    return parts2.join(' ');
+    return parts2.filter(Boolean).join(' ');
   }
   function fail(e) { err = e.message + (e.line > 0 ? ' (satır ' + e.line + ')' : ''); say('Kodun çalışırken durdu: ' + err); sim = null; snd('no'); return false; }
   function respawn() { const b = sim.body; b.pos = new GD.V2(lv.start.x, lv.start.y); b.vel = new GD.V2(0, 0); burst(b.pos.x, b.pos.y, 14, '#fff', 120, 0, 0); }

@@ -144,26 +144,34 @@
       kisi(c, k, W * 0.12 | 0, g, t, false); PX.ciz(c, 't', 10, W * 0.84 | 0, g - 46 - z, 18, 18);
     }, 4); });
   };
-  /* tahmin sorusu cevaplandı: açıklama altta, tek düğme */
-  Y.bildi = (h, N) => {
+  /* Ekran değişince düğmelerin yeri aynı kalır. Çift dokunmanın ikincisi yeni düğmeye gitmesin diye kısa süre dokunuş alınmaz. */
+  let durak = 0; const dokunma = ms => { durak = performance.now() + ms; };
+  document.addEventListener('click', e => { if (e.isTrusted && performance.now() < durak) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  /* basılı tutulan Enter tanıtımı baştan sona geçmesin */
+  document.addEventListener('keydown', e => { if (e.repeat && (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.yd-ders>#bil button')) e.preventDefault(); }, true);
+  /* tahmin sorusu cevaplandı: açıklama altta, tek düğme. hemen: sayfa "Nasıl çalışıyor?" bitmeden yenilendi, oradan sürer */
+  Y.bildi = (h, N, bitti, adimda, hemen) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn big yd-devam'; b.textContent = T('Devam'); h.append(b); yol(24);
-    const gec = () => { h.remove(); const f = $('.yd-fon'); if (f) f.remove(); const bas = $('#ydbas'); bas.className = 'sr'; $('#gerisi').hidden = false; yol(taban); scrollTo(0, 0); bas.tabIndex = -1; bas.focus({ preventScroll: true }); K.snd('tik'); };
-    b.onclick = () => N ? Y.nasil(h, N, gec) : gec();
+    const gec = () => { dokunma(450); if (bitti) bitti(); h.remove(); const f = $('.yd-fon'); if (f) f.remove(); const bas = $('#ydbas'); bas.className = 'sr'; $('#gerisi').hidden = false; yol(taban); scrollTo(0, 0); bas.tabIndex = -1; bas.focus({ preventScroll: true }); K.snd('tik'); };
+    if (hemen) return Y.nasil(h, N, gec, adimda, hemen);
+    b.onclick = () => { if (!N) return gec(); dokunma(450); Y.nasil(h, N, gec, adimda, 1); };
     b.focus({ preventScroll: true }); b.scrollIntoView({ behavior: K.calm() ? 'auto' : 'smooth', block: 'end' });
   };
 
   /* "Nasıl çalışıyor?": örnek kodun satırları sırayla yanar, altında ne yaptıkları yazar. Sonra göreve geçilir. */
   const nasilCik = N => N.cikti === null ? '' : `<p class="muted">${T('Çıktı')}</p><pre class="console">${esc(N.cikti)}</pre>`;
   const nasilKod = N => `<pre class="kod nkod">${N.kod.split('\n').map(l => { const k = l.replace(/^\t+/, ''); return `<span style="--g:${l.length - k.length}">${root.Editor.hl(k) || ' '}</span>`; }).join('')}</pre>`;
-  Y.nasil = (h, N, bit) => {
-    let i = -1; const n = N.adim.length;
-    h.innerHTML = `<h2 tabindex="-1">${T('Nasıl çalışıyor?')}</h2>${nasilKod(N)}<div class="nmetin prose" aria-live="polite">${N.adim.map((a, j) => `<div><p>${a[2]}</p>${j === n - 1 ? nasilCik(N) : ''}</div>`).join('')}</div><div class="ndug"><button type="button" class="btn ghost">${T('Geç')}</button><button type="button" class="btn big"></button></div>`;
+  Y.nasil = (h, N, bit, adimda, ilk) => {
+    const n = N.adim.length; let i = Math.min(ilk, n) - 2;
+    h.innerHTML = `<h2 tabindex="-1">${T('Nasıl çalışıyor?')}</h2>${nasilKod(N)}<div class="nmetin prose" aria-live="polite">${N.adim.map((a, j) => `<div id="nas${j}"><p><span class="sr">${a[0] === a[1] ? T`${a[0]}. satır:` : T`${a[0]}-${a[1]}. satırlar:`} </span>${a[2]}</p>${j === n - 1 ? nasilCik(N) : ''}</div>`).join('')}</div><div class="ndug"><button type="button" class="btn ghost">${T('Geç')}</button><button type="button" class="btn big"></button></div>`;
     const sat = [...h.querySelectorAll('.nkod span')], p = [...h.querySelectorAll('.nmetin>div')], [gec, ileri] = h.querySelectorAll('.ndug button');
     const git = () => {
       if (++i >= n) return bit(); const [a, b] = N.adim[i];
       sat.forEach((s, j) => { s.className = j >= a - 1 && j < b ? 'on' : ''; }); p.forEach((x, j) => { x.className = j === i ? 'on' : ''; x.setAttribute('aria-hidden', String(j !== i)); });
+      if (adimda) adimda(i + 1); ileri.setAttribute('aria-describedby', 'nas' + i); if (i) dokunma(250);
       ileri.textContent = i === n - 1 ? T('Göreve geç') : T('Devam'); gec.hidden = i === n - 1; yol(24 + (i + 1) / n * 12); if (i) K.snd('tik');
-      requestAnimationFrame(() => { const d = $('.ndug', h), m = p[i] && p[i].lastElementChild; if (!m) return; if (getComputedStyle(d).position !== 'fixed') return d.scrollIntoView({ block: 'nearest' }); scrollTo(0, Math.max(0, m.getBoundingClientRect().bottom + scrollY - d.getBoundingClientRect().top + 10)); }); /* küçük ekranda metin çubuğun arkasında kalmasın */
+      requestAnimationFrame(() => { const d = $('.ndug', h), m = p[i] && p[i].lastElementChild; if (!m) return;         const y = sat.filter(s => s.className), sabit = getComputedStyle(d).position === 'fixed', yan = getComputedStyle($('.nmetin', h)).position === 'sticky', alt = (yan ? y[y.length - 1] : m).getBoundingClientRect().bottom, ust = y[0].getBoundingClientRect().top;
+        scrollTo(0, Math.max(0, scrollY + Math.min(sabit ? alt - d.getBoundingClientRect().top + 10 : d.getBoundingClientRect().bottom + 28 - innerHeight, ust - 64))); }); /* küçük ekranda metin çubuğun, yanan satır üst çubuğun arkasında kalmasın */
     };
     ileri.onclick = git; gec.onclick = bit; git(); scrollTo(0, 0); ileri.focus({ preventScroll: true });
   };

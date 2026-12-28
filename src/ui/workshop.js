@@ -11,7 +11,7 @@ function dugumler(rt) {
   const out = [];
   const gez = (o, on, son, kok) => {
     const p = o.host.p, d = o.host.d.props, ek = [];
-    for (const k of GOSTER) { if (d[k] === undefined || !p.has(k)) continue; const v = p.get(k), t = rt.str(v, true), ilk = rt.str(typeof d[k] === 'function' ? d[k]() : d[k], true); if (t !== ilk && t !== '(0.0, 0.0)' && !(k === 'process_mode' && v === 0)) ek.push(k + ' = ' + t); }
+    for (const k of GOSTER) { if (d[k] === undefined || !p.has(k)) continue; const v = k === 'text' ? root.T(p.get(k)) : p.get(k), t = rt.str(v, true), ilk = rt.str(typeof d[k] === 'function' ? d[k]() : d[k], true); if (t !== ilk && t !== '(0.0, 0.0)' && !(k === 'process_mode' && v === 0)) ek.push(k + ' = ' + t); }
     out.push(dal(kok ? '' : on + (son ? '└ ' : '├ '), `<b>${esc(p.get('name'))}</b> <i>${esc(o.host.type)}</i>${ek.length ? ' <em>' + esc(ek.join(', ')) + '</em>' : ''}`));
     const c = o.host.kids; c.forEach((x, i) => gez(x, kok ? '' : on + (son ? '   ' : '│  '), i === c.length - 1));
   };
@@ -38,7 +38,7 @@ function visAgac(L, host, getSrc) {
     const M = L.vis.maske; if (!M) return; const bak = (ad, n) => { const o = c && c.inst.host.kids.find(k => k.host.p.get('name') === ad); return !!o && Math.floor(o.host.p.get('collision_mask') / 2 ** (n - 1)) % 2 === 1; };
     $('.maske').innerHTML = `<caption>Kim hangi katmana bakıyor?</caption><tr><td></td>${M.katman.map(([ad]) => `<th scope="col">${ad}</th>`).join('')}</tr>` + M.node.map(ad => `<tr><th scope="row">${ad}</th>${M.katman.map(([, n]) => { const v = bak(ad, n); return `<td${v ? ' class="var"' : ''}>${v ? 'evet' : 'hayır'}</td>`; }).join('')}</tr>`).join('');
   };
-  const yaz = () => { resim(); maske(); ag.innerHTML = c ? `<small>${sure.toFixed(1)} sn${c.rt.tree.obj.host.p.get('paused') ? ' · duraklatıldı' : ''}</small>` + dugumler(c.rt) : ''; if (c && c.out.length !== n) { log.push(...c.out.slice(n)); n = c.out.length; } con.hidden = !log.length; con.textContent = log.slice(-40).join('\n'); con.scrollTop = 1e6; };
+  const yaz = () => { resim(); maske(); ag.innerHTML = c ? `<small>${c.rt.tree.obj.host.p.get('paused') ? root.T`${sure.toFixed(1)} sn · duraklatıldı` : root.T`${sure.toFixed(1)} sn`}</small>` + dugumler(c.rt) : ''; if (c && c.out.length !== n) { log.push(...c.out.slice(n)); n = c.out.length; } con.hidden = !log.length; con.textContent = log.slice(-40).join('\n'); con.scrollTop = 1e6; };
   const hata = e => { log.push('Hata: ' + e.message + (e.line > 0 ? ' (satır ' + e.line + ')' : '')); dur(); yaz(); };
   const dur = () => { if (stop) stop(); stop = null; oy.textContent = 'Oynat'; };
   const kur = () => {

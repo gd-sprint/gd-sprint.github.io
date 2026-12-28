@@ -199,7 +199,7 @@ const EKSTRA = x => nesne(x) && /^[\w-]+$/.test(x.id) && /^[\w-]+$/.test(x.paren
 const ekstraAl = x => ({ id: x.id, parent: x.parent, ch: LS().find(l => l.id === x.parent).ch, extra: true, title: x.title, gorevText: x.gorevText, starter: x.starter, cozum: x.cozum,
   tests: x.tests.map(t => (metin(t.run) ? { run: t.run, eq: t.eq } : { ex: t.ex, eq: t.eq })), hints: x.hints.slice(), ozetText: String(x.ozetText || '') });
 const ALAN = {
-  done: sayi, code: metin, hints: x => tam(x, 50), step: x => tam(x, 50), xs: x => tam(x, 50), yine: sayi, bil: sayi, eski: metin, plan: metin, kiyas: sayili, bedel: sayili, dosya: sayili, proje: x => Array.isArray(x) && x.length === 2 && x.every(sayi),
+  done: sayi, code: metin, hints: x => tam(x, 50), step: x => tam(x, 50), xs: x => tam(x, 50), yine: sayi, bil: sayi, nas: x => tam(x, 50) && x > 0, bas: sayi, geri: x => nesne(x) && tam(x.a, 50) && tam(x.s, 50) && tam(x.y, 1), eski: metin, plan: metin, kiyas: sayili, bedel: sayili, dosya: sayili, proje: x => Array.isArray(x) && x.length === 2 && x.every(sayi),
   extra: a => Array.isArray(a) && a.every(EKSTRA),
 };
 const ALANG = { days: x => sayi(x) && x >= 0 && x <= 1e6, st: sayi, tries: sayi, sol: sayi, zor: sayi, seen: sayi, best: sayi, cs: sayi, pr: sayi, rek: sayi, kapali: sayi, ok: metin, skin: metin, srs: x => nesne(x) && tam(x.b, 4) && tam(x.t, 1e5) && (x.c === undefined || sayi(x.c)), iz: x => nesne(x) && sayi(x.t) && metin(x.s) };
@@ -238,6 +238,13 @@ function eksikXp(P, o) { return LS().reduce((n, L) => { if (!o.done[L.id] || P.d
 function merge(a, b, aNewer, sekme) {
   const x = JSON.parse(JSON.stringify(aNewer ? a : b)), y = JSON.parse(JSON.stringify(aNewer ? b : a));
   const ek = a.g && b.g ? [eksikXp(a, b), eksikXp(b, a)] : [0, 0], xp = !a.g || !b.g ? 0 : ek[0] && ek[1] ? Math.max(a.g.xp + ek[0], b.g.xp + ek[1]) : Math.max(a.g.xp, b.g.xp);
+  /* bas: dersin en son sıfırlandığı an (':i' ipuçlarıyla birlikte). Sıfırlamadan habersiz kayıt eski adımı ve ipuçlarını geri getirmesin. */
+  for (const [yeni, eski] of [[x, y], [y, x]]) for (const k in yeni.bas || {}) if (yeni.bas[k] > ((eski.bas || {})[k] || 0)) {
+    const id = k.replace(/:i$/, ''); if (id === k) { delete (eski.step || {})[id]; continue; }
+    for (const i of Object.keys(eski.hints || {})) if (i === id || i.startsWith(id + ':')) delete eski.hints[i];
+    if (eski.g) for (const o of [eski.g.tries, eski.g.sol]) if (o) delete o[id];
+  }
+  if (x.bas || y.bas) { x.bas = Object.assign({}, x.bas); for (const k in y.bas || {}) x.bas[k] = Math.max(x.bas[k] || 0, y.bas[k]); }
   for (const k of ['done', 'code', 'hints', 'extra', 'step', 'plan', 'bil', 'kiyas', 'bedel', 'dosya', 'eski']) if (x[k] || y[k]) x[k] = Object.assign({}, y[k], x[k]);
   /* aynı dersin iki farklı kodu: yenisi editöre, ötekisi "Önceki kodum"a */
   if (!sekme) for (const id in y.code || {}) if (x.code[id] !== y.code[id] && !(x.eski || {})[id]) { const L = LS().find(l => l.id === id); if (L && y.code[id].trim() !== (L.starter || '').trim()) (x.eski = x.eski || {})[id] = y.code[id]; }

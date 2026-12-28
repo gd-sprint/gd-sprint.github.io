@@ -76,6 +76,7 @@ function gecisSil() { if (gecen) { const g = gecen; gecen = null; g.zaman.forEac
 function gecis(o, git) {
   gecisSil(); const b = bicim(); if (K.calm()) return false;
   if (b === 'sade') { git(); oynat(document.querySelector('main'), [{ opacity: 0 }, { opacity: 1 }], 260); return true; }
+  if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') document.activeElement.blur(); /* basılan tuş eski dersin koduna yazılmasın */
   const PX = root.PX, e = document.createElement('div'), kos = b === 'guclu', olcek = PX.genis.matches ? 6 : 4, W = Math.ceil(innerWidth / olcek), H = Math.ceil(innerHeight / olcek), yer = Math.round(H * 0.62);
   e.className = 'gecis'; e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<canvas></canvas><p><small></small><b></b></p>';
   e.querySelector('small').textContent = o.yon < 0 ? root.T('Önceki ders') : root.T('Sıradaki ders'); e.querySelector('b').textContent = o.ad;

@@ -263,7 +263,7 @@ const EKSTRA = x => nesne(x) && /^[\w-]+$/.test(x.id) && /^[\w-]+$/.test(x.paren
 const ekstraAl = x => ({ id: x.id, parent: x.parent, ch: LS().find(l => l.id === x.parent).ch, extra: true, title: x.title, gorevText: x.gorevText, starter: x.starter, cozum: x.cozum,
   tests: x.tests.map(t => (metin(t.run) ? { run: t.run, eq: t.eq } : { ex: t.ex, eq: t.eq })), hints: x.hints.slice(), ozetText: String(x.ozetText || '') });
 const ALAN = {
-  done: sayi, code: metin, hints: x => tam(x, 50), step: x => tam(x, 50), xs: x => tam(x, 50), yine: sayi, bil: sayi, eski: metin, plan: metin, kiyas: sayili, bedel: sayili, dosya: sayili, proje: x => Array.isArray(x) && x.length === 2 && x.every(sayi),
+  done: sayi, code: metin, hints: x => tam(x, 50), step: x => tam(x, 50), xs: x => tam(x, 50), yine: sayi, bil: sayi, nas: x => tam(x, 50) && x > 0, bas: sayi, geri: x => nesne(x) && tam(x.a, 50) && tam(x.s, 50) && tam(x.y, 1), eski: metin, plan: metin, kiyas: sayili, bedel: sayili, dosya: sayili, proje: x => Array.isArray(x) && x.length === 2 && x.every(sayi),
   extra: a => Array.isArray(a) && a.every(EKSTRA),
 };
 const ALANG = { days: x => sayi(x) && x >= 0 && x <= 1e6, st: sayi, tries: sayi, sol: sayi, zor: sayi, seen: sayi, best: sayi, cs: sayi, pr: sayi, rek: sayi, kapali: sayi, ok: metin, skin: metin, srs: x => nesne(x) && tam(x.b, 4) && tam(x.t, 1e5) && (x.c === undefined || sayi(x.c)), iz: x => nesne(x) && sayi(x.t) && metin(x.s) };
@@ -302,6 +302,13 @@ function eksikXp(P, o) { return LS().reduce((n, L) => { if (!o.done[L.id] || P.d
 function merge(a, b, aNewer, sekme) {
   const x = JSON.parse(JSON.stringify(aNewer ? a : b)), y = JSON.parse(JSON.stringify(aNewer ? b : a));
   const ek = a.g && b.g ? [eksikXp(a, b), eksikXp(b, a)] : [0, 0], xp = !a.g || !b.g ? 0 : ek[0] && ek[1] ? Math.max(a.g.xp + ek[0], b.g.xp + ek[1]) : Math.max(a.g.xp, b.g.xp);
+  /* bas: dersin en son sıfırlandığı an (':i' ipuçlarıyla birlikte). Sıfırlamadan habersiz kayıt eski adımı ve ipuçlarını geri getirmesin. */
+  for (const [yeni, eski] of [[x, y], [y, x]]) for (const k in yeni.bas || {}) if (yeni.bas[k] > ((eski.bas || {})[k] || 0)) {
+    const id = k.replace(/:i$/, ''); if (id === k) { delete (eski.step || {})[id]; continue; }
+    for (const i of Object.keys(eski.hints || {})) if (i === id || i.startsWith(id + ':')) delete eski.hints[i];
+    if (eski.g) for (const o of [eski.g.tries, eski.g.sol]) if (o) delete o[id];
+  }
+  if (x.bas || y.bas) { x.bas = Object.assign({}, x.bas); for (const k in y.bas || {}) x.bas[k] = Math.max(x.bas[k] || 0, y.bas[k]); }
   for (const k of ['done', 'code', 'hints', 'extra', 'step', 'plan', 'bil', 'kiyas', 'bedel', 'dosya', 'eski']) if (x[k] || y[k]) x[k] = Object.assign({}, y[k], x[k]);
   /* aynı dersin iki farklı kodu: yenisi editöre, ötekisi "Önceki kodum"a */
   if (!sekme) for (const id in y.code || {}) if (x.code[id] !== y.code[id] && !(x.eski || {})[id]) { const L = LS().find(l => l.id === id); if (L && y.code[id].trim() !== (L.starter || '').trim()) (x.eski = x.eski || {})[id] = y.code[id]; }
@@ -1437,7 +1444,7 @@ function icBosluk(host) {
   s.remove(); t.remove(); return Math.max(icBos, 0);
 }
 function Editor(host, code, onChange, onRun, ders) {
-  host.innerHTML = `<div class="edbar"><div class="sugr"><div class="sug" aria-label="Öneriler"></div>${onRun ? '<button type="button" class="ekrun" aria-label="Kodu çalıştır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500l12 7.500-12 7.500z" fill="currentColor"/></svg></button>' : ''}</div><div class="syms" role="toolbar" aria-label="Simgeler">${SYMS.map((s, i) => `<button type="button" data-i="${i}" aria-label="${esc(s[2] || s[0])}">${esc(s[0])}</button>`).join('')}</div></div>
+  host.innerHTML = `<div class="edbar"><div class="sugr"><div class="sug" data-dil="yok" aria-label="Öneriler"></div>${onRun ? '<button type="button" class="ekrun" aria-label="Kodu çalıştır"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500l12 7.500-12 7.500z" fill="currentColor"/></svg></button>' : ''}</div><div class="syms" role="toolbar" aria-label="Simgeler">${SYMS.map((s, i) => `<button type="button" data-i="${i}" aria-label="${esc(s[2] || s[0])}">${esc(s[0])}</button>`).join('')}</div></div>
     <div class="ed"><pre class="gut" aria-hidden="true"></pre><div class="edc"><div class="errln" hidden></div><pre class="hl" aria-hidden="true"></pre><textarea spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" wrap="off" aria-label="Kod editörü. Çıkmak için Escape, sonra Tab. Çalıştırmak için Ctrl ve Enter."></textarea></div></div><p class="edmsg" role="status" hidden></p>`;
   const $ = s => host.querySelector(s), ta = $('textarea'), gut = $('.gut'), pre = $('.hl'), errEl = $('.errln'), msg = $('.edmsg'), sug = $('.sug');
   ta.value = code;
@@ -1767,12 +1774,12 @@ function Stage(L, host, getSrc) {
     stop = A.loop(tick, draw);
   }
   function help() {
-    const parts2 = ['Tuşlar: ' + btns.map(b => root.T(LABELS[b])).join(' ') + (root.matchMedia && matchMedia('(hover: hover)').matches ? ' (klavye: oklar, boşluk, Shift/X dash, Z ateş).' : '.')];
+    const klavye = root.matchMedia && matchMedia('(hover: hover)').matches, parts2 = [!btns.length ? klavye ? 'Klavye: oklar, boşluk, Shift/X dash, Z ateş.' : '' : 'Tuşlar: ' + btns.map(b => root.T(LABELS[b])).join(' ') + (klavye ? ' (klavye: oklar, boşluk, Shift/X dash, Z ateş).' : '.')];
     if (ornekMod) parts2.unshift('Şu an bitmiş kod çalışıyor.');
     if (kisitli && (sim.has('shake') || sim.has('camera_shake_offset'))) parts2.push('Cihazında "hareketi azalt" açık, bu yüzden ekranı sallamıyorum; sayılar yine hesaplanıyor.');
     if (coins.length && !O.yenile) parts2.push('Paraları topla.');
     if (lv && lv.exit) parts2.push('Çıkış kapısına ulaş.');
-    return parts2.join(' ');
+    return parts2.filter(Boolean).join(' ');
   }
   function fail(e) { err = e.message + (e.line > 0 ? ' (satır ' + e.line + ')' : ''); say('Kodun çalışırken durdu: ' + err); sim = null; snd('no'); return false; }
   function respawn() { const b = sim.body; b.pos = new GD.V2(lv.start.x, lv.start.y); b.vel = new GD.V2(0, 0); burst(b.pos.x, b.pos.y, 14, '#fff', 120, 0, 0); }
@@ -2494,7 +2501,7 @@ const bak = () => { const m = root.YOL.simdi().match(/^((?:ders|zor|ekstra|bonus
 addEventListener('hashchange', bak); bak();
 const nerede = () => (root.claude && root.claude.use ? 'Claude' : matchMedia('(display-mode: standalone)').matches || navigator.standalone === true ? 'ana ekran' : 'tarayıcı');
 /* öğrencinin kodu ve ilerlemesi nota girmez */
-const not_ = ne => [ne.trim(), '', '---', 'Son açık sayfa: ' + (sonDers ? '#' + root.YOL.dis(sonDers) : 'yok'), 'Açıldığı yer: ' + nerede(), 'Ekran: ' + innerWidth + 'x' + innerHeight, 'Tarayıcı: ' + navigator.userAgent, ...hatalar.map(h => 'Hata: ' + h)].join('\n');
+const not_ = ne => [ne.trim(), '', '---', T('Son açık sayfa') + ': ' + (sonDers ? '#' + root.YOL.dis(sonDers) : T('yok')), T('Açıldığı yer') + ': ' + T(nerede()), T('Ekran') + ': ' + innerWidth + 'x' + innerHeight, T('Tarayıcı') + ': ' + navigator.userAgent, ...hatalar.map(h => T('Hata') + ': ' + h)].join('\n');
 
 root.Hakkinda = o => {
   const sayfa = (ad, geri, html) => { o.updateTop(); o.chrome('ayarlar'); o.main.innerHTML = root.YeniGorunum.ust(ad, geri, { alt: 1 }) + `<section class="band yazi"><h1 class="sr">${ad}</h1>${html}</section>`; };
@@ -2610,6 +2617,7 @@ function gecisSil() { if (gecen) { const g = gecen; gecen = null; g.zaman.forEac
 function gecis(o, git) {
   gecisSil(); const b = bicim(); if (K.calm()) return false;
   if (b === 'sade') { git(); oynat(document.querySelector('main'), [{ opacity: 0 }, { opacity: 1 }], 260); return true; }
+  if (document.activeElement && document.activeElement.tagName === 'TEXTAREA') document.activeElement.blur(); /* basılan tuş eski dersin koduna yazılmasın */
   const PX = root.PX, e = document.createElement('div'), kos = b === 'guclu', olcek = PX.genis.matches ? 6 : 4, W = Math.ceil(innerWidth / olcek), H = Math.ceil(innerHeight / olcek), yer = Math.round(H * 0.62);
   e.className = 'gecis'; e.setAttribute('aria-hidden', 'true'); e.innerHTML = '<canvas></canvas><p><small></small><b></b></p>';
   e.querySelector('small').textContent = o.yon < 0 ? root.T('Önceki ders') : root.T('Sıradaki ders'); e.querySelector('b').textContent = o.ad;
@@ -3033,7 +3041,7 @@ function Views(ctx) {
   let tur = 0, duzeltti = false; /* bir oturumda en fazla bir "Bul ve düzelt" */
   function review() {
     ctx.updateTop(); chrome(null); const p = P(), G = g(), du = K.due(p);
-    if (!du.length) { const n = K.pool(p).map(l => G.srs[l.id]).filter(Boolean).map(s => s.t).sort((a, b) => a - b)[0]; const m = `${n ? 'Sıradaki tekrar ' + tarih(n) + '.' : 'Bitirdiğin dersler buraya düşer.'} Bildiğin konuyu gittikçe daha seyrek sorarız: 1, 3, 7, 21, sonra 60 gün arayla. Takıldığın konu ertesi gün yine gelir, sonra da ötekilerden daha sık sorulur.`; if (tur) { G.tek = K.today(); ctx.save(); main.innerHTML = YG.ust('', '', { oran: 100 }) + '<section><h1 class="sr">Tekrar</h1><div id="kart"></div></section>'; bitti($('#kart'), tur + ' konuyu tazeledin', m, '<a class="btn big" href="#">Ana sayfa</a>', 't'); K.confetti(70); } else main.innerHTML = `${YG.ust('Tekrar', '')}<section class="band"><h1>Bekleyen tekrar yok</h1><p>${m}</p><a class="btn big" href="#">Ana sayfa</a></section>`; tur = 0; duzeltti = false; return; }
+    if (!du.length) { const n = K.pool(p).map(l => G.srs[l.id]).filter(Boolean).map(s => s.t).sort((a, b) => a - b)[0]; const m = `<span>${n ? 'Sıradaki tekrar ' + tarih(n) + '.' : 'Bitirdiğin dersler buraya düşer.'}</span> <span>Bildiğin konuyu gittikçe daha seyrek sorarız: 1, 3, 7, 21, sonra 60 gün arayla. Takıldığın konu ertesi gün yine gelir, sonra da ötekilerden daha sık sorulur.</span>`; if (tur) { G.tek = K.today(); ctx.save(); main.innerHTML = YG.ust('', '', { oran: 100 }) + '<section><h1 class="sr">Tekrar</h1><div id="kart"></div></section>'; bitti($('#kart'), tur + ' konuyu tazeledin', m, '<a class="btn big" href="#">Ana sayfa</a>', 't'); K.confetti(70); } else main.innerHTML = `${YG.ust('Tekrar', '')}<section class="band"><h1>Bekleyen tekrar yok</h1><p>${m}</p><a class="btn big" href="#">Ana sayfa</a></section>`; tur = 0; duzeltti = false; return; }
     const id = du[0].id, tp = K.tur(p, id, duzeltti);
     main.innerHTML = `${YG.ust('', '', { oran: tur / Math.max(1, tur + du.length) * 100 })}<section class="band"><h1 class="sr">Tekrar</h1><p class="muted">${du.length} konu kaldı</p><div id="kart"></div></section>`;
     card($('#kart'), id, tp, (first, f, zorla) => { tur++; if (tp === 'd') duzeltti = true; if (tp === 'b') zorla = false; /* değer denemek bu sorunun kendisi */ reward(() => { K.answer(P(), id, tp, first, zorla); return K.addXp(P(), xpFor(tp, first)); }); yakinda(f, id, zorla); btn(f, 'Devam', review); });
@@ -3090,7 +3098,7 @@ function Views(ctx) {
     const k = bitmis.find(id => p.code[id] && EN.runTests(ders(id), p.code[id]).passed) || bitmis[0], hazir = onsel === 'cayir' || !k; /* bozulmuş kod yerine dersin çözümü */
     const src = hazir ? ders('zipla').cozum : p.code[k] && EN.runTests(ders(k), p.code[k]).passed ? p.code[k] : ders(k).cozum, C = K.LEVELS[0];
     const tas = (id, no, ad, alt, on) => `<button type="button" data-b="${id}" ${no ? '' : 'disabled'} class="${on ? 'on' : ''}"><b>${no || IC.kilit}</b>${ad}<small>${alt}</small></button>`;
-    const bas = `<h1>${T('Oyunum')}</h1>${root.sozHtml(p)}`, bol = `<div class="bolumler">${tas('ilk', k ? 1 : 0, T('İlk sahne'), k ? T('senin kodun') : T('ilk dersle açılır'), !hazir)}${tas('cayir', 2, C.ad, T('hazır kodla'), hazir)}${K.LEVELS.slice(1).map(l => tas(l.id, 0, l.ad, l.ders.map(d => root.T(MAD[d])).slice(0, 2).join(', ') + (l.ders.length > 2 ? '…' : ''))).join('')}</div>`, acik = `<p>${hazir ? T('Bu bölüm şimdilik hazır kodla çalışıyor. Zıplama dersinde aynı kodu sen yazacaksın.') : T`Karakterin "${esc(ders(k).title)}" dersindeki kodunla oynuyor.`}</p>`, dug = `<p class="pad"><a class="btn ghost" href="#ders-${sirada().id}">${k ? T('Sıradaki derse geç') : T('İlk derse başla')}</a> <a class="btn ghost" href="#oda">${T('Kendi odanı kur')}</a></p>`;
+    const bas = `<h1>${T('Oyunum')}</h1>${root.sozHtml(p)}`, bol = `<div class="bolumler">${tas('ilk', k ? 1 : 0, T('İlk sahne'), k ? T('senin kodun') : T('ilk dersle açılır'), !hazir)}${tas('cayir', 2, C.ad, T('hazır kodla'), hazir)}${K.LEVELS.slice(1).map(l => tas(l.id, 0, l.ad, l.ders.map(d => root.T(MAD[d])).slice(0, 2).join(', ') + (l.ders.length > 2 ? '…' : ''))).join('')}</div>`, acik = `<p>${hazir ? T('Bu bölüm şimdilik hazır kodla çalışıyor. Zıplama dersinde aynı kodu sen yazacaksın.') : T`Karakterin "${esc(T(ders(k).title))}" dersindeki kodunla oynuyor.`}</p>`, dug = `<p class="pad"><a class="btn ghost" href="#ders-${sirada().id}">${k ? T('Sıradaki derse geç') : T('İlk derse başla')}</a> <a class="btn ghost" href="#oda">${T('Kendi odanı kur')}</a></p>`;
     main.innerHTML = PX.genis.matches ? sut('oyunum', bas + acik + '<div id="vis"></div>', `<h2>${T('Oyunun bölümleri')}</h2>` + bol + dug) : `<section class="band">${bas}${bol}
       ${acik}<div id="vis"></div>
       ${dug}</section>`;
@@ -3378,7 +3386,7 @@ function dugumler(rt) {
   const out = [];
   const gez = (o, on, son, kok) => {
     const p = o.host.p, d = o.host.d.props, ek = [];
-    for (const k of GOSTER) { if (d[k] === undefined || !p.has(k)) continue; const v = p.get(k), t = rt.str(v, true), ilk = rt.str(typeof d[k] === 'function' ? d[k]() : d[k], true); if (t !== ilk && t !== '(0.0, 0.0)' && !(k === 'process_mode' && v === 0)) ek.push(k + ' = ' + t); }
+    for (const k of GOSTER) { if (d[k] === undefined || !p.has(k)) continue; const v = k === 'text' ? root.T(p.get(k)) : p.get(k), t = rt.str(v, true), ilk = rt.str(typeof d[k] === 'function' ? d[k]() : d[k], true); if (t !== ilk && t !== '(0.0, 0.0)' && !(k === 'process_mode' && v === 0)) ek.push(k + ' = ' + t); }
     out.push(dal(kok ? '' : on + (son ? '└ ' : '├ '), `<b>${esc(p.get('name'))}</b> <i>${esc(o.host.type)}</i>${ek.length ? ' <em>' + esc(ek.join(', ')) + '</em>' : ''}`));
     const c = o.host.kids; c.forEach((x, i) => gez(x, kok ? '' : on + (son ? '   ' : '│  '), i === c.length - 1));
   };
@@ -3405,7 +3413,7 @@ function visAgac(L, host, getSrc) {
     const M = L.vis.maske; if (!M) return; const bak = (ad, n) => { const o = c && c.inst.host.kids.find(k => k.host.p.get('name') === ad); return !!o && Math.floor(o.host.p.get('collision_mask') / 2 ** (n - 1)) % 2 === 1; };
     $('.maske').innerHTML = `<caption>Kim hangi katmana bakıyor?</caption><tr><td></td>${M.katman.map(([ad]) => `<th scope="col">${ad}</th>`).join('')}</tr>` + M.node.map(ad => `<tr><th scope="row">${ad}</th>${M.katman.map(([, n]) => { const v = bak(ad, n); return `<td${v ? ' class="var"' : ''}>${v ? 'evet' : 'hayır'}</td>`; }).join('')}</tr>`).join('');
   };
-  const yaz = () => { resim(); maske(); ag.innerHTML = c ? `<small>${sure.toFixed(1)} sn${c.rt.tree.obj.host.p.get('paused') ? ' · duraklatıldı' : ''}</small>` + dugumler(c.rt) : ''; if (c && c.out.length !== n) { log.push(...c.out.slice(n)); n = c.out.length; } con.hidden = !log.length; con.textContent = log.slice(-40).join('\n'); con.scrollTop = 1e6; };
+  const yaz = () => { resim(); maske(); ag.innerHTML = c ? `<small>${c.rt.tree.obj.host.p.get('paused') ? root.T`${sure.toFixed(1)} sn · duraklatıldı` : root.T`${sure.toFixed(1)} sn`}</small>` + dugumler(c.rt) : ''; if (c && c.out.length !== n) { log.push(...c.out.slice(n)); n = c.out.length; } con.hidden = !log.length; con.textContent = log.slice(-40).join('\n'); con.scrollTop = 1e6; };
   const hata = e => { log.push('Hata: ' + e.message + (e.line > 0 ? ' (satır ' + e.line + ')' : '')); dur(); yaz(); };
   const dur = () => { if (stop) stop(); stop = null; oy.textContent = 'Oynat'; };
   const kur = () => {
@@ -4562,26 +4570,34 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
       kisi(c, k, W * 0.12 | 0, g, t, false); PX.ciz(c, 't', 10, W * 0.84 | 0, g - 46 - z, 18, 18);
     }, 4); });
   };
-  /* tahmin sorusu cevaplandı: açıklama altta, tek düğme */
-  Y.bildi = (h, N) => {
+  /* Ekran değişince düğmelerin yeri aynı kalır. Çift dokunmanın ikincisi yeni düğmeye gitmesin diye kısa süre dokunuş alınmaz. */
+  let durak = 0; const dokunma = ms => { durak = performance.now() + ms; };
+  document.addEventListener('click', e => { if (e.isTrusted && performance.now() < durak) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+  /* basılı tutulan Enter tanıtımı baştan sona geçmesin */
+  document.addEventListener('keydown', e => { if (e.repeat && (e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('.yd-ders>#bil button')) e.preventDefault(); }, true);
+  /* tahmin sorusu cevaplandı: açıklama altta, tek düğme. hemen: sayfa "Nasıl çalışıyor?" bitmeden yenilendi, oradan sürer */
+  Y.bildi = (h, N, bitti, adimda, hemen) => {
     const b = document.createElement('button'); b.type = 'button'; b.className = 'btn big yd-devam'; b.textContent = T('Devam'); h.append(b); yol(24);
-    const gec = () => { h.remove(); const f = $('.yd-fon'); if (f) f.remove(); const bas = $('#ydbas'); bas.className = 'sr'; $('#gerisi').hidden = false; yol(taban); scrollTo(0, 0); bas.tabIndex = -1; bas.focus({ preventScroll: true }); K.snd('tik'); };
-    b.onclick = () => N ? Y.nasil(h, N, gec) : gec();
+    const gec = () => { dokunma(450); if (bitti) bitti(); h.remove(); const f = $('.yd-fon'); if (f) f.remove(); const bas = $('#ydbas'); bas.className = 'sr'; $('#gerisi').hidden = false; yol(taban); scrollTo(0, 0); bas.tabIndex = -1; bas.focus({ preventScroll: true }); K.snd('tik'); };
+    if (hemen) return Y.nasil(h, N, gec, adimda, hemen);
+    b.onclick = () => { if (!N) return gec(); dokunma(450); Y.nasil(h, N, gec, adimda, 1); };
     b.focus({ preventScroll: true }); b.scrollIntoView({ behavior: K.calm() ? 'auto' : 'smooth', block: 'end' });
   };
 
   /* "Nasıl çalışıyor?": örnek kodun satırları sırayla yanar, altında ne yaptıkları yazar. Sonra göreve geçilir. */
   const nasilCik = N => N.cikti === null ? '' : `<p class="muted">${T('Çıktı')}</p><pre class="console">${esc(N.cikti)}</pre>`;
   const nasilKod = N => `<pre class="kod nkod">${N.kod.split('\n').map(l => { const k = l.replace(/^\t+/, ''); return `<span style="--g:${l.length - k.length}">${root.Editor.hl(k) || ' '}</span>`; }).join('')}</pre>`;
-  Y.nasil = (h, N, bit) => {
-    let i = -1; const n = N.adim.length;
-    h.innerHTML = `<h2 tabindex="-1">${T('Nasıl çalışıyor?')}</h2>${nasilKod(N)}<div class="nmetin prose" aria-live="polite">${N.adim.map((a, j) => `<div><p>${a[2]}</p>${j === n - 1 ? nasilCik(N) : ''}</div>`).join('')}</div><div class="ndug"><button type="button" class="btn ghost">${T('Geç')}</button><button type="button" class="btn big"></button></div>`;
+  Y.nasil = (h, N, bit, adimda, ilk) => {
+    const n = N.adim.length; let i = Math.min(ilk, n) - 2;
+    h.innerHTML = `<h2 tabindex="-1">${T('Nasıl çalışıyor?')}</h2>${nasilKod(N)}<div class="nmetin prose" aria-live="polite">${N.adim.map((a, j) => `<div id="nas${j}"><p><span class="sr">${a[0] === a[1] ? T`${a[0]}. satır:` : T`${a[0]}-${a[1]}. satırlar:`} </span>${a[2]}</p>${j === n - 1 ? nasilCik(N) : ''}</div>`).join('')}</div><div class="ndug"><button type="button" class="btn ghost">${T('Geç')}</button><button type="button" class="btn big"></button></div>`;
     const sat = [...h.querySelectorAll('.nkod span')], p = [...h.querySelectorAll('.nmetin>div')], [gec, ileri] = h.querySelectorAll('.ndug button');
     const git = () => {
       if (++i >= n) return bit(); const [a, b] = N.adim[i];
       sat.forEach((s, j) => { s.className = j >= a - 1 && j < b ? 'on' : ''; }); p.forEach((x, j) => { x.className = j === i ? 'on' : ''; x.setAttribute('aria-hidden', String(j !== i)); });
+      if (adimda) adimda(i + 1); ileri.setAttribute('aria-describedby', 'nas' + i); if (i) dokunma(250);
       ileri.textContent = i === n - 1 ? T('Göreve geç') : T('Devam'); gec.hidden = i === n - 1; yol(24 + (i + 1) / n * 12); if (i) K.snd('tik');
-      requestAnimationFrame(() => { const d = $('.ndug', h), m = p[i] && p[i].lastElementChild; if (!m) return; if (getComputedStyle(d).position !== 'fixed') return d.scrollIntoView({ block: 'nearest' }); scrollTo(0, Math.max(0, m.getBoundingClientRect().bottom + scrollY - d.getBoundingClientRect().top + 10)); }); /* küçük ekranda metin çubuğun arkasında kalmasın */
+      requestAnimationFrame(() => { const d = $('.ndug', h), m = p[i] && p[i].lastElementChild; if (!m) return;         const y = sat.filter(s => s.className), sabit = getComputedStyle(d).position === 'fixed', yan = getComputedStyle($('.nmetin', h)).position === 'sticky', alt = (yan ? y[y.length - 1] : m).getBoundingClientRect().bottom, ust = y[0].getBoundingClientRect().top;
+        scrollTo(0, Math.max(0, scrollY + Math.min(sabit ? alt - d.getBoundingClientRect().top + 10 : d.getBoundingClientRect().bottom + 28 - innerHeight, ust - 64))); }); /* küçük ekranda metin çubuğun, yanan satır üst çubuğun arkasında kalmasın */
     };
     ileri.onclick = git; gec.onclick = bit; git(); scrollTo(0, 0); ileri.focus({ preventScroll: true });
   };
@@ -4742,7 +4758,8 @@ root.adGecir = P => {
     /* Ayarlar sayfasındaki bölüm */
     koy(h) {
       if (ekranda) { h.innerHTML = ''; return; }
-      h.innerHTML = `<h2>${T('Telefonuna ekle')}</h2><p>${T('Ana ekrana eklersen tam ekran açılır ve internetsiz de çalışır.')}</p>${ios ? `<ol><li>${T('Safari\'de Paylaş düğmesine dokun.')}</li><li>${T('"Ana Ekrana Ekle"yi seç.')}</li></ol><p class="muted">${T('Ana ekrandaki uygulama ilerlemeni Safari\'den ayrı tutar. Burada ders bitirdiysen önce yedeğini al, orada geri yükle.')}</p>` : '<button type="button" class="btn ghost" hidden></button>'}`;
+      const pc = !ios && matchMedia('(hover: hover) and (pointer: fine)').matches;
+      h.innerHTML = `<h2>${pc ? T('Bilgisayarına ekle') : T('Telefonuna ekle')}</h2><p>${pc ? T('Eklersen kendi penceresinde açılır ve internetsiz de çalışır.') : T('Ana ekrana eklersen tam ekran açılır ve internetsiz de çalışır.')}</p>${ios ? `<ol><li>${T('Safari\'de Paylaş düğmesine dokun.')}</li><li>${T('"Ana Ekrana Ekle"yi seç.')}</li></ol><p class="muted">${T('Ana ekrandaki uygulama ilerlemeni Safari\'den ayrı tutar. Burada ders bitirdiysen önce yedeğini al, orada geri yükle.')}</p>` : '<button type="button" class="btn ghost" hidden></button>'}`;
       const b = h.querySelector('button'); if (!b) return;
       ciz = () => { if (!istem || !b.isConnected) return; b.hidden = false; b.textContent = T('Ekle'); b.onclick = () => { istem.prompt(); istem = null; b.hidden = true; }; }; ciz();
     }
@@ -5149,7 +5166,7 @@ function renderLesson(L) {
   let cur = steps ? ulas() : 0;
   const S = () => (steps ? steps[cur] : L);
   const hk = () => (steps ? L.id + ':' + cur : L.id);
-  const bil = !isX && L.bilmece, bilOk = !!(P.bil || {})[L.id] || !!P.done[L.id], gAd = L.oda ? (L.oda.ariza ? 'Arıza kaydı' : 'Hedef') : L.boss ? 'Savaş' : L.bos ? 'Ne olsun?' : 'Bulmaca';
+  const bil = !isX && L.bilmece, nasYarim = !!bil && !P.done[L.id] && !!(P.nas || {})[L.id] && !!(window.NASIL || {})[L.id], bilOk = !nasYarim && (!!(P.bil || {})[L.id] || !!P.done[L.id]), gAd = L.oda ? (L.oda.ariza ? 'Arıza kaydı' : 'Hedef') : L.boss ? 'Savaş' : L.bos ? 'Ne olsun?' : 'Bulmaca';
   const konu = isX && !L.zor ? '' : L.bos ? window.BOSDEFTER(L) : L.konu.replace(/<div class="derin"><h3>Derine in<\/h3>([^]*)<\/div>$/, '<details class="derin" id="derin"><summary>Derine in <small>istersen, ders bitince</small></summary>$1</details>');
   const dene2 = L.vis2 ? `<section class="band vis" id="dene2"><h2 class="${L.kur ? '' : 'sr'}">${L.kur ? 'Odalar' : 'Dene'}</h2><div id="vis2"></div></section>` : '';
   const visHtml = L.vis && !L.boss ? `<section class="band vis" id="vissec"><h2 class="${L.kur ? '' : 'sr'}">${/^(plat|cooldown|chase|signal|stage|agac|yangin|maden|arena|koloni|canta|avci|soz|kare|egri|okunur|sesler)$/.test(L.vis.kind) ? 'Dene' : L.oda || L.kur ? 'Oda' : 'Kodunu izle'}</h2><div id="vis"></div></section>` : '';
@@ -5200,12 +5217,14 @@ function renderLesson(L) {
   function fonk(v) { const f = $('#fgit'); if (!f) return; const l = v.split('\n').map((x, i) => [i + 1, (/^[ \t]*(?:static )?(func|class) +(\w+)/.exec(x) || []).slice(1).join(' ')]).filter(x => x[1]); f.parentNode.hidden = l.length < 3; const h = '<option value="">Fonksiyona git</option>' + l.map(x => `<option value="${x[0]}">${esc(x[1])}</option>`).join(''); if (f.dataset.h !== h) { f.dataset.h = h; f.innerHTML = h; } }
   if ($('#fgit')) { fonk(ed.get()); $('#fgit').onchange = e => { const l = +e.target.value; e.target.value = ''; if (l) ed.goto(l); }; }
   /* Silinen kod bir kez geri alınabilir */
-  const sakla = () => { const v = ed.get(); if (v.trim() === L.starter.trim() || v === (P.eski || {})[L.id]) return; P.eski = P.eski || {}; P.eski[L.id] = v; save(); $('#onceki').hidden = false; };
+  const sakla = () => { const v = ed.get(); if (v.trim() === L.starter.trim() || v === (P.eski || {})[L.id]) return; P.eski = P.eski || {}; P.eski[L.id] = v; if (P.geri) delete P.geri[L.id]; save(); $('#onceki').hidden = false; };
   $('#onceki').hidden = !(P.eski || {})[L.id];
-  $('#onceki').onclick = () => { const v = P.eski[L.id], simdi = ed.get(); if (v === simdi) return; P.eski[L.id] = simdi; ed.set(v); save(); };
+  $('#onceki').onclick = () => { const v = P.eski[L.id], simdi = ed.get(); if (v === simdi) return; P.eski[L.id] = simdi; ed.set(v);
+    const r = steps && (P.geri || {})[L.id]; if (r) { delete P.geri[L.id]; P.step[L.id] = Math.max(P.step[L.id] || 0, r.s); if (!r.y && P.yine) delete P.yine[L.id]; adimaGit(Math.min(r.a, N - 1)); } /* "Kodu sıfırla"dan önceki adım */
+    save(); };
   let lastRes = null, visApi = null;
   if (L.oda) { ed.sona(); const k = $('.komutlar'); k.onmousedown = e => e.preventDefault(); k.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.sil) ed.sil(); else ed.ekle(L.oda.kom[+b.dataset.p]); }; }
-  if (bil) bilBagla(L);
+  if (bil) bilBagla(L, nasYarim);
   if (L.plan) planBagla(L, ed);
   if (L.vis && L.vis.ayar) L.vis.yaz = m => { const r = window.sabitYaz(ed.get(), m); ed.set(r.src); return r.eksik; };
   if (L.vis && L.vis.ab) L.vis.defter = {
@@ -5266,6 +5285,7 @@ function renderLesson(L) {
   };
   /* kod ilk haline, adımlı ders ilk adıma döner. İpuçlarına dokunmaz. */
   const kodBas = () => {
+    if (P.geri) delete P.geri[L.id]; P.bas = Object.assign(P.bas || {}, { [L.id]: Date.now() });
     kosuBitir(); sakla(); ed.set(L.starter); ed.mark(0);
     if (steps) { cur = 0; if (P.done[L.id]) P.yine = Object.assign(P.yine || {}, { [L.id]: 1 }); P.xs = Object.assign(P.xs || {}, { [L.id]: P.done[L.id] ? N : Math.max((P.xs || {})[L.id] || 0, P.step[L.id] || 0) }); P.step[L.id] = 0; }
     save(); lastRes = null; $('#win').hidden = $('#ressec').hidden = true; renderStep();
@@ -5273,10 +5293,10 @@ function renderLesson(L) {
   /* Yardım'daki "Baştan": ders yıldız için yeniden çözülür, ipuçları da sıfırlanır */
   $('#reset').onclick = () => confirmBox($('#reset').parentNode, (L.kur ? 'Oda' : 'Kodun') + ' ilk haline dönsün mü? Şimdiki kodunu "Önceki kodum" ile geri alabilirsin. ' + (steps ? 'İlk adıma dönersin, i' : 'İ') + 'puçları da sıfırlanır.' + (isX ? '' : ' Bu sefer ipucusuz çözersen ikinci yıldızı alırsın.'), 'Evet, baştan başla', () => {
     for (const k of Object.keys(P.hints)) if (k === L.id || k.startsWith(L.id + ':')) delete P.hints[k];
-    const g = K.G(P); delete g.sol[L.id]; delete g.tries[L.id]; kodBas();
+    P.bas = Object.assign(P.bas || {}, { [L.id + ':i']: Date.now() }); const g = K.G(P); delete g.sol[L.id]; delete g.tries[L.id]; kodBas();
   });
   /* editörün üstündeki "Kodu sıfırla": yalnızca kod. İlerlemiş adım varsa önce sorar. */
-  { const sifirla = (yer, sonra) => { const yap = () => { kodBas(); if (!$('#onceki').hidden) sonra(); }; if (cur) confirmBox(yer.closest('.yd-gen') || yer, T('Kodun ilk haline dönsün mü? İlk adıma dönersin. Şimdiki kodunu "Önceki kodum" ile geri alabilirsin.'), T('Evet, sıfırla'), yap); else yap(); };
+  { const sifirla = (yer, sonra) => { const yap = () => { const v = ed.get(), r = { a: cur, s: P.step[L.id] || 0, y: (P.yine || {})[L.id] ? 1 : 0 }; kodBas(); if (steps && (P.eski || {})[L.id] === v) { P.geri = Object.assign(P.geri || {}, { [L.id]: r }); save(); } if (!$('#onceki').hidden) sonra(); }; if (cur) confirmBox(yer.closest('.yd-gen') || yer, T('Kodun ilk haline dönsün mü? İlk adıma dönersin. Şimdiki kodunu "Önceki kodum" ile geri alabilirsin.'), T('Evet, sıfırla'), yap); else yap(); };
     const r = ed.sifirKur({ sor: sifirla, geri: () => $('#onceki').click() }), u = $('.edwrap .yd-gen'); if (u) { const k = $('#kodgen'); if (k) u.insertBefore(r, k); else u.append(r); } }
   $('#showsol').onclick = () => {
     const sol = $('#sol');
@@ -5348,12 +5368,15 @@ function bilHtml(L, eski) {
     <div class="siklar metin">${op.map(([o, i]) => `<button type="button" data-i="${i}" ${ok ? 'disabled' : ''} class="${ok && !i ? 'ok' : ok && c === i + 1 ? 'no' : ''}">${o}</button>`).join('')}</div>
     ${ok ? `<div class="aciklama"><div class="prose">${c === 1 ? '<p><b>Bildin.</b></p>' : c ? (b.n && b.n[c - 2] ? `<p class="neden">${b.n[c - 2]}</p>` : '<p><b>Böyle değilmiş.</b></p>') : ''}${b.a}</div></div>${N ? P.done[L.id] || eski ? YG.nasilHtml(N) : '' : b.parca ? `<div class="elde"><h3>Eline geçen parça</h3><pre class="kod">${editor.hl(b.parca)}</pre></div>` : ''}` : '<p class="muted"></p>'}`;
 }
-function bilBagla(L) {
+function bilBagla(L, yarim) {
   const h = $('#bil'); if (!h) return; /* bilmecesi olmayan ders */
+  const N = (window.NASIL || {})[L.id], bitti = () => { if (P.nas && P.nas[L.id]) { delete P.nas[L.id]; save(); } };
+  const adimda = i => { if ((P.nas || {})[L.id] === i) return; P.nas = Object.assign(P.nas || {}, { [L.id]: i }); save(); }; /* pencere ya da sayfa değişirse aynı adımdan sürer */
+  if (yarim) return YG.bildi(h, N, bitti, adimda, P.nas[L.id]);
   h.onclick = e => {
     const b = e.target.closest('.siklar button'); if (!b || b.disabled) return;
-    P.bil = P.bil || {}; P.bil[L.id] = +b.dataset.i + 1; save(); K.unlockAudio(); K.snd(b.dataset.i === '0' ? 'ok' : 'tik', 4);
-    h.innerHTML = bilHtml(L); return YG.bildi(h, (window.NASIL || {})[L.id]);
+    P.bil = P.bil || {}; P.bil[L.id] = +b.dataset.i + 1; if (N) P.nas = Object.assign(P.nas || {}, { [L.id]: 1 }); save(); K.unlockAudio(); K.snd(b.dataset.i === '0' ? 'ok' : 'tik', 4);
+    h.innerHTML = bilHtml(L); return YG.bildi(h, N, bitti, adimda);
   };
 }
 /* ---------- boss planı: önce sen böl, sonra yaz ---------- */
@@ -5648,7 +5671,7 @@ function keyHeld(held, map) {
   const bul = e => map[e.key] || map[e.key.length === 1 ? e.key.toLowerCase() : e.key], bas = new Map();
   const kd = e => {
     if (e.ctrlKey || e.metaKey || e.altKey || !e.key) return; const h = e.target.closest ? e.target : null;
-    if (h && (h.closest('textarea,input,select,dialog') || e.key === ' ' && tabla && h.closest('button,a,summary,[role=button]'))) return;
+    if (h && (h.closest('textarea,input,select,dialog') || e.key === ' ' && (tabla && h.closest('button,a,summary,[role=button]') || h.closest('#bil button')))) return;
     const a = bul(e); if (a) { bas.set(e.code || e.key, a); held.add(a); e.preventDefault(); }
   };
   /* tuş, basıldığı andaki işiyle bırakılır: arada Shift'e basılması hareketi takılı bırakmaz */

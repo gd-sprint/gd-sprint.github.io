@@ -13,7 +13,7 @@ const bak = () => { const m = root.YOL.simdi().match(/^((?:ders|zor|ekstra|bonus
 addEventListener('hashchange', bak); bak();
 const nerede = () => (root.claude && root.claude.use ? 'Claude' : matchMedia('(display-mode: standalone)').matches || navigator.standalone === true ? 'ana ekran' : 'tarayıcı');
 /* öğrencinin kodu ve ilerlemesi nota girmez */
-const not_ = ne => [ne.trim(), '', '---', 'Son açık sayfa: ' + (sonDers ? '#' + root.YOL.dis(sonDers) : 'yok'), 'Açıldığı yer: ' + nerede(), 'Ekran: ' + innerWidth + 'x' + innerHeight, 'Tarayıcı: ' + navigator.userAgent, ...hatalar.map(h => 'Hata: ' + h)].join('\n');
+const not_ = ne => [ne.trim(), '', '---', T('Son açık sayfa') + ': ' + (sonDers ? '#' + root.YOL.dis(sonDers) : T('yok')), T('Açıldığı yer') + ': ' + T(nerede()), T('Ekran') + ': ' + innerWidth + 'x' + innerHeight, T('Tarayıcı') + ': ' + navigator.userAgent, ...hatalar.map(h => T('Hata') + ': ' + h)].join('\n');
 
 root.Hakkinda = o => {
   const sayfa = (ad, geri, html) => { o.updateTop(); o.chrome('ayarlar'); o.main.innerHTML = root.YeniGorunum.ust(ad, geri, { alt: 1 }) + `<section class="band yazi"><h1 class="sr">${ad}</h1>${html}</section>`; };
