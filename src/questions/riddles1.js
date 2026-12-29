@@ -21,7 +21,7 @@ kod: 'score = 10',
 o: ['Her para puanı baştan 10 yapıyor', 'Oyun sadece ilk parayı sayıyor', 'Üç para aynı anda alınmış sayılıyor'],
 a: '[[score = 10]] puana ekleme yapmaz, puanı 10 yapar. Kaç para alırsan al, sonuç 10. Eklemek için [[+=]] kullan.',
 parca: 'var score = 0   # var: sonradan değişebilir\nscore += 5      # üstüne 5 ekle',
-g: `Paraları topluyorsun ama puan 0'da kalıyor. Çünkü [[coin_collected]] fonksiyonunun içi boş. [[pass]] "şimdilik boş" demek.
+g: `Paraları topluyorsun ama puan 0'da kalıyor. Çünkü [[coin_collected]] fonksiyonunun içi boş. [[pass]] "şimdilik boş" demek. Onu silip yerine kendi satırını yaz.
 
 Her para 10 puan versin. Sonra üç parayı topla. Sol üstte 30 yazıyorsa oldu.`,
 i: ['Para alınınca hangi fonksiyon çalışıyor? Sadece onu değiştireceksin.', '[[pass]] satırını sil. Yerine puanı artıran satırı yaz. Başındaki tab kalsın.', 'Şunu yaz: [[score += 10]]'] });
@@ -38,7 +38,7 @@ Denemek için zıpla ve tuşa art arda bas. İkinci kez zıplamıyorsa oldu. Sat
 i: ['Kod tuşu zaten soruyor. Zıplatmadan önce bir şey daha sorması lazım. Ne sormalı?', 'Soru şu: [[if is_on_floor():]]. Zıplama satırı bunun altına, bir tab daha içeri girecek.', 'Tuş satırının altına iki tab içeriden [[if is_on_floor():]] yaz. Onun altında, üç tab içeride [[velocity.y = -560]] dursun.'] });
 
 B('firlat', {
-s: 'Zıplama kodunu yazdın, hata da yok. Ama tuşa basınca karakter zıplamıyor. Kodun tamamı bu. Sorun ne?',
+s: 'Başka bir projede zıplama kodu yazdın, hata da yok. Ama tuşa basınca karakter zıplamıyor. Kodun tamamı bu. Sorun ne?',
 kod: 'func jump(power):\n\tvelocity.y = -power',
 o: ['Kod yazılı ama onu kimse çalıştırmıyor', 'Eksi işareti karakteri yere bastırıyor', 'power diye bir tuş olmadığı için'],
 a: '[[func]] sadece işin nasıl yapılacağını yazar. İşin yapılması için fonksiyonu çağırman lazım, yani adını parantezle yazman: [[jump(560)]]. Bu kodda onu çağıran yok. Eksi işareti doğru, çünkü Godot\'da yukarı eksi yöndür.',

@@ -17,7 +17,7 @@ The character's horizontal speed is two numbers multiplied together. [[direction
 const SPEED = 0.0
 ~~~
 
-The code that moves the character is already written, and it gets the speed from this line. Change the number here and the character's speed changes too. You can skip the other lines for now. You'll get to them in later lessons.
+The code that moves the character is already written, and it gets the speed from this line. Change the number here and the character's speed changes too. You'll see other lines in the task too. Skip them for now. You'll get to them in later lessons.
 
 ### Try it
 
@@ -49,6 +49,10 @@ Don't touch the [[SPEED]] line. Make the character move at twice that number.`,
 });
 
 D('merhaba', {
+nasil: ['When the game starts, Godot runs [[_ready]] once. The lines inside start one tab in.',
+  'Text inside quotes shows up exactly as you wrote it.',
+  'Now the next line. Every [[print]] writes on a new line.',
+  'No quotes here. Godot does the math first, then prints the result.'],
 yazi: { 'Merhaba, Godot!': 'Hello, Godot!', 'Oyun başlıyor': 'Game starting', 'Oyunun adı': 'This game is', 'Kule': 'Tower', '"Selam"': '"Hi"', '# yazı tırnak içinde': '# text goes in quotes',
   'Can: ': 'Health: ', 'Hazır': 'Ready', 'Başla': 'Go', 'Kapı açıldı': 'Door opened', 'Tuzak!': 'Trap!', 'Altın: ': 'Gold: ', 'Dalga': 'Wave', 'Oyun hazır': 'Game ready', 'Kritik vuruş!': 'Critical hit!', 'Hasar: ': 'Damage: ',
   'Devam ediyor': 'Still playing', 'Oyun bitti': 'Game over', 'Boss geldi': 'Boss arrived', 'Kapı kapandı': 'Door closed', 'Müzik başladı': 'Music started', 'Puan: ': 'Score: ' },
@@ -65,7 +69,7 @@ extends Node
 
 func _ready():
     print("Hi!")
-    print(2 + 3)   # prints 5
+    print(7 * 2)   # prints 14
 ~~~
 
 ### Line by line

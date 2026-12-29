@@ -4,6 +4,11 @@
 const D = root.DIL.ders;
 
 D('paralar', {
+nasil: ['This makes a variable called [[arrows]]. You start with 3 arrows.',
+  'When the game starts, the lines inside [[_ready]] run in order. On the first line you find a bundle of arrows, so the [[arrow_found]] function below runs.',
+  '[[+=]] adds to the number you already have. You had 3 arrows, now you have 5.',
+  'The second bundle. The same function runs again, and 5 arrows become 7.',
+  'It prints 7. The arrows from both bundles were counted.'],
 yazi: { '# var: sonradan değişebilir': '# var: can change later', '# üstüne 5 ekle': '# add 5 to it' },
 b: { s: 'You picked up three coins worth 10 points each. But the screen still says 10! The game runs this line for every coin. What\'s wrong?',
   o: ['Every coin sets the score to 10 again', 'The game only counts the first coin', 'Three coins count as one'],
@@ -13,7 +18,7 @@ k: `A variable is a value the game remembers. It can change while you play. Scor
 
 In this lesson, [[score]] holds the score. The line [[var score = 0]] creates it and starts it at 0. The [[const]] you used in an earlier lesson is for values that stay the same for the whole game.
 
-When you pick up a coin, the game calls the function [[coin_collected]]. That's where you'll raise the score. To raise it, use [[+=]]:
+A function is a piece of code with a name. When you pick up a coin, the game calls the function [[coin_collected]], which means it runs the lines inside. That's where you'll raise the score. To raise it, use [[+=]]:
 
 ~~~
 score += 5    # raise the score by 5
@@ -21,10 +26,10 @@ score += 5    # raise the score by 5
 
 If the score is 20, it's 25 after this line. Anything after [[#]] is a note, and the computer doesn't read it.
 
-### Try it with two coins
+### Try it
 
 [[score = 5]] and [[score += 5]] give the same result on the first coin: the score is 5 either way. The difference shows on the second coin. The first one stays at 5, the second one goes to 10. So don't stop testing after a single coin.`,
-gorev: `You're picking up coins, but the score stays at 0. That's because the function [[coin_collected]] is empty. [[pass]] means "nothing here yet".
+gorev: `You're picking up coins, but the score stays at 0. That's because the function [[coin_collected]] is empty. [[pass]] means "nothing here yet". Delete it and write your own line there.
 
 Make each coin worth 10 points. Then pick up all three coins. If the top left says 30, you've got it.`,
 hints: ['Which function runs when you pick up a coin? That\'s the only one you\'ll change.', 'Delete the [[pass]] line. In its place, write the line that raises the score. Keep the tab at the start.', 'Write this: [[score += 10]]'],
@@ -54,6 +59,11 @@ After all three coins, the top left should say **60**.`,
 });
 
 D('yerde', {
+nasil: ['The player has 3 health and a potion in the bag. [[true]] means "yes".',
+  'First question: is health below 5? Yes. So the code moves on to the line below, one tab in.',
+  'The second question sits inside the first: is there a potion? The code only gets here if the first answer is yes.',
+  'This line is two tabs in, so it\'s inside both questions. Without the potion, it would be skipped.',
+  'This line is outside both [[if]] lines. It runs whatever the answers are.'],
 yazi: { 'oyun bitti': 'game over', '# if\'in içinde': '# inside the if', '# yere basıyorsa doğru': '# true when on the ground', '"devam"': '"still playing"', 'kapı açıldı': 'door opened', 'kılıç al': 'buy sword',
   'devam': 'still playing' },
 b: { s: 'You tapped the jump key over and over. The character went all the way up to the ceiling without ever landing! What should the code have asked before the jump?',
@@ -77,11 +87,11 @@ If health is 0, "game over" appears on the screen. If health is 3, the [[print]]
 - An [[if]] line ends with [[:]].
 - The line that depends on the condition is **indented by one more tab**. That space is how Godot knows which lines belong to the condition.
 
-### Is the character on the ground?
+### A ready-made question
 
-Pressing the key says that the player wants to jump. Whether the character can jump at that moment is up to the condition you write.
+Godot has ready-made functions that answer yes or no. [[is_on_floor()]] is one of them. It's true when the character is on the ground and false in the air. You can check it with [[if]].
 
-[[is_on_floor()]] tells you whether the character is on the ground. It's true on the ground and false in the air. You can check it with [[if]].
+### Try it
 
 When your code is done, try the key once on the ground and once in the air. If you only try it on the ground, you won't notice a jump in the air.`,
 gorev: `The character should only jump from the ground. Pressing the key in the air should do nothing.
@@ -116,8 +126,12 @@ zor: { title: 'Ground slam',
 });
 
 D('firlat', {
+nasil: ['Write a function\'s name with parentheses and it does its job. Here, a chest opens.',
+  'The code goes into [[open_chest]] and prints "chest opened".',
+  'One function is calling another. The 50 in the parentheses goes along with it.',
+  'The 50 arrives here under the name [[amount]]. It prints "gold: 50".'],
 yazi: { '# az zıpla': '# a small jump', '# çok zıpla': '# a big jump', '"Selam "': '"Hi "', 'Selam ': 'Hi ', 'BUM': 'BOOM' },
-b: { s: 'You wrote the jump code and there\'s no error. But when you press the key, the character doesn\'t jump. This is all the code there is. What\'s wrong?',
+b: { s: 'In another project, you wrote jump code and there\'s no error. But when you press the key, the character doesn\'t jump. This is all the code there is. What\'s wrong?',
   o: ['The code is there, but nobody runs it', 'The minus sign pushes the character into the ground', 'There\'s no key called [[power]]'],
   n: ['In Godot, up is the negative direction, so the minus sign sends the character up.', '[[power]] isn\'t the name of a key. It\'s the name of the number the function receives. There\'s no line about keys here at all.'],
   a: '[[func]] only describes how to do a job. To get the job done, you have to call the function, which means writing its name with parentheses: [[jump(560)]]. No line in this code calls it.' },

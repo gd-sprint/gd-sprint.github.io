@@ -25,11 +25,11 @@ const lv = (w, h, put) => {
 const N = (T, v) => T.GD.num(v), DUZ = lv(24, 12, [[2, 10, 'P']]), ORTA = lv(24, 12, [[12, 10, 'P']]), HAVA = lv(24, 40, [[4, 2, 'P']]);
 
 YENI('kare', 't', 'Bir karede ne olur?', {
-b: { s: 'Kutuya "sağa 3 piksel kay" yazdın. Satırı bir kez yazdın ama kutu durmadı, ekrandan çıkıp gitti! Neden?',
+b: { s: 'Bu kod kutuyu sağa kaydırıyor. Bir saniye sonra kutu kaç piksel gitmiş olur?',
   kod: 'func _physics_process(delta):\n\tposition.x += 3  # yatay yeri',
-  o: ['Godot bu satırı saniyede 60 kez çalıştırıyor', '3 piksel ekranda sandığından çok daha uzun', 'Önünde onu durduracak bir duvar yok'],
-  n: ['3 piksel çok kısa bir yol. Kutu bu yolu kaç kez gitti?', 'Duvar olmaması kutunun neden hâlâ ilerlediğini açıklamaz. Onu her seferinde iten ne?'],
-  a: 'Godot [[_physics_process]] fonksiyonunu saniyede 60 kez çağırır. Her çağrıda kutu 3 piksel daha kayar. Bu adımların her birine **kare** denir.',
+  o: ['180', '3', '60'],
+  n: ['3 piksel, tek bir karede gidilen yol. Bir saniyede kaç kare var?', '60, bir saniyedeki kare sayısı. Kutu her karede 3 piksel gidiyor.'],
+  a: 'Godot [[_physics_process]] fonksiyonunu saniyede 60 kez çağırır. Her çağrıda kutu 3 piksel kayar, 60 karede 180 piksel eder. Satırı bir kez yazdın ama kutu durmadan ilerler.',
   parca: 'velocity.x = 180   # saniyelik hız\nmove_and_slide()   # 3 piksel yürüt' },
 k: `Oyun küçük adımlarla ilerler. Her adıma **kare** denir. Godot, ayarını değiştirmediysen [[_physics_process]] fonksiyonunu saniyede 60 kez çağırır. Fonksiyonun içindeki satırlar her seferinde baştan sona yeniden çalışır.
 
@@ -54,7 +54,7 @@ Godot'da [[y]] aşağı doğru büyür. Artı bir [[velocity.y]] karakteri düş
 
 ### Düşen şey neden hızlanır?
 
-Yerçekimi her karede düşme hızını biraz artırır. [[1500 * delta]] burada 25 eder. [[delta]], iki çağrı arasında geçen süredir, yani 60'ta 1 saniye.
+Yerçekimi her karede düşme hızını biraz artırır. Bu derste her karede [[1500 * delta]] kadar artırır, bu da 25 eder. [[delta]], iki çağrı arasında geçen süredir, yani 60'ta 1 saniye.
 
 - 1. karede [[velocity.y]] 25 olur.
 - 2. karede 50 olur.

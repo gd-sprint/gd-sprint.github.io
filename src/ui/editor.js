@@ -179,7 +179,7 @@ function Editor(host, code, onChange, onRun, ders) {
     if (bos) ta.focus();
   };
   const sil = () => { dokun = document.activeElement !== ta; const s = satir(), i = s.a > 0 ? s.a - 1 : 0; koy(i, s.a > 0 ? s.b : Math.min(ta.value.length, s.b + 1), ''); };
-  ta.addEventListener('focus', () => { dokun = false; fit(); });
+  ta.addEventListener('focus', () => { dokun = false; fit(); if (root.matchMedia && matchMedia('(pointer: coarse)').matches) setTimeout(() => { if (document.activeElement === ta) satira(caretLine()); }, 450); }); /* klavye açılınca yazılan satır görünür kalsın */
   sarKur(); fit(); showSug();
   if (root.ResizeObserver) { let en = 0; new ResizeObserver(() => { const w = ta.clientWidth; if (w !== en) { en = w; if (sar && w) fit(); } }).observe(ta); }
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (ta.isConnected) { lines = -1; fit(); } });

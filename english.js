@@ -69,7 +69,7 @@ DIL.ekle({
 'Baştan': 'Start over', 'Yıldız için baştan': 'Start over for the star', 'Bir şey bozuksa bildir': 'Report a problem', 'Önceki kodum': 'My previous code', 'Kodun ilk haline dönsün mü?': 'Reset your code to the beginning?', 'Oda ilk haline dönsün mü?': 'Reset the room to the beginning?', 'Şimdiki kodunu "Önceki kodum" ile geri alabilirsin.': 'You can get your current code back with "My previous code".', 'İlk adıma dönersin, ipuçları da sıfırlanır.': 'You go back to the first step and the hints are reset.', 'İpuçları da sıfırlanır.': 'The hints are reset too.', 'Bu sefer ipucusuz çözersen ikinci yıldızı alırsın.': 'Solve it without hints this time and you get the second star.', 'Evet, baştan başla': 'Yes, start over',
 'Bu adımın sonunda kod böyle olabilir:': 'After this step, the code could look like this:', 'Çözümlerden biri. Seninki buna benzemek zorunda değil.': 'One of the solutions. Yours doesn\'t have to look like it.', 'Editöre koy': 'Put it in the editor', 'Editördeki kodun gidecek, yerine çözüm gelecek.': 'The solution will replace the code in your editor.', 'Kurduğun oda gidecek, yerine çözüm gelecek.': 'The solution will replace the room you built.', 'Önce kendin denersen daha iyi öğrenirsin.': 'You\'ll learn more if you try it yourself first.', 'Çözümü koy': 'Use the solution', 'Çözüme baktığın için daha az puan alırsın. Şimdi kendin yazıp çalıştır.': 'You get fewer points because you looked at the solution. Now write it yourself and run it.',
 'Sırada': 'Up next:', 'var.': '', 'Kurduğun oda duruyor, onu değiştireceksin.': 'Your room stays as it is, and you\'ll change it.', 'var. Aynı kodun üstüne ekleyeceksin.': 'You\'ll add to the same code.', 'var. Kurduğun oda duruyor, onu değiştireceksin.': 'Your room stays, and you\'ll change it.', 'Aynı kodun üstüne ekleyeceksin.': 'You\'ll add to the same code.',
-'Doğru.': 'Correct.', 'Böyle değilmiş.': 'Not quite.', 'Eline geçen parça': 'Your new piece', 'Nasıl çalışıyor?': 'How does it work?', 'Göreve geç': 'Go to the task', 'Defter\'i aç': 'Open the notes', 'Böyle de düzeltilebilirdi': 'Another way to fix it', 'Böyle de bölünebilirdi': 'Another way to split it', 'Önce teşhis': 'Diagnosis first', 'Teşhisin': 'Your diagnosis', 'Planın': 'Your plan', 'Kod yazmadan önce işi kendi cümlelerinle parçala. Neyi önce yapacaksın, hangisi ötekine dayanıyor? Her satıra bir parça.': 'Before you write code, split the job up in your own words. What comes first, and what depends on what? One piece per line.', 'Her tasarım kararı birinin hoşuna gitmez. En çok kimin canı sıkılır?': 'Every design decision bothers someone. Who\'ll dislike this one most?', 'Önce kendin bir cümleyle söyle, sonra bizimkine bak.': 'Say it in one sentence yourself first, then look at ours.', 'Bizim cevabımız': 'Our answer', 'Bedeli': 'The price', 'Karşılaştır': 'Compare', 'Hangisini oyununa koyardın?': 'Which one would you put in your game?', 'Kodunda {0} yok, burada örnek çözüm oynuyor.': 'Your code has no {0}, so the example solution is running here.', 'İki ayarı karşılaştır': 'Compare two settings', 'Bunu oyunlarda ara': 'Look for this in games', 'Oynarken bak:': 'While you play:', 'Kaynaklar': 'Sources', 'Kaynak:': 'Source:',
+'Doğru.': 'Correct.', 'Böyle değilmiş.': 'Not quite.', 'Eline geçen parça': 'Your new piece', 'Nasıl çalışıyor?': 'How does it work?', 'Göreve geç': 'Go to the task', 'Önce konu': 'First, the idea', 'Soruya geç': 'To the question', 'Bu anlatım Yardım\'daki Defter\'de de var. Takılınca dönüp bakabilirsin.': 'You can also find this in the notes under Help. Come back to it whenever you\'re stuck.', 'Defter\'i aç': 'Open the notes', 'Böyle de düzeltilebilirdi': 'Another way to fix it', 'Böyle de bölünebilirdi': 'Another way to split it', 'Önce teşhis': 'Diagnosis first', 'Teşhisin': 'Your diagnosis', 'Planın': 'Your plan', 'Kod yazmadan önce işi kendi cümlelerinle parçala. Neyi önce yapacaksın, hangisi ötekine dayanıyor? Her satıra bir parça.': 'Before you write code, split the job up in your own words. What comes first, and what depends on what? One piece per line.', 'Her tasarım kararı birinin hoşuna gitmez. En çok kimin canı sıkılır?': 'Every design decision bothers someone. Who\'ll dislike this one most?', 'Önce kendin bir cümleyle söyle, sonra bizimkine bak.': 'Say it in one sentence yourself first, then look at ours.', 'Bizim cevabımız': 'Our answer', 'Bedeli': 'The price', 'Karşılaştır': 'Compare', 'Hangisini oyununa koyardın?': 'Which one would you put in your game?', 'Kodunda {0} yok, burada örnek çözüm oynuyor.': 'Your code has no {0}, so the example solution is running here.', 'İki ayarı karşılaştır': 'Compare two settings', 'Bunu oyunlarda ara': 'Look for this in games', 'Oynarken bak:': 'While you play:', 'Kaynaklar': 'Sources', 'Kaynak:': 'Source:',
 'Testler': 'Tests', 'Test': 'Test', 'Bütün testler {0}/{1}': 'All tests {0}/{1}', 'Testlerin hepsi geçti.': 'All tests passed.', 'Hepsi geçti': 'All passed', 'Hepsi geçti!': 'All passed!', '{0} test tamam, {1} kaldı': '{0} tests passed, {1} to go', 'Henüz olmadı': 'Not yet', 'Kodda bir sorun var': 'There\'s a problem in the code', '{0}. satırda bir sorun var': 'There\'s a problem on line {0}', '{0}. satıra git': 'Go to line {0}', 'Koda dön': 'Back to the code', 'Odaya dön': 'Back to the room', 'Hata var': 'There\'s an error', '{0}. satırda hata var': 'Error on line {0}', 'olmalıydı,': 'was expected, but got', 'çıktı': '', '{0} olmalıydı, {1} çıktı': '{0} was expected, but got {1}', 'Çıktı': 'Output', '(ekrana bir şey yazılmadı)': '(nothing was printed)', '(satır {0})': '(line {0})', 'Hata: {0}': 'Error: {0}', 'Sonuç': 'Result', 'print çıktısı': 'print output',
 'Kod alanının genişliği': 'Width of the code area', 'Görevi göster': 'Show the task', 'Kodu genişlet': 'Widen the code', 'Kodu sıfırla': 'Reset code', 'Evet, sıfırla': 'Yes, reset', 'Kodun ilk haline dönsün mü? İlk adıma dönersin. Şimdiki kodunu "Önceki kodum" ile geri alabilirsin.': 'Reset your code to the beginning? You go back to the first step. You can get your current code back with "My previous code".', 'Fonksiyona git': 'Go to a function', 'Odanın kodu': 'The room\'s code',
 'Üçüncü yıldız': 'Third star', 'Üçüncü yıldız zor': 'The third star is hard', 'Üçüncü yıldızı almak için dersin daha zor bir problemini çözmen gerekiyor.': 'To get the third star, you need to solve a harder problem from the lesson.', 'Çözüme baktığın için üçüncü yıldız gelmedi. Yardım\'dan "Baştan"a bas ve kendin çöz.': 'You looked at the solution, so there\'s no third star. Tap "Start over" in Help and solve it yourself.', 'İkinci yıldız için Yardım\'daki "Yıldız için baştan"a bas ve dersi ipucusuz çöz.': 'For the second star, tap "Start over for the star" in Help and solve the lesson without hints.', 'Öteki iki yıldız için Yardım\'daki "Yıldız için baştan"a bas ve dersi ipucusuz çöz.': 'For the other two stars, tap "Start over for the star" in Help and solve the lesson without hints.', 'Üçüncü yıldız için odayı en çok {0} satırla çöz. Kodun {1} satır.': 'For the third star, solve the room in {0} lines or fewer. Your code has {1}.', 'Üçüncü yıldız için teşhisteki iki soruyu da cevapla.': 'For the third star, answer both diagnosis questions.', 'Üçüncü yıldız için kod yazmadan önce planını en az iki satır yaz.': 'For the third star, write a plan of at least two lines before you code.',
@@ -496,7 +496,7 @@ The character's horizontal speed is two numbers multiplied together. [[direction
 const SPEED = 0.0
 ~~~
 
-The code that moves the character is already written, and it gets the speed from this line. Change the number here and the character's speed changes too. You can skip the other lines for now. You'll get to them in later lessons.
+The code that moves the character is already written, and it gets the speed from this line. Change the number here and the character's speed changes too. You'll see other lines in the task too. Skip them for now. You'll get to them in later lessons.
 
 ### Try it
 
@@ -528,6 +528,10 @@ Don't touch the [[SPEED]] line. Make the character move at twice that number.`,
 });
 
 D('merhaba', {
+nasil: ['When the game starts, Godot runs [[_ready]] once. The lines inside start one tab in.',
+  'Text inside quotes shows up exactly as you wrote it.',
+  'Now the next line. Every [[print]] writes on a new line.',
+  'No quotes here. Godot does the math first, then prints the result.'],
 yazi: { 'Merhaba, Godot!': 'Hello, Godot!', 'Oyun başlıyor': 'Game starting', 'Oyunun adı': 'This game is', 'Kule': 'Tower', '"Selam"': '"Hi"', '# yazı tırnak içinde': '# text goes in quotes',
   'Can: ': 'Health: ', 'Hazır': 'Ready', 'Başla': 'Go', 'Kapı açıldı': 'Door opened', 'Tuzak!': 'Trap!', 'Altın: ': 'Gold: ', 'Dalga': 'Wave', 'Oyun hazır': 'Game ready', 'Kritik vuruş!': 'Critical hit!', 'Hasar: ': 'Damage: ',
   'Devam ediyor': 'Still playing', 'Oyun bitti': 'Game over', 'Boss geldi': 'Boss arrived', 'Kapı kapandı': 'Door closed', 'Müzik başladı': 'Music started', 'Puan: ': 'Score: ' },
@@ -544,7 +548,7 @@ extends Node
 
 func _ready():
     print("Hi!")
-    print(2 + 3)   # prints 5
+    print(7 * 2)   # prints 14
 ~~~
 
 ### Line by line
@@ -895,6 +899,11 @@ The text in the scene always shows the price of the first chest.`,
 const D = root.DIL.ders;
 
 D('paralar', {
+nasil: ['This makes a variable called [[arrows]]. You start with 3 arrows.',
+  'When the game starts, the lines inside [[_ready]] run in order. On the first line you find a bundle of arrows, so the [[arrow_found]] function below runs.',
+  '[[+=]] adds to the number you already have. You had 3 arrows, now you have 5.',
+  'The second bundle. The same function runs again, and 5 arrows become 7.',
+  'It prints 7. The arrows from both bundles were counted.'],
 yazi: { '# var: sonradan değişebilir': '# var: can change later', '# üstüne 5 ekle': '# add 5 to it' },
 b: { s: 'You picked up three coins worth 10 points each. But the screen still says 10! The game runs this line for every coin. What\'s wrong?',
   o: ['Every coin sets the score to 10 again', 'The game only counts the first coin', 'Three coins count as one'],
@@ -904,7 +913,7 @@ k: `A variable is a value the game remembers. It can change while you play. Scor
 
 In this lesson, [[score]] holds the score. The line [[var score = 0]] creates it and starts it at 0. The [[const]] you used in an earlier lesson is for values that stay the same for the whole game.
 
-When you pick up a coin, the game calls the function [[coin_collected]]. That's where you'll raise the score. To raise it, use [[+=]]:
+A function is a piece of code with a name. When you pick up a coin, the game calls the function [[coin_collected]], which means it runs the lines inside. That's where you'll raise the score. To raise it, use [[+=]]:
 
 ~~~
 score += 5    # raise the score by 5
@@ -912,10 +921,10 @@ score += 5    # raise the score by 5
 
 If the score is 20, it's 25 after this line. Anything after [[#]] is a note, and the computer doesn't read it.
 
-### Try it with two coins
+### Try it
 
 [[score = 5]] and [[score += 5]] give the same result on the first coin: the score is 5 either way. The difference shows on the second coin. The first one stays at 5, the second one goes to 10. So don't stop testing after a single coin.`,
-gorev: `You're picking up coins, but the score stays at 0. That's because the function [[coin_collected]] is empty. [[pass]] means "nothing here yet".
+gorev: `You're picking up coins, but the score stays at 0. That's because the function [[coin_collected]] is empty. [[pass]] means "nothing here yet". Delete it and write your own line there.
 
 Make each coin worth 10 points. Then pick up all three coins. If the top left says 30, you've got it.`,
 hints: ['Which function runs when you pick up a coin? That\'s the only one you\'ll change.', 'Delete the [[pass]] line. In its place, write the line that raises the score. Keep the tab at the start.', 'Write this: [[score += 10]]'],
@@ -945,6 +954,11 @@ After all three coins, the top left should say **60**.`,
 });
 
 D('yerde', {
+nasil: ['The player has 3 health and a potion in the bag. [[true]] means "yes".',
+  'First question: is health below 5? Yes. So the code moves on to the line below, one tab in.',
+  'The second question sits inside the first: is there a potion? The code only gets here if the first answer is yes.',
+  'This line is two tabs in, so it\'s inside both questions. Without the potion, it would be skipped.',
+  'This line is outside both [[if]] lines. It runs whatever the answers are.'],
 yazi: { 'oyun bitti': 'game over', '# if\'in içinde': '# inside the if', '# yere basıyorsa doğru': '# true when on the ground', '"devam"': '"still playing"', 'kapı açıldı': 'door opened', 'kılıç al': 'buy sword',
   'devam': 'still playing' },
 b: { s: 'You tapped the jump key over and over. The character went all the way up to the ceiling without ever landing! What should the code have asked before the jump?',
@@ -968,11 +982,11 @@ If health is 0, "game over" appears on the screen. If health is 3, the [[print]]
 - An [[if]] line ends with [[:]].
 - The line that depends on the condition is **indented by one more tab**. That space is how Godot knows which lines belong to the condition.
 
-### Is the character on the ground?
+### A ready-made question
 
-Pressing the key says that the player wants to jump. Whether the character can jump at that moment is up to the condition you write.
+Godot has ready-made functions that answer yes or no. [[is_on_floor()]] is one of them. It's true when the character is on the ground and false in the air. You can check it with [[if]].
 
-[[is_on_floor()]] tells you whether the character is on the ground. It's true on the ground and false in the air. You can check it with [[if]].
+### Try it
 
 When your code is done, try the key once on the ground and once in the air. If you only try it on the ground, you won't notice a jump in the air.`,
 gorev: `The character should only jump from the ground. Pressing the key in the air should do nothing.
@@ -1007,8 +1021,12 @@ zor: { title: 'Ground slam',
 });
 
 D('firlat', {
+nasil: ['Write a function\'s name with parentheses and it does its job. Here, a chest opens.',
+  'The code goes into [[open_chest]] and prints "chest opened".',
+  'One function is calling another. The 50 in the parentheses goes along with it.',
+  'The 50 arrives here under the name [[amount]]. It prints "gold: 50".'],
 yazi: { '# az zıpla': '# a small jump', '# çok zıpla': '# a big jump', '"Selam "': '"Hi "', 'Selam ': 'Hi ', 'BUM': 'BOOM' },
-b: { s: 'You wrote the jump code and there\'s no error. But when you press the key, the character doesn\'t jump. This is all the code there is. What\'s wrong?',
+b: { s: 'In another project, you wrote jump code and there\'s no error. But when you press the key, the character doesn\'t jump. This is all the code there is. What\'s wrong?',
   o: ['The code is there, but nobody runs it', 'The minus sign pushes the character into the ground', 'There\'s no key called [[power]]'],
   n: ['In Godot, up is the negative direction, so the minus sign sends the character up.', '[[power]] isn\'t the name of a key. It\'s the name of the number the function receives. There\'s no line about keys here at all.'],
   a: '[[func]] only describes how to do a job. To get the job done, you have to call the function, which means writing its name with parentheses: [[jump(560)]]. No line in this code calls it.' },
@@ -1943,11 +1961,15 @@ plan: ['<code>hit</code> first. The math of the fight depends on it, and it has 
 const D = root.DIL.ders;
 
 D('kare', {
+nasil: ['A rocket speeding up to the right. Godot calls this function 60 times a second, once per frame.',
+  '[[300 * delta]] is 5. [[+=]] adds it to the old speed, so the speed goes up by 5 every frame.',
+  'It prints 5.0, 10.0, 15.0 and so on. The rocket is a little faster in every frame.',
+  'So far the rocket hasn\'t moved. [[move_and_slide()]] is the line that moves it at this speed.'],
 yazi: { '# yatay yeri': '# across', '# saniyelik hız': '# speed per second', '# 3 piksel yürüt': '# move it 3 pixels', '# saniyede 180 piksel': '# 180 pixels per second', 'balon: ': 'balloon: ' },
-b: { s: 'You told the box to move 3 pixels to the right. You wrote that line once, but the box didn\'t stop. It slid right off the screen! Why?',
-  o: ['Godot runs this line 60 times a second', '3 pixels is a lot longer on the screen than you think', 'There\'s no wall ahead to stop it'],
-  n: ['3 pixels is a tiny distance. How many times did the box move that far?', 'A missing wall doesn\'t explain why the box is still moving. What pushes it each time?'],
-  a: 'Godot calls [[_physics_process]] 60 times a second, and the box moves 3 more pixels with every call. Each of these steps is called a **frame**.' },
+b: { s: 'This code slides the box to the right. How many pixels has the box moved after one second?',
+  o: ['180', '3', '60'],
+  n: ['3 pixels is how far it moves in a single frame. How many frames are in a second?', '60 is the number of frames in a second. The box moves 3 pixels in each one.'],
+  a: 'Godot calls [[_physics_process]] 60 times a second. Each call moves the box 3 pixels, so 60 frames make 180. You wrote the line once, but the box keeps moving.' },
 k: `A game moves forward in small steps. Each step is called a **frame**. Unless you change the setting, Godot calls [[_physics_process]] 60 times a second. Every time, the lines inside run again from top to bottom.
 
 Here's a box that slides to the right on its own:
@@ -1971,7 +1993,7 @@ In Godot, [[y]] grows downward. A positive [[velocity.y]] makes the character fa
 
 ### Why do falling things speed up?
 
-Gravity adds a little to the falling speed in every frame. Here, [[1500 * delta]] is 25. [[delta]] is the time between two calls, which is 1/60 of a second.
+Gravity adds a little to the falling speed in every frame. In this lesson it adds [[1500 * delta]] in every frame, which is 25. [[delta]] is the time between two calls, which is 1/60 of a second.
 
 - In frame 1, [[velocity.y]] becomes 25.
 - In frame 2, it becomes 50.
@@ -2003,6 +2025,10 @@ g: [['The car is braking. Its speed should drop by 10 in every frame, but it sho
   ['In every frame, the rocket should speed up by 2 first, then move right by its speed.', 'You need two lines. The speed builds up, and the position changes by whatever the speed is at that moment.']] });
 
 D('girdi', {
+nasil: ['This function runs every frame. So the three questions below are asked 60 times a second.',
+  '[[is_action_just_pressed]]: was the key pressed just now? Even if you hold it, the door opens once.',
+  '[[is_action_pressed]]: is the key down right now? The bow pulls back by 1 more on every frame you hold it.',
+  '[[is_action_just_released]]: was the key let go just now? The arrow flies and the power goes back to 0.'],
 yazi: { '# sadece bastığın karede doğru': '# true only in the frame you press it', '# basılı tuttuğun her karede doğru': '# true in every frame you hold it', 'ok fırladı: ': 'arrow fired: ' },
 b: { s: 'You have 10 bombs. You pressed the attack key once, and your finger stayed on it for half a second. All 10 bombs are gone! Here\'s the code that checks the key. Why did this happen?',
   o: ['The code asks again in every frame, and the key is still down', 'The key is stuck and keeps pressing itself', '[[bombs -= 1]] removes all the bombs at once'],

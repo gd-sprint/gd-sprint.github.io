@@ -28,7 +28,7 @@ const md = s => s.trim().split(/^~~~\n?/m).map((p, i) => i % 2 ? '<pre>' + esc(p
   const L = b.trim().split('\n'), out = []; let li = [];
   const bitir = () => { if (li.length) out.push('<ul>' + li.map(x => '<li>' + sat(x) + '</li>').join('') + '</ul>'); li = []; };
   let par = []; const pbit = () => { if (par.length) out.push('<p>' + sat(par.join(' ')) + '</p>'); par = []; };
-  for (const l of L) if (l.startsWith('- ')) { pbit(); li.push(l.slice(2)); } else { bitir(); par.push(l); }
+  for (const l of L) if (l.startsWith('### ')) { pbit(); bitir(); out.push('<h4>' + sat(l.slice(4)) + '</h4>'); } else if (l.startsWith('- ')) { pbit(); li.push(l.slice(2)); } else { bitir(); par.push(l); }
   pbit(); bitir(); return out.join('');
 }).join('')).join('');
 const kod = s => { s = s.replace(/^\n+|\s+$/g, '') + '\n'; return /^(extends|class_name|@|##)/.test(s) ? s : 'extends Node\n\n' + s; };

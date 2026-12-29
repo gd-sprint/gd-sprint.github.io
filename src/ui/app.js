@@ -588,6 +588,7 @@ function bilBagla(L, yarim) {
   const N = (window.NASIL || {})[L.id], bitti = () => { if (P.nas && P.nas[L.id]) { delete P.nas[L.id]; save(); } };
   const adimda = i => { if ((P.nas || {})[L.id] === i) return; P.nas = Object.assign(P.nas || {}, { [L.id]: i }); save(); }; /* pencere ya da sayfa değişirse aynı adımdan sürer */
   if (yarim) return YG.bildi(h, N, bitti, adimda, P.nas[L.id]);
+  if (!(P.bil || {})[L.id] && !P.done[L.id]) YG.konu(h, L, () => { h.innerHTML = bilHtml(L); }); /* önce konu anlatılır, sonra sorulur */
   h.onclick = e => {
     const b = e.target.closest('.siklar button'); if (!b || b.disabled) return;
     P.bil = P.bil || {}; P.bil[L.id] = +b.dataset.i + 1; if (N) P.nas = Object.assign(P.nas || {}, { [L.id]: 1 }); save(); K.unlockAudio(); K.snd(b.dataset.i === '0' ? 'ok' : 'tik', 4);

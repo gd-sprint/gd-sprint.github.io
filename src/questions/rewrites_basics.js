@@ -25,11 +25,11 @@ Can 0 ise ekrana "oyun bitti" yazılır. Can 3 ise [[print]] satırı atlanır v
 - [[if]] satırı [[:]] ile biter.
 - Şarta bağlı satır **bir tab daha içeride** durur. Godot hangi satırın şarta bağlı olduğunu bu boşluktan anlar.
 
-### Karakter yerde mi?
+### Hazır bir soru
 
-Tuşa basmak, oyuncunun zıplamak istediğini söyler. O anda zıplayıp zıplayamayacağına senin yazdığın şart karar verir.
+Godot'da cevabı evet ya da hayır olan hazır fonksiyonlar var. [[is_on_floor()]] bunlardan biri. Karakter yere basıyorsa sonuç doğru, havadaysa yanlıştır. Bu sonucu [[if]] ile sorabilirsin.
 
-Karakterin yerde olup olmadığını [[is_on_floor()]] söyler. Yere basıyorsa sonuç doğru, havadaysa yanlıştır. Bu sonucu [[if]] ile sorabilirsin.
+### Dene
 
 Kodun bitince tuşa bir kez yerde, bir kez de havada basarak dene. Sadece yerde denersen havadaki zıplamayı fark etmezsin.`,
 c: [
@@ -45,7 +45,7 @@ g: [
 });
 
 YENIDEN('firlat', {
-b: { s: 'Zıplama kodunu yazdın, hata da yok. Ama tuşa basınca karakter zıplamıyor. Kodun tamamı bu. Sorun ne?',
+b: { s: 'Başka bir projede zıplama kodu yazdın, hata da yok. Ama tuşa basınca karakter zıplamıyor. Kodun tamamı bu. Sorun ne?',
   o: ['Kod yazılı ama onu kimse çalıştırmıyor', 'Eksi işareti karakteri yere bastırıyor', '[[power]] diye bir tuş olmadığı için'],
   n: ['Godot\'da yukarı eksi yöndür, yani eksi işareti karakteri yukarı gönderir.', '[[power]] bir tuş adı değil, fonksiyona verilen sayının adı. Tuşla ilgili bir satır ise hiç yok.'],
   a: '[[func]] sadece işin nasıl yapılacağını yazar. İşin yapılması için fonksiyonu çağırman, yani adını parantezle yazman gerekir: [[jump(560)]]. Bu kodda onu çağıran bir satır yok.' },
@@ -95,7 +95,7 @@ extends Node
 
 func _ready():
     print("Selam!")
-    print(2 + 3)   # 5 yazar
+    print(7 * 2)   # 14 yazar
 ~~~
 
 ### Satır satır

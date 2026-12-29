@@ -155,7 +155,7 @@ root.LESSONS = [
 
 func _ready():
     print("Selam!")
-    print(2 + 3)   # 5 yazar</pre>
+    print(7 * 2)   # 14 yazar</pre>
 <p>Satır satır bakalım:</p>
 <ul><li><code>extends Node</code> script'in hangi tür node'a bağlandığını söyler.</li>
 <li><code>func _ready():</code> node sahneye girince bir kez çalışır. Satır <code>:</code> ile biter.</li>

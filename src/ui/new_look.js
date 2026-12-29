@@ -158,6 +158,34 @@
     b.focus({ preventScroll: true }); b.scrollIntoView({ behavior: K.calm() ? 'auto' : 'smooth', block: 'end' });
   };
 
+  /* Tahmin sorusundan önce konu: Defter'deki anlatım en çok iki sayfada. Alıştırma önerileri kod yazılmadan işe yaramaz, burada geçmez; hepsi Defter'de durur. */
+  const SONRA = /^(Dene|Karşılaştır|Sayılarla oyna|Kendin oyna|Çantanı dene|Köşede dene|Try your bag|Try it in a corner|Sık yapılan .*|Try it|Compare|Play with the numbers|Play it yourself|(A|Two) common mistakes?)$/;
+  Y.konuSayfa = L => {
+    const t = document.createElement('template'); t.innerHTML = L.konu.replace(/<div class="derin">[^]*$/, '');
+    let at = false; const e = [...t.content.children].filter(x => { if (x.tagName === 'H4') at = SONRA.test(x.textContent.trim()); return !at; });
+    const n = x => x.textContent.length + (x.tagName === 'PRE' ? 80 : 30), top = e.reduce((a, x) => a + n(x), 0), html = a => a.map(x => x.outerHTML).join('');
+    if (top < 720) return [html(e)];
+    let iyi = 0, puan = 1e9, bas = 0;
+    e.forEach((x, i) => { /* kod ve liste, kendisini anlatan paragraftan kopmaz */
+      if (i && x.tagName !== 'PRE' && x.tagName !== 'UL' && e[i - 1].tagName !== 'H4') { const p = Math.abs(top - 2 * bas) + (x.tagName === 'H4' ? 0 : 350); if (p < puan) { puan = p; iyi = i; } }
+      bas += n(x);
+    });
+    return iyi ? [html(e.slice(0, iyi)), html(e.slice(iyi))] : [html(e)];
+  };
+  let konuda = ['', 0]; /* pencere değişip ekran yeniden çizilirse aynı sayfada kalır */
+  Y.konu = (h, L, bit) => {
+    const S = Y.konuSayfa(L), son = S.length - 1; let i = konuda[0] === L.id ? Math.min(konuda[1], son) : 0;
+    const git = () => { h.classList.remove('konusu'); konuda = ['', 0]; bit(); dokunma(450); yol(20); scrollTo(0, 0); K.snd('tik'); const b = $('h2', h); b.tabIndex = -1; b.focus({ preventScroll: true }); };
+    const ciz = ilk => {
+      konuda = [L.id, i]; h.classList.add('konusu');
+      h.innerHTML = `<h2 tabindex="-1">${T('Önce konu')}${son ? ` <small>${i + 1}/${son + 1}</small>` : ''}</h2><div class="prose">${S[i]}</div>${i === son ? `<p class="muted">${T('Bu anlatım Yardım\'daki Defter\'de de var. Takılınca dönüp bakabilirsin.')}</p>` : ''}<div class="ndug"><button type="button" class="btn ghost">${i ? T('Geri') : T('Geç')}</button><button type="button" class="btn big">${i === son ? T('Soruya geç') : T('Devam')}</button></div>`;
+      h.querySelectorAll('.prose pre').forEach(p => { p.className = 'kod'; p.innerHTML = root.Editor.hl(p.textContent); });
+      const [sol, sag] = h.querySelectorAll('.ndug button'); sol.onclick = () => { if (!i) return git(); i--; ciz(); }; sag.onclick = () => { if (i === son) return git(); i++; ciz(); };
+      yol(6 + i * 7); if (ilk) return; dokunma(250); scrollTo(0, 0); $('h2', h).focus({ preventScroll: true }); K.snd('tik');
+    };
+    ciz(true);
+  };
+
   /* "Nasıl çalışıyor?": örnek kodun satırları sırayla yanar, altında ne yaptıkları yazar. Sonra göreve geçilir. */
   const nasilCik = N => N.cikti === null ? '' : `<p class="muted">${T('Çıktı')}</p><pre class="console">${esc(N.cikti)}</pre>`;
   const nasilKod = N => `<pre class="kod nkod">${N.kod.split('\n').map(l => { const k = l.replace(/^\t+/, ''); return `<span style="--g:${l.length - k.length}">${root.Editor.hl(k) || ' '}</span>`; }).join('')}</pre>`;

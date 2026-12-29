@@ -50,7 +50,7 @@ Karakterin yatay hızı iki sayının çarpımı. [[direction]] hangi yöne gide
 const SPEED = 0.0
 ~~~
 
-Karakteri yürüten kod hazır ve hızı bu satırdan alıyor. Buradaki sayıyı değiştirince karakterin hızı da değişir. Diğer satırları şimdilik geçebilirsin, onlara sonraki derslerde bakacaksın.
+Karakteri yürüten kod hazır ve hızı bu satırdan alıyor. Buradaki sayıyı değiştirince karakterin hızı da değişir. Görevde başka satırlar da göreceksin. Onları şimdilik geç, sonraki derslerde bakacaksın.
 
 ### Dene
 
@@ -76,7 +76,7 @@ k: `Değişken, oyunun aklında tuttuğu bir değerdir. Oyun sırasında değiş
 
 Bu derste puanı [[score]] tutuyor. [[var score = 0]] satırı onu oluşturur ve başta 0 yapar. Önceki derste kullandığın [[const]] ise oyun boyunca aynı kalan değerler içindir.
 
-Bir para topladığında oyun [[coin_collected]] fonksiyonunu çağırır. Puanı burada artıracaksın. Artırmak için [[+=]] kullanılır:
+Fonksiyon, adı olan bir kod parçasıdır. Bir para topladığında oyun [[coin_collected]] fonksiyonunu çağırır, yani içindeki satırları çalıştırır. Puanı burada artıracaksın. Artırmak için [[+=]] kullanılır:
 
 ~~~
 score += 5    # puanı 5 artır
@@ -84,7 +84,7 @@ score += 5    # puanı 5 artır
 
 Puan 20 ise bu satırdan sonra 25 olur. [[#]] işaretinden sonrası nottur, bilgisayar orayı okumaz.
 
-### İki parayla dene
+### Dene
 
 [[score = 5]] ve [[score += 5]] ilk parada aynı sonucu verir, ikisinde de puan 5 olur. Fark ikinci parada çıkar: birincisi 5'te kalır, ikincisi 10 olur. Bu yüzden kodunu tek parayla deneyip bırakma.`,
 c: [

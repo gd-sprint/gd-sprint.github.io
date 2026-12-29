@@ -3390,7 +3390,7 @@ root.LESSONS = [
 
 func _ready():
     print("Selam!")
-    print(2 + 3)   # 5 yazar</pre>
+    print(7 * 2)   # 14 yazar</pre>
 <p>Satır satır bakalım:</p>
 <ul><li><code>extends Node</code> script'in hangi tür node'a bağlandığını söyler.</li>
 <li><code>func _ready():</code> node sahneye girince bir kez çalışır. Satır <code>:</code> ile biter.</li>
@@ -6550,7 +6550,7 @@ const md = s => s.trim().split(/^~~~\n?/m).map((p, i) => i % 2 ? '<pre>' + esc(p
   const L = b.trim().split('\n'), out = []; let li = [];
   const bitir = () => { if (li.length) out.push('<ul>' + li.map(x => '<li>' + sat(x) + '</li>').join('') + '</ul>'); li = []; };
   let par = []; const pbit = () => { if (par.length) out.push('<p>' + sat(par.join(' ')) + '</p>'); par = []; };
-  for (const l of L) if (l.startsWith('- ')) { pbit(); li.push(l.slice(2)); } else { bitir(); par.push(l); }
+  for (const l of L) if (l.startsWith('### ')) { pbit(); bitir(); out.push('<h4>' + sat(l.slice(4)) + '</h4>'); } else if (l.startsWith('- ')) { pbit(); li.push(l.slice(2)); } else { bitir(); par.push(l); }
   pbit(); bitir(); return out.join('');
 }).join('')).join('');
 const kod = s => { s = s.replace(/^\n+|\s+$/g, '') + '\n'; return /^(extends|class_name|@|##)/.test(s) ? s : 'extends Node\n\n' + s; };
@@ -16997,11 +16997,11 @@ const lv = (w, h, put) => {
 const N = (T, v) => T.GD.num(v), DUZ = lv(24, 12, [[2, 10, 'P']]), ORTA = lv(24, 12, [[12, 10, 'P']]), HAVA = lv(24, 40, [[4, 2, 'P']]);
 
 YENI('kare', 't', 'Bir karede ne olur?', {
-b: { s: 'Kutuya "sağa 3 piksel kay" yazdın. Satırı bir kez yazdın ama kutu durmadı, ekrandan çıkıp gitti! Neden?',
+b: { s: 'Bu kod kutuyu sağa kaydırıyor. Bir saniye sonra kutu kaç piksel gitmiş olur?',
   kod: 'func _physics_process(delta):\n\tposition.x += 3  # yatay yeri',
-  o: ['Godot bu satırı saniyede 60 kez çalıştırıyor', '3 piksel ekranda sandığından çok daha uzun', 'Önünde onu durduracak bir duvar yok'],
-  n: ['3 piksel çok kısa bir yol. Kutu bu yolu kaç kez gitti?', 'Duvar olmaması kutunun neden hâlâ ilerlediğini açıklamaz. Onu her seferinde iten ne?'],
-  a: 'Godot [[_physics_process]] fonksiyonunu saniyede 60 kez çağırır. Her çağrıda kutu 3 piksel daha kayar. Bu adımların her birine **kare** denir.',
+  o: ['180', '3', '60'],
+  n: ['3 piksel, tek bir karede gidilen yol. Bir saniyede kaç kare var?', '60, bir saniyedeki kare sayısı. Kutu her karede 3 piksel gidiyor.'],
+  a: 'Godot [[_physics_process]] fonksiyonunu saniyede 60 kez çağırır. Her çağrıda kutu 3 piksel kayar, 60 karede 180 piksel eder. Satırı bir kez yazdın ama kutu durmadan ilerler.',
   parca: 'velocity.x = 180   # saniyelik hız\nmove_and_slide()   # 3 piksel yürüt' },
 k: `Oyun küçük adımlarla ilerler. Her adıma **kare** denir. Godot, ayarını değiştirmediysen [[_physics_process]] fonksiyonunu saniyede 60 kez çağırır. Fonksiyonun içindeki satırlar her seferinde baştan sona yeniden çalışır.
 
@@ -17026,7 +17026,7 @@ Godot'da [[y]] aşağı doğru büyür. Artı bir [[velocity.y]] karakteri düş
 
 ### Düşen şey neden hızlanır?
 
-Yerçekimi her karede düşme hızını biraz artırır. [[1500 * delta]] burada 25 eder. [[delta]], iki çağrı arasında geçen süredir, yani 60'ta 1 saniye.
+Yerçekimi her karede düşme hızını biraz artırır. Bu derste her karede [[1500 * delta]] kadar artırır, bu da 25 eder. [[delta]], iki çağrı arasında geçen süredir, yani 60'ta 1 saniye.
 
 - 1. karede [[velocity.y]] 25 olur.
 - 2. karede 50 olur.
@@ -24458,7 +24458,7 @@ kod: 'score = 10',
 o: ['Her para puanı baştan 10 yapıyor', 'Oyun sadece ilk parayı sayıyor', 'Üç para aynı anda alınmış sayılıyor'],
 a: '[[score = 10]] puana ekleme yapmaz, puanı 10 yapar. Kaç para alırsan al, sonuç 10. Eklemek için [[+=]] kullan.',
 parca: 'var score = 0   # var: sonradan değişebilir\nscore += 5      # üstüne 5 ekle',
-g: `Paraları topluyorsun ama puan 0'da kalıyor. Çünkü [[coin_collected]] fonksiyonunun içi boş. [[pass]] "şimdilik boş" demek.
+g: `Paraları topluyorsun ama puan 0'da kalıyor. Çünkü [[coin_collected]] fonksiyonunun içi boş. [[pass]] "şimdilik boş" demek. Onu silip yerine kendi satırını yaz.
 
 Her para 10 puan versin. Sonra üç parayı topla. Sol üstte 30 yazıyorsa oldu.`,
 i: ['Para alınınca hangi fonksiyon çalışıyor? Sadece onu değiştireceksin.', '[[pass]] satırını sil. Yerine puanı artıran satırı yaz. Başındaki tab kalsın.', 'Şunu yaz: [[score += 10]]'] });
@@ -24475,7 +24475,7 @@ Denemek için zıpla ve tuşa art arda bas. İkinci kez zıplamıyorsa oldu. Sat
 i: ['Kod tuşu zaten soruyor. Zıplatmadan önce bir şey daha sorması lazım. Ne sormalı?', 'Soru şu: [[if is_on_floor():]]. Zıplama satırı bunun altına, bir tab daha içeri girecek.', 'Tuş satırının altına iki tab içeriden [[if is_on_floor():]] yaz. Onun altında, üç tab içeride [[velocity.y = -560]] dursun.'] });
 
 B('firlat', {
-s: 'Zıplama kodunu yazdın, hata da yok. Ama tuşa basınca karakter zıplamıyor. Kodun tamamı bu. Sorun ne?',
+s: 'Başka bir projede zıplama kodu yazdın, hata da yok. Ama tuşa basınca karakter zıplamıyor. Kodun tamamı bu. Sorun ne?',
 kod: 'func jump(power):\n\tvelocity.y = -power',
 o: ['Kod yazılı ama onu kimse çalıştırmıyor', 'Eksi işareti karakteri yere bastırıyor', 'power diye bir tuş olmadığı için'],
 a: '[[func]] sadece işin nasıl yapılacağını yazar. İşin yapılması için fonksiyonu çağırman lazım, yani adını parantezle yazman: [[jump(560)]]. Bu kodda onu çağıran yok. Eksi işareti doğru, çünkü Godot\'da yukarı eksi yöndür.',
@@ -26007,6 +26007,105 @@ parca: `var tallest = 0\nfor h in heights:\n\ttallest = max(tallest, h)` });
 (function (root) {
 'use strict';
 root.NASIL = {
+  paralar: {
+    kod: `var arrows = 3
+
+func _ready():
+	arrow_found()
+	arrow_found()
+	print(arrows)
+
+func arrow_found():
+	arrows += 2`,
+    cikti: '7',
+    adim: [
+      [1, 1, '<code>arrows</code> adında bir değişken açılıyor. Başta 3 ok var.'],
+      [3, 4, 'Oyun açılınca <code>_ready</code> içindeki satırlar sırayla çalışır. İlk satırda bir ok demeti buldun: aşağıdaki <code>arrow_found</code> fonksiyonu çalışır.'],
+      [8, 9, '<code>+=</code> eldeki sayının üstüne ekler. 3 ok vardı, 5 oldu.'],
+      [5, 5, 'İkinci demet. Aynı fonksiyon bir daha çalışır, 5 ok 7 olur.'],
+      [6, 6, 'Ekrana 7 yazar. İki demetin okları da sayıldı.']
+    ]
+  },
+  yerde: {
+    kod: `func _ready():
+	var health = 3
+	var has_potion = true
+	if health < 5:
+		if has_potion:
+			print("drink potion")
+	print("keep walking")`,
+    cikti: 'drink potion\nkeep walking',
+    adim: [
+      [2, 3, 'Oyuncunun canı 3, çantasında iksir var. <code>true</code> "evet" demek.'],
+      [4, 4, 'İlk soru: can 5\'ten az mı? Evet. Bu yüzden altındaki, bir tab içerideki satıra geçilir.'],
+      [5, 5, 'İkinci soru, ilkinin içinde duruyor: iksir var mı? Buraya ancak ilk cevap evetse gelinir.'],
+      [6, 6, 'Bu satır iki tab içeride, yani iki sorunun da içinde. İksir olmasaydı bu satır atlanırdı.'],
+      [7, 7, 'Bu satır <code>if</code> satırlarının dışında. Cevaplar ne olursa olsun çalışır.']
+    ]
+  },
+  firlat: {
+    kod: `func _ready():
+	open_chest()
+
+func open_chest():
+	print("chest opened")
+	give_gold(50)
+
+func give_gold(amount):
+	print("gold: ", amount)`,
+    cikti: 'chest opened\ngold: 50',
+    adim: [
+      [2, 2, 'Fonksiyonun adını parantezle yazınca o iş yapılır. Burada sandık açılıyor.'],
+      [4, 5, 'Kod <code>open_chest</code> içine geçer ve ekrana "chest opened" yazar.'],
+      [6, 6, 'Bir fonksiyonun içinden başka bir fonksiyon çağrılıyor. Parantezdeki 50 de onunla gider.'],
+      [8, 9, '50 buraya <code>amount</code> adıyla gelir. Ekrana "gold: 50" yazar.']
+    ]
+  },
+  kare: {
+    kod: `func _physics_process(delta):
+	velocity.x += 300 * delta
+	print(velocity.x)
+	move_and_slide()`,
+    cikti: null,
+    adim: [
+      [1, 1, 'Sağa doğru hızlanan bir roket. Godot bu fonksiyonu saniyede 60 kez, yani her karede çağırır.'],
+      [2, 2, '<code>300 * delta</code> 5 eder. <code>+=</code> bunu eski hızın üstüne ekler, hız her karede 5 artar.'],
+      [3, 3, 'Ekrana sırayla 5.0, 10.0, 15.0 yazar. Roket her karede biraz daha hızlı.'],
+      [4, 4, 'Buraya kadar roket yerinden oynamadı. Onu bu hızla yürüten satır <code>move_and_slide()</code>.']
+    ]
+  },
+  merhaba: {
+    kod: `func _ready():
+	print("Level 1")
+	print("Lives: 3")
+	print(10 - 4)`,
+    cikti: 'Level 1\nLives: 3\n6',
+    adim: [
+      [1, 1, 'Oyun açılınca Godot <code>_ready</code> fonksiyonunu bir kez çalıştırır. İçindeki satırlar bir tab içeriden başlar.'],
+      [2, 2, 'Tırnak içindeki yazı ekrana olduğu gibi çıkar.'],
+      [3, 3, 'Sıra alttaki satırda. Her <code>print</code> yeni bir satıra yazar.'],
+      [4, 4, 'Burada tırnak yok. Önce işlem yapılır, sonra sonuç yazılır.']
+    ]
+  },
+  girdi: {
+    kod: `var power = 0
+
+func _physics_process(delta):
+	if Input.is_action_just_pressed("ui_accept"):
+		print("door opened")
+	if Input.is_action_pressed("attack"):
+		power += 1
+	if Input.is_action_just_released("attack"):
+		print("arrow: ", power)
+		power = 0`,
+    cikti: null,
+    adim: [
+      [3, 3, 'Bu fonksiyon her karede çalışır. Yani aşağıdaki üç soru saniyede 60 kez sorulur.'],
+      [4, 5, '<code>is_action_just_pressed</code>: tuşa şimdi mi basıldı? Tuşu basılı tutsan da kapı bir kez açılır.'],
+      [6, 7, '<code>is_action_pressed</code>: tuş şu an basılı mı? Basılı tuttuğun her karede yay 1 daha gerilir.'],
+      [8, 10, '<code>is_action_just_released</code>: tuş şimdi mi bırakıldı? Ok fırlar, güç sıfırlanır.']
+    ]
+  },
   kosul: {
     kod: `func _ready():
 	print(advice(20, true))
@@ -31622,7 +31721,7 @@ Karakterin yatay hızı iki sayının çarpımı. [[direction]] hangi yöne gide
 const SPEED = 0.0
 ~~~
 
-Karakteri yürüten kod hazır ve hızı bu satırdan alıyor. Buradaki sayıyı değiştirince karakterin hızı da değişir. Diğer satırları şimdilik geçebilirsin, onlara sonraki derslerde bakacaksın.
+Karakteri yürüten kod hazır ve hızı bu satırdan alıyor. Buradaki sayıyı değiştirince karakterin hızı da değişir. Görevde başka satırlar da göreceksin. Onları şimdilik geç, sonraki derslerde bakacaksın.
 
 ### Dene
 
@@ -31648,7 +31747,7 @@ k: `Değişken, oyunun aklında tuttuğu bir değerdir. Oyun sırasında değiş
 
 Bu derste puanı [[score]] tutuyor. [[var score = 0]] satırı onu oluşturur ve başta 0 yapar. Önceki derste kullandığın [[const]] ise oyun boyunca aynı kalan değerler içindir.
 
-Bir para topladığında oyun [[coin_collected]] fonksiyonunu çağırır. Puanı burada artıracaksın. Artırmak için [[+=]] kullanılır:
+Fonksiyon, adı olan bir kod parçasıdır. Bir para topladığında oyun [[coin_collected]] fonksiyonunu çağırır, yani içindeki satırları çalıştırır. Puanı burada artıracaksın. Artırmak için [[+=]] kullanılır:
 
 ~~~
 score += 5    # puanı 5 artır
@@ -31656,7 +31755,7 @@ score += 5    # puanı 5 artır
 
 Puan 20 ise bu satırdan sonra 25 olur. [[#]] işaretinden sonrası nottur, bilgisayar orayı okumaz.
 
-### İki parayla dene
+### Dene
 
 [[score = 5]] ve [[score += 5]] ilk parada aynı sonucu verir, ikisinde de puan 5 olur. Fark ikinci parada çıkar: birincisi 5'te kalır, ikincisi 10 olur. Bu yüzden kodunu tek parayla deneyip bırakma.`,
 c: [
@@ -32076,11 +32175,11 @@ Can 0 ise ekrana "oyun bitti" yazılır. Can 3 ise [[print]] satırı atlanır v
 - [[if]] satırı [[:]] ile biter.
 - Şarta bağlı satır **bir tab daha içeride** durur. Godot hangi satırın şarta bağlı olduğunu bu boşluktan anlar.
 
-### Karakter yerde mi?
+### Hazır bir soru
 
-Tuşa basmak, oyuncunun zıplamak istediğini söyler. O anda zıplayıp zıplayamayacağına senin yazdığın şart karar verir.
+Godot'da cevabı evet ya da hayır olan hazır fonksiyonlar var. [[is_on_floor()]] bunlardan biri. Karakter yere basıyorsa sonuç doğru, havadaysa yanlıştır. Bu sonucu [[if]] ile sorabilirsin.
 
-Karakterin yerde olup olmadığını [[is_on_floor()]] söyler. Yere basıyorsa sonuç doğru, havadaysa yanlıştır. Bu sonucu [[if]] ile sorabilirsin.
+### Dene
 
 Kodun bitince tuşa bir kez yerde, bir kez de havada basarak dene. Sadece yerde denersen havadaki zıplamayı fark etmezsin.`,
 c: [
@@ -32096,7 +32195,7 @@ g: [
 });
 
 YENIDEN('firlat', {
-b: { s: 'Zıplama kodunu yazdın, hata da yok. Ama tuşa basınca karakter zıplamıyor. Kodun tamamı bu. Sorun ne?',
+b: { s: 'Başka bir projede zıplama kodu yazdın, hata da yok. Ama tuşa basınca karakter zıplamıyor. Kodun tamamı bu. Sorun ne?',
   o: ['Kod yazılı ama onu kimse çalıştırmıyor', 'Eksi işareti karakteri yere bastırıyor', '[[power]] diye bir tuş olmadığı için'],
   n: ['Godot\'da yukarı eksi yöndür, yani eksi işareti karakteri yukarı gönderir.', '[[power]] bir tuş adı değil, fonksiyona verilen sayının adı. Tuşla ilgili bir satır ise hiç yok.'],
   a: '[[func]] sadece işin nasıl yapılacağını yazar. İşin yapılması için fonksiyonu çağırman, yani adını parantezle yazman gerekir: [[jump(560)]]. Bu kodda onu çağıran bir satır yok.' },
@@ -32146,7 +32245,7 @@ extends Node
 
 func _ready():
     print("Selam!")
-    print(2 + 3)   # 5 yazar
+    print(7 * 2)   # 14 yazar
 ~~~
 
 ### Satır satır

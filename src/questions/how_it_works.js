@@ -5,6 +5,105 @@
 (function (root) {
 'use strict';
 root.NASIL = {
+  paralar: {
+    kod: `var arrows = 3
+
+func _ready():
+	arrow_found()
+	arrow_found()
+	print(arrows)
+
+func arrow_found():
+	arrows += 2`,
+    cikti: '7',
+    adim: [
+      [1, 1, '<code>arrows</code> adında bir değişken açılıyor. Başta 3 ok var.'],
+      [3, 4, 'Oyun açılınca <code>_ready</code> içindeki satırlar sırayla çalışır. İlk satırda bir ok demeti buldun: aşağıdaki <code>arrow_found</code> fonksiyonu çalışır.'],
+      [8, 9, '<code>+=</code> eldeki sayının üstüne ekler. 3 ok vardı, 5 oldu.'],
+      [5, 5, 'İkinci demet. Aynı fonksiyon bir daha çalışır, 5 ok 7 olur.'],
+      [6, 6, 'Ekrana 7 yazar. İki demetin okları da sayıldı.']
+    ]
+  },
+  yerde: {
+    kod: `func _ready():
+	var health = 3
+	var has_potion = true
+	if health < 5:
+		if has_potion:
+			print("drink potion")
+	print("keep walking")`,
+    cikti: 'drink potion\nkeep walking',
+    adim: [
+      [2, 3, 'Oyuncunun canı 3, çantasında iksir var. <code>true</code> "evet" demek.'],
+      [4, 4, 'İlk soru: can 5\'ten az mı? Evet. Bu yüzden altındaki, bir tab içerideki satıra geçilir.'],
+      [5, 5, 'İkinci soru, ilkinin içinde duruyor: iksir var mı? Buraya ancak ilk cevap evetse gelinir.'],
+      [6, 6, 'Bu satır iki tab içeride, yani iki sorunun da içinde. İksir olmasaydı bu satır atlanırdı.'],
+      [7, 7, 'Bu satır <code>if</code> satırlarının dışında. Cevaplar ne olursa olsun çalışır.']
+    ]
+  },
+  firlat: {
+    kod: `func _ready():
+	open_chest()
+
+func open_chest():
+	print("chest opened")
+	give_gold(50)
+
+func give_gold(amount):
+	print("gold: ", amount)`,
+    cikti: 'chest opened\ngold: 50',
+    adim: [
+      [2, 2, 'Fonksiyonun adını parantezle yazınca o iş yapılır. Burada sandık açılıyor.'],
+      [4, 5, 'Kod <code>open_chest</code> içine geçer ve ekrana "chest opened" yazar.'],
+      [6, 6, 'Bir fonksiyonun içinden başka bir fonksiyon çağrılıyor. Parantezdeki 50 de onunla gider.'],
+      [8, 9, '50 buraya <code>amount</code> adıyla gelir. Ekrana "gold: 50" yazar.']
+    ]
+  },
+  kare: {
+    kod: `func _physics_process(delta):
+	velocity.x += 300 * delta
+	print(velocity.x)
+	move_and_slide()`,
+    cikti: null,
+    adim: [
+      [1, 1, 'Sağa doğru hızlanan bir roket. Godot bu fonksiyonu saniyede 60 kez, yani her karede çağırır.'],
+      [2, 2, '<code>300 * delta</code> 5 eder. <code>+=</code> bunu eski hızın üstüne ekler, hız her karede 5 artar.'],
+      [3, 3, 'Ekrana sırayla 5.0, 10.0, 15.0 yazar. Roket her karede biraz daha hızlı.'],
+      [4, 4, 'Buraya kadar roket yerinden oynamadı. Onu bu hızla yürüten satır <code>move_and_slide()</code>.']
+    ]
+  },
+  merhaba: {
+    kod: `func _ready():
+	print("Level 1")
+	print("Lives: 3")
+	print(10 - 4)`,
+    cikti: 'Level 1\nLives: 3\n6',
+    adim: [
+      [1, 1, 'Oyun açılınca Godot <code>_ready</code> fonksiyonunu bir kez çalıştırır. İçindeki satırlar bir tab içeriden başlar.'],
+      [2, 2, 'Tırnak içindeki yazı ekrana olduğu gibi çıkar.'],
+      [3, 3, 'Sıra alttaki satırda. Her <code>print</code> yeni bir satıra yazar.'],
+      [4, 4, 'Burada tırnak yok. Önce işlem yapılır, sonra sonuç yazılır.']
+    ]
+  },
+  girdi: {
+    kod: `var power = 0
+
+func _physics_process(delta):
+	if Input.is_action_just_pressed("ui_accept"):
+		print("door opened")
+	if Input.is_action_pressed("attack"):
+		power += 1
+	if Input.is_action_just_released("attack"):
+		print("arrow: ", power)
+		power = 0`,
+    cikti: null,
+    adim: [
+      [3, 3, 'Bu fonksiyon her karede çalışır. Yani aşağıdaki üç soru saniyede 60 kez sorulur.'],
+      [4, 5, '<code>is_action_just_pressed</code>: tuşa şimdi mi basıldı? Tuşu basılı tutsan da kapı bir kez açılır.'],
+      [6, 7, '<code>is_action_pressed</code>: tuş şu an basılı mı? Basılı tuttuğun her karede yay 1 daha gerilir.'],
+      [8, 10, '<code>is_action_just_released</code>: tuş şimdi mi bırakıldı? Ok fırlar, güç sıfırlanır.']
+    ]
+  },
   kosul: {
     kod: `func _ready():
 	print(advice(20, true))

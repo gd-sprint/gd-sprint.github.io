@@ -4,11 +4,15 @@
 const D = root.DIL.ders;
 
 D('kare', {
+nasil: ['A rocket speeding up to the right. Godot calls this function 60 times a second, once per frame.',
+  '[[300 * delta]] is 5. [[+=]] adds it to the old speed, so the speed goes up by 5 every frame.',
+  'It prints 5.0, 10.0, 15.0 and so on. The rocket is a little faster in every frame.',
+  'So far the rocket hasn\'t moved. [[move_and_slide()]] is the line that moves it at this speed.'],
 yazi: { '# yatay yeri': '# across', '# saniyelik hız': '# speed per second', '# 3 piksel yürüt': '# move it 3 pixels', '# saniyede 180 piksel': '# 180 pixels per second', 'balon: ': 'balloon: ' },
-b: { s: 'You told the box to move 3 pixels to the right. You wrote that line once, but the box didn\'t stop. It slid right off the screen! Why?',
-  o: ['Godot runs this line 60 times a second', '3 pixels is a lot longer on the screen than you think', 'There\'s no wall ahead to stop it'],
-  n: ['3 pixels is a tiny distance. How many times did the box move that far?', 'A missing wall doesn\'t explain why the box is still moving. What pushes it each time?'],
-  a: 'Godot calls [[_physics_process]] 60 times a second, and the box moves 3 more pixels with every call. Each of these steps is called a **frame**.' },
+b: { s: 'This code slides the box to the right. How many pixels has the box moved after one second?',
+  o: ['180', '3', '60'],
+  n: ['3 pixels is how far it moves in a single frame. How many frames are in a second?', '60 is the number of frames in a second. The box moves 3 pixels in each one.'],
+  a: 'Godot calls [[_physics_process]] 60 times a second. Each call moves the box 3 pixels, so 60 frames make 180. You wrote the line once, but the box keeps moving.' },
 k: `A game moves forward in small steps. Each step is called a **frame**. Unless you change the setting, Godot calls [[_physics_process]] 60 times a second. Every time, the lines inside run again from top to bottom.
 
 Here's a box that slides to the right on its own:
@@ -32,7 +36,7 @@ In Godot, [[y]] grows downward. A positive [[velocity.y]] makes the character fa
 
 ### Why do falling things speed up?
 
-Gravity adds a little to the falling speed in every frame. Here, [[1500 * delta]] is 25. [[delta]] is the time between two calls, which is 1/60 of a second.
+Gravity adds a little to the falling speed in every frame. In this lesson it adds [[1500 * delta]] in every frame, which is 25. [[delta]] is the time between two calls, which is 1/60 of a second.
 
 - In frame 1, [[velocity.y]] becomes 25.
 - In frame 2, it becomes 50.
@@ -64,6 +68,10 @@ g: [['The car is braking. Its speed should drop by 10 in every frame, but it sho
   ['In every frame, the rocket should speed up by 2 first, then move right by its speed.', 'You need two lines. The speed builds up, and the position changes by whatever the speed is at that moment.']] });
 
 D('girdi', {
+nasil: ['This function runs every frame. So the three questions below are asked 60 times a second.',
+  '[[is_action_just_pressed]]: was the key pressed just now? Even if you hold it, the door opens once.',
+  '[[is_action_pressed]]: is the key down right now? The bow pulls back by 1 more on every frame you hold it.',
+  '[[is_action_just_released]]: was the key let go just now? The arrow flies and the power goes back to 0.'],
 yazi: { '# sadece bastığın karede doğru': '# true only in the frame you press it', '# basılı tuttuğun her karede doğru': '# true in every frame you hold it', 'ok fırladı: ': 'arrow fired: ' },
 b: { s: 'You have 10 bombs. You pressed the attack key once, and your finger stayed on it for half a second. All 10 bombs are gone! Here\'s the code that checks the key. Why did this happen?',
   o: ['The code asks again in every frame, and the key is still down', 'The key is stuck and keeps pressing itself', '[[bombs -= 1]] removes all the bombs at once'],
