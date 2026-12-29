@@ -402,7 +402,7 @@ function tone(f, at, dur, type, vol, to) {
 /* K.snd: sesler sounds.js'te, takımı oyuncu seçer. K.nota tek düz notadır, ses derslerinin sahneleri kullanır. */
 let takimlar = null, takim = () => 'atari';
 const nota = (...a) => { if (muted()) return; try { if (ac()) tone(...a); } catch (e) { /* ses yok */ } };
-function snd(n, i) { if (muted()) return; try { if (!ac()) return; takimlar = takimlar || root.Sesler.kur(AC, root.Sesler.masa(AC)); (takimlar[takim()] || takimlar.atari)[n](i); } catch (e) { /* ses yoksa sessiz devam */ } }
+function snd(n, i, k) { if (muted()) return; try { if (!ac()) return; takimlar = takimlar || root.Sesler.kur(AC, root.Sesler.masa(AC)); (takimlar[takim()] || takimlar.atari)[n](i, k); } catch (e) { /* ses yoksa sessiz devam */ } }
 
 /* ---------- konfeti ---------- */
 const calm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };

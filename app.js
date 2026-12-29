@@ -1,7 +1,8 @@
 /* sounds.js — bütün sesler. Ses dosyası yok, hepsi burada koddan üretilir.
    Dört takım var, oyuncu Ayarlar'dan seçer. Her takımda aynı adlar bulunur:
    tik dokunma, ok küçük başarı (i yükseldikçe tizleşir), dogru doğru cevap (s: üst üste kaçıncı, 0'dan), no yanlış,
-   adim dersin bir adımı, win ders sonu, seviye boss ve bölüm sonu, yildiz kazanılan yıldız, para/zipla/vur oyun sesleri. */
+   adim dersin bir adımı, win ders sonu, seviye boss ve bölüm sonu, yildiz kazanılan yıldız, para/zipla/vur oyun sesleri,
+   dokun sahnedeki bir karakterin ya da eşyanın kendi sesi (a: adı, k: kaçıncı dokunuş). */
 (function (root) {
 'use strict';
 const hz = n => 523.25 * Math.pow(2, n / 12), PENTA = [0, 2, 4, 7, 9, 12, 14, 16], SC = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28, 31, 33, 36];
@@ -28,6 +29,36 @@ function kur(c, cik) {
   /* sade takım: uygulamanın ilk sesleri. Tek düz nota, yankısız ve kısık. */
   const duz = (f, at, d, tip, v, f2) => { const t = c.currentTime + at, o = c.createOscillator(), g = c.createGain(); o.type = tip; o.frequency.setValueAtTime(f, t); if (f2) o.frequency.exponentialRampToValueAtTime(f2, t + d); zarf(g, t, 0.012, d, v); o.connect(g); g.connect(c.destination); o.start(t); o.stop(t + d + 0.04); };
   const uc = (i, at = 0, d = 0.16) => duz(hz(SC[Math.max(0, Math.min(i || 0, SC.length - 1))]), at, d, 'triangle', 0.13), dizi = (L, ara, d) => L.forEach((n, i) => duz(hz(n), i * ara, d, 'triangle', 0.13));
+  /* Sahnedeki karakter ve eşyaların sesleri. Adlar: karakterlerin game.js'teki kimliği, süslerin pixel.js'teki kare adı, kutu, elmas, sikke. p: üst üste dokununca sesi inceltir. */
+  const uzayli = (tip, L) => p => L.forEach(([f, f2, at, d]) => ton(f * p, at, d, tip, tip === 'sine' ? 0.3 : 0.15, f2 * p, 0.01));
+  const hisir = (f, v = 0.55) => p => [0, 0.07, 0.13].forEach((a, i) => kum(a, 0.05, v * (1 - i * 0.25), 'bandpass', f * p * (1 + i * 0.25)));
+  const lokma = (f, v = 0.4) => p => [0, 0.09, 0.16].forEach((a, i) => { kum(a, 0.035, v * (1 - i * 0.2), 'bandpass', f * p * (1 - i * 0.12)); ton(190 * p, a, 0.04, 'sine', 0.16, 110); });
+  const metal = (f, d, v = 0.13) => p => { [1, 1.51, 2.37, 3.12].forEach((k, i) => ton(f * p * k, 0, d / (1 + i * 0.6), i ? 'sine' : 'triangle', v / (1 + i * 0.4))); kum(0, 0.02, 0.2, 'highpass', 2500); };
+  const tahta = (f, v = 0.45) => p => { ton(f * p, 0, 0.07, 'sine', v, f * p * 0.7, 0.002); kum(0, 0.018, 0.25, 'bandpass', f * 4); ton(f * p * 1.2, 0.1, 0.06, 'sine', v * 0.6, f * p * 0.85, 0.002); };
+  const SAHNE = {
+    /* uzaylılar: hepsinin sesi ayrı iki üç hecelik bir cıvıltı */
+    kirmizi: uzayli('triangle', [[520, 780, 0, 0.08], [700, 1050, 0.1, 0.11]]), mavi: uzayli('sine', [[440, 330, 0, 0.1], [390, 620, 0.12, 0.15]]), yesil: uzayli('triangle', [[1050, 1400, 0, 0.05], [1050, 1400, 0.07, 0.05], [1250, 1750, 0.14, 0.09]]),
+    efsane: uzayli('square', [[620, 930, 0, 0.06], [930, 620, 0.08, 0.06], [620, 1240, 0.16, 0.1]]), mor: uzayli('triangle', [[260, 390, 0, 0.11], [330, 240, 0.13, 0.15]]),
+    kanat: p => { [0, 1, 2, 3].forEach(i => ton((i % 2 ? 470 : 390) * p, i * 0.09, 0.13, 'sine', 0.2, (i % 2 ? 390 : 470) * p, 0.04)); kum(0, 0.4, 0.05, 'bandpass', 900, 400); },
+    pelerin: p => { kum(0, 0.22, 0.12, 'bandpass', 900, 4500); [12, 16, 19, 24, 28].forEach((n, i) => can(hz(n) * p, 0.05 + i * 0.045, 0.22, 0.09)); },
+    migfer: metal(620, 0.35), boynuz: p => { [[147, 0, 0.13], [220, 0.15, 0.32]].forEach(([f, a, d]) => { ton(f * p, a, d, 'sawtooth', 0.13, 0, 0.03); ton(f * p * 2, a, d, 'triangle', 0.16, 0, 0.03); }); },
+    tac: p => [7, 11, 14, 19].forEach((n, i) => { ton(hz(n) * p, i * 0.06, 0.32, 'triangle', 0.14); ton(hz(n + 12) * p, i * 0.06, 0.14, 'sine', 0.06); }),
+    /* bitkiler */
+    t128: p => { ton(190 * p, 0, 0.1, 'sine', 0.4, 520 * p); ton(500 * p, 0.1, 0.13, 'sine', 0.26, 280 * p); }, t124: hisir(3200), t125: hisir(2700), f58: hisir(4600, 0.6), t126: p => { hisir(1800, 0.35)(p); tahta(210, 0.25)(p); },
+    t127: p => [0, 0.05, 0.1].forEach((a, i) => { ton((900 + i * 260) * p, a, 0.035, 'triangle', 0.24, 0, 0.001); kum(a, 0.008, 0.2, 'highpass', 5000); }), f20: p => [0, 4, 7, 9].forEach((n, i) => ton(hz(n) * p, i * 0.055, 0.12, 'sine', 0.24)),
+    f57: p => [0, 0.08, 0.16].forEach((a, i) => ton((330 + i * 90) * p, a, 0.05, 'sine', 0.4, (760 + i * 120) * p)), f4: tahta(135, 0.6), f5: p => [0, 1, 2, 3].forEach(i => ton((430 - i * 45) * p, i * 0.085, 0.055, 'square', 0.11, (330 - i * 40) * p)),
+    /* eşyalar */
+    i10: p => { metal(130, 0.4, 0.22)(p); ton(85 * p, 0, 0.2, 'sine', 0.45, 60); }, i9: p => { metal(210, 0.25, 0.2)(p); tahta(170, 0.3)(p); }, i64: p => [0, 1, 2, 3].forEach(i => ton((i % 2 ? 620 : 830) * p, i * 0.09, 0.075, 'square', 0.1)),
+    t111: p => [0, 0.08, 0.16].forEach((a, i) => kum(a, 0.06, 0.45 - i * 0.1, 'lowpass', 1500 * p, 500)), t108: p => { ton(260 * p, 0, 0.09, 'triangle', 0.28, 900 * p); [0, 1, 2].forEach(i => ton(700 * p, 0.09 + i * 0.06, 0.05, 'triangle', 0.14 - i * 0.035, 520 * p)); },
+    f27: metal(980, 0.28), t106: tahta(320), t145: p => { [0, 0.07].forEach(a => kum(a, 0.05, 0.4, 'bandpass', 1300 * p, 700)); [19, 24, 21].forEach((n, i) => can(hz(n) * p, 0.12 + i * 0.07, 0.22, 0.08)); },
+    /* yiyecekler */
+    y14: lokma(1500), y43: lokma(3300), y92: lokma(900, 0.5), y105: p => { ton(700 * p, 0, 0.07, 'sine', 0.24, 1150 * p); ton(820 * p, 0.09, 0.09, 'sine', 0.24, 1350 * p); },
+    /* ödüller */
+    kutu: p => { tahta(240, 0.35)(1); ton(988 * p, 0.05, 0.06, 'square', 0.1); ton(1319 * p, 0.11, 0.15, 'square', 0.1); }, elmas: () => { can(hz(19), 0, 0.3, 0.12); parilti(0.05, 7, 0.07); }, sikke: p => { ton(988 * p, 0, 0.06, 'square', 0.1); ton(1319 * p, 0.06, 0.14, 'square', 0.1); },
+  };
+  const dokun = (a, k) => (SAHNE[a] || SAHNE.kutu)(Math.pow(2, PENTA[Math.min(k || 0, 7)] / 12)); oyun.dokun = dokun;
+  /* sade takımda aynı ses kısık ve yankısız çalar */
+  let kuru = null; const dokunSade = (a, k) => { const eski = cik; if (!kuru) { kuru = c.createGain(); kuru.gain.value = 0.2; kuru.connect(c.destination); } cik = kuru; try { dokun(a, k); } finally { cik = eski; } };
   return {
     atari: { tik: () => pul(hz(7), 0, 0.045, 0.24),
       dogru: s => { const k = PENTA[Math.min(s, 7)]; gum(0, 0.4, 200); pul(hz(k + 7), 0.01, 0.07, 0.15); pul(hz(k + 12), 0.08, 0.24, 0.17); if (s === 2 || s === 4) [12, 16, 19, 24].forEach((n, i) => pul(hz(k + n), 0.24 + i * 0.05, 0.08, 0.12)); },
@@ -55,7 +86,7 @@ function kur(c, cik) {
       adim: () => { [0, 7, 12, 19].forEach((n, i) => can(hz(n), i * 0.07, 0.5, 0.16)); gum(0.21, 0.3); }, ...oyun },
     sade: { tik: () => duz(700, 0, 0.05, 'sine', 0.06), ok: i => uc(i), dogru: s => uc(4 + (s || 0)), no: () => duz(190, 0, 0.22, 'triangle', 0.13, 120),
       adim: () => dizi([0, 7, 12], 0.09, 0.3), win: () => dizi([0, 4, 7, 12, 16], 0.09, 0.35), seviye: () => dizi([0, 7, 12, 19, 24], 0.1, 0.5), yildiz: i => uc(5 + i * 3),
-      para: () => { duz(988, 0, 0.07, 'square', 0.035); duz(1319, 0.07, 0.16, 'square', 0.035); }, zipla: () => duz(300, 0, 0.12, 'square', 0.03, 560), vur: () => duz(220, 0, 0.18, 'sawtooth', 0.07, 70) },
+      para: () => { duz(988, 0, 0.07, 'square', 0.035); duz(1319, 0.07, 0.16, 'square', 0.035); }, zipla: () => duz(300, 0, 0.12, 'square', 0.03, 560), vur: () => duz(220, 0, 0.18, 'sawtooth', 0.07, 70), dokun: dokunSade },
   };
 }
 root.Sesler = { TAKIM: ['atari', 'tok', 'parlak', 'sade'], masa, kur };
@@ -466,7 +497,7 @@ function tone(f, at, dur, type, vol, to) {
 /* K.snd: sesler sounds.js'te, takımı oyuncu seçer. K.nota tek düz notadır, ses derslerinin sahneleri kullanır. */
 let takimlar = null, takim = () => 'atari';
 const nota = (...a) => { if (muted()) return; try { if (ac()) tone(...a); } catch (e) { /* ses yok */ } };
-function snd(n, i) { if (muted()) return; try { if (!ac()) return; takimlar = takimlar || root.Sesler.kur(AC, root.Sesler.masa(AC)); (takimlar[takim()] || takimlar.atari)[n](i); } catch (e) { /* ses yoksa sessiz devam */ } }
+function snd(n, i, k) { if (muted()) return; try { if (!ac()) return; takimlar = takimlar || root.Sesler.kur(AC, root.Sesler.masa(AC)); (takimlar[takim()] || takimlar.atari)[n](i, k); } catch (e) { /* ses yoksa sessiz devam */ } }
 
 /* ---------- konfeti ---------- */
 const calm = () => { try { return matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } };
@@ -4522,7 +4553,7 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
   function karakterBagla(o, L) {
     const P = o.P(), ad = $('.ye-ad'), genis = PX.genis.matches; bakilan = K.skin(P).renk; let zip = 0, simdi = 0; const al = [-999, -999, -999, -999]; /* al: paranın alındığı an, biraz sonra geri gelir */
     const acik = () => K.unlocked(P).includes(bakilan), yaz = ilk => { ad.classList.toggle('kilit', !acik()); ad.innerHTML = acik() ? ilk ? '' : esc(T(bakilan.ad)) : `${o.V.IC.kilit}<span><b>${esc(T(bakilan.ad))}:</b> ${esc(T(bakilan.nasil))}</span>`; }; yaz(1);
-    o.main.querySelectorAll('[data-kar]').forEach(b => { b.onclick = () => { bakilan = KAR[(KAR.indexOf(bakilan) + +b.dataset.kar + KAR.length) % KAR.length]; zip = 30; K.unlockAudio(); if (acik()) { K.G(P).skin.renk = bakilan.id; o.save(); K.snd('ok', 3); } else K.snd('tik'); yaz(); }; });
+    o.main.querySelectorAll('[data-kar]').forEach(b => { b.onclick = () => { bakilan = KAR[(KAR.indexOf(bakilan) + +b.dataset.kar + KAR.length) % KAR.length]; zip = 30; K.unlockAudio(); if (acik()) { K.G(P).skin.renk = bakilan.id; o.save(); K.snd('dokun', bakilan.id); } else K.snd('tik'); yaz(); }; });
     o.main.querySelectorAll('[data-sandik]').forEach(b => { b.onclick = () => {
       const k = b.dataset.sandik, a = acilan(P); if (a.includes(k)) return; b.disabled = true; K.unlockAudio(); K.G(P).sandikac = [K.today(), ...a, k].join(' ');
       root.Efekt.dogru(b, 0, b); o.V.reward(() => K.addXp(P, 5)); o.updateTop(2); const li = b.closest('li'), x = Y.hedef(P).find(q => q.k === k); li.outerHTML = sandikHtml(x, true); PX.simgeler(o.main); const s = $('.ye-san h2'); s.tabIndex = -1; s.style.outline = 'none'; s.focus({ preventScroll: true });
@@ -4536,8 +4567,8 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
       PX.kahraman(c, k, W / 2, g - y, k[0] === 'd' ? 30 : 40, { yon: 1, carp: acik() ? undefined : '#20263d' });
     }, buyuk);
       /* karaktere dokununca zıplar, paralar toplanır. Dördü birden toplanınca sevinir. Yalnızca oyuncak, puan vermez. */
-      if (cv) dokun(cv, cv, buyuk, () => [...(acik() ? PARA.map(([x, q], i) => ({ ad: i, x: W0 / 2 + x - 8, y: q + kisa0 - 8, w: 16, h: 16, yok: simdi - al[i] < 200, vur: () => { al[i] = simdi; K.snd('para'); if (al.every(a => simdi - a < 200)) { zip = 30; K.snd('ok', 6); } } })).filter(p => !p.yok) : []),
-        { ad: 'k', x: W0 / 2 - 16, y: 62 - 34, w: 32, h: 34, vur: () => { if (zip) return; zip = 30; K.snd('zipla'); } }]); });
+      if (cv) dokun(cv, cv, buyuk, () => [...(acik() ? PARA.map(([x, q], i) => ({ ad: i, x: W0 / 2 + x - 8, y: q + kisa0 - 8, w: 16, h: 16, yok: simdi - al[i] < 200, vur: () => { al[i] = simdi; const n = al.filter(a => simdi - a < 200).length; K.snd('dokun', n === 4 ? 'elmas' : 'sikke', n - 1); if (n === 4) zip = 30; } })).filter(p => !p.yok) : []),
+        { ad: 'k', x: W0 / 2 - 16, y: 62 - 34, w: 32, h: 34, vur: () => { if (zip) return; zip = 30; K.snd('dokun', bakilan.id); } }]); });
   }
   Y.ev = o => {
     const P = o.P(), L_ = root.LESSONS, next = o.V.sirada(), son = L_.find(l => l.id === P.last && !P.done[l.id]), L = son || next || L_[L_.length - 1], biten = L_.some(l => P.done[l.id]);
@@ -4596,8 +4627,8 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
       /* karakter zıplar (havada bir kez daha), kutudan para çıkar, süsler esner */
       const kis = { h: 0, v: 0, hak: 2, e: yay() }, kutu = { h: 0, v: 0, n: 0 }, sus = [0, 1, 2, 3].map(yay), para = []; let W = 0, H = 0, t0 = 0;
       const YER = [0.03, 0.27, 0.69, 0.93], kx = () => W * 0.12 | 0, bx = () => W * 0.84 | 0, g = () => H - 18;
-      const ziplat = () => { if (!kis.hak) return; kis.hak--; kis.v = 3.1; K.snd('zipla'); };
-      const kutuVur = () => { const p = para[para.length - 1]; if (p && p.t < 9) return; kutu.v = 1.7; kutu.n++; const tas = kutu.n % 5 === 0; para.push({ x: bx(), y: g() - 58, v: -2.6, t: 0, no: tas ? 67 : 0 }); K.snd(tas ? 'ok' : 'para', 5); if (tas && kis.hak === 2) ziplat(); };
+      const ziplat = () => { if (!kis.hak) return; kis.hak--; kis.v = 3.1; K.snd('dokun', K.skin(P).renk.id, 1 - kis.hak); };
+      const kutuVur = () => { const p = para[para.length - 1]; if (p && p.t < 9) return; kutu.v = 1.7; kutu.n++; const tas = kutu.n % 5 === 0; para.push({ x: bx(), y: g() - 58, v: -2.6, t: 0, no: tas ? 67 : 0 }); K.snd('dokun', tas ? 'elmas' : 'kutu', (kutu.n - 1) % 5); if (tas && kis.hak === 2) { kis.hak--; kis.v = 3.1; } };
       const adim = () => {
         kis.e.adim(); sus.forEach(y => y.adim());
         if (kis.v || kis.h) { kis.h += kis.v; kis.v -= 0.17; if (kis.h <= 0) { kis.h = kis.v = 0; kis.hak = 2; kis.e.it(0.09); } }
@@ -4613,7 +4644,7 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
       }, 4);
       dokun.x = 1e9; const birak = dokun(kok, cv, 4, () => [{ ad: 'k', x: kx() - 11, y: g() - 24 - kis.h, w: 22, h: 24, vur: ziplat, uze: () => { if (!kis.h) kis.e.it(0.03); } },
         { ad: 'b', x: bx(), y: g() - 48, w: 18, h: 18, vur: kutuVur, uze: () => { if (!kutu.h) kutu.v = 0.7; } },
-        ...YER.map((u, i) => ({ ad: i, x: u * W | 0, y: g() - 18, w: 18, h: 18, vur: () => { sus[i].it(0.13); K.snd('tik'); }, uze: () => sus[i].it(0.05) }))]); f.birak = birak;
+        ...YER.map((u, i) => ({ ad: i, x: u * W | 0, y: g() - 18, w: 18, h: 18, vur: () => { sus[i].it(0.13); K.snd('dokun', PX.BOLUM[ch][2][i % 2]); }, uze: () => sus[i].it(0.05) }))]); f.birak = birak;
     });
   };
   /* Ekran değişince düğmelerin yeri aynı kalır. Çift dokunmanın ikincisi yeni düğmeye gitmesin diye kısa süre dokunuş alınmaz. */
