@@ -4,7 +4,7 @@ Last reviewed: 27 December 2026. This is not legal advice. [Türkçe](#başkalar
 
 | Material | Owner | Terms | Use in GDSprint |
 |---|---|---|---|
-| Pixel art (Pixel Platformer and its extensions, Tiny Dungeon) | [Kenney](https://kenney.nl/support) | CC0. Commercial use is permitted and attribution is not required | Included in `src/ui/pixel.js` and `src/projects/art.js`, where the sky and ground images are assembled from these assets, in the downloadable project packages and in the app icons under `icons/`. Kenney is credited in the app. The Kenney logo is not used |
+| Pixel art (Pixel Platformer and its extensions, Tiny Dungeon) | [Kenney](https://kenney.nl/support) | CC0. Commercial use is permitted and attribution is not required | Included in `src/ui/core/pixel.js` and `src/projects/art.js`, where the sky and ground images are assembled from these assets, in the downloadable project packages and in the app icons under `icons/`. Kenney is credited in the app. The Kenney logo is not used |
 | Rubik | [Rubik Project Authors](https://github.com/googlefonts/rubik) | SIL Open Font License 1.1 | Included in `src/fonts/`, licence text in `OFL-Rubik.txt` |
 | Recursive | [Recursive Project Authors](https://github.com/arrowtype/recursive) | SIL Open Font License 1.1 | Included in `src/fonts/`, licence text in `OFL-Recursive.txt` |
 | Table of Godot class and member names | [Godot Engine](https://github.com/godotengine/godot) contributors | MIT. Licence text below | The table at the end of `src/engine/linter.js`, generated from Godot's `extension_api.json` |
@@ -25,11 +25,11 @@ Son kontrol: 27 Aralık 2026. Hukuki görüş değildir.
 
 | Ne | Kimin | Koşul | Bizde nasıl |
 |---|---|---|---|
-| Piksel görseller (Pixel Platformer ve ekleri, Tiny Dungeon) | [Kenney](https://kenney.nl/support) | CC0. Ticari kullanım serbest, isim vermek zorunlu değil | `src/ui/pixel.js` ve `src/projects/art.js` içinde (gökyüzü ve zemin resimleri bu parçalardan birleştirildi), indirilen proje paketlerinde ve `web/icons/` altındaki uygulama simgelerinde. Uygulamada adı yazıyor. Kenney logosu kullanılmaz |
+| Piksel görseller (Pixel Platformer ve ekleri, Tiny Dungeon) | [Kenney](https://kenney.nl/support) | CC0. Ticari kullanım serbest, isim vermek zorunlu değil | `src/ui/core/pixel.js` ve `src/projects/art.js` içinde (gökyüzü ve zemin resimleri bu parçalardan birleştirildi), indirilen proje paketlerinde ve `web/icons/` altındaki uygulama simgelerinde. Uygulamada adı yazıyor. Kenney logosu kullanılmaz |
 | Rubik | [Rubik Project Authors](https://github.com/googlefonts/rubik) | SIL Open Font License 1.1 | `src/fonts/` içinde, lisans metni `OFL-Rubik.txt` |
 | Recursive | [Recursive Project Authors](https://github.com/arrowtype/recursive) | SIL Open Font License 1.1 | `src/fonts/` içinde, lisans metni `OFL-Recursive.txt` |
 | Godot'un sınıf ve üye adları tablosu | [Godot Engine](https://github.com/godotengine/godot) katkıda bulunanları | MIT. Lisans metni aşağıda | `src/engine/linter.js` sonundaki tablo, Godot'un `extension_api.json` dosyasından üretildi |
-| Godot editörünün ekran görüntüleri | [Godot Engine](https://github.com/godotengine/godot) katkıda bulunanları | MIT. Lisans metni aşağıda | `src/projects/img/` içinde. `tools/capture_godot.js` kendi projelerimizi açıp çekiyor |
+| Godot editörünün ekran görüntüleri | [Godot Engine](https://github.com/godotengine/godot) katkıda bulunanları | MIT. Lisans metni aşağıda | `src/projects/img/` içinde. `tools/godot/capture_godot.js` kendi projelerimizi açıp çekiyor |
 | "Godot" adı | [Godot Foundation](https://godot.foundation/policies-and-procedures/trademark-policy) | Godot'u anlatan eğitim ürününde ad kullanılabilir. Onaylı gibi gösterilemez, logosu bizim logomuz olamaz | Logoyu kendi işaretimiz olarak kullanmıyoruz, yalnızca editörün kendi ekran görüntüsünde görünüyor. Uygulamanın altında bağ olmadığı yazıyor |
 
 Font dosyaları Google Fonts'un Latin ve Latin-ext parçalarıdır, değiştirilmedi. Bu iki font ayrı satılamaz ve kendi lisansları altında kalır.

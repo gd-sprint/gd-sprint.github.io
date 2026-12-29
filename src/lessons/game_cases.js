@@ -1,4 +1,4 @@
-/* game_cases.js — Oyun dosyaları: gerçek bir oyundan alınan tasarım soruları ve sahnelerinin hesapları. Ekranı ui/cases_view.js'te.
+/* game_cases.js — Oyun dosyaları: gerçek bir oyundan alınan tasarım soruları ve sahnelerinin hesapları. Ekranı ui/scenes/cases_view.js'te.
    DOSYA: { id, oyun, yil, ders: hangi ders bitince açılır, ad, durum, dene, sahne, soru: { s, o: [[seçenek, ne olur], ...] }, olan, tahmin: { s, o: [doğru, ...], a }, cep, kaynak: [[ad, adres], ...] }
    Kurallar: soru ve sahneler bize ait. Oyunla ilgili her bilgi, kaynakta yazan ve okunmuş bir geliştirici sözüne dayanır. Oyunlardan görsel, ses, logo ya da metin alınmaz. */
 (function (root) {

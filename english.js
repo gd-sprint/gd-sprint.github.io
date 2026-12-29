@@ -122,7 +122,7 @@ DIL.ekle({ '{0}/{1} hedef tamam': '{0}/{1} goals done', 'Önce "{0}" bölümün�
 DIL.ekle({ 'İlerlemeni koru': 'Protect your progress', 'Buraya 7 gün uğramazsan iPhone ilerlemeni silebilir. Yedeğini al, istersen uygulamayı ana ekranına ekle.': 'If you don\'t visit for 7 days, your iPhone may delete your progress. Save a backup, and add the app to your home screen if you like.', 'Yedek al': 'Save a backup', 'Telefonuna ekle': 'Add to your phone', 'Ana ekrana eklersen tam ekran açılır ve internetsiz de çalışır.': 'If you add it to your home screen, it opens full screen and works offline too.', 'Safari\'de Paylaş düğmesine dokun.': 'Tap the Share button in Safari.', '"Ana Ekrana Ekle"yi seç.': 'Choose "Add to Home Screen".', 'Ana ekrandaki uygulama ilerlemeni Safari\'den ayrı tutar. Burada ders bitirdiysen önce yedeğini al, orada geri yükle.': 'The app on your home screen keeps its progress separate from Safari. If you\'ve finished lessons here, save a backup first and restore it there.', 'Yeni sürüm hazır.': 'A new version is ready.', 'Sonra': 'Later', 'Ekle': 'Add', 'Yenile': 'Refresh', });
 /* ilk açılışta kalan dersler inerken (web/first_run.js) */
 DIL.ekle({ 'Kalan dersler iniyor, birkaç saniye sürebilir…': 'Loading the other lessons. This can take a few seconds…', 'Kalan dersler inemedi. Bağlantını kontrol et.': 'The other lessons didn\'t load. Check your connection.' });
-/* oyun, oda ve sahne yazıları: tools/ui_texts.js bulur, tests/test_english.js eksik bırakmaz */
+/* oyun, oda ve sahne yazıları: tools/i18n/ui_texts.js bulur, tests/i18n/test_english.js eksik bırakmaz */
 DIL.ekle({ 'Sonraki soru': 'Next question', 'Yolu gizle': 'Hide the path', 'senin kodun': 'your code', 'Duraklat': 'Pause', 'Hissi kapat': 'Turn the feel off', 'Bir kat in': 'Go down a floor', 'Bir tane at': 'Drop one', 'Sence neden?': 'Why do you think?', 'Fark etmedim': 'I didn\'t notice', 'Koleksiyona eklendi': 'Added to your collection', 'Koleksiyona eklendi.': 'Added to your collection.', 'Yenildi': 'Defeated', 'Bildin': 'You got it', 'Bildin.': 'You got it.', 'Buraya konmuyor.': 'It doesn\'t go here.', 'Rahat': 'Easy to reach', 'Bilgisayarda yap:': 'Make it on a computer:', 'Peki sen neyi feda ettin?': 'So what did you give up?', 'Slime neredeydi? Oraya dokun.': 'Where was the slime? Tap that spot.', 'Tahminin tuttu.': 'Your guess was right.', 'Tahminin tuttu': 'Your guess was right',
   'Hasar dersini bitir': 'Finish the damage lesson', 'Mermi dersini bitir': 'Finish the bullet lesson', 'Toplama dersini bitir': 'Finish the pickup lesson', 'Kamera dersini bitir': 'Finish the camera lesson', 'Zindan dersini bitir': 'Finish the dungeon lesson',
   '{0} konu': '{0} topics', '1 konu': '1 topic', '1 konu kaldı': '1 topic left', 'Zor mod: açık': 'Hard mode: on', 'Zor mod: kapalı': 'Hard mode: off', 'Zor mod': 'Hard mode',
@@ -477,7 +477,7 @@ DIL.ekle({
 });
 
 ;
-/* lessons_trial.js — the first five English lessons. Fields are described above DIL.ders in i18n.js, style in docs/english_guide.md. */
+/* lessons_starter.js — the first five English lessons. Fields are described above DIL.ders in i18n.js, style in docs/english_guide.md. */
 (function (root) {
 'use strict';
 const D = root.DIL.ders;
@@ -1955,7 +1955,7 @@ plan: ['<code>hit</code> first. The math of the fight depends on it, and it has 
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* lessons_essentials.js — English for src/lessons/essentials.js. Fields are described above DIL.ders in i18n.js. */
+/* lessons_essentials.js — English for src/lessons/chapters/essentials.js. Fields are described above DIL.ders in i18n.js. */
 (function (root) {
 'use strict';
 const D = root.DIL.ders;
@@ -2089,7 +2089,7 @@ g: [['Draw the bow by 2 in every frame while the key is held.', 'Right now, the 
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* lessons_essentials_scenes.js — English for src/lessons/essentials_scenes.js. Fields are described above DIL.ders in i18n.js. */
+/* lessons_essentials_scenes.js — English for src/lessons/chapters/essentials_scenes.js. Fields are described above DIL.ders in i18n.js. */
 (function (root) {
 'use strict';
 const D = root.DIL.ders;
@@ -2343,7 +2343,7 @@ g: [['There are 3 coins in the level. When the third one is picked up, `screen` 
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* lessons_essentials_design.js — English for src/lessons/essentials_design.js. Fields are described above DIL.ders in i18n.js. */
+/* lessons_essentials_design.js — English for src/lessons/chapters/essentials_design.js. Fields are described above DIL.ders in i18n.js. */
 (function (root) {
 'use strict';
 const D = root.DIL.ders;
@@ -11192,7 +11192,7 @@ zor: { title: 'Every frame is different',
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* cases.js — Oyun dosyaları, İngilizce. İçerik lessons/game_cases.js'in, sözlük ui/cases_view.js'in karşılığı. */
+/* cases.js — Oyun dosyaları, İngilizce. İçerik lessons/game_cases.js'in, sözlük ui/scenes/cases_view.js'in karşılığı. */
 DIL.icerik('DOSYAHESAP', { HAMLE: { hafif: ['Light hit'], agir: ['Heavy hit'], bekle: ['Waiting'] } });
 DIL.icerik('DOSYA', {
   celeste: {

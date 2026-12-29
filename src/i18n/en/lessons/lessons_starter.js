@@ -1,4 +1,4 @@
-/* lessons_trial.js — the first five English lessons. Fields are described above DIL.ders in i18n.js, style in docs/english_guide.md. */
+/* lessons_starter.js — the first five English lessons. Fields are described above DIL.ders in i18n.js, style in docs/english_guide.md. */
 (function (root) {
 'use strict';
 const D = root.DIL.ders;

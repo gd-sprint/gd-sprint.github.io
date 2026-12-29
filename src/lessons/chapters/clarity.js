@@ -1,5 +1,5 @@
 /* clarity.js — "Düşman ve his" kısmının okunaklılık dersleri: okunur (ekran), sesler (ses).
-   OKUNUR ve SESLER hesapları hem testler hem clarity_view.js kullanır. Kabul edilen ve edilmeyen yazımlar tests/test_clarity.js'te. */
+   OKUNUR ve SESLER hesapları hem testler hem clarity_view.js kullanır. Kabul edilen ve edilmeyen yazımlar tests/lessons/test_clarity.js'te. */
 (function (root) {
 'use strict';
 const GD = root.GD, N = v => GD.num(v), F = x => new GD.F(x), oyun = src => root.MADEN.oyun(src), v1 = x => x.toFixed(1).replace('.', ',');

@@ -1,5 +1,5 @@
 /* expected_value.js — "Riskli sandık": beklenen değer. Öğrenci bir şansın ortalamasını hesaplar, sonra sandığın ödülünü ona göre seçer.
-   Sahnesi ui/chance_view.js'te, aynı fonksiyonları çağırır. */
+   Sahnesi ui/scenes/chance_view.js'te, aynı fonksiyonları çağırır. */
 (function (root) {
 'use strict';
 const GD = root.GD, N = v => GD.num(v), v1 = x => String(Math.round(x * 10) / 10).replace('.', ',');

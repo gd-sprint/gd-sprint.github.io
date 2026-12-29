@@ -3233,7 +3233,7 @@ root.GDEngine = { ekle, testsOf, runTests, runFree, toJS, makeT, fresh, unordere
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* lessons.js — GDScript Koç: bölümler, dersler, testler */
+/* foundations.js — GDScript Koç: bölümler, dersler, testler */
 (function (root) {
 'use strict';
 
@@ -5005,7 +5005,7 @@ root.LESSON_HELPERS = { bfsJS, dijkstraJS, reachJS, pathOK, pathCost, g, vi };
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* mechanics.js — Oyun mekanikleri (çok adımlı) ve Final bölümü. lessons.js'ten sonra yüklenir. */
+/* mechanics.js — Oyun mekanikleri (çok adımlı) ve Final bölümü. foundations.js'ten sonra yüklenir. */
 (function (root) {
 'use strict';
 
@@ -11468,7 +11468,7 @@ root.Robot = { EK, KOMUT, kos, tam, kurKodu, satirSay, jsDeger }; root.ODA = ODA
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* rooms1.js — ilk robot odaları (Temeller ve Karar ve döngü). Biçim: robot.js içindeki ODA. */
+/* rooms_basics.js — ilk robot odaları (Temeller ve Karar ve döngü). Biçim: robot.js içindeki ODA. */
 (function (root) {
 'use strict';
 const O = root.ODA, R = String.raw, HAR = ['move_forward()', 'turn_left()', 'turn_right()'];
@@ -11603,7 +11603,7 @@ ne: 'Hiç görmediğin labirentlerden çıkan bir kural buldun. Tek tek yolları
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* rooms2.js — ikinci yarının robot odaları (m, k, d, s, a, b, r). Biçim: robot.js içindeki ODA */
+/* rooms_advanced.js — ikinci yarının robot odaları (m, k, d, s, a, b, r). Biçim: robot.js içindeki ODA */
 (function (root) {
 'use strict';
 const O = root.ODA, R = String.raw, DON = ['turn_left()', 'turn_right()'], HAR = ['move_forward()', ...DON];
@@ -14131,7 +14131,7 @@ B.planSoru = ['Hangi kural yüzünden hep saldırmak en iyisi?', 'Neyi değişti
 
 ;
 /* expected_value.js — "Riskli sandık": beklenen değer. Öğrenci bir şansın ortalamasını hesaplar, sonra sandığın ödülünü ona göre seçer.
-   Sahnesi ui/chance_view.js'te, aynı fonksiyonları çağırır. */
+   Sahnesi ui/scenes/chance_view.js'te, aynı fonksiyonları çağırır. */
 (function (root) {
 'use strict';
 const GD = root.GD, N = v => GD.num(v), v1 = x => String(Math.round(x * 10) / 10).replace('.', ',');
@@ -15395,7 +15395,7 @@ Object.assign(root.SOZ, { kod: { SK, SV, PL, P0 } }); root.KARE.kod = { BK, W1, 
 /* level_design.js — "Bölüm tasarımı" dersleri. Öğrenci odayı parçalarla kurar, editör odayı koddaki LEVEL metnine yazar;
    testler o metni okuyup game/room_builder.js'e kontrol ettirir. Tek doğru oda yok, hedefi tutan her oda geçer.
    ODA(id, başlık, { ...TASARIM alanları, parca: tepsideki parçalar, tempo: gerilim şeridi görünsün mü, ilk/cozum: oda listesi })
-   Kabul edilen ve edilmeyen odalar tests/test_level_design.js'te. */
+   Kabul edilen ve edilmeyen odalar tests/lessons/test_level_design.js'te. */
 (function (root) {
 'use strict';
 const OD = () => root.ODA, md = root.DERSMD, sat = s => md(s).replace(/^<p>|<\/p>$/g, '');
@@ -15831,7 +15831,7 @@ B.plan = ['Dash ve yay: önce çukuru geç, sonra yayla yukarı çık. Oyuncu ya
 ;
 /* enemy_design.js — "Düşman ve his" kısmının tasarım dersleri: uyari, aynidusman, tekrar, agirlik.
    Testler oyunu gerçekten oynatır: tepki süresi belli oyuncular, odayı koşan botlar, ölüp yeniden başlayan karakter.
-   Kabul edilen ve edilmeyen yazımlar tests/test_enemy_design.js'te. */
+   Kabul edilen ve edilmeyen yazımlar tests/lessons/test_enemy_design.js'te. */
 (function (root) {
 'use strict';
 const GD = root.GD, N = v => GD.num(v), { LV } = root.MECH_LEVELS, O = root.ODADERS, hata = m => { throw new GD.GDError(m); }, v1 = x => x.toFixed(1).replace('.', ','), v2 = x => x.toFixed(2).replace('.', ',');
@@ -16275,7 +16275,7 @@ root.DUSMANDERS = { karsilas, tart, UZUN, tekrarKod, uyariKod, agirKod, SRC };
 
 ;
 /* clarity.js — "Düşman ve his" kısmının okunaklılık dersleri: okunur (ekran), sesler (ses).
-   OKUNUR ve SESLER hesapları hem testler hem clarity_view.js kullanır. Kabul edilen ve edilmeyen yazımlar tests/test_clarity.js'te. */
+   OKUNUR ve SESLER hesapları hem testler hem clarity_view.js kullanır. Kabul edilen ve edilmeyen yazımlar tests/lessons/test_clarity.js'te. */
 (function (root) {
 'use strict';
 const GD = root.GD, N = v => GD.num(v), F = x => new GD.F(x), oyun = src => root.MADEN.oyun(src), v1 = x => x.toFixed(1).replace('.', ',');
@@ -16523,7 +16523,7 @@ root.SESKOD = sesKod; root.OKUKOD = okuKod;
 
 ;
 /* playtest.js — oyunu başkasına oynatıp ölçen üç ders: "Ne kadar zıplasın?" (ziplasec), "Sus ve izle" (izle), "On odanın sırası" (egri).
-   Oyuncular game/watch_players.js ve game/level_curve.js'te. Kabul edilen ve edilmeyen yazımlar tests/test_playtest.js'te. */
+   Oyuncular game/watch_players.js ve game/level_curve.js'te. Kabul edilen ve edilmeyen yazımlar tests/lessons/test_playtest.js'te. */
 (function (root) {
 'use strict';
 const O = root.ODADERS, E = () => root.EGRI, OD = () => root.ODA, hata = m => { throw new root.GD.GDError(m); };
@@ -17824,7 +17824,7 @@ for (const L of out) L.uzun = (L.cozum || '').split('\n').length > 45;
 
 ;
 /* what_tests_do.js — "Testler neye bakıyor?": görevin altında, testin ne olduğunu anlatan kısa bir not ve iki soru.
-   L.denetim: notun metni. L.sorular: s soru, o şıklar (ilki doğru), n yanlışların açıklaması, a cevap. Ekranı ui/workshop.js okuHtml.
+   L.denetim: notun metni. L.sorular: s soru, o şıklar (ilki doğru), n yanlışların açıklaması, a cevap. Ekranı ui/screens/workshop.js okuHtml.
    İngilizcesi src/i18n/en içinde dersin "denetim" ve "sorular" alanlarında. Test yazdıran dersler: devral, sessizhata. */
 (function (root) {
 'use strict';
@@ -23291,7 +23291,7 @@ oyun: 'Büyük oyunlar bölüm yüklemeyi de böyle böler: her karede kalan sü
 
 ;
 /* hard_mode_design.js — İlginç kararlar, Bölüm tasarımı, Küçük koloni bölümlerinin zor hâlleri (hard_mode.js'teki ZOR ile).
-   Tasarım derslerinin hedefleri sahnedeki ölçümlerle sınanır. Çözümü olduğu tests/hard_mode_wrong/design.js'teki başka çözümlerle denenir. */
+   Tasarım derslerinin hedefleri sahnedeki ölçümlerle sınanır. Çözümü olduğu tests/lessons/hard_mode_wrong/design.js'teki başka çözümlerle denenir. */
 (function (root) {
 'use strict';
 const { ZOR } = root.ZORYAZ, GD = root.GD, num = v => GD.num(v), tam = Math.round, v1 = x => x.toFixed(1).replace('.', ','), yz = x => '%' + tam(x * 100);
@@ -23917,7 +23917,7 @@ oyun: 'FTL\'de iyi oyuncular çoğu seferini bitirir, yeni başlayan da ara sır
 
 ;
 /* concepts.js — kavram kartları ve mekaniklerin karşılaştırması.
-   KAVRAM[ders]: ders bitince açılır, birkaç gün sonra Tekrar'da başka bir oyun üzerinden sorulur. { ad, ne, ara: oynarken neye bak, soru: questions/concept_quiz.js }
+   KAVRAM[ders]: ders bitince açılır, birkaç gün sonra Tekrar'da başka bir oyun üzerinden sorulur. { ad, ne, ara: oynarken neye bak, soru: questions/quiz/concept_quiz.js }
    KIYAS[ders]: ders bitince açılan A/B denemesi. { soru, etiket: [eski hali, senin halin], sabit: eski haldeki sayılar, a: açıklama } Doğru cevabı yoktur. */
 (function (root) {
 'use strict';
@@ -24218,7 +24218,7 @@ for (const id in root.BEDEL) if (!root.LESSONS.some(l => l.id === id)) throw new
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* game_cases.js — Oyun dosyaları: gerçek bir oyundan alınan tasarım soruları ve sahnelerinin hesapları. Ekranı ui/cases_view.js'te.
+/* game_cases.js — Oyun dosyaları: gerçek bir oyundan alınan tasarım soruları ve sahnelerinin hesapları. Ekranı ui/scenes/cases_view.js'te.
    DOSYA: { id, oyun, yil, ders: hangi ders bitince açılır, ad, durum, dene, sahne, soru: { s, o: [[seçenek, ne olur], ...] }, olan, tahmin: { s, o: [doğru, ...], a }, cep, kaynak: [[ad, adres], ...] }
    Kurallar: soru ve sahneler bize ait. Oyunla ilgili her bilgi, kaynakta yazan ve okunmuş bir geliştirici sözüne dayanır. Oyunlardan görsel, ses, logo ya da metin alınmaz. */
 (function (root) {
@@ -24410,7 +24410,7 @@ root.DOSYA = [
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* riddles.js — her dersi bir bilmeceyle açar. İçerik riddles1.js ve riddles2.js dosyalarında.
+/* riddles.js — her dersi bir bilmeceyle açar. İçerik riddles_early.js ve riddles_late.js dosyalarında.
    BILMECE(id, {
      s: durum ve soru (kısa; önce oyunda bir şey oluyor, sonra "neden / ne olur / hangisi" diye soruluyor),
      kod: isteğe bağlı kısa GDScript parçası, cikti: kod çalışınca gerçekten yazılan metin (test_riddles.js Godot'ya da sorar),
@@ -24435,7 +24435,7 @@ root.BILMECE = (id, o) => {
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* riddles1.js — ilk yarının açılış bilmeceleri (t, u, m, k, d, h). Biçim: riddles.js */
+/* riddles_early.js — ilk yarının açılış bilmeceleri (t, u, m, k, d, h). Biçim: riddles.js */
 (function (root) {
 'use strict';
 const B = root.BILMECE;
@@ -24898,7 +24898,7 @@ parca: 'var sounds = ["coin", "step"]\nsounds.has("coin")     # true\nsounds.era
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* riddles2.js — ikinci yarının açılış bilmeceleri (s, g, a, b, r, o). Biçim: riddles.js */
+/* riddles_late.js — ikinci yarının açılış bilmeceleri (s, g, a, b, r, o). Biçim: riddles.js */
 (function (root) {
 'use strict';
 const B = root.BILMECE, R = String.raw;
@@ -26003,7 +26003,7 @@ parca: `var tallest = 0\nfor h in heights:\n\ttallest = max(tallest, h)` });
 /* how_it_works.js — "Nasıl çalışıyor?" adımı: yeni konu açan derslerde tahmin sorusuyla görev arasında gelir.
    kod: kısa ve çalışan bir örnek, dersin çözümü değildir. cikti: ekrana yazdığı, sahne isteyen örnekte null.
    adim: [ilk satır, son satır, metin]. Her "Devam"da o satırlar yanar, çıktı son adımda görünür. Örnek, görevin istediği yeni yazımların hepsini gösterir ama çözümü vermez. İngilizcesi src/i18n/en içinde dersin "nasil" listesinde.
-   tests/test_how_it_works.js kodu çalıştırır, uzunlukları ve İngilizcesini denetler. */
+   tests/questions/test_how_it_works.js kodu çalıştırır, uzunlukları ve İngilizcesini denetler. */
 (function (root) {
 'use strict';
 root.NASIL = {
@@ -26742,7 +26742,7 @@ func boxes(n):
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* extra_quiz1.js — temel konular ve hareket/sistem konuları için ek sorular (biçim: curriculum.js içindeki EKSORU).
+/* extra_quiz_basics.js — temel konular ve hareket/sistem konuları için ek sorular (biçim: curriculum.js içindeki EKSORU).
    c: çıktıyı tahmin et, h: hata avı, k: kısa kod. */
 (function (root) {
 'use strict';
@@ -28582,7 +28582,7 @@ func is_on_screen(x, cam_x) -> bool:
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* extra_quiz2.js — akıllı tekrar için ek sorular (temiz kod, algoritma, oyun sistemleri, Godot sahneleri, kod okuma ve zindan).
+/* extra_quiz_advanced.js — akıllı tekrar için ek sorular (temiz kod, algoritma, oyun sistemleri, Godot sahneleri, kod okuma ve zindan).
    Biçim: curriculum.js içindeki EKSORU. Her konuda 2 çıktı tahmini, 2 hata avı, 2 kısa kod. */
 (function (root) {
 'use strict';
@@ -37129,7 +37129,7 @@ kav: { ne: 'Bir karede her şeyin yetişmesi gereken süre (frame budget). Saniy
 ;
 /* bug_intros.js — hata avı sorularının girişi: oyunda ne olmalı, şimdi ne oluyor. Hatalı satırı söylemez.
    Dersin soruları quiz.js ve extra_quiz dosyalarındaki sırayla yazılır. İngilizcesi src/i18n/en içinde dersin "hg" listesinde.
-   tests/test_bug_intros.js eksik, uzun ya da çevrilmemiş giriş bırakmaz. */
+   tests/questions/test_bug_intros.js eksik, uzun ya da çevrilmemiş giriş bırakmaz. */
 (function (root) {
 'use strict';
 const GIRIS = {
@@ -37629,7 +37629,7 @@ for (const id of Object.keys(GIRIS)) {
 ;
 /* more_tests.js — sorulara ve derslere sonradan eklenen testler. Hepsi, testlerden geçen yanlış bir çözüm bulununca yazıldı:
    sınır değeri (>= yerine >), yalnızca tek sayıyla denenmiş işlem (hep aynı sonucu yazan kod geçiyordu), dalların sırası.
-   tests/test_strong_tests.js doğru çözümleri bilerek bozar ve bu testlerin yakaladığını denetler.
+   tests/questions/test_strong_tests.js doğru çözümleri bilerek bozar ve bu testlerin yakaladığını denetler.
    EKTEST('ders', { soru: [...], ek: { sıra: [...] }, ders: [...], zor: [...], adim: { sıra: [...] } })   test: [ifade, beklenen] ya da { run, eq, label }
    Yazılar İngilizceye çevrilmeden önce yüklenir, o yüzden koddaki metinler sorudakiyle aynı yazılır. */
 (function (root) {
@@ -37724,7 +37724,7 @@ E('oncelik', { zor: [{ run: 'var k = Queue.new()\nk.add("a", 1.0)\nk.add("b", 2.
      tr/en: { g: kural, hint, a: açıklama }. İlk değerlerde iki kod aynı sonucu verir.
    DUZELT[ders]: "Bul ve düzelt". i: dersin kaçıncı hata avı sorusu, v: sabit sayı yazan çözümü yakalayan denemeler
      [koddaki parça, yerine geçecek parça, o zamanki çıktı]. Çıktıda {0} sorunun kendi çıktısıdır (çevrilmiş metin için);
-     dizi yazılırsa o çıktıda sırayla değiştirilecek parçalar: [eski, yeni, eski, yeni]. tests/test_break_quiz.js ikisini de çalıştırır. */
+     dizi yazılırsa o çıktıda sırayla değiştirilecek parçalar: [eski, yeni, eski, yeni]. tests/questions/test_break_quiz.js ikisini de çalıştırır. */
 (function (root) {
 'use strict';
 root.BOZ = {
@@ -38160,7 +38160,7 @@ Y('ayikla', ['Ekranda canın -30 yazıyor. Canı kodun altı ayrı yeri değişt
 ;
 /* art.js — bilgisayar projelerinin görselleri ve sahne tariflerinde kullanılan kısaltmalar. projects.js'ten önce yüklenir.
    Çizimler uygulamadakilerle aynı: Kenney'nin (www.kenney.nl) CC0 lisanslı Pixel Platformer ve Tiny Dungeon paketleri.
-   Üç tablo src/ui/pixel.js içinde duruyor. sky.png ve floor.png aynı paketin parçaları yan yana dizilip büyütülerek hazırlandı. */
+   Üç tablo src/ui/core/pixel.js içinde duruyor. sky.png ve floor.png aynı paketin parçaları yan yana dizilip büyütülerek hazırlandı. */
 (function (root) {
 'use strict';
 /* tablo: [dosya, sütun, satır, uygulamadaki harfi] */
@@ -41406,7 +41406,7 @@ func _count_launch() -> int:
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* tools/capture_godot.js üretir. dil > ad: [genişlik, yükseklik, [numaraların yeri, yüzde]] */
+/* tools/godot/capture_godot.js üretir. dil > ad: [genişlik, yükseklik, [numaraların yeri, yüzde]] */
 (typeof window === 'undefined' ? globalThis : window).GORSEL = {
 "tr": {
 "arena-editor": [1920,1032,[]],
@@ -41521,7 +41521,7 @@ func _count_launch() -> int:
 ;
 /* guides.js — bilgisayar projelerinin resimli rehberi.
    REHBER[proje] = { bas: oyunun görüntüsü, adim: { adım no: [[görüntü, açıklama, [numaraların anlamı]]] }, takil: [[belirti, çözüm]], varlik: [ad], belge: [ad] }
-   Görüntüler tools/capture_godot.js ile gerçek Godot'dan çekilir. Boyutları ve numaraların yeri shots.js'tedir. */
+   Görüntüler tools/godot/capture_godot.js ile gerçek Godot'dan çekilir. Boyutları ve numaraların yeri shots.js'tedir. */
 (function (root) {
 'use strict';
 /* paketlerin kaynağı: ad, kim için, adres */
@@ -41806,7 +41806,7 @@ function tileset(png, b, sutun, satir, kati) {
 const sifir = b => { if (typeof Buffer !== 'undefined') return new Uint8Array(Buffer.from(b, 'base64')); const s = atob(b), o = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) o[i] = s.charCodeAt(i); return o; };
 /* pixel.js'teki tablolar: tarayıcıda PX.VERI, Node'da dosyanın kendisinden okunur */
 let VERI = null;
-const veri = () => VERI || (VERI = root.PX ? root.PX.VERI : Object.fromEntries([...require('fs').readFileSync(require('path').join(__dirname, '..', 'ui', 'pixel.js'), 'utf8').matchAll(/^  (\w): '([A-Za-z0-9+/=]+)'/gm)].map(m => [m[1], m[2]])));
+const veri = () => VERI || (VERI = root.PX ? root.PX.VERI : Object.fromEntries([...require('fs').readFileSync(require('path').join(__dirname, '..', 'ui', 'core', 'pixel.js'), 'utf8').matchAll(/^  (\w): '([A-Za-z0-9+/=]+)'/gm)].map(m => [m[1], m[2]])));
 const resim = f => { const C = root.CIZIM, h = Object.keys(C.TABLO).find(x => C.TABLO[x][0] === f); return sifir(h ? veri()[h] : C.VERI[f]); };
 /* projenin kullandığı resimler */
 function resimler(p) {

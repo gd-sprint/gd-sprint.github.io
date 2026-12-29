@@ -1,4 +1,4 @@
-/* riddles.js — her dersi bir bilmeceyle açar. İçerik riddles1.js ve riddles2.js dosyalarında.
+/* riddles.js — her dersi bir bilmeceyle açar. İçerik riddles_early.js ve riddles_late.js dosyalarında.
    BILMECE(id, {
      s: durum ve soru (kısa; önce oyunda bir şey oluyor, sonra "neden / ne olur / hangisi" diye soruluyor),
      kod: isteğe bağlı kısa GDScript parçası, cikti: kod çalışınca gerçekten yazılan metin (test_riddles.js Godot'ya da sorar),

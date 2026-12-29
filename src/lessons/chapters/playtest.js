@@ -1,5 +1,5 @@
 /* playtest.js — oyunu başkasına oynatıp ölçen üç ders: "Ne kadar zıplasın?" (ziplasec), "Sus ve izle" (izle), "On odanın sırası" (egri).
-   Oyuncular game/watch_players.js ve game/level_curve.js'te. Kabul edilen ve edilmeyen yazımlar tests/test_playtest.js'te. */
+   Oyuncular game/watch_players.js ve game/level_curve.js'te. Kabul edilen ve edilmeyen yazımlar tests/lessons/test_playtest.js'te. */
 (function (root) {
 'use strict';
 const O = root.ODADERS, E = () => root.EGRI, OD = () => root.ODA, hata = m => { throw new root.GD.GDError(m); };

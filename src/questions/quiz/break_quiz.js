@@ -4,7 +4,7 @@
      tr/en: { g: kural, hint, a: açıklama }. İlk değerlerde iki kod aynı sonucu verir.
    DUZELT[ders]: "Bul ve düzelt". i: dersin kaçıncı hata avı sorusu, v: sabit sayı yazan çözümü yakalayan denemeler
      [koddaki parça, yerine geçecek parça, o zamanki çıktı]. Çıktıda {0} sorunun kendi çıktısıdır (çevrilmiş metin için);
-     dizi yazılırsa o çıktıda sırayla değiştirilecek parçalar: [eski, yeni, eski, yeni]. tests/test_break_quiz.js ikisini de çalıştırır. */
+     dizi yazılırsa o çıktıda sırayla değiştirilecek parçalar: [eski, yeni, eski, yeni]. tests/questions/test_break_quiz.js ikisini de çalıştırır. */
 (function (root) {
 'use strict';
 root.BOZ = {

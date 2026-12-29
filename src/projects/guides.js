@@ -1,6 +1,6 @@
 /* guides.js — bilgisayar projelerinin resimli rehberi.
    REHBER[proje] = { bas: oyunun görüntüsü, adim: { adım no: [[görüntü, açıklama, [numaraların anlamı]]] }, takil: [[belirti, çözüm]], varlik: [ad], belge: [ad] }
-   Görüntüler tools/capture_godot.js ile gerçek Godot'dan çekilir. Boyutları ve numaraların yeri shots.js'tedir. */
+   Görüntüler tools/godot/capture_godot.js ile gerçek Godot'dan çekilir. Boyutları ve numaraların yeri shots.js'tedir. */
 (function (root) {
 'use strict';
 /* paketlerin kaynağı: ad, kim için, adres */

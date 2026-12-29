@@ -1,5 +1,5 @@
 /* diagnosis_view.js — "Oyunum neden sıkıcı?": bir oyuncunun hızlandırılmış kaydı, sebep ve ölçüm düğmeleri, sevilen oyunla karşılaştırma.
-   Hesap lessons/diagnosis.js'teki TESHIS'te. Seçimler koddaki CAUSE ve MEASURE satırlarına yazılır. */
+   Hesap lessons/chapters/diagnosis.js'teki TESHIS'te. Seçimler koddaki CAUSE ve MEASURE satırlarına yazılır. */
 (function (root) {
 'use strict';
 const H = root.TESHIS, K = root.KOC, M = root.MadenSahne, PX = root.PX, HIZ = 6;

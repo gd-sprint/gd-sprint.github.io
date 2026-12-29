@@ -1,4 +1,4 @@
-/* lessons_essentials.js — English for src/lessons/essentials.js. Fields are described above DIL.ders in i18n.js. */
+/* lessons_essentials.js — English for src/lessons/chapters/essentials.js. Fields are described above DIL.ders in i18n.js. */
 (function (root) {
 'use strict';
 const D = root.DIL.ders;

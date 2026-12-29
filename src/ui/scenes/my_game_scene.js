@@ -1,6 +1,6 @@
 /* my_game_scene.js — ders bitince üstte oynayan küçük sahne: oyuncunun oyunu o ana kadar ne kazandıysa karakter onu gösterir.
    Yeni eklenen şey en başta durur. Karakter kendi kendine koşar, oyuncunun kodu burada çalışmaz; gerçek oyun Oyunum'dadır.
-   kur ve adim çizimsizdir, tests/test_my_game.js her ders için karakterin yolu bitirdiğini dener. Birim: 3 CSS pikseli. */
+   kur ve adim çizimsizdir, tests/game/test_my_game.js her ders için karakterin yolu bitirdiğini dener. Birim: 3 CSS pikseli. */
 (function (root) {
   'use strict';
   const HIZ = 1.2, G = 0.28, ZIP = -4, T = 18;

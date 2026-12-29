@@ -1,5 +1,5 @@
 /* concepts.js — kavram kartları ve mekaniklerin karşılaştırması.
-   KAVRAM[ders]: ders bitince açılır, birkaç gün sonra Tekrar'da başka bir oyun üzerinden sorulur. { ad, ne, ara: oynarken neye bak, soru: questions/concept_quiz.js }
+   KAVRAM[ders]: ders bitince açılır, birkaç gün sonra Tekrar'da başka bir oyun üzerinden sorulur. { ad, ne, ara: oynarken neye bak, soru: questions/quiz/concept_quiz.js }
    KIYAS[ders]: ders bitince açılan A/B denemesi. { soru, etiket: [eski hali, senin halin], sabit: eski haldeki sayılar, a: açıklama } Doğru cevabı yoktur. */
 (function (root) {
 'use strict';

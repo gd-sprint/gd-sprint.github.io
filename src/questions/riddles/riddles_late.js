@@ -1,4 +1,4 @@
-/* riddles2.js — ikinci yarının açılış bilmeceleri (s, g, a, b, r, o). Biçim: riddles.js */
+/* riddles_late.js — ikinci yarının açılış bilmeceleri (s, g, a, b, r, o). Biçim: riddles.js */
 (function (root) {
 'use strict';
 const B = root.BILMECE, R = String.raw;

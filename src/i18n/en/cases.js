@@ -1,4 +1,4 @@
-/* cases.js — Oyun dosyaları, İngilizce. İçerik lessons/game_cases.js'in, sözlük ui/cases_view.js'in karşılığı. */
+/* cases.js — Oyun dosyaları, İngilizce. İçerik lessons/game_cases.js'in, sözlük ui/scenes/cases_view.js'in karşılığı. */
 DIL.icerik('DOSYAHESAP', { HAMLE: { hafif: ['Light hit'], agir: ['Heavy hit'], bekle: ['Waiting'] } });
 DIL.icerik('DOSYA', {
   celeste: {

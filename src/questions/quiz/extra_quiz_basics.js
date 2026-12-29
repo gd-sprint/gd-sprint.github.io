@@ -1,4 +1,4 @@
-/* extra_quiz1.js — temel konular ve hareket/sistem konuları için ek sorular (biçim: curriculum.js içindeki EKSORU).
+/* extra_quiz_basics.js — temel konular ve hareket/sistem konuları için ek sorular (biçim: curriculum.js içindeki EKSORU).
    c: çıktıyı tahmin et, h: hata avı, k: kısa kod. */
 (function (root) {
 'use strict';

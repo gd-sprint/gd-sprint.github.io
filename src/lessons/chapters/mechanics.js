@@ -1,4 +1,4 @@
-/* mechanics.js — Oyun mekanikleri (çok adımlı) ve Final bölümü. lessons.js'ten sonra yüklenir. */
+/* mechanics.js — Oyun mekanikleri (çok adımlı) ve Final bölümü. foundations.js'ten sonra yüklenir. */
 (function (root) {
 'use strict';
 

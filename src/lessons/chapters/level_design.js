@@ -1,7 +1,7 @@
 /* level_design.js — "Bölüm tasarımı" dersleri. Öğrenci odayı parçalarla kurar, editör odayı koddaki LEVEL metnine yazar;
    testler o metni okuyup game/room_builder.js'e kontrol ettirir. Tek doğru oda yok, hedefi tutan her oda geçer.
    ODA(id, başlık, { ...TASARIM alanları, parca: tepsideki parçalar, tempo: gerilim şeridi görünsün mü, ilk/cozum: oda listesi })
-   Kabul edilen ve edilmeyen odalar tests/test_level_design.js'te. */
+   Kabul edilen ve edilmeyen odalar tests/lessons/test_level_design.js'te. */
 (function (root) {
 'use strict';
 const OD = () => root.ODA, md = root.DERSMD, sat = s => md(s).replace(/^<p>|<\/p>$/g, '');

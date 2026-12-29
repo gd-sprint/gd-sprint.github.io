@@ -1,4 +1,4 @@
-/* rooms1.js — ilk robot odaları (Temeller ve Karar ve döngü). Biçim: robot.js içindeki ODA. */
+/* rooms_basics.js — ilk robot odaları (Temeller ve Karar ve döngü). Biçim: robot.js içindeki ODA. */
 (function (root) {
 'use strict';
 const O = root.ODA, R = String.raw, HAR = ['move_forward()', 'turn_left()', 'turn_right()'];

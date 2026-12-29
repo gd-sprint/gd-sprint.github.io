@@ -1,5 +1,5 @@
 /* playtest_view.js — "Sus ve izle": oyuncu kayıtları odanın üstünde oynar, cevaplar koddaki sabitlere yazılır. "On odanın sırası": iki odaya dokununca yer değiştirirler.
-   Hesaplar game/watch_players.js ve game/level_curve.js'te, sabitler lessons/playtest.js'teki SABIT ile okunup yazılır. */
+   Hesaplar game/watch_players.js ve game/level_curve.js'te, sabitler lessons/chapters/playtest.js'teki SABIT ile okunup yazılır. */
 (function (root) {
 'use strict';
 const S = root.SABIT, K = root.KOC, PX = root.PX, T = 32, vir = x => x.toFixed(1).replace('.', DIL.virgul);

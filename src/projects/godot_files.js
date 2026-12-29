@@ -108,7 +108,7 @@ function tileset(png, b, sutun, satir, kati) {
 const sifir = b => { if (typeof Buffer !== 'undefined') return new Uint8Array(Buffer.from(b, 'base64')); const s = atob(b), o = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) o[i] = s.charCodeAt(i); return o; };
 /* pixel.js'teki tablolar: tarayıcıda PX.VERI, Node'da dosyanın kendisinden okunur */
 let VERI = null;
-const veri = () => VERI || (VERI = root.PX ? root.PX.VERI : Object.fromEntries([...require('fs').readFileSync(require('path').join(__dirname, '..', 'ui', 'pixel.js'), 'utf8').matchAll(/^  (\w): '([A-Za-z0-9+/=]+)'/gm)].map(m => [m[1], m[2]])));
+const veri = () => VERI || (VERI = root.PX ? root.PX.VERI : Object.fromEntries([...require('fs').readFileSync(require('path').join(__dirname, '..', 'ui', 'core', 'pixel.js'), 'utf8').matchAll(/^  (\w): '([A-Za-z0-9+/=]+)'/gm)].map(m => [m[1], m[2]])));
 const resim = f => { const C = root.CIZIM, h = Object.keys(C.TABLO).find(x => C.TABLO[x][0] === f); return sifir(h ? veri()[h] : C.VERI[f]); };
 /* projenin kullandığı resimler */
 function resimler(p) {

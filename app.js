@@ -1028,7 +1028,7 @@ root.OyunEk = { His, Bolum, hazirla, magara, bolumle, yedekHarita, olc, gez, pla
 })(typeof window !== 'undefined' ? window : globalThis);
 
 ;
-/* room_builder.js — Oda kur: parçalar, odaya koyma kuralları ve odanın gerçekten geçilip geçilmediğinin kontrolü. Ekranı ui/level_editor.js'de.
+/* room_builder.js — Oda kur: parçalar, odaya koyma kuralları ve odanın gerçekten geçilip geçilmediğinin kontrolü. Ekranı ui/screens/level_editor.js'de.
    Oda, derslerdeki LEVEL ile aynı metindir: 16x11 karo, kenarları sabit duvar. */
 (function (root) {
 'use strict';
@@ -2376,7 +2376,7 @@ root.visKur = visKur;
 
 ;
 /* playtest_view.js — "Sus ve izle": oyuncu kayıtları odanın üstünde oynar, cevaplar koddaki sabitlere yazılır. "On odanın sırası": iki odaya dokununca yer değiştirirler.
-   Hesaplar game/watch_players.js ve game/level_curve.js'te, sabitler lessons/playtest.js'teki SABIT ile okunup yazılır. */
+   Hesaplar game/watch_players.js ve game/level_curve.js'te, sabitler lessons/chapters/playtest.js'teki SABIT ile okunup yazılır. */
 (function (root) {
 'use strict';
 const S = root.SABIT, K = root.KOC, PX = root.PX, T = 32, vir = x => x.toFixed(1).replace('.', DIL.virgul);
@@ -2677,7 +2677,7 @@ root.Efekt = { gecis, gecisSil, kayit: () => ({}), BICIM: ['guclu', 'kivilcim', 
 ;
 /* my_game_scene.js — ders bitince üstte oynayan küçük sahne: oyuncunun oyunu o ana kadar ne kazandıysa karakter onu gösterir.
    Yeni eklenen şey en başta durur. Karakter kendi kendine koşar, oyuncunun kodu burada çalışmaz; gerçek oyun Oyunum'dadır.
-   kur ve adim çizimsizdir, tests/test_my_game.js her ders için karakterin yolu bitirdiğini dener. Birim: 3 CSS pikseli. */
+   kur ve adim çizimsizdir, tests/game/test_my_game.js her ders için karakterin yolu bitirdiğini dener. Birim: 3 CSS pikseli. */
 (function (root) {
   'use strict';
   const HIZ = 1.2, G = 0.28, ZIP = -4, T = 18;
@@ -4187,7 +4187,7 @@ root.visOkunur = visOkunur; root.visSesler = visSesler;
 
 ;
 /* diagnosis_view.js — "Oyunum neden sıkıcı?": bir oyuncunun hızlandırılmış kaydı, sebep ve ölçüm düğmeleri, sevilen oyunla karşılaştırma.
-   Hesap lessons/diagnosis.js'teki TESHIS'te. Seçimler koddaki CAUSE ve MEASURE satırlarına yazılır. */
+   Hesap lessons/chapters/diagnosis.js'teki TESHIS'te. Seçimler koddaki CAUSE ve MEASURE satırlarına yazılır. */
 (function (root) {
 'use strict';
 const H = root.TESHIS, K = root.KOC, M = root.MadenSahne, PX = root.PX, HIZ = 6;
@@ -4456,7 +4456,7 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
 })(window);
 
 ;
-/* new_look.js — ekranların ortak kabuğu: ana sayfa, ders ekranı, sonuç kartı ve bitiş ekranları.
+/* shell.js — ekranların ortak kabuğu: ana sayfa, ders ekranı, sonuç kartı ve bitiş ekranları.
    FİKİR: çalışırken ekran sakin, tek iş ve tek büyük düğme. Hareket, ses ve renk başarıya saklanır.
    Ders mantığı app.js'te, öbür sayfalar views.js'te. */
 (function (root) {

@@ -1,6 +1,6 @@
 /* art.js — bilgisayar projelerinin görselleri ve sahne tariflerinde kullanılan kısaltmalar. projects.js'ten önce yüklenir.
    Çizimler uygulamadakilerle aynı: Kenney'nin (www.kenney.nl) CC0 lisanslı Pixel Platformer ve Tiny Dungeon paketleri.
-   Üç tablo src/ui/pixel.js içinde duruyor. sky.png ve floor.png aynı paketin parçaları yan yana dizilip büyütülerek hazırlandı. */
+   Üç tablo src/ui/core/pixel.js içinde duruyor. sky.png ve floor.png aynı paketin parçaları yan yana dizilip büyütülerek hazırlandı. */
 (function (root) {
 'use strict';
 /* tablo: [dosya, sütun, satır, uygulamadaki harfi] */

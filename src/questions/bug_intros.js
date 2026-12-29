@@ -1,6 +1,6 @@
 /* bug_intros.js — hata avı sorularının girişi: oyunda ne olmalı, şimdi ne oluyor. Hatalı satırı söylemez.
    Dersin soruları quiz.js ve extra_quiz dosyalarındaki sırayla yazılır. İngilizcesi src/i18n/en içinde dersin "hg" listesinde.
-   tests/test_bug_intros.js eksik, uzun ya da çevrilmemiş giriş bırakmaz. */
+   tests/questions/test_bug_intros.js eksik, uzun ya da çevrilmemiş giriş bırakmaz. */
 (function (root) {
 'use strict';
 const GIRIS = {

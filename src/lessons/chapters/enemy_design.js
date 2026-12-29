@@ -1,6 +1,6 @@
 /* enemy_design.js — "Düşman ve his" kısmının tasarım dersleri: uyari, aynidusman, tekrar, agirlik.
    Testler oyunu gerçekten oynatır: tepki süresi belli oyuncular, odayı koşan botlar, ölüp yeniden başlayan karakter.
-   Kabul edilen ve edilmeyen yazımlar tests/test_enemy_design.js'te. */
+   Kabul edilen ve edilmeyen yazımlar tests/lessons/test_enemy_design.js'te. */
 (function (root) {
 'use strict';
 const GD = root.GD, N = v => GD.num(v), { LV } = root.MECH_LEVELS, O = root.ODADERS, hata = m => { throw new GD.GDError(m); }, v1 = x => x.toFixed(1).replace('.', ','), v2 = x => x.toFixed(2).replace('.', ',');

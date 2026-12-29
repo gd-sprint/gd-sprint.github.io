@@ -1,4 +1,4 @@
-/* riddles1.js — ilk yarının açılış bilmeceleri (t, u, m, k, d, h). Biçim: riddles.js */
+/* riddles_early.js — ilk yarının açılış bilmeceleri (t, u, m, k, d, h). Biçim: riddles.js */
 (function (root) {
 'use strict';
 const B = root.BILMECE;

@@ -1,5 +1,5 @@
 /* what_tests_do.js — "Testler neye bakıyor?": görevin altında, testin ne olduğunu anlatan kısa bir not ve iki soru.
-   L.denetim: notun metni. L.sorular: s soru, o şıklar (ilki doğru), n yanlışların açıklaması, a cevap. Ekranı ui/workshop.js okuHtml.
+   L.denetim: notun metni. L.sorular: s soru, o şıklar (ilki doğru), n yanlışların açıklaması, a cevap. Ekranı ui/screens/workshop.js okuHtml.
    İngilizcesi src/i18n/en içinde dersin "denetim" ve "sorular" alanlarında. Test yazdıran dersler: devral, sessizhata. */
 (function (root) {
 'use strict';

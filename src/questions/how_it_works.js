@@ -1,7 +1,7 @@
 /* how_it_works.js — "Nasıl çalışıyor?" adımı: yeni konu açan derslerde tahmin sorusuyla görev arasında gelir.
    kod: kısa ve çalışan bir örnek, dersin çözümü değildir. cikti: ekrana yazdığı, sahne isteyen örnekte null.
    adim: [ilk satır, son satır, metin]. Her "Devam"da o satırlar yanar, çıktı son adımda görünür. Örnek, görevin istediği yeni yazımların hepsini gösterir ama çözümü vermez. İngilizcesi src/i18n/en içinde dersin "nasil" listesinde.
-   tests/test_how_it_works.js kodu çalıştırır, uzunlukları ve İngilizcesini denetler. */
+   tests/questions/test_how_it_works.js kodu çalıştırır, uzunlukları ve İngilizcesini denetler. */
 (function (root) {
 'use strict';
 root.NASIL = {

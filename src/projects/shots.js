@@ -1,4 +1,4 @@
-/* tools/capture_godot.js üretir. dil > ad: [genişlik, yükseklik, [numaraların yeri, yüzde]] */
+/* tools/godot/capture_godot.js üretir. dil > ad: [genişlik, yükseklik, [numaraların yeri, yüzde]] */
 (typeof window === 'undefined' ? globalThis : window).GORSEL = {
 "tr": {
 "arena-editor": [1920,1032,[]],

@@ -1,4 +1,4 @@
-/* new_look.js — ekranların ortak kabuğu: ana sayfa, ders ekranı, sonuç kartı ve bitiş ekranları.
+/* shell.js — ekranların ortak kabuğu: ana sayfa, ders ekranı, sonuç kartı ve bitiş ekranları.
    FİKİR: çalışırken ekran sakin, tek iş ve tek büyük düğme. Hareket, ses ve renk başarıya saklanır.
    Ders mantığı app.js'te, öbür sayfalar views.js'te. */
 (function (root) {

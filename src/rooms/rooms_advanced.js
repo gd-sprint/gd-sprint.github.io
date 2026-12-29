@@ -1,4 +1,4 @@
-/* rooms2.js — ikinci yarının robot odaları (m, k, d, s, a, b, r). Biçim: robot.js içindeki ODA */
+/* rooms_advanced.js — ikinci yarının robot odaları (m, k, d, s, a, b, r). Biçim: robot.js içindeki ODA */
 (function (root) {
 'use strict';
 const O = root.ODA, R = String.raw, DON = ['turn_left()', 'turn_right()'], HAR = ['move_forward()', ...DON];

@@ -1,4 +1,4 @@
-/* lessons.js — GDScript Koç: bölümler, dersler, testler */
+/* foundations.js — GDScript Koç: bölümler, dersler, testler */
 (function (root) {
 'use strict';
 

@@ -1,5 +1,5 @@
 /* hard_mode_design.js — İlginç kararlar, Bölüm tasarımı, Küçük koloni bölümlerinin zor hâlleri (hard_mode.js'teki ZOR ile).
-   Tasarım derslerinin hedefleri sahnedeki ölçümlerle sınanır. Çözümü olduğu tests/hard_mode_wrong/design.js'teki başka çözümlerle denenir. */
+   Tasarım derslerinin hedefleri sahnedeki ölçümlerle sınanır. Çözümü olduğu tests/lessons/hard_mode_wrong/design.js'teki başka çözümlerle denenir. */
 (function (root) {
 'use strict';
 const { ZOR } = root.ZORYAZ, GD = root.GD, num = v => GD.num(v), tam = Math.round, v1 = x => x.toFixed(1).replace('.', ','), yz = x => '%' + tam(x * 100);

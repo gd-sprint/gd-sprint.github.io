@@ -1,4 +1,4 @@
-/* room_builder.js — Oda kur: parçalar, odaya koyma kuralları ve odanın gerçekten geçilip geçilmediğinin kontrolü. Ekranı ui/level_editor.js'de.
+/* room_builder.js — Oda kur: parçalar, odaya koyma kuralları ve odanın gerçekten geçilip geçilmediğinin kontrolü. Ekranı ui/screens/level_editor.js'de.
    Oda, derslerdeki LEVEL ile aynı metindir: 16x11 karo, kenarları sabit duvar. */
 (function (root) {
 'use strict';

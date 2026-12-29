@@ -1,4 +1,4 @@
-/* extra_quiz2.js — akıllı tekrar için ek sorular (temiz kod, algoritma, oyun sistemleri, Godot sahneleri, kod okuma ve zindan).
+/* extra_quiz_advanced.js — akıllı tekrar için ek sorular (temiz kod, algoritma, oyun sistemleri, Godot sahneleri, kod okuma ve zindan).
    Biçim: curriculum.js içindeki EKSORU. Her konuda 2 çıktı tahmini, 2 hata avı, 2 kısa kod. */
 (function (root) {
 'use strict';

@@ -1,6 +1,6 @@
 /* more_tests.js — sorulara ve derslere sonradan eklenen testler. Hepsi, testlerden geçen yanlış bir çözüm bulununca yazıldı:
    sınır değeri (>= yerine >), yalnızca tek sayıyla denenmiş işlem (hep aynı sonucu yazan kod geçiyordu), dalların sırası.
-   tests/test_strong_tests.js doğru çözümleri bilerek bozar ve bu testlerin yakaladığını denetler.
+   tests/questions/test_strong_tests.js doğru çözümleri bilerek bozar ve bu testlerin yakaladığını denetler.
    EKTEST('ders', { soru: [...], ek: { sıra: [...] }, ders: [...], zor: [...], adim: { sıra: [...] } })   test: [ifade, beklenen] ya da { run, eq, label }
    Yazılar İngilizceye çevrilmeden önce yüklenir, o yüzden koddaki metinler sorudakiyle aynı yazılır. */
 (function (root) {
