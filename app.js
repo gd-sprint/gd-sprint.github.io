@@ -4449,6 +4449,27 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
   }
   const kisi = (c, k, x, y, t, yuru) => PX.kahraman(c, k, x, y, k[0] === 'd' ? 16 : 24, { yon: 1, adim: yuru && t % 16 < 8 });
 
+  /* Sahnedeki şeylere dokunma. yerler(): [{ x, y, w, h, vur, uze }] sahne biriminde. Düğme ve kartların üstünde çalışmaz, klavyenin durduğu düğme de odağını kaybetmez.
+     Hareketi azaltmak isteyen cihazda kapalıdır. */
+  function dokun(el, cv, o, yerler) {
+    if (K.calm()) return; let ust = null;
+    const bul = e => {
+      if (!cv.isConnected || e.target !== cv && e.target.closest('a,button,input,summary,.bil,h1,.yd-ust,.yd-sayfa,.yd-son,#gerisi')) return null;
+      const r = cv.getBoundingClientRect(), k = cv.width / o / r.width, x = (e.clientX - r.left) * k, y = (e.clientY - r.top) * k; dokun.x = x;
+      return yerler().find(q => x > q.x - 4 && x < q.x + q.w + 4 && y > q.y - 4 && y < q.y + q.h + 4) || null;
+    };
+    const L = [['pointermove', e => { if (e.pointerType !== 'mouse') return; const q = bul(e); el.style.cursor = q ? 'pointer' : ''; if (q && q.ad !== ust && q.uze) q.uze(); ust = q && q.ad; }],
+      ['mousedown', e => { if (bul(e)) e.preventDefault(); }], ['click', e => { const q = bul(e); if (q) { K.unlockAudio(); q.vur(); } }]];
+    const sil = () => { L.forEach(([a, f]) => el.removeEventListener(a, f)); el.style.cursor = ''; };
+    L.forEach(([a, f]) => el.addEventListener(a, f)); return sil;
+  }
+  /* esneyen süs: dokununca ezilip toparlanır, hafifçe yana sallanır */
+  const yay = () => ({ s: 0, v: 0, yon: 1, it(g) { this.v += g; this.yon = -this.yon; }, adim() { this.v += -0.1 * this.s - 0.13 * this.v; this.s = Math.max(-0.3, Math.min(0.32, this.s + this.v)); if (Math.abs(this.s) + Math.abs(this.v) < 0.002) this.s = this.v = 0; } });
+  function esnek(c, q, x, g, y) { /* x, g: tabanın sol köşesi */
+    if (!y.s) return PX.ciz(c, q[0], +q.slice(1), x, g - 18, 18, 18);
+    c.save(); c.translate(x + 9, g); c.transform(1 + y.s, 0, y.s * 0.6 * y.yon, 1 - y.s, 0, 0); PX.ciz(c, q[0], +q.slice(1), -9, -18, 18, 18); c.restore();
+  }
+
   /* Kutlama sahnesi: karakter zıplar, paralar saçılır. bayrak: bölüm sonu */
   Y.kutla = (cv, ch, o) => PX.hazir(() => {
     const k = K.skin(o.P).renk.k, para = []; let t0 = 0;
@@ -4499,20 +4520,24 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
       <dl class="ye-say">${say.map(([n, ad]) => `<div><dd>${n}</dd><dt>${ad}</dt></div>`).join('')}</dl>`}</div></section>${sandiklar(h, a, tamam)}`;
   }
   function karakterBagla(o, L) {
-    const P = o.P(), ad = $('.ye-ad'), genis = PX.genis.matches; bakilan = K.skin(P).renk; let zip = 0;
+    const P = o.P(), ad = $('.ye-ad'), genis = PX.genis.matches; bakilan = K.skin(P).renk; let zip = 0, simdi = 0; const al = [-999, -999, -999, -999]; /* al: paranın alındığı an, biraz sonra geri gelir */
     const acik = () => K.unlocked(P).includes(bakilan), yaz = ilk => { ad.classList.toggle('kilit', !acik()); ad.innerHTML = acik() ? ilk ? '' : esc(T(bakilan.ad)) : `${o.V.IC.kilit}<span><b>${esc(T(bakilan.ad))}:</b> ${esc(T(bakilan.nasil))}</span>`; }; yaz(1);
     o.main.querySelectorAll('[data-kar]').forEach(b => { b.onclick = () => { bakilan = KAR[(KAR.indexOf(bakilan) + +b.dataset.kar + KAR.length) % KAR.length]; zip = 30; K.unlockAudio(); if (acik()) { K.G(P).skin.renk = bakilan.id; o.save(); K.snd('ok', 3); } else K.snd('tik'); yaz(); }; });
     o.main.querySelectorAll('[data-sandik]').forEach(b => { b.onclick = () => {
       const k = b.dataset.sandik, a = acilan(P); if (a.includes(k)) return; b.disabled = true; K.unlockAudio(); K.G(P).sandikac = [K.today(), ...a, k].join(' ');
       root.Efekt.dogru(b, 0, b); o.V.reward(() => K.addXp(P, 5)); o.updateTop(2); const li = b.closest('li'), x = Y.hedef(P).find(q => q.k === k); li.outerHTML = sandikHtml(x, true); PX.simgeler(o.main); const s = $('.ye-san h2'); s.tabIndex = -1; s.style.outline = 'none'; s.focus({ preventScroll: true });
     }; });
-    PX.hazir(() => { const cv = $('.ye-sahne canvas'); if (cv) sahne(cv, 82, (c, W, H, t) => {
-      const [z, gok] = PX.BOLUM[L.ch], koyu = PX.koyu(), g = H - 20, dur = K.calm(), boya = koyu ? { carp: PX.KARO } : undefined, k = bakilan.k, kisa = !genis && innerHeight <= 680 ? 10 : 0; /* kısa ekranda sahnenin üstü kesilir (style.css) */ if (zip) zip--;
+    const PARA = [[-46, 24], [46, 28], [-28, 13], [29, 15]];
+    PX.hazir(() => { const cv = $('.ye-sahne canvas'), buyuk = genis ? innerHeight > 820 ? 5 : 4 : 3; let W0 = 0, kisa0 = 0; if (cv) sahne(cv, 82, (c, W, H, t) => {
+      const [z, gok] = PX.BOLUM[L.ch], koyu = PX.koyu(), g = H - 20, dur = K.calm(), boya = koyu ? { carp: PX.KARO } : undefined, k = bakilan.k, kisa = !genis && innerHeight <= 680 ? 10 : 0; /* kısa ekranda sahnenin üstü kesilir (style.css) */ if (zip) zip--; W0 = W; kisa0 = kisa; simdi = t;
       PX.gok(c, W, H, gok, H - 52, 48, -Math.round(W / 2), koyu ? PX.KOYU[gok] : undefined); for (let i = 0; i < 3; i++) PX.zemin(c, z, W / 2 - 27 + i * 18, g, 18, false, false, i > 0, i < 2, boya);
       const u = t % 170, y = dur ? 0 : zip ? Math.sin(zip / 30 * Math.PI) * 9 : u < 34 ? Math.sin(u / 34 * Math.PI) * 6 : 0;
-      if (acik()) [[-46, 24], [46, 28], [-28, 13], [29, 15]].forEach(([x, q], i) => PX.ciz(c, 't', (t + i * 9) % 40 < 26 || dur ? 151 : 152, W / 2 + x - 9, q + kisa - 9 + (dur ? 0 : Math.sin(t / 22 + i) * 2), 18, 18));
+      if (acik()) PARA.forEach(([x, q], i) => { const a = t - al[i]; if (a > 18 && a < 200) return; c.globalAlpha = a <= 18 ? 1 - a / 19 : Math.min(1, (a - 199) / 20); PX.ciz(c, 't', (t + i * 9) % 40 < 26 || dur ? 151 : 152, W / 2 + x - 9, q + kisa - 9 + (dur ? 0 : Math.sin(t / 22 + i) * 2) - (a <= 18 ? a * 0.8 : 0), 18, 18); c.globalAlpha = 1; });
       PX.kahraman(c, k, W / 2, g - y, k[0] === 'd' ? 30 : 40, { yon: 1, carp: acik() ? undefined : '#20263d' });
-    }, genis ? innerHeight > 820 ? 5 : 4 : 3); });
+    }, buyuk);
+      /* karaktere dokununca zıplar, paralar toplanır. Dördü birden toplanınca sevinir. Yalnızca oyuncak, puan vermez. */
+      if (cv) dokun(cv, cv, buyuk, () => [...(acik() ? PARA.map(([x, q], i) => ({ ad: i, x: W0 / 2 + x - 8, y: q + kisa0 - 8, w: 16, h: 16, yok: simdi - al[i] < 200, vur: () => { al[i] = simdi; K.snd('para'); if (al.every(a => simdi - a < 200)) { zip = 30; K.snd('ok', 6); } } })).filter(p => !p.yok) : []),
+        { ad: 'k', x: W0 / 2 - 16, y: 62 - 34, w: 32, h: 34, vur: () => { if (zip) return; zip = 30; K.snd('zipla'); } }]); });
   }
   Y.ev = o => {
     const P = o.P(), L_ = root.LESSONS, next = o.V.sirada(), son = L_.find(l => l.id === P.last && !P.done[l.id]), L = son || next || L_[L_.length - 1], biten = L_.some(l => P.done[l.id]);
@@ -4565,11 +4590,31 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
   };
   /* bilgisayarda tahmin sorusunun arkasındaki sahne */
   Y.fon = (ch, P) => {
-    const f = document.createElement('div'); f.className = 'yd-fon'; f.innerHTML = '<canvas aria-hidden="true"></canvas>'; $('.yd-ders').prepend(f);
-    PX.hazir(() => { const cv = $('canvas', f), k = K.skin(P).renk.k; if (cv.isConnected) sahne(cv, Math.ceil(Math.max(innerHeight, screen.height) / 4), (c, W, H, t) => {
-      const s = yer(c, ch, W, H), g = H - 18, z = K.calm() ? 0 : Math.max(0, Math.sin(t / 22)) * 2; [0.03, 0.27, 0.69, 0.93].forEach((u, i) => PX.ciz(c, s[i % 2][0], +s[i % 2].slice(1), u * W | 0, g - 18, 18, 18));
-      kisi(c, k, W * 0.12 | 0, g, t, false); PX.ciz(c, 't', 10, W * 0.84 | 0, g - 46 - z, 18, 18);
-    }, 4); });
+    const f = document.createElement('div'), kok = $('.yd-ders'); f.className = 'yd-fon'; f.innerHTML = '<canvas aria-hidden="true"></canvas>'; kok.prepend(f);
+    PX.hazir(() => {
+      const cv = $('canvas', f), k = K.skin(P).renk.k; if (!cv.isConnected) return;
+      /* karakter zıplar (havada bir kez daha), kutudan para çıkar, süsler esner */
+      const kis = { h: 0, v: 0, hak: 2, e: yay() }, kutu = { h: 0, v: 0, n: 0 }, sus = [0, 1, 2, 3].map(yay), para = []; let W = 0, H = 0, t0 = 0;
+      const YER = [0.03, 0.27, 0.69, 0.93], kx = () => W * 0.12 | 0, bx = () => W * 0.84 | 0, g = () => H - 18;
+      const ziplat = () => { if (!kis.hak) return; kis.hak--; kis.v = 3.1; K.snd('zipla'); };
+      const kutuVur = () => { const p = para[para.length - 1]; if (p && p.t < 9) return; kutu.v = 1.7; kutu.n++; const tas = kutu.n % 5 === 0; para.push({ x: bx(), y: g() - 58, v: -2.6, t: 0, no: tas ? 67 : 0 }); K.snd(tas ? 'ok' : 'para', 5); if (tas && kis.hak === 2) ziplat(); };
+      const adim = () => {
+        kis.e.adim(); sus.forEach(y => y.adim());
+        if (kis.v || kis.h) { kis.h += kis.v; kis.v -= 0.17; if (kis.h <= 0) { kis.h = kis.v = 0; kis.hak = 2; kis.e.it(0.09); } }
+        if (kutu.v || kutu.h) { kutu.h += kutu.v; kutu.v -= 0.28; if (kutu.h <= 0) kutu.h = kutu.v = 0; }
+        for (const p of para) { p.t++; p.y += p.v; p.v += 0.13; } while (para.length && para[0].t > 38) para.shift();
+      };
+      sahne(cv, Math.ceil(Math.max(innerHeight, screen.height) / 4), (c, w, h, t) => {
+        W = w; H = h; if (!t0) t0 = t; while (t0 < t) { t0++; adim(); }
+        const s = yer(c, ch, W, H), z = K.calm() ? 0 : Math.max(0, Math.sin(t / 22)) * 2; YER.forEach((u, i) => esnek(c, s[i % 2], u * W | 0, g(), sus[i]));
+        PX.kahraman(c, k, kx(), g() - kis.h, k[0] === 'd' ? 16 : 24, { yon: dokun.x < kx() - 6 ? -1 : 1, en: 1 + kis.e.s, uz: 1 - kis.e.s });
+        for (const p of para) { c.globalAlpha = Math.min(1, (39 - p.t) / 10); PX.ciz(c, 't', p.no || (p.t % 12 < 6 ? 151 : 152), p.x, p.y, 18, 18); c.globalAlpha = 1; }
+        PX.ciz(c, 't', 10, bx(), g() - 46 - z - kutu.h, 18, 18);
+      }, 4);
+      dokun.x = 1e9; const birak = dokun(kok, cv, 4, () => [{ ad: 'k', x: kx() - 11, y: g() - 24 - kis.h, w: 22, h: 24, vur: ziplat, uze: () => { if (!kis.h) kis.e.it(0.03); } },
+        { ad: 'b', x: bx(), y: g() - 48, w: 18, h: 18, vur: kutuVur, uze: () => { if (!kutu.h) kutu.v = 0.7; } },
+        ...YER.map((u, i) => ({ ad: i, x: u * W | 0, y: g() - 18, w: 18, h: 18, vur: () => { sus[i].it(0.13); K.snd('tik'); }, uze: () => sus[i].it(0.05) }))]); f.birak = birak;
+    });
   };
   /* Ekran değişince düğmelerin yeri aynı kalır. Çift dokunmanın ikincisi yeni düğmeye gitmesin diye kısa süre dokunuş alınmaz. */
   let durak = 0; const dokunma = ms => { durak = performance.now() + ms; };
@@ -4580,7 +4625,7 @@ root.Dosyalar = { liste, ac, bolumHtml, dersHtml, biten: P => D.filter(d => bitt
   Y.geri = f => { const b = $('#ydgeri'); if (!b) return; b.style.visibility = f ? '' : 'hidden'; b.onclick = f ? () => { dokunma(250); K.snd('tik'); f(); } : null; };
   let kay = 0, basS = 'sr'; /* görevden geriye bakılınca kaldığı yer */
   Y.soruda = h => { yol(20); scrollTo(0, 0); const b = $('h2', h); b.tabIndex = -1; b.focus({ preventScroll: true }); };
-  Y.goreve = h => { dokunma(450); h.hidden = true; h.innerHTML = ''; h.classList.remove('konusu'); const f = $('.yd-fon'); if (f) f.remove(); const bas = $('#ydbas'); bas.className = basS; $('#gerisi').hidden = false; yol(taban); scrollTo(0, kay); bas.tabIndex = -1; bas.focus({ preventScroll: true }); K.snd('tik'); };
+  Y.goreve = h => { dokunma(450); h.hidden = true; h.innerHTML = ''; h.classList.remove('konusu'); const f = $('.yd-fon'); if (f) { if (f.birak) f.birak(); f.remove(); } const bas = $('#ydbas'); bas.className = basS; $('#gerisi').hidden = false; yol(taban); scrollTo(0, kay); bas.tabIndex = -1; bas.focus({ preventScroll: true }); K.snd('tik'); };
   Y.gorevKur = ilk => { kay = 0; basS = ilk ? 'sr' : ''; };
   Y.gorevden = h => { kay = scrollY; const bas = $('#ydbas'); basS = bas.className; if (document.activeElement) document.activeElement.blur(); Y.kapat(); bas.className = ''; $('#gerisi').hidden = true; h.hidden = false; };
   const donBtn = `<button type="button" class="btn ghost" data-don></button>`, donBagla = (h, don) => { const b = $('[data-don]', h); if (b) { b.textContent = T('Göreve dön'); b.onclick = don; } };
