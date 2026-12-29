@@ -1,11 +1,19 @@
 /* routes.js — adres çubuğunda görünen adlar. Uygulama içeride kendi kimliklerini kullanır (#ders-zipla), adreste İngilizcesi durur (#lesson-jumping).
    Kimlikler kayıtta da geçtiği için değişmez. Eski Türkçe adresler de açılır, açılınca İngilizcesine döner. İki dilde de adres aynıdır. */
 (function (root) {
-'use strict';
-const oku = s => Object.fromEntries(s.trim().split(/\s+/).map(x => x.split('=')));
-const SAYFA = oku('harita=map oyunum=my-game koleksiyon=collection istatistik=progress ayarlar=settings yedek=backup kavramlar=concepts dosyalar=game-files gunluk=daily tekrar=review serbest=sandbox oda=room-builder projeler=projects godot=godot-basics gizlilik=privacy lisans=license bildir=report');
-const TUR = oku('ders=lesson zor=hard ekstra=extra bonus=bonus pratik=practice proje=project dosya=game-file');
-const DERS = oku(`
+  'use strict';
+  const oku = s =>
+    Object.fromEntries(
+      s
+        .trim()
+        .split(/\s+/)
+        .map(x => x.split('=')),
+    );
+  const SAYFA = oku(
+    'harita=map oyunum=my-game koleksiyon=collection istatistik=progress ayarlar=settings yedek=backup kavramlar=concepts dosyalar=game-files gunluk=daily tekrar=review serbest=sandbox oda=room-builder projeler=projects godot=godot-basics gizlilik=privacy lisans=license bildir=report',
+  );
+  const TUR = oku('ders=lesson zor=hard ekstra=extra bonus=bonus pratik=practice proje=project dosya=game-file');
+  const DERS = oku(`
   kare=one-frame girdi=reading-keys animasyon=animations govde=which-node katman=collision-layers akis=game-flow halka=your-loop herkes=play-for-everyone
   uyandir=wake-up paralar=coins yerde=grounded firlat=launch oda-kapi=room-rusty-robot oda-vida=room-screws merhaba=first-script oda-ters=bug-wrong-turn kutu=variables oda-sifre=room-keep-in-mind
   ziplasec=jump-height degisken=functions oda-merdiven=room-stairs ara-satir=missing-lines ara-ay=moonwalk bos-t=first-character kosul=conditions oda-catal=room-fork dongu=for-loop oda-koridor=room-corners
@@ -25,28 +33,73 @@ const DERS = oku(`
   dalga=wave-manager oda-kurye=room-courier teshis=why-is-it-boring bos-b=secret-move ara-zehir=poison-swamp boss-b=boss-clock-tower stil=reading-a-file oda-rekor=bug-lost-record envanter=stacking-inventory fsm=state-pattern
   ayikla=debugging devral=seems-to-work oda-uzunsalon=bug-only-on-this-map duzenle=refactoring sessizhata=silent-bug oda-kayitnoktasi=bug-coin-stays boss-r=boss-code-reviewer buyuko=big-o bellek=dynamic-programming
   oncelik=priority-queue izgara=spatial-grid final=cave-escape bitir=stuttering-frame`);
-const PROJE = oku('platform=platformer arena=arena-shooter zindan=dungeon bitir=finish-it kendi=your-own-game g-ilk=first-project g-karakter=move-your-character g-ses=animation-and-sound g-his=hits-and-dust g-hata=catch-the-bug g-cikis=export-your-game');
-const DOSYA = oku('celeste=celeste rollerdrome=rollerdrome swindle=the-swindle hollow=hollow-knight spire=slay-the-spire');
-const ters = o => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a]));
-const LISTE = { ders: DERS, zor: DERS, bonus: DERS, pratik: DERS, proje: PROJE, dosya: DOSYA, ekstra: {} };
-const TL = new Map(Object.values(LISTE).map(o => [o, ters(o)])), TS = ters(SAYFA), TT = ters(TUR);
-const al = (o, k) => (Object.hasOwn(o, k) ? o[k] : null);
-/* pratik adresinin sonunda alıştırmanın sırası durur: pratik-zipla-2 */
-const cevir = (o, id, tur) => { const m = tur === 'pratik' && /^(.+)(-\d+|-break|-fix)$/.exec(id); return m ? (al(o, m[1]) || m[1]) + m[2] : al(o, id) || id; };
-const bol = (h, turler) => { const t = Object.keys(turler).find(t => h.startsWith(t + '-')); return t && [t, h.slice(t.length + 1)]; };
-const Y = root.YOL = {
-  SAYFA, DERS, PROJE, DOSYA,
-  /* uygulamanın adı → adreste görünen. Tanımadığını olduğu gibi bırakır. */
-  dis(h) { const s = al(SAYFA, h); if (s) return s; const b = bol(h, TUR); return b ? TUR[b[0]] + '-' + cevir(LISTE[b[0]], b[1], b[0]) : h; },
-  /* adreste görünen (ya da eski Türkçe adres) → uygulamanın adı */
-  ic(h) { const s = al(TS, h); if (s) return s; const b = bol(h, TT); if (!b || Object.hasOwn(SAYFA, h)) return h; const t = TT[b[0]]; return t + '-' + cevir(TL.get(LISTE[t]), b[1], t); },
-  simdi: () => Y.ic(root.location.hash.slice(1)),
-  /* adres çubuğunu İngilizceye çevirir, geçmişe yeni sayfa eklemez */
-  duzelt() { const h = root.location.hash.slice(1), d = Y.dis(Y.ic(h)); if (d !== h) try { root.history.replaceState(root.history.state, '', '#' + d); } catch (e) { /* gömülü sayfada adres değiştirilemeyebilir */ } }
-};
-/* Bağlantının üstüne gelince ya da basınca adresi çevrilir, tarayıcının altta gösterdiği ve kopyaladığı da İngilizce olur. */
-if (root.document && root.document.addEventListener) for (const o of ['pointerover', 'pointerdown', 'focusin']) root.document.addEventListener(o, e => {
-  const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
-  const h = a.getAttribute('href').slice(1), d = Y.dis(Y.ic(h)); if (d !== h) a.setAttribute('href', '#' + d);
-}, true);
+  const PROJE = oku(
+    'platform=platformer arena=arena-shooter zindan=dungeon bitir=finish-it kendi=your-own-game g-ilk=first-project g-karakter=move-your-character g-ses=animation-and-sound g-his=hits-and-dust g-hata=catch-the-bug g-cikis=export-your-game',
+  );
+  const DOSYA = oku(
+    'celeste=celeste rollerdrome=rollerdrome swindle=the-swindle hollow=hollow-knight spire=slay-the-spire',
+  );
+  const ters = o => Object.fromEntries(Object.entries(o).map(([a, b]) => [b, a]));
+  const LISTE = { ders: DERS, zor: DERS, bonus: DERS, pratik: DERS, proje: PROJE, dosya: DOSYA, ekstra: {} };
+  const TL = new Map(Object.values(LISTE).map(o => [o, ters(o)])),
+    TS = ters(SAYFA),
+    TT = ters(TUR);
+  const al = (o, k) => (Object.hasOwn(o, k) ? o[k] : null);
+  /* pratik adresinin sonunda alıştırmanın sırası durur: pratik-zipla-2 */
+  const cevir = (o, id, tur) => {
+    const m = tur === 'pratik' && /^(.+)(-\d+|-break|-fix)$/.exec(id);
+    return m ? (al(o, m[1]) || m[1]) + m[2] : al(o, id) || id;
+  };
+  const bol = (h, turler) => {
+    const t = Object.keys(turler).find(t => h.startsWith(t + '-'));
+    return t && [t, h.slice(t.length + 1)];
+  };
+  const Y = (root.YOL = {
+    SAYFA,
+    DERS,
+    PROJE,
+    DOSYA,
+    /* uygulamanın adı → adreste görünen. Tanımadığını olduğu gibi bırakır. */
+    dis(h) {
+      const s = al(SAYFA, h);
+      if (s) return s;
+      const b = bol(h, TUR);
+      return b ? TUR[b[0]] + '-' + cevir(LISTE[b[0]], b[1], b[0]) : h;
+    },
+    /* adreste görünen (ya da eski Türkçe adres) → uygulamanın adı */
+    ic(h) {
+      const s = al(TS, h);
+      if (s) return s;
+      const b = bol(h, TT);
+      if (!b || Object.hasOwn(SAYFA, h)) return h;
+      const t = TT[b[0]];
+      return t + '-' + cevir(TL.get(LISTE[t]), b[1], t);
+    },
+    simdi: () => Y.ic(root.location.hash.slice(1)),
+    /* adres çubuğunu İngilizceye çevirir, geçmişe yeni sayfa eklemez */
+    duzelt() {
+      const h = root.location.hash.slice(1),
+        d = Y.dis(Y.ic(h));
+      if (d !== h)
+        try {
+          root.history.replaceState(root.history.state, '', '#' + d);
+        } catch (e) {
+          /* gömülü sayfada adres değiştirilemeyebilir */
+        }
+    },
+  });
+  /* Bağlantının üstüne gelince ya da basınca adresi çevrilir, tarayıcının altta gösterdiği ve kopyaladığı da İngilizce olur. */
+  if (root.document && root.document.addEventListener)
+    for (const o of ['pointerover', 'pointerdown', 'focusin'])
+      root.document.addEventListener(
+        o,
+        e => {
+          const a = e.target.closest && e.target.closest('a[href^="#"]');
+          if (!a) return;
+          const h = a.getAttribute('href').slice(1),
+            d = Y.dis(Y.ic(h));
+          if (d !== h) a.setAttribute('href', '#' + d);
+        },
+        true,
+      );
 })(typeof window === 'undefined' ? globalThis : window);

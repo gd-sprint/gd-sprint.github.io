@@ -3,8 +3,8 @@
    ve aynı oda gerçek Godot'da da çalışır (test_rooms.js).
    Harita: # duvar, . boş, > v < ^ robot (baktığı yön), K kapı, o vida, D kilitli kapı, a-z üstünde değer yazan kare. */
 (function (root) {
-'use strict';
-const EK = `# --- robotun kendi kodu, dokunma ---
+  'use strict';
+  const EK = `# --- robotun kendi kodu, dokunma ---
 const _R_YON = [Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]
 var _r_h: Array = []
 var _r_v: Dictionary = {}
@@ -169,63 +169,172 @@ func map() -> Array:
 		c.append(s.duplicate())
 	return c
 `;
-/* Editörün üstündeki komut düğmeleri ve defterdeki açıklamaları */
-const KOMUT = {
-  'move_forward()': 'baktığı yöne bir kare yürür', 'turn_left()': 'olduğu yerde sola döner', 'turn_right()': 'olduğu yerde sağa döner', 'wait()': 'bir hamle bekler',
-  'go(direction)': 'verdiğin Vector2i yönünde bir kare gider, örneğin go(Vector2i.UP)',
-  'front_clear()': 'önünde duvar yoksa true', 'left_clear()': 'solu boşsa true', 'right_clear()': 'sağı boşsa true', 'front_safe()': 'önü boşsa ve nöbetçi oraya gelmiyorsa true', 'at_door()': 'kapının üstündeyse true',
-  'has_screw()': 'bastığı karede vida varsa true', 'pick_up()': 'bastığı karedeki vidayı alır',
-  'read()': 'bastığı karede yazan değer, yazı yoksa null', 'write(x)': 'bastığı kareye x yazar', 'say(x)': 'cevabı söyler', 'open_door(x)': 'önündeki kilitli kapıyı x şifresiyle açar',
-  'position()': 'bulunduğu kare, Vector2i', 'map()': 'bütün kareler: map()[y][x], "#" duvar, "K" kapı, "o" vida',
-};
-const SEBEP = { wall: 'Robot duvara çarptı.', yakalandi: 'Nöbetçi robotu yakaladı.', password: 'Şifre yanlış, alarm çaldı.', uzun: 'Robot 1500 hamle yaptı ve hâlâ bitiremedi. Aynı yerde dönüp duruyor olabilir.' };
-const jsDeger = v => (v === null || v === undefined ? 'null' : typeof v === 'string' ? JSON.stringify(v) : Array.isArray(v) ? '[' + v.map(jsDeger).join(', ') + ']' : typeof v === 'object' ? '{' + Object.keys(v).map(k => JSON.stringify(k) + ': ' + jsDeger(v[k])).join(', ') + '}' : String(v));
-const kurKodu = m => `_r_kur(${jsDeger(m.r)}, ${jsDeger(m.v || {})}, ${jsDeger(m.k)}, ${jsDeger(m.n || [])})`;
-const tam = src => root.GDEngine.ekle(src, EK);
+  /* Editörün üstündeki komut düğmeleri ve defterdeki açıklamaları */
+  const KOMUT = {
+    'move_forward()': 'baktığı yöne bir kare yürür',
+    'turn_left()': 'olduğu yerde sola döner',
+    'turn_right()': 'olduğu yerde sağa döner',
+    'wait()': 'bir hamle bekler',
+    'go(direction)': 'verdiğin Vector2i yönünde bir kare gider, örneğin go(Vector2i.UP)',
+    'front_clear()': 'önünde duvar yoksa true',
+    'left_clear()': 'solu boşsa true',
+    'right_clear()': 'sağı boşsa true',
+    'front_safe()': 'önü boşsa ve nöbetçi oraya gelmiyorsa true',
+    'at_door()': 'kapının üstündeyse true',
+    'has_screw()': 'bastığı karede vida varsa true',
+    'pick_up()': 'bastığı karedeki vidayı alır',
+    'read()': 'bastığı karede yazan değer, yazı yoksa null',
+    'write(x)': 'bastığı kareye x yazar',
+    'say(x)': 'cevabı söyler',
+    'open_door(x)': 'önündeki kilitli kapıyı x şifresiyle açar',
+    'position()': 'bulunduğu kare, Vector2i',
+    'map()': 'bütün kareler: map()[y][x], "#" duvar, "K" kapı, "o" vida',
+  };
+  const SEBEP = {
+    wall: 'Robot duvara çarptı.',
+    yakalandi: 'Nöbetçi robotu yakaladı.',
+    password: 'Şifre yanlış, alarm çaldı.',
+    uzun: 'Robot 1500 hamle yaptı ve hâlâ bitiremedi. Aynı yerde dönüp duruyor olabilir.',
+  };
+  const jsDeger = v =>
+    v === null || v === undefined
+      ? 'null'
+      : typeof v === 'string'
+        ? JSON.stringify(v)
+        : Array.isArray(v)
+          ? '[' + v.map(jsDeger).join(', ') + ']'
+          : typeof v === 'object'
+            ? '{' +
+              Object.keys(v)
+                .map(k => JSON.stringify(k) + ': ' + jsDeger(v[k]))
+                .join(', ') +
+              '}'
+            : String(v);
+  const kurKodu = m => `_r_kur(${jsDeger(m.r)}, ${jsDeger(m.v || {})}, ${jsDeger(m.k)}, ${jsDeger(m.n || [])})`;
+  const tam = src => root.GDEngine.ekle(src, EK);
 
-/* Kodu bir haritada çalıştırır: { ok, msg, line, iz: [{x, y, d, olay, deger, n, line}], out } */
-function kos(src, m) {
-  const GD = root.GD, n = src.replace(/\s+$/, '').split('\n').length, out = [], iz = [];
-  let rt, inst, ham = [], son = 0;
-  const topla = () => { while (iz.length < ham.length) { const a = ham[iz.length]; iz.push({ x: a[0].x, y: a[0].y, d: a[1], olay: a[2], deger: a[3] === null ? null : a[3], n: a[4].map(p => [p.x, p.y]), line: son, out: out.length }); } };
-  const bitir = (ok, msg, line) => { topla(); return { ok, msg, line: line > 0 && line <= n ? line : 0, iz, out }; };
-  try {
-    const prog = GD.parse(tam(src)); rt = new GD.Runtime({ out: l => { out.push(l); if (out.length > 300) throw new GD.GDError('Çok fazla print var (300 satır), durdurdum.', 0); }, stepLimit: 300000 });
-    inst = rt.instantiate(rt.load(prog), null); GD.runIn(rt, inst, kurKodu(m)); ham = GD.runIn(rt, inst, '_r_iz');
-    const eski = rt.tick.bind(rt); rt.tick = l => { if (l > 0 && l <= n) { topla(); son = l; } eski(l); };
-    if (!rt.hasMethod(inst, '_ready')) return bitir(false, 'Kodun _ready() içinde başlamalı.', 0);
-    rt.steps = 0; rt.call(inst, '_ready', []);
-  } catch (e) {
-    if (!(e instanceof GD.GDError)) throw e;
-    if (inst && /^Çok fazla adım/.test(e.message)) { const s = GD.runIn((rt.steps = 0, rt), inst, '_r_son'); topla(); return bitir(false, (SEBEP[s] || 'Döngü hiç bitmiyor ya da çok uzun sürüyor, durdurdum.') + (s && s !== 'uzun' ? '' : ' Döngünün şartı ne zaman false olacak?'), s && iz.length ? iz[iz.length - 1].line : son); }
-    return bitir(false, e.message, e.line);
+  /* Kodu bir haritada çalıştırır: { ok, msg, line, iz: [{x, y, d, olay, deger, n, line}], out } */
+  function kos(src, m) {
+    const GD = root.GD,
+      n = src.replace(/\s+$/, '').split('\n').length,
+      out = [],
+      iz = [];
+    let rt,
+      inst,
+      ham = [],
+      son = 0;
+    const topla = () => {
+      while (iz.length < ham.length) {
+        const a = ham[iz.length];
+        iz.push({
+          x: a[0].x,
+          y: a[0].y,
+          d: a[1],
+          olay: a[2],
+          deger: a[3] === null ? null : a[3],
+          n: a[4].map(p => [p.x, p.y]),
+          line: son,
+          out: out.length,
+        });
+      }
+    };
+    const bitir = (ok, msg, line) => {
+      topla();
+      return { ok, msg, line: line > 0 && line <= n ? line : 0, iz, out };
+    };
+    try {
+      const prog = GD.parse(tam(src));
+      rt = new GD.Runtime({
+        out: l => {
+          out.push(l);
+          if (out.length > 300) throw new GD.GDError('Çok fazla print var (300 satır), durdurdum.', 0);
+        },
+        stepLimit: 300000,
+      });
+      inst = rt.instantiate(rt.load(prog), null);
+      GD.runIn(rt, inst, kurKodu(m));
+      ham = GD.runIn(rt, inst, '_r_iz');
+      const eski = rt.tick.bind(rt);
+      rt.tick = l => {
+        if (l > 0 && l <= n) {
+          topla();
+          son = l;
+        }
+        eski(l);
+      };
+      if (!rt.hasMethod(inst, '_ready')) return bitir(false, 'Kodun _ready() içinde başlamalı.', 0);
+      rt.steps = 0;
+      rt.call(inst, '_ready', []);
+    } catch (e) {
+      if (!(e instanceof GD.GDError)) throw e;
+      if (inst && /^Çok fazla adım/.test(e.message)) {
+        const s = GD.runIn(((rt.steps = 0), rt), inst, '_r_son');
+        topla();
+        return bitir(
+          false,
+          (SEBEP[s] || 'Döngü hiç bitmiyor ya da çok uzun sürüyor, durdurdum.') +
+            (s && s !== 'uzun' ? '' : ' Döngünün şartı ne zaman false olacak?'),
+          s && iz.length ? iz[iz.length - 1].line : son,
+        );
+      }
+      return bitir(false, e.message, e.line);
+    }
+    rt.steps = 0;
+    const al = a => GD.runIn(rt, inst, a),
+      s = al('_r_son');
+    topla();
+    if (s) return bitir(false, SEBEP[s], iz.length ? iz[iz.length - 1].line : 0);
+    const kapi = m.r.some(r => r.includes('K')),
+      vida = al('_r_vida'),
+      soz = al('_r_soz');
+    if (m.s !== undefined) {
+      if (!soz.length) return bitir(false, 'Robot cevabı söylemedi. say(...) ile bitir.', 0);
+      if (soz.length > 1) return bitir(false, 'Robot ' + soz.length + ' ayrı cevap verdi. Sadece bir kez söylesin.', 0);
+      const b = al(jsDeger(m.s));
+      if (!GD.eq(soz[0], b, 1e-4)) return bitir(false, 'Robot ' + rt.str(soz[0], true) + ' dedi, cevap bu değil.', 0);
+    }
+    if (m.yazi)
+      for (const [x, y, v] of m.yazi)
+        if (!al(`_r_v.get(Vector2i(${x}, ${y})) == ${jsDeger(v)}`))
+          return bitir(false, 'Karelerdeki sayılar istenen düzende değil.', 0);
+    if (m.son && !al(`_r_p == Vector2i(${m.son})`)) return bitir(false, 'Robot durması gereken karede değil.', 0);
+    if (vida > 0) return bitir(false, vida + ' vida geride kaldı.', 0);
+    if (kapi && !al('at_door()'))
+      return bitir(false, iz.length ? 'Robot kapıya varmadan durdu.' : 'Robot hiç kıpırdamadı.', 0);
+    return bitir(true, '', 0);
   }
-  rt.steps = 0; const al = a => GD.runIn(rt, inst, a), s = al('_r_son'); topla();
-  if (s) return bitir(false, SEBEP[s], iz.length ? iz[iz.length - 1].line : 0);
-  const kapi = m.r.some(r => r.includes('K')), vida = al('_r_vida'), soz = al('_r_soz');
-  if (m.s !== undefined) {
-    if (!soz.length) return bitir(false, 'Robot cevabı söylemedi. say(...) ile bitir.', 0);
-    if (soz.length > 1) return bitir(false, 'Robot ' + soz.length + ' ayrı cevap verdi. Sadece bir kez söylesin.', 0);
-    const b = al(jsDeger(m.s)); if (!GD.eq(soz[0], b, 1e-4)) return bitir(false, 'Robot ' + rt.str(soz[0], true) + ' dedi, cevap bu değil.', 0);
-  }
-  if (m.yazi) for (const [x, y, v] of m.yazi) if (!al(`_r_v.get(Vector2i(${x}, ${y})) == ${jsDeger(v)}`)) return bitir(false, 'Karelerdeki sayılar istenen düzende değil.', 0);
-  if (m.son && !al(`_r_p == Vector2i(${m.son})`)) return bitir(false, 'Robot durması gereken karede değil.', 0);
-  if (vida > 0) return bitir(false, vida + ' vida geride kaldı.', 0);
-  if (kapi && !al('at_door()')) return bitir(false, iz.length ? 'Robot kapıya varmadan durdu.' : 'Robot hiç kıpırdamadı.', 0);
-  return bitir(true, '', 0);
-}
-const satirSay = src => src.split('\n').filter(l => l.trim() && !/^\s*#/.test(l) && !/^extends\b/.test(l)).length;
+  const satirSay = src => src.split('\n').filter(l => l.trim() && !/^\s*#/.test(l) && !/^extends\b/.test(l)).length;
 
-/* ODA(id, bölüm, başlık, { g: hedef, b: başlangıç kodu, z: çözüm, i: 3 ipucu, m: haritalar, kom: komutlar, kisa: üçüncü yıldız için satır sınırı, ariza: 1, ne, oyun })
+  /* ODA(id, bölüm, başlık, { g: hedef, b: başlangıç kodu, z: çözüm, i: 3 ipucu, m: haritalar, kom: komutlar, kisa: üçüncü yıldız için satır sınırı, ariza: 1, ne, oyun })
    harita: { r: satırlar, v: {harf: değer}, k: kapı şifresi, n: [[x, y, dx, dy]] nöbetçiler, s: söylenecek cevap, son: [x, y] durması gereken kare, yazi: [[x, y, değer]] sonunda karelerde yazması gereken } */
-function ODA(id, ch, title, o) {
-  const md = root.DERSMD, sat = s => md(s).replace(/^<p>|<\/p>$/g, ''), son = s => s.replace(/^\n+|\s+$/g, '') + '\n', kod = s => (/^extends/.test(s.trim()) ? son(s) : 'extends Node\n\n' + son(s));
-  root.LESSONS.push({
-    id, ch, title, ust: true, ek: EK, konu: '', gorev: md(o.g), starter: kod(o.b || 'func _ready():\n\tpass'), cozum: kod(o.z), hints: o.i.map(sat),
-    oda: { m: o.m, kom: o.kom, kisa: o.kisa || satirSay(kod(o.z)), ariza: !!o.ariza }, vis: { kind: 'oda' },
-    tests: o.m.map((m, i) => ({ label: o.m.length > 1 ? 'Harita ' + (i + 1) : 'Oda', js: T => { const r = kos(T.src, m); return r.ok || r.msg + (r.line ? ' (satır ' + r.line + ')' : ''); } })),
-    ozet: { oyun: sat(o.oyun) },
-  });
-}
-root.Robot = { EK, KOMUT, kos, tam, kurKodu, satirSay, jsDeger }; root.ODA = ODA;
+  function ODA(id, ch, title, o) {
+    const md = root.DERSMD,
+      sat = s => md(s).replace(/^<p>|<\/p>$/g, ''),
+      son = s => s.replace(/^\n+|\s+$/g, '') + '\n',
+      kod = s => (/^extends/.test(s.trim()) ? son(s) : 'extends Node\n\n' + son(s));
+    root.LESSONS.push({
+      id,
+      ch,
+      title,
+      ust: true,
+      ek: EK,
+      konu: '',
+      gorev: md(o.g),
+      starter: kod(o.b || 'func _ready():\n\tpass'),
+      cozum: kod(o.z),
+      hints: o.i.map(sat),
+      oda: { m: o.m, kom: o.kom, kisa: o.kisa || satirSay(kod(o.z)), ariza: !!o.ariza },
+      vis: { kind: 'oda' },
+      tests: o.m.map((m, i) => ({
+        label: o.m.length > 1 ? 'Harita ' + (i + 1) : 'Oda',
+        js: T => {
+          const r = kos(T.src, m);
+          return r.ok || r.msg + (r.line ? ' (satır ' + r.line + ')' : '');
+        },
+      })),
+      ozet: { oyun: sat(o.oyun) },
+    });
+  }
+  root.Robot = { EK, KOMUT, kos, tam, kurKodu, satirSay, jsDeger };
+  root.ODA = ODA;
 })(typeof window !== 'undefined' ? window : globalThis);

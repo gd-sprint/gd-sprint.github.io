@@ -1,21 +1,90 @@
 /* projects.js — bilgisayarda, gerçek Godot'ta yapılacak projeler. Sahneler tarif olarak durur: uygulama ağacı ondan çizer,
    test_projects.js gerçek .tscn üretip oynatır. Tarif: [ad, tür | 'x.tscn', {özellik, script:'dosya.gd', grup, tek, not}, [çocuklar]] */
 (function (root) {
-'use strict';
-const R = (s, ...v) => String.raw(s, ...v).replace(/^\n+/, '').replace(/\s+$/, '\n');
-const { kare, sekil, daire, gok, yazi, bolum, tasZemin } = root.CIZIM;
-/* Platform oyununun örnek bölümü. zemin: [genişlik, üst satır], üst satır 0 ise boşluk. Satır 15'te biter, bir tile 18 piksel. */
-const ZEMIN = [[16, 11], [6, 9], [3, 0], [18, 11], [5, 9], [14, 0], [10, 10], [2, 8], [10, 10], [4, 0], [6, 11], [4, 9], [15, 0], [6, 8], [4, 0], [12, 10], [5, 8], [5, 0], [15, 11]];
-const ASILI = [[33, 37, 8], [50, 52, 9], [56, 58, 8], [100, 103, 7], [106, 109, 6], [131, 133, 7]]; /* havada duran platformlar: ilk sütun, son sütun, satır */
-const SUS = [[6, 'a'], [13, 'c'], [27, 'b'], [40, 'a'], [45, 'c'], [63, 'm'], [81, 'a'], [90, 'c'], [95, 'm'], [115, 'b'], [125, 'c'], [137, 'a'], [147, 'c'], [150, 'b'], [156, 'a']];
-const HARITA = (() => {
-  const ust = ZEMIN.flatMap(([n, y]) => Array(n).fill(y)), en = ust.length;
-  return Array.from({ length: 15 }, (_, y) => ust.map((u, x) => (x === 0 || x === en - 1 || (u && y >= u) || ASILI.some(([a, b, s]) => y === s && x >= a && x <= b) ? '#' : (u && y === u - 1 && (SUS.find(s => s[0] === x) || [])[1]) || ' ')).join(''));
-})();
-const PARA = [[10, 10], [19, 8], [35, 7], [57, 7], [72.5, 6], [107.5, 5], [132, 6], [142, 3.4]]; /* sütun, satır */
-const DUSMAN = [[38, 11], [68, 10], [79, 10], [130, 10]]; /* sütun, bastığı satır */
+  'use strict';
+  const R = (s, ...v) =>
+    String.raw(s, ...v)
+      .replace(/^\n+/, '')
+      .replace(/\s+$/, '\n');
+  const { kare, sekil, daire, gok, yazi, bolum, tasZemin } = root.CIZIM;
+  /* Platform oyununun örnek bölümü. zemin: [genişlik, üst satır], üst satır 0 ise boşluk. Satır 15'te biter, bir tile 18 piksel. */
+  const ZEMIN = [
+    [16, 11],
+    [6, 9],
+    [3, 0],
+    [18, 11],
+    [5, 9],
+    [14, 0],
+    [10, 10],
+    [2, 8],
+    [10, 10],
+    [4, 0],
+    [6, 11],
+    [4, 9],
+    [15, 0],
+    [6, 8],
+    [4, 0],
+    [12, 10],
+    [5, 8],
+    [5, 0],
+    [15, 11],
+  ];
+  const ASILI = [
+    [33, 37, 8],
+    [50, 52, 9],
+    [56, 58, 8],
+    [100, 103, 7],
+    [106, 109, 6],
+    [131, 133, 7],
+  ]; /* havada duran platformlar: ilk sütun, son sütun, satır */
+  const SUS = [
+    [6, 'a'],
+    [13, 'c'],
+    [27, 'b'],
+    [40, 'a'],
+    [45, 'c'],
+    [63, 'm'],
+    [81, 'a'],
+    [90, 'c'],
+    [95, 'm'],
+    [115, 'b'],
+    [125, 'c'],
+    [137, 'a'],
+    [147, 'c'],
+    [150, 'b'],
+    [156, 'a'],
+  ];
+  const HARITA = (() => {
+    const ust = ZEMIN.flatMap(([n, y]) => Array(n).fill(y)),
+      en = ust.length;
+    return Array.from({ length: 15 }, (_, y) =>
+      ust
+        .map((u, x) =>
+          x === 0 || x === en - 1 || (u && y >= u) || ASILI.some(([a, b, s]) => y === s && x >= a && x <= b)
+            ? '#'
+            : (u && y === u - 1 && (SUS.find(s => s[0] === x) || [])[1]) || ' ',
+        )
+        .join(''),
+    );
+  })();
+  const PARA = [
+    [10, 10],
+    [19, 8],
+    [35, 7],
+    [57, 7],
+    [72.5, 6],
+    [107.5, 5],
+    [132, 6],
+    [142, 3.4],
+  ]; /* sütun, satır */
+  const DUSMAN = [
+    [38, 11],
+    [68, 10],
+    [79, 10],
+    [130, 10],
+  ]; /* sütun, bastığı satır */
 
-const HEALTH = R`
+  const HEALTH = R`
 class_name HealthComponent
 extends Node
 ## Hit points for any scene. Knows nothing about its owner.
@@ -41,38 +110,251 @@ func take_damage(amount: int) -> void:
 		died.emit()
 `;
 
-/* Arena nişancı: duvarlı ve dört kapılı zemin, panel kutuları, seslerin dosya adları */
-const arenaZemin = () => { const n = []; for (let y = 0; y < 12; y++) for (let x = 0; x < 20; x++) { const kenar = x === 0 || x === 19 || y === 0 || y === 11, kapi = ((y === 0 || y === 11) && (x === 9 || x === 10)) || ((x === 0 || x === 19) && (y === 5 || y === 6)); n.push([x, y, kapi ? 0 : kenar ? 40 : (x * 7 + y * 5) % 11 ? 48 : 49]); } return ['Floor', 'TileMapLayer', { position: [0, -12], scale: [2, 2], tile_set: { dosya: 'dungeon_tiles.tres' }, tile_map_data: { hucre: n, sutun: 12 }, not: 'TileSet: dungeon_packed.png, 16×16 tile. Konum (0, -12), Scale (2, 2)' }]; };
-const kutu = (renk, kose) => ({ yeni: 'StyleBoxFlat', bg_color: { ham: renk }, content_margin_left: 14, content_margin_top: 8, content_margin_right: 14, content_margin_bottom: 8, ...Object.fromEntries(['top_left', 'top_right', 'bottom_right', 'bottom_left'].map(k => ['corner_radius_' + k, kose])) });
-const SESI = { Shoot: 'shoot.wav', Hit: 'hit.wav', Defeat: 'stomp.wav', Hurt: 'hurt.wav', Heart: 'coin.wav', Wave: 'wave.wav', Lose: 'death.wav' };
+  /* Arena nişancı: duvarlı ve dört kapılı zemin, panel kutuları, seslerin dosya adları */
+  const arenaZemin = () => {
+    const n = [];
+    for (let y = 0; y < 12; y++)
+      for (let x = 0; x < 20; x++) {
+        const kenar = x === 0 || x === 19 || y === 0 || y === 11,
+          kapi = ((y === 0 || y === 11) && (x === 9 || x === 10)) || ((x === 0 || x === 19) && (y === 5 || y === 6));
+        n.push([x, y, kapi ? 0 : kenar ? 40 : (x * 7 + y * 5) % 11 ? 48 : 49]);
+      }
+    return [
+      'Floor',
+      'TileMapLayer',
+      {
+        position: [0, -12],
+        scale: [2, 2],
+        tile_set: { dosya: 'dungeon_tiles.tres' },
+        tile_map_data: { hucre: n, sutun: 12 },
+        not: 'TileSet: dungeon_packed.png, 16×16 tile. Konum (0, -12), Scale (2, 2)',
+      },
+    ];
+  };
+  const kutu = (renk, kose) => ({
+    yeni: 'StyleBoxFlat',
+    bg_color: { ham: renk },
+    content_margin_left: 14,
+    content_margin_top: 8,
+    content_margin_right: 14,
+    content_margin_bottom: 8,
+    ...Object.fromEntries(
+      ['top_left', 'top_right', 'bottom_right', 'bottom_left'].map(k => ['corner_radius_' + k, kose]),
+    ),
+  });
+  const SESI = {
+    Shoot: 'shoot.wav',
+    Hit: 'hit.wav',
+    Defeat: 'stomp.wav',
+    Hurt: 'hurt.wav',
+    Heart: 'coin.wav',
+    Wave: 'wave.wav',
+    Lose: 'death.wav',
+  };
 
-const ZSES = { Hit: 'hit.wav', Hurt: 'hurt.wav', Defeat: 'stomp.wav', Item: 'coin.wav', Fire: 'fire.wav', Stairs: 'wave.wav', Lose: 'death.wav', Win: 'win.wav' }; /* zindanın sesleri */
+  const ZSES = {
+    Hit: 'hit.wav',
+    Hurt: 'hurt.wav',
+    Defeat: 'stomp.wav',
+    Item: 'coin.wav',
+    Fire: 'fire.wav',
+    Stairs: 'wave.wav',
+    Lose: 'death.wav',
+    Win: 'win.wav',
+  }; /* zindanın sesleri */
 
-/* koloninin düğme ve panel renkleri */
-const TEMA = { yeni: 'Theme', 'Button/colors/font_color': { ham: 'Color(0.2, 0.13, 0.1, 1)' }, 'Button/colors/font_hover_color': { ham: 'Color(0.2, 0.13, 0.1, 1)' }, 'Button/colors/font_pressed_color': { ham: 'Color(0.2, 0.13, 0.1, 1)' }, 'Button/colors/font_focus_color': { ham: 'Color(0.2, 0.13, 0.1, 1)' }, 'Button/colors/font_disabled_color': { ham: 'Color(0.82, 0.84, 0.9, 0.75)' }, 'Button/font_sizes/font_size': 18,
-  'Button/styles/normal': kutu('Color(1, 0.78, 0.36, 1)', 10), 'Button/styles/hover': kutu('Color(1, 0.87, 0.55, 1)', 10), 'Button/styles/pressed': kutu('Color(0.86, 0.6, 0.24, 1)', 10), 'Button/styles/disabled': kutu('Color(0.25, 0.28, 0.38, 0.85)', 10), 'Button/styles/focus': { yeni: 'StyleBoxEmpty' }, 'PanelContainer/styles/panel': kutu('Color(0.13, 0.15, 0.24, 0.88)', 12) };
+  /* koloninin düğme ve panel renkleri */
+  const TEMA = {
+    yeni: 'Theme',
+    'Button/colors/font_color': { ham: 'Color(0.2, 0.13, 0.1, 1)' },
+    'Button/colors/font_hover_color': { ham: 'Color(0.2, 0.13, 0.1, 1)' },
+    'Button/colors/font_pressed_color': { ham: 'Color(0.2, 0.13, 0.1, 1)' },
+    'Button/colors/font_focus_color': { ham: 'Color(0.2, 0.13, 0.1, 1)' },
+    'Button/colors/font_disabled_color': { ham: 'Color(0.82, 0.84, 0.9, 0.75)' },
+    'Button/font_sizes/font_size': 18,
+    'Button/styles/normal': kutu('Color(1, 0.78, 0.36, 1)', 10),
+    'Button/styles/hover': kutu('Color(1, 0.87, 0.55, 1)', 10),
+    'Button/styles/pressed': kutu('Color(0.86, 0.6, 0.24, 1)', 10),
+    'Button/styles/disabled': kutu('Color(0.25, 0.28, 0.38, 0.85)', 10),
+    'Button/styles/focus': { yeni: 'StyleBoxEmpty' },
+    'PanelContainer/styles/panel': kutu('Color(0.13, 0.15, 0.24, 0.88)', 12),
+  };
 
-root.PROJELER = [
-{ id: 'platform', ad: 'Platform oyunu', renk: '#0d8a94', bolum: 'd',
-  ozet: 'Koşan, zıplayan, düşmanın üstüne basan bir karakter ve bitirilebilen bir bölüm.',
-  ogren: ['CharacterBody2D ve move_and_slide', 'Sahneleri küçük parçalara bölmek', 'Collision layer\'ları', 'TileMapLayer ile bölüm çizmek', 'AudioStreamPlayer ile ses çalmak'],
-  tus: [['move_left', 'A, Sol ok'], ['move_right', 'D, Sağ ok'], ['jump', 'Boşluk']],
-  sahne: {
-    'player.tscn': ['Player', 'CharacterBody2D', { script: 'player.gd', collision_layer: 2, not: 'Katman 2, maske 1' }, [['Body', 'Sprite2D', kare('c', 0, { position: [0, -2] }, 'konum (0, -2)')], ['Shape', 'CollisionShape2D', sekil(14, 20)], ['Camera', 'Camera2D', { process_callback: 0, zoom: [3, 3], limit_left: 0, limit_right: 2880, limit_bottom: 270, position_smoothing_enabled: true, not: 'Zoom (3, 3), Limit Left 0, Limit Right 2880, Limit Bottom 270, Position Smoothing açık' }], ['JumpSound', 'AudioStreamPlayer', { stream: { dosya: 'jump.wav' }, not: 'Stream: jump.wav' }]]],
-    'coin.tscn': ['Coin', 'Area2D', { script: 'coin.gd', grup: ['coin'], collision_mask: 2, not: 'Maske 2' }, [['Body', 'Sprite2D', kare('t', 151)], ['Shape', 'CollisionShape2D', daire(8)]]],
-    'enemy.tscn': ['Enemy', 'CharacterBody2D', { script: 'enemy.gd', collision_layer: 4, not: 'Katman 3, maske 1' }, [['Body', 'Sprite2D', kare('d', 108)], ['Shape', 'CollisionShape2D', sekil(14, 12)], ['EdgeCheck', 'RayCast2D', { position: [9, 0], target_position: [0, 18], not: 'Konum (9, 0), hedef (0, 18)' }], ['Hitbox', 'Area2D', { collision_mask: 2, not: 'Maske 2' }, [['Shape', 'CollisionShape2D', sekil(18, 20)]]]]],
-    'level.tscn': ['Level', 'Node2D', { script: 'level.gd' }, [gok(), bolum('Ground', HARITA), ['Coins', 'Node2D', {}, PARA.map(([x, y], i) => ['Coin' + (i + 1), 'coin.tscn', { position: [x * 18 + 9, y * 18 + 5] }])], ['Enemies', 'Node2D', {}, DUSMAN.map(([x, y], i) => ['Enemy' + (i + 1), 'enemy.tscn', { position: [x * 18, y * 18 - 13] }])], ['Goal', 'Area2D', { position: [2754, 180], collision_mask: 2, not: 'Maske 2' }, [['DoorTop', 'Sprite2D', kare('t', 130, { position: [0, -9] }, 'konum (0, -9)')], ['DoorBottom', 'Sprite2D', kare('t', 150, { position: [0, 9] }, 'konum (0, 9)')], ['Shape', 'CollisionShape2D', sekil(18, 36)]]], ['Player', 'player.tscn', { position: [60, 170] }], ['HUD', 'CanvasLayer', {}, [['CoinLabel', 'Label', yazi({ position: [16, 12] })], ['MessageLabel', 'Label', yazi({ position: [16, 46] })]]], ...['Coin', 'Stomp', 'Death', 'Win'].map(a => [a + 'Sound', 'AudioStreamPlayer', { stream: { dosya: a.toLowerCase() + '.wav' }, not: 'Stream: ' + a.toLowerCase() + '.wav' }])]],
-  },
-  adim: [
-    { ad: 'Projeyi kur', m: 'Yeni proje aç (Uyumluluk çizicisi yeterli). Proje Ayarları → Girdi Haritası\'na üç aksiyonu ekle. Aynı pencerede Fizik → Ortak (Physics → Common) altında **Fizik Ara Değerleme**\'yi (Physics Interpolation) aç. Fizik saniyede 60 kez hesaplanıyor. Ekranın daha hızlıysa ve bu ayar kapalıysa karakter takıla takıla yürüyor gibi görünür. Klasörü baştan düzenle: [[scenes/]], [[scripts/]], [[assets/]], [[resources/]]. Başlangıç dosyası da bu düzende geliyor. Sonra [[git init]] yap ve ilk kaydını at. [[.gitignore]] dosyasını proje açarken Godot kendisi oluşturabilir.', k: ['Boş bir sahne F5 ile açılıyor', 'Üç aksiyon girdi haritasında', 'İlk git kaydı atıldı'] },
-    { ad: 'Hareket eden oyuncu', m: 'Yerçekimi, hızlanma ve zıplamayı yaz. Derslerdeki **kojot süresi** (coyote time) ve **zıplama tamponu** burada gerçek fizikle çalışacak. Önce kendin dene, takılınca örneğe bak.', k: ['Platformdan düştükten hemen sonra bile zıplanabiliyor', 'Yere değmeden az önce basılan zıplama boşa gitmiyor', 'Tuşu erken bırakınca kısa zıplıyor', 'Ayarların hepsi @export, oyun açıkken Inspector\'dan değiştirdin'], kod: ['player.gd'] },
-    { ad: 'Altın ve düşman', m: '[[coin.tscn]] ve [[enemy.tscn]] ayrı birer sahne olsun, ikisi de tek başına (F6) açılabilsin. Düşman, önünde zemin yoksa ya da duvara çarparsa döner. Düşmanın üstüne düşersen o ölür, yandan değersen sen ölürsün.', k: ['Düşman platformun kenarından düşmüyor', 'Üstüne basınca ölüyor ve oyuncu sekiyor', 'coin ve enemy, bölümün varlığından habersiz'], kod: ['coin.gd', 'enemy.gd'] },
-    { ad: 'Bölümü bağla', m: 'Altınları saymak, yazıları güncellemek ve ölünce bölümü yeniden başlatmak bölüm script\'inin işi. Çocuklar sadece signal verir. F5 bu bölümü açsın diye FileSystem\'de [[level.tscn]] üstüne sağ tıkla → Ana Sahne olarak ayarla (Set as Main Scene).', k: ['Altın sayacı doğru', 'Ölünce bölüm baştan başlıyor', 'Bitiş kapısı tüm altınlar toplanınca çalışıyor', 'Konsolda hiç kırmızı satır yok'], kod: ['level.gd'] },
-    { ad: 'Kendi bölümünü çiz', m: 'Örnek bölümü bir kere baştan sona oyna. İlk para düz yolda, sonuncusu en geniş boşluğun üstünde. Düşmanlar da hep iki basamağın ya da iki boşluğun arasında, kapıya kadar yürüyemiyorlar. Şimdi [[Ground]]\'u seç, alttaki TileMap panelinden kendi bölümünü boya. Tile seti ve çarpışma şekilleri başlangıç dosyasında hazır. Bölümünün sağ ucu kaç pikseldeyse [[Player]] içindeki kameranın Limit Right değerini de o yap. Karakter için AnimatedSprite2D kullan ve animasyonu hıza göre seç.', k: ['En az 3 ekran genişliğinde bölüm', 'idle, run, jump animasyonları', 'Hiçbir düşman kapıya ya da başlangıç noktasına kadar gelemiyor', 'Bölümü başka biri açıklamasız bitirebildi'] },
-    { ad: 'Sesleri ekle', m: 'Beş kısa ses [[assets/sounds]] klasöründe hazır, istersen kendi seslerinle değiştir. [[Player]] içine [[JumpSound]] adında bir AudioStreamPlayer koy, Stream alanına [[jump.wav]] sürükle. Öbür dört ses [[Level]] içinde dursun: [[CoinSound]], [[StompSound]], [[DeathSound]], [[WinSound]].\n\nPara sesi neden paranın içinde değil? Para toplanınca [[queue_free()]] ile siliniyor, içindeki ses de onunla birlikte susardı. Düşman için de aynısı geçerli. İkisi de sadece signal veriyor, sesi bölüm çalıyor. Zıplama sesini zıplama tuşunun değil, [[velocity.y]] satırının yanına yaz.', k: ['Havada tuşa basınca zıplama sesi çıkmıyor', 'Para ve düşman silinse de sesleri yarıda kesilmiyor', 'Ölünce ve kapıya varınca ayrı birer ses var'], kod: ['player.gd', 'enemy.gd', 'level.gd'] },
-  ],
-  kod: {
-    'player.gd': R`
+  root.PROJELER = [
+    {
+      id: 'platform',
+      ad: 'Platform oyunu',
+      renk: '#0d8a94',
+      bolum: 'd',
+      ozet: 'Koşan, zıplayan, düşmanın üstüne basan bir karakter ve bitirilebilen bir bölüm.',
+      ogren: [
+        'CharacterBody2D ve move_and_slide',
+        'Sahneleri küçük parçalara bölmek',
+        "Collision layer'ları",
+        'TileMapLayer ile bölüm çizmek',
+        'AudioStreamPlayer ile ses çalmak',
+      ],
+      tus: [
+        ['move_left', 'A, Sol ok'],
+        ['move_right', 'D, Sağ ok'],
+        ['jump', 'Boşluk'],
+      ],
+      sahne: {
+        'player.tscn': [
+          'Player',
+          'CharacterBody2D',
+          { script: 'player.gd', collision_layer: 2, not: 'Katman 2, maske 1' },
+          [
+            ['Body', 'Sprite2D', kare('c', 0, { position: [0, -2] }, 'konum (0, -2)')],
+            ['Shape', 'CollisionShape2D', sekil(14, 20)],
+            [
+              'Camera',
+              'Camera2D',
+              {
+                process_callback: 0,
+                zoom: [3, 3],
+                limit_left: 0,
+                limit_right: 2880,
+                limit_bottom: 270,
+                position_smoothing_enabled: true,
+                not: 'Zoom (3, 3), Limit Left 0, Limit Right 2880, Limit Bottom 270, Position Smoothing açık',
+              },
+            ],
+            ['JumpSound', 'AudioStreamPlayer', { stream: { dosya: 'jump.wav' }, not: 'Stream: jump.wav' }],
+          ],
+        ],
+        'coin.tscn': [
+          'Coin',
+          'Area2D',
+          { script: 'coin.gd', grup: ['coin'], collision_mask: 2, not: 'Maske 2' },
+          [
+            ['Body', 'Sprite2D', kare('t', 151)],
+            ['Shape', 'CollisionShape2D', daire(8)],
+          ],
+        ],
+        'enemy.tscn': [
+          'Enemy',
+          'CharacterBody2D',
+          { script: 'enemy.gd', collision_layer: 4, not: 'Katman 3, maske 1' },
+          [
+            ['Body', 'Sprite2D', kare('d', 108)],
+            ['Shape', 'CollisionShape2D', sekil(14, 12)],
+            [
+              'EdgeCheck',
+              'RayCast2D',
+              { position: [9, 0], target_position: [0, 18], not: 'Konum (9, 0), hedef (0, 18)' },
+            ],
+            ['Hitbox', 'Area2D', { collision_mask: 2, not: 'Maske 2' }, [['Shape', 'CollisionShape2D', sekil(18, 20)]]],
+          ],
+        ],
+        'level.tscn': [
+          'Level',
+          'Node2D',
+          { script: 'level.gd' },
+          [
+            gok(),
+            bolum('Ground', HARITA),
+            [
+              'Coins',
+              'Node2D',
+              {},
+              PARA.map(([x, y], i) => ['Coin' + (i + 1), 'coin.tscn', { position: [x * 18 + 9, y * 18 + 5] }]),
+            ],
+            [
+              'Enemies',
+              'Node2D',
+              {},
+              DUSMAN.map(([x, y], i) => ['Enemy' + (i + 1), 'enemy.tscn', { position: [x * 18, y * 18 - 13] }]),
+            ],
+            [
+              'Goal',
+              'Area2D',
+              { position: [2754, 180], collision_mask: 2, not: 'Maske 2' },
+              [
+                ['DoorTop', 'Sprite2D', kare('t', 130, { position: [0, -9] }, 'konum (0, -9)')],
+                ['DoorBottom', 'Sprite2D', kare('t', 150, { position: [0, 9] }, 'konum (0, 9)')],
+                ['Shape', 'CollisionShape2D', sekil(18, 36)],
+              ],
+            ],
+            ['Player', 'player.tscn', { position: [60, 170] }],
+            [
+              'HUD',
+              'CanvasLayer',
+              {},
+              [
+                ['CoinLabel', 'Label', yazi({ position: [16, 12] })],
+                ['MessageLabel', 'Label', yazi({ position: [16, 46] })],
+              ],
+            ],
+            ...['Coin', 'Stomp', 'Death', 'Win'].map(a => [
+              a + 'Sound',
+              'AudioStreamPlayer',
+              { stream: { dosya: a.toLowerCase() + '.wav' }, not: 'Stream: ' + a.toLowerCase() + '.wav' },
+            ]),
+          ],
+        ],
+      },
+      adim: [
+        {
+          ad: 'Projeyi kur',
+          m: "Yeni proje aç (Uyumluluk çizicisi yeterli). Proje Ayarları → Girdi Haritası'na üç aksiyonu ekle. Aynı pencerede Fizik → Ortak (Physics → Common) altında **Fizik Ara Değerleme**'yi (Physics Interpolation) aç. Fizik saniyede 60 kez hesaplanıyor. Ekranın daha hızlıysa ve bu ayar kapalıysa karakter takıla takıla yürüyor gibi görünür. Klasörü baştan düzenle: [[scenes/]], [[scripts/]], [[assets/]], [[resources/]]. Başlangıç dosyası da bu düzende geliyor. Sonra [[git init]] yap ve ilk kaydını at. [[.gitignore]] dosyasını proje açarken Godot kendisi oluşturabilir.",
+          k: ['Boş bir sahne F5 ile açılıyor', 'Üç aksiyon girdi haritasında', 'İlk git kaydı atıldı'],
+        },
+        {
+          ad: 'Hareket eden oyuncu',
+          m: 'Yerçekimi, hızlanma ve zıplamayı yaz. Derslerdeki **kojot süresi** (coyote time) ve **zıplama tamponu** burada gerçek fizikle çalışacak. Önce kendin dene, takılınca örneğe bak.',
+          k: [
+            'Platformdan düştükten hemen sonra bile zıplanabiliyor',
+            'Yere değmeden az önce basılan zıplama boşa gitmiyor',
+            'Tuşu erken bırakınca kısa zıplıyor',
+            "Ayarların hepsi @export, oyun açıkken Inspector'dan değiştirdin",
+          ],
+          kod: ['player.gd'],
+        },
+        {
+          ad: 'Altın ve düşman',
+          m: '[[coin.tscn]] ve [[enemy.tscn]] ayrı birer sahne olsun, ikisi de tek başına (F6) açılabilsin. Düşman, önünde zemin yoksa ya da duvara çarparsa döner. Düşmanın üstüne düşersen o ölür, yandan değersen sen ölürsün.',
+          k: [
+            'Düşman platformun kenarından düşmüyor',
+            'Üstüne basınca ölüyor ve oyuncu sekiyor',
+            'coin ve enemy, bölümün varlığından habersiz',
+          ],
+          kod: ['coin.gd', 'enemy.gd'],
+        },
+        {
+          ad: 'Bölümü bağla',
+          m: "Altınları saymak, yazıları güncellemek ve ölünce bölümü yeniden başlatmak bölüm script'inin işi. Çocuklar sadece signal verir. F5 bu bölümü açsın diye FileSystem'de [[level.tscn]] üstüne sağ tıkla → Ana Sahne olarak ayarla (Set as Main Scene).",
+          k: [
+            'Altın sayacı doğru',
+            'Ölünce bölüm baştan başlıyor',
+            'Bitiş kapısı tüm altınlar toplanınca çalışıyor',
+            'Konsolda hiç kırmızı satır yok',
+          ],
+          kod: ['level.gd'],
+        },
+        {
+          ad: 'Kendi bölümünü çiz',
+          m: "Örnek bölümü bir kere baştan sona oyna. İlk para düz yolda, sonuncusu en geniş boşluğun üstünde. Düşmanlar da hep iki basamağın ya da iki boşluğun arasında, kapıya kadar yürüyemiyorlar. Şimdi [[Ground]]'u seç, alttaki TileMap panelinden kendi bölümünü boya. Tile seti ve çarpışma şekilleri başlangıç dosyasında hazır. Bölümünün sağ ucu kaç pikseldeyse [[Player]] içindeki kameranın Limit Right değerini de o yap. Karakter için AnimatedSprite2D kullan ve animasyonu hıza göre seç.",
+          k: [
+            'En az 3 ekran genişliğinde bölüm',
+            'idle, run, jump animasyonları',
+            'Hiçbir düşman kapıya ya da başlangıç noktasına kadar gelemiyor',
+            'Bölümü başka biri açıklamasız bitirebildi',
+          ],
+        },
+        {
+          ad: 'Sesleri ekle',
+          m: 'Beş kısa ses [[assets/sounds]] klasöründe hazır, istersen kendi seslerinle değiştir. [[Player]] içine [[JumpSound]] adında bir AudioStreamPlayer koy, Stream alanına [[jump.wav]] sürükle. Öbür dört ses [[Level]] içinde dursun: [[CoinSound]], [[StompSound]], [[DeathSound]], [[WinSound]].\n\nPara sesi neden paranın içinde değil? Para toplanınca [[queue_free()]] ile siliniyor, içindeki ses de onunla birlikte susardı. Düşman için de aynısı geçerli. İkisi de sadece signal veriyor, sesi bölüm çalıyor. Zıplama sesini zıplama tuşunun değil, [[velocity.y]] satırının yanına yaz.',
+          k: [
+            'Havada tuşa basınca zıplama sesi çıkmıyor',
+            'Para ve düşman silinse de sesleri yarıda kesilmiyor',
+            'Ölünce ve kapıya varınca ayrı birer ses var',
+          ],
+          kod: ['player.gd', 'enemy.gd', 'level.gd'],
+        },
+      ],
+      kod: {
+        'player.gd': R`
 class_name Player
 extends CharacterBody2D
 
@@ -141,7 +423,7 @@ func _try_jump() -> void:
 	elif Input.is_action_just_released("jump") and velocity.y < 0.0:
 		velocity.y *= 0.5
 `,
-    'coin.gd': R`
+        'coin.gd': R`
 class_name Coin
 extends Area2D
 
@@ -157,7 +439,7 @@ func _on_body_entered(body: Node2D) -> void:
 		collected.emit()
 		queue_free()
 `,
-    'enemy.gd': R`
+        'enemy.gd': R`
 class_name Enemy
 extends CharacterBody2D
 
@@ -202,7 +484,7 @@ func _on_hitbox_body_entered(body: Node2D) -> void:
 	else:
 		player.die()
 `,
-    'level.gd': R`
+        'level.gd': R`
 extends Node2D
 
 var _collected: int = 0
@@ -247,48 +529,405 @@ func _on_goal_body_entered(body: Node2D) -> void:
 func _update_label() -> void:
 	%CoinLabel.text = "%d / %d" % [_collected, _total]
 `,
-  },
-  ek: ['Hareketli platform (AnimatableBody2D + Tween)', 'Kontrol noktası: ölünce oradan başla', 'Üç bölüm ve bölüm seçme ekranı (Autoload)', 'Mekanikler bölümündeki çift zıplama ya da dash'] },
+      },
+      ek: [
+        'Hareketli platform (AnimatableBody2D + Tween)',
+        'Kontrol noktası: ölünce oradan başla',
+        'Üç bölüm ve bölüm seçme ekranı (Autoload)',
+        'Mekanikler bölümündeki çift zıplama ya da dash',
+      ],
+    },
 
-{ id: 'arena', ad: 'Arena nişancı', renk: '#d6456b', bolum: 'g',
-  ozet: 'Yukarıdan bakış, fare ile nişan, dört kapıdan gelen dalgalar. Her dalgadan sonra bir yükseltme seçiyorsun, rekorun kaydediliyor.',
-  ogren: ['Component\'le tasarım (HealthComponent)', 'Resource ile düşman türleri ve yükseltmeler', 'Signal\'lerle gevşek bağ', 'Game feel, ses ve kayıt', 'Oyunu durdurup seçim yaptırmak'],
-  tus: [['move_left', 'A'], ['move_right', 'D'], ['move_up', 'W'], ['move_down', 'S'], ['shoot', 'Sol fare tuşu']],
-  sahne: {
-    'player.tscn': ['Player', 'CharacterBody2D', { script: 'player.gd', collision_layer: 2, motion_mode: 1, not: 'Katman 2, maske 1, Motion Mode: Floating' }, [['Body', 'Sprite2D', kare('c', 0, { scale: [1.5, 1.5], position: [0, -3] }, 'Scale (1.5, 1.5), konum (0, -3)')], ['Shape', 'CollisionShape2D', daire(12)], ['Aim', 'Node2D', { not: 'Fareye dönen kol' }, [['Blade', 'Sprite2D', kare('d', 103, { position: [18, 0], rotation: Math.PI / 2 }, 'konum (18, 0), Rotation 90')], ['Muzzle', 'Marker2D', { position: [22, 0], not: 'Konum (22, 0)' }]]], ['HealthComponent', 'Node', { script: 'health_component.gd', max_health: 5, grace_time: 0.6, not: 'max_health = 5, grace_time = 0.6' }]]],
-    'bullet.tscn': ['Bullet', 'Area2D', { script: 'bullet.gd', collision_mask: 5, not: 'Maske 1 ve 3' }, [['Body', 'Sprite2D', kare('d', 103, { rotation: Math.PI / 2 }, 'Rotation 90, bıçağın ucu sağa baksın')], ['Shape', 'CollisionShape2D', daire(4)]]],
-    'magic_bullet.tscn': ['MagicBullet', 'Area2D', { script: 'bullet.gd', collision_mask: 3, speed: 170, lifetime: 3.5, not: 'Maske 1 ve 2, speed = 170, lifetime = 3.5' }, [['Body', 'Sprite2D', kare('d', 115, {}, 'kırmızı şişe')], ['Shape', 'CollisionShape2D', daire(5)]]],
-    'enemy.tscn': ['Enemy', 'CharacterBody2D', { script: 'enemy.gd', grup: ['enemy'], collision_layer: 4, collision_mask: 7, motion_mode: 1, not: 'Katman 3, maske 1, 2 ve 3, Motion Mode: Floating' }, [['Body', 'Sprite2D', kare('d', 110, { scale: [1.5, 1.5] }, 'Scale (1.5, 1.5)')], ['Shape', 'CollisionShape2D', daire(12)], ['HealthComponent', 'Node', { script: 'health_component.gd' }]]],
-    'barrel.tscn': ['Barrel', 'StaticBody2D', { script: 'barrel.gd', not: 'Katman 1' }, [['Body', 'Sprite2D', kare('d', 82, { scale: [2, 2] }, 'Scale (2, 2)')], ['Shape', 'CollisionShape2D', daire(14)], ['HealthComponent', 'Node', { script: 'health_component.gd', max_health: 4, not: 'max_health = 4' }]]],
-    'heart.tscn': ['Heart', 'Area2D', { script: 'heart.gd', collision_mask: 2, not: 'Maske 2' }, [['Body', 'Sprite2D', kare('t', 44, { scale: [1.3, 1.3] }, 'Scale (1.3, 1.3)')], ['Shape', 'CollisionShape2D', daire(12)]]],
-    'burst.tscn': ['Burst', 'CPUParticles2D', { script: 'burst.gd', emitting: false, one_shot: true, amount: 12, lifetime: 0.35, explosiveness: 1, spread: 180, gravity: [0, 0], initial_velocity_min: 60, initial_velocity_max: 160, scale_amount_min: 2, scale_amount_max: 5, not: 'Emitting kapalı, One Shot, Amount 12, Lifetime 0.35, Explosiveness 1, Spread 180, Gravity (0, 0), hız 60-160, Scale 2-5' }],
-    'upgrade_panel.tscn': ['UpgradePanel', 'PanelContainer', { script: 'upgrade_panel.gd', visible: false, process_mode: 3, offset_left: 120, offset_top: 92, offset_right: 520, offset_bottom: 268, 'theme_override_styles/panel': kutu('Color(0.13, 0.15, 0.24, 0.96)', 14), upgrades: { kaynaklar: ['fast_hands.tres', 'extra_blade.tres', 'quick_feet.tres', 'strong_heart.tres'] }, not: 'Process Mode: Always, StyleBoxFlat, dört yükseltme listede' }, [['Rows', 'VBoxContainer', { 'theme_override_constants/separation': 8 }, [
-      ['Title', 'Label', { ...yazi({ text: 'Birini seç', horizontal_alignment: 1 }, ''), tek: false }],
-      ...[1, 2, 3].map(i => ['Choice' + i, 'Button', { custom_minimum_size: [0, 36], focus_mode: 0, 'theme_override_font_sizes/font_size': 16, 'theme_override_colors/font_color': { ham: 'Color(0.16, 0.13, 0.1, 1)' }, 'theme_override_colors/font_hover_color': { ham: 'Color(0.16, 0.13, 0.1, 1)' }, 'theme_override_styles/normal': kutu('Color(0.98, 0.78, 0.3, 1)', 8), 'theme_override_styles/hover': kutu('Color(1, 0.88, 0.5, 1)', 8), 'theme_override_styles/pressed': kutu('Color(0.86, 0.62, 0.2, 1)', 8), 'theme_override_styles/disabled': kutu('Color(0.55, 0.52, 0.5, 1)', 8), not: 'StyleBoxFlat: normal, hover, pressed, disabled' }])]]]],
-    'arena.tscn': ['Arena', 'Node2D', { script: 'arena.gd' }, [arenaZemin(),
-      ['Walls', 'StaticBody2D', { not: 'Dört duvar, iki taş' }, [['Top', [320, 4], [640, 32]], ['Bottom', [320, 356], [640, 32]], ['Left', [12, 180], [40, 360]], ['Right', [628, 180], [40, 360]]].map(([a, p, b]) => [a, 'CollisionShape2D', { position: p, ...sekil(...b) }]).concat([['Stone1', [226, 142]], ['Stone2', [414, 218]]].flatMap(([a, p]) => [[a + 'Body', 'Sprite2D', kare('d', 65, { position: p, scale: [2, 2] }, 'Scale (2, 2)')], [a, 'CollisionShape2D', { position: p, ...daire(15) }]]))],
-      ['Barrels', 'Node2D', {}, [[136, 100], [504, 100], [136, 260], [504, 260]].map((p, i) => ['Barrel' + (i + 1), 'barrel.tscn', { position: p }])], ['Hearts', 'Node2D'], ['Bullets', 'Node2D'], ['Enemies', 'Node2D'],
-      ['Player', 'player.tscn', { position: [320, 180] }],
-      ['Spawner', 'Node', { script: 'wave_spawner.gd', not: 'enemy_scene ve kinds dizisini Inspector\'dan doldur', enemy_scene: { sahne: 'enemy.tscn' }, kinds: { kaynaklar: ['crab.tres', 'brute.tres', 'mage.tres'] } }, [['GateTop', [320, 40]], ['GateRight', [588, 180]], ['GateBottom', [320, 320]], ['GateLeft', [52, 180]]].map(([a, p]) => [a, 'Marker2D', { position: p }])],
-      ['Camera', 'Camera2D', { process_callback: 0, script: 'shake_camera.gd', position: [320, 180] }],
-      ['HUD', 'CanvasLayer', {}, [['ScoreLabel', 'Label', yazi({ position: [10, 4] })], ['HealthLabel', 'Label', yazi({ offset_left: 430, offset_top: 4, offset_right: 630, offset_bottom: 36, horizontal_alignment: 2 })], ['MessageLabel', 'Label', yazi({ offset_top: 52, offset_right: 640, offset_bottom: 116, horizontal_alignment: 1 })], ['UpgradePanel', 'upgrade_panel.tscn', { tek: true, not: 'Benzersiz ad' }], ['Crosshair', 'Sprite2D', kare('d', 60, { script: 'crosshair.gd', process_mode: 3, physics_interpolation_mode: 2, scale: [1.5, 1.5] }, 'Process Mode: Always, Physics Interpolation: Off')]]],
-      ['Sounds', 'Node', {}, [['Shoot', -14], ['Hit', -8], ['Defeat', -4], ['Hurt', 0], ['Heart', -2], ['Wave', -4], ['Lose', 0]].map(([a, db]) => [a, 'AudioStreamPlayer', { stream: { dosya: SESI[a] }, volume_db: db, max_polyphony: 3, not: `Stream: ${SESI[a]}, Volume dB ${db}, Max Polyphony 3` }])]]],
-  },
-  kaynak: {
-    'crab.tres': ['enemy_kind.gd', { health: 2, speed: 75.0, score: 10, frame: 110, knockback: 150.0 }], 'brute.tres': ['enemy_kind.gd', { health: 7, speed: 42.0, score: 40, frame: 121, knockback: 40.0 }], 'mage.tres': ['enemy_kind.gd', { health: 3, speed: 55.0, score: 30, frame: 84, knockback: 120.0, shoot_range: 210.0 }],
-    'fast_hands.tres': ['upgrade.gd', { title: 'Seri el: daha hızlı at', property: 'fire_interval', amount: -0.03, limit: 3 }], 'extra_blade.tres': ['upgrade.gd', { title: 'Fazladan bıçak: yana bir tane daha', property: 'bullet_count', amount: 1.0, limit: 2 }], 'quick_feet.tres': ['upgrade.gd', { title: 'Çevik ayak: daha hızlı koş', property: 'speed', amount: 20.0, limit: 3 }], 'strong_heart.tres': ['upgrade.gd', { title: 'Sağlam kalp: can sınırın bir artar', property: 'max_health', amount: 1.0, limit: 4 }],
-  },
-  adim: [
-    { ad: 'Koş ve ateş et', m: 'Önce pencereyi ayarla: Proje Ayarları → Görüntüle → Pencere (Display → Window), boyut 640×360, Stretch Mode [[canvas_items]]. Fizik → Ortak (Physics → Common) altında **Fizik Ara Değerleme**\'yi (Physics Interpolation) de aç, yoksa hareket hızlı ekranlarda takılıyor gibi görünür. F5 arenayı açsın diye FileSystem\'de [[arena.tscn]] üstüne sağ tıkla → Ana Sahne olarak ayarla (Set as Main Scene). Oyuncu sekiz yönde yürüsün ([[Input.get_vector]]), [[Aim]] fareye dönsün ([[look_at]]), karakterin kendisi dik kalsın, cooldown\'la ateş etsin. Mermiyi **kendisi eklemesin**, signal\'le yukarı versin. Yoksa mermiler oyuncuyla birlikte sürüklenir.\n\nMermiyi sahneye arena ekliyor. [[arena.gd]]\'yi [[Arena]] node\'una bağla, şimdilik içinde bu kadarı yeter:\n\n~~~\nextends Node2D\n\n\nfunc _ready() -> void:\n\t$Player.bullet_fired.connect($Bullets.add_child)\n~~~\n\nÖrnek kodlar oyunun son hali. [[max_health]], [[bullet_count]] ve [[apply_upgrade()]] 7. adımda işine yarayacak, şimdilik atlayabilirsin. Sahneleri sıfırdan kuruyorsan önce 2. adımdaki [[health_component.gd]] dosyasını projeye koy, örnek kodlar ondan söz ediyor.', k: ['Çapraz hareket daha hızlı değil', 'Basılı tutunca sabit aralıkla ateş ediyor', 'Mermiler oyuncudan bağımsız uçuyor ve sonunda siliniyor'], kod: ['player.gd', 'bullet.gd'] },
-    { ad: 'Can component\'i', m: 'Aynı [[HealthComponent]] hem oyuncuda hem düşmanda dursun. Mermi neye çarptığını bilmez, sadece can component\'i var mı diye bakar. 6. adımda kırılabilir fıçı ekleyeceksin ve mermi kodu hiç değişmeyecek.\n\nOyuncuda [[grace_time]] 0.6 olsun. Hasar aldıktan sonra o kadar süre yeniden hasar almıyorsun. Bu olmazsa üç düşman aynı anda değince canının yarısı bir anda gider ve ne olduğunu anlamazsın.', k: ['Component iki sahnede de çalışıyor', 'Component\'in içinde Player ya da Enemy kelimesi geçmiyor'], kod: ['health_component.gd'] },
-    { ad: 'Veriyle düşman türü', m: 'Yengeç ve Dev için iki sahne ya da iki script yazma. Tek [[enemy.tscn]] ve iki [[EnemyKind]] kaynağı ([[.tres]]) yeter. FileSystem\'de sağ tıkla → Yeni Oluştur → Kaynak… → EnemyKind. Alanlara yazacağın değerler yukarıdaki [[crab.tres]] ve [[brute.tres]] listelerinde.\n\nYengeç vurulunca uzağa savruluyor, Dev neredeyse hiç kıpırdamıyor. Bunu yapan tek şey [[knockback]] sayısı.', k: ['İki tür sadece .tres dosyalarıyla ayrılıyor', 'Üçüncü türü koda dokunmadan ekledin'], kod: ['enemy_kind.gd', 'enemy.gd'] },
-    { ad: 'Dalgalar', m: 'Üretici her dalgada daha çok düşman çıkarır. Dalga, bütün düşmanlar ölünce biter.\n\nDüşmanlar dört kapıdan geliyor. Kapılar [[Spawner]]\'ın içindeki [[Marker2D]]\'ler. Üretici sana yakın olan kapıyı seçmiyor, yani hiçbir düşman bir anda dibinde belirmiyor. Nereden geleceklerini bildiğin için de önceden yer seçebiliyorsun. İlerleyen dalgalarda düşmanlar biraz daha hızlı ve dayanıklı geliyor: [[speed_per_wave]] ve [[waves_per_extra_health]].', k: ['Düşmanlar oyuncunun üstünde doğmuyor', 'Dalga sayısı arttıkça zorlaşıyor', 'Üretici skor ya da arayüz bilmiyor'], kod: ['wave_spawner.gd'] },
-    { ad: 'Skor, rekor ve his', m: 'Skoru, can yazısını, oyun sonunu ve yeniden başlamayı arena script\'i bağlar. Rekoru [[user://]] altına kaydet. Kamerada **trauma** yöntemini kullan. Sarsıntı travmanın karesiyle arttığı için küçük vuruş hafif, büyük vuruş sert gelir.\n\nVurulan düşman bir an parlıyor, geri savruluyor ve ses çıkarıyor. Yedi ses [[assets/sounds]] içinde hazır. Ateş sesi en çok duyacağın ses, bu yüzden en kısığı o.', k: ['Rekor oyunu kapatıp açınca duruyor', 'Kayıt dosyasını silince oyun çökmüyor', 'Her vuruşun görsel ve işitsel karşılığı var', 'Profiler\'da 100 düşmanla 60 FPS gördün'], kod: ['arena.gd', 'save_data.gd', 'shake_camera.gd', 'burst.gd', 'crosshair.gd'] },
-    { ad: 'Fıçılar ve büyücü', m: 'Oyunu şimdi bir kere sadece daire çizerek oyna. Yengeç ve Dev sana yetişemiyor, uzun süre hiç tehlikeye girmiyorsun. İki ekleme bunu değiştiriyor.\n\n**Büyücü** yaklaşınca duruyor ve ateş ediyor. Artık uzakta durmak da güvenli değil. Yeni script yok: [[enemy.gd]] içindeki [[shoot_range]] 0\'dan büyükse o düşman ateş ediyor. Ateşten önce 0.4 saniye şişiyor, mermisi de yavaş. Gören oyuncu kaçabiliyor.\n\n**Fıçı** iki işe yarıyor. Dururken arkasına saklanabiliyorsun, kırınca içinden kalp çıkıyor. Canın azken siperini kırıp kalbi almak sana kalmış bir karar. Kırılan fıçılardan her dalgada sadece biri geri geliyor.', k: ['Büyücü sadece mage.tres ile eklendi', 'Büyücünün mermisinden bakıp kaçabiliyorsun', 'Mermi koduna dokunmadan fıçılar kırılıyor', 'Fıçının arkasında dururken mermi sana değmiyor'], kod: ['barrel.gd', 'heart.gd', 'enemy.gd'] },
-    { ad: 'Dalga arasında seçim', m: 'Her dalgadan sonra oyun duruyor ve dört yükseltmeden üçü çıkıyor. [[Upgrade]] kaynağı sadece üç şey söylüyor: başlık, oyuncunun hangi sayısı, ne kadar, en fazla kaç kere. Yeni yükseltme eklemek için kod yazmıyorsun, [[.tres]] dosyası ekliyorsun.\n\n[[get_tree().paused]] bütün oyunu durduruyor. Panel de dursaydı düğmeye basamazdın. Bu yüzden panelin **Process Mode** ayarı Always. Düğmeler ilk 0.4 saniye kapalı, çünkü oyuncu o sırada hâlâ ateş etmek için tıklıyor.\n\n[[limit]] ölçerek eklendi. Sınır yokken hep bıçak seçen oyuncu hiç ölmüyordu, hep seri el seçende de bekleme süresi sıfırın altına iniyordu. Sen de hep aynı yükseltmeyi seçerek üç oyun oyna. Biri öbürlerinden çok ileri gidiyorsa herkes onu seçer, sayısını azalt.', k: ['Oyun dururken panel çalışıyor', 'Ateş ederken yanlışlıkla yükseltme seçilmiyor', 'Her yükseltmeyi seçtiğin bir oyun oldu, hiçbiri açık ara en iyisi değil'], kod: ['upgrade.gd', 'upgrade_panel.gd', 'player.gd', 'arena.gd'] },
-  ],
-  kod: {
-    'player.gd': R`
+    {
+      id: 'arena',
+      ad: 'Arena nişancı',
+      renk: '#d6456b',
+      bolum: 'g',
+      ozet: 'Yukarıdan bakış, fare ile nişan, dört kapıdan gelen dalgalar. Her dalgadan sonra bir yükseltme seçiyorsun, rekorun kaydediliyor.',
+      ogren: [
+        "Component'le tasarım (HealthComponent)",
+        'Resource ile düşman türleri ve yükseltmeler',
+        "Signal'lerle gevşek bağ",
+        'Game feel, ses ve kayıt',
+        'Oyunu durdurup seçim yaptırmak',
+      ],
+      tus: [
+        ['move_left', 'A'],
+        ['move_right', 'D'],
+        ['move_up', 'W'],
+        ['move_down', 'S'],
+        ['shoot', 'Sol fare tuşu'],
+      ],
+      sahne: {
+        'player.tscn': [
+          'Player',
+          'CharacterBody2D',
+          { script: 'player.gd', collision_layer: 2, motion_mode: 1, not: 'Katman 2, maske 1, Motion Mode: Floating' },
+          [
+            [
+              'Body',
+              'Sprite2D',
+              kare('c', 0, { scale: [1.5, 1.5], position: [0, -3] }, 'Scale (1.5, 1.5), konum (0, -3)'),
+            ],
+            ['Shape', 'CollisionShape2D', daire(12)],
+            [
+              'Aim',
+              'Node2D',
+              { not: 'Fareye dönen kol' },
+              [
+                [
+                  'Blade',
+                  'Sprite2D',
+                  kare('d', 103, { position: [18, 0], rotation: Math.PI / 2 }, 'konum (18, 0), Rotation 90'),
+                ],
+                ['Muzzle', 'Marker2D', { position: [22, 0], not: 'Konum (22, 0)' }],
+              ],
+            ],
+            [
+              'HealthComponent',
+              'Node',
+              {
+                script: 'health_component.gd',
+                max_health: 5,
+                grace_time: 0.6,
+                not: 'max_health = 5, grace_time = 0.6',
+              },
+            ],
+          ],
+        ],
+        'bullet.tscn': [
+          'Bullet',
+          'Area2D',
+          { script: 'bullet.gd', collision_mask: 5, not: 'Maske 1 ve 3' },
+          [
+            ['Body', 'Sprite2D', kare('d', 103, { rotation: Math.PI / 2 }, 'Rotation 90, bıçağın ucu sağa baksın')],
+            ['Shape', 'CollisionShape2D', daire(4)],
+          ],
+        ],
+        'magic_bullet.tscn': [
+          'MagicBullet',
+          'Area2D',
+          {
+            script: 'bullet.gd',
+            collision_mask: 3,
+            speed: 170,
+            lifetime: 3.5,
+            not: 'Maske 1 ve 2, speed = 170, lifetime = 3.5',
+          },
+          [
+            ['Body', 'Sprite2D', kare('d', 115, {}, 'kırmızı şişe')],
+            ['Shape', 'CollisionShape2D', daire(5)],
+          ],
+        ],
+        'enemy.tscn': [
+          'Enemy',
+          'CharacterBody2D',
+          {
+            script: 'enemy.gd',
+            grup: ['enemy'],
+            collision_layer: 4,
+            collision_mask: 7,
+            motion_mode: 1,
+            not: 'Katman 3, maske 1, 2 ve 3, Motion Mode: Floating',
+          },
+          [
+            ['Body', 'Sprite2D', kare('d', 110, { scale: [1.5, 1.5] }, 'Scale (1.5, 1.5)')],
+            ['Shape', 'CollisionShape2D', daire(12)],
+            ['HealthComponent', 'Node', { script: 'health_component.gd' }],
+          ],
+        ],
+        'barrel.tscn': [
+          'Barrel',
+          'StaticBody2D',
+          { script: 'barrel.gd', not: 'Katman 1' },
+          [
+            ['Body', 'Sprite2D', kare('d', 82, { scale: [2, 2] }, 'Scale (2, 2)')],
+            ['Shape', 'CollisionShape2D', daire(14)],
+            ['HealthComponent', 'Node', { script: 'health_component.gd', max_health: 4, not: 'max_health = 4' }],
+          ],
+        ],
+        'heart.tscn': [
+          'Heart',
+          'Area2D',
+          { script: 'heart.gd', collision_mask: 2, not: 'Maske 2' },
+          [
+            ['Body', 'Sprite2D', kare('t', 44, { scale: [1.3, 1.3] }, 'Scale (1.3, 1.3)')],
+            ['Shape', 'CollisionShape2D', daire(12)],
+          ],
+        ],
+        'burst.tscn': [
+          'Burst',
+          'CPUParticles2D',
+          {
+            script: 'burst.gd',
+            emitting: false,
+            one_shot: true,
+            amount: 12,
+            lifetime: 0.35,
+            explosiveness: 1,
+            spread: 180,
+            gravity: [0, 0],
+            initial_velocity_min: 60,
+            initial_velocity_max: 160,
+            scale_amount_min: 2,
+            scale_amount_max: 5,
+            not: 'Emitting kapalı, One Shot, Amount 12, Lifetime 0.35, Explosiveness 1, Spread 180, Gravity (0, 0), hız 60-160, Scale 2-5',
+          },
+        ],
+        'upgrade_panel.tscn': [
+          'UpgradePanel',
+          'PanelContainer',
+          {
+            script: 'upgrade_panel.gd',
+            visible: false,
+            process_mode: 3,
+            offset_left: 120,
+            offset_top: 92,
+            offset_right: 520,
+            offset_bottom: 268,
+            'theme_override_styles/panel': kutu('Color(0.13, 0.15, 0.24, 0.96)', 14),
+            upgrades: { kaynaklar: ['fast_hands.tres', 'extra_blade.tres', 'quick_feet.tres', 'strong_heart.tres'] },
+            not: 'Process Mode: Always, StyleBoxFlat, dört yükseltme listede',
+          },
+          [
+            [
+              'Rows',
+              'VBoxContainer',
+              { 'theme_override_constants/separation': 8 },
+              [
+                ['Title', 'Label', { ...yazi({ text: 'Birini seç', horizontal_alignment: 1 }, ''), tek: false }],
+                ...[1, 2, 3].map(i => [
+                  'Choice' + i,
+                  'Button',
+                  {
+                    custom_minimum_size: [0, 36],
+                    focus_mode: 0,
+                    'theme_override_font_sizes/font_size': 16,
+                    'theme_override_colors/font_color': { ham: 'Color(0.16, 0.13, 0.1, 1)' },
+                    'theme_override_colors/font_hover_color': { ham: 'Color(0.16, 0.13, 0.1, 1)' },
+                    'theme_override_styles/normal': kutu('Color(0.98, 0.78, 0.3, 1)', 8),
+                    'theme_override_styles/hover': kutu('Color(1, 0.88, 0.5, 1)', 8),
+                    'theme_override_styles/pressed': kutu('Color(0.86, 0.62, 0.2, 1)', 8),
+                    'theme_override_styles/disabled': kutu('Color(0.55, 0.52, 0.5, 1)', 8),
+                    not: 'StyleBoxFlat: normal, hover, pressed, disabled',
+                  },
+                ]),
+              ],
+            ],
+          ],
+        ],
+        'arena.tscn': [
+          'Arena',
+          'Node2D',
+          { script: 'arena.gd' },
+          [
+            arenaZemin(),
+            [
+              'Walls',
+              'StaticBody2D',
+              { not: 'Dört duvar, iki taş' },
+              [
+                ['Top', [320, 4], [640, 32]],
+                ['Bottom', [320, 356], [640, 32]],
+                ['Left', [12, 180], [40, 360]],
+                ['Right', [628, 180], [40, 360]],
+              ]
+                .map(([a, p, b]) => [a, 'CollisionShape2D', { position: p, ...sekil(...b) }])
+                .concat(
+                  [
+                    ['Stone1', [226, 142]],
+                    ['Stone2', [414, 218]],
+                  ].flatMap(([a, p]) => [
+                    [a + 'Body', 'Sprite2D', kare('d', 65, { position: p, scale: [2, 2] }, 'Scale (2, 2)')],
+                    [a, 'CollisionShape2D', { position: p, ...daire(15) }],
+                  ]),
+                ),
+            ],
+            [
+              'Barrels',
+              'Node2D',
+              {},
+              [
+                [136, 100],
+                [504, 100],
+                [136, 260],
+                [504, 260],
+              ].map((p, i) => ['Barrel' + (i + 1), 'barrel.tscn', { position: p }]),
+            ],
+            ['Hearts', 'Node2D'],
+            ['Bullets', 'Node2D'],
+            ['Enemies', 'Node2D'],
+            ['Player', 'player.tscn', { position: [320, 180] }],
+            [
+              'Spawner',
+              'Node',
+              {
+                script: 'wave_spawner.gd',
+                not: "enemy_scene ve kinds dizisini Inspector'dan doldur",
+                enemy_scene: { sahne: 'enemy.tscn' },
+                kinds: { kaynaklar: ['crab.tres', 'brute.tres', 'mage.tres'] },
+              },
+              [
+                ['GateTop', [320, 40]],
+                ['GateRight', [588, 180]],
+                ['GateBottom', [320, 320]],
+                ['GateLeft', [52, 180]],
+              ].map(([a, p]) => [a, 'Marker2D', { position: p }]),
+            ],
+            ['Camera', 'Camera2D', { process_callback: 0, script: 'shake_camera.gd', position: [320, 180] }],
+            [
+              'HUD',
+              'CanvasLayer',
+              {},
+              [
+                ['ScoreLabel', 'Label', yazi({ position: [10, 4] })],
+                [
+                  'HealthLabel',
+                  'Label',
+                  yazi({
+                    offset_left: 430,
+                    offset_top: 4,
+                    offset_right: 630,
+                    offset_bottom: 36,
+                    horizontal_alignment: 2,
+                  }),
+                ],
+                [
+                  'MessageLabel',
+                  'Label',
+                  yazi({ offset_top: 52, offset_right: 640, offset_bottom: 116, horizontal_alignment: 1 }),
+                ],
+                ['UpgradePanel', 'upgrade_panel.tscn', { tek: true, not: 'Benzersiz ad' }],
+                [
+                  'Crosshair',
+                  'Sprite2D',
+                  kare(
+                    'd',
+                    60,
+                    { script: 'crosshair.gd', process_mode: 3, physics_interpolation_mode: 2, scale: [1.5, 1.5] },
+                    'Process Mode: Always, Physics Interpolation: Off',
+                  ),
+                ],
+              ],
+            ],
+            [
+              'Sounds',
+              'Node',
+              {},
+              [
+                ['Shoot', -14],
+                ['Hit', -8],
+                ['Defeat', -4],
+                ['Hurt', 0],
+                ['Heart', -2],
+                ['Wave', -4],
+                ['Lose', 0],
+              ].map(([a, db]) => [
+                a,
+                'AudioStreamPlayer',
+                {
+                  stream: { dosya: SESI[a] },
+                  volume_db: db,
+                  max_polyphony: 3,
+                  not: `Stream: ${SESI[a]}, Volume dB ${db}, Max Polyphony 3`,
+                },
+              ]),
+            ],
+          ],
+        ],
+      },
+      kaynak: {
+        'crab.tres': ['enemy_kind.gd', { health: 2, speed: 75.0, score: 10, frame: 110, knockback: 150.0 }],
+        'brute.tres': ['enemy_kind.gd', { health: 7, speed: 42.0, score: 40, frame: 121, knockback: 40.0 }],
+        'mage.tres': [
+          'enemy_kind.gd',
+          { health: 3, speed: 55.0, score: 30, frame: 84, knockback: 120.0, shoot_range: 210.0 },
+        ],
+        'fast_hands.tres': [
+          'upgrade.gd',
+          { title: 'Seri el: daha hızlı at', property: 'fire_interval', amount: -0.03, limit: 3 },
+        ],
+        'extra_blade.tres': [
+          'upgrade.gd',
+          { title: 'Fazladan bıçak: yana bir tane daha', property: 'bullet_count', amount: 1.0, limit: 2 },
+        ],
+        'quick_feet.tres': [
+          'upgrade.gd',
+          { title: 'Çevik ayak: daha hızlı koş', property: 'speed', amount: 20.0, limit: 3 },
+        ],
+        'strong_heart.tres': [
+          'upgrade.gd',
+          { title: 'Sağlam kalp: can sınırın bir artar', property: 'max_health', amount: 1.0, limit: 4 },
+        ],
+      },
+      adim: [
+        {
+          ad: 'Koş ve ateş et',
+          m: "Önce pencereyi ayarla: Proje Ayarları → Görüntüle → Pencere (Display → Window), boyut 640×360, Stretch Mode [[canvas_items]]. Fizik → Ortak (Physics → Common) altında **Fizik Ara Değerleme**'yi (Physics Interpolation) de aç, yoksa hareket hızlı ekranlarda takılıyor gibi görünür. F5 arenayı açsın diye FileSystem'de [[arena.tscn]] üstüne sağ tıkla → Ana Sahne olarak ayarla (Set as Main Scene). Oyuncu sekiz yönde yürüsün ([[Input.get_vector]]), [[Aim]] fareye dönsün ([[look_at]]), karakterin kendisi dik kalsın, cooldown'la ateş etsin. Mermiyi **kendisi eklemesin**, signal'le yukarı versin. Yoksa mermiler oyuncuyla birlikte sürüklenir.\n\nMermiyi sahneye arena ekliyor. [[arena.gd]]'yi [[Arena]] node'una bağla, şimdilik içinde bu kadarı yeter:\n\n~~~\nextends Node2D\n\n\nfunc _ready() -> void:\n\t$Player.bullet_fired.connect($Bullets.add_child)\n~~~\n\nÖrnek kodlar oyunun son hali. [[max_health]], [[bullet_count]] ve [[apply_upgrade()]] 7. adımda işine yarayacak, şimdilik atlayabilirsin. Sahneleri sıfırdan kuruyorsan önce 2. adımdaki [[health_component.gd]] dosyasını projeye koy, örnek kodlar ondan söz ediyor.",
+          k: [
+            'Çapraz hareket daha hızlı değil',
+            'Basılı tutunca sabit aralıkla ateş ediyor',
+            'Mermiler oyuncudan bağımsız uçuyor ve sonunda siliniyor',
+          ],
+          kod: ['player.gd', 'bullet.gd'],
+        },
+        {
+          ad: "Can component'i",
+          m: "Aynı [[HealthComponent]] hem oyuncuda hem düşmanda dursun. Mermi neye çarptığını bilmez, sadece can component'i var mı diye bakar. 6. adımda kırılabilir fıçı ekleyeceksin ve mermi kodu hiç değişmeyecek.\n\nOyuncuda [[grace_time]] 0.6 olsun. Hasar aldıktan sonra o kadar süre yeniden hasar almıyorsun. Bu olmazsa üç düşman aynı anda değince canının yarısı bir anda gider ve ne olduğunu anlamazsın.",
+          k: ['Component iki sahnede de çalışıyor', "Component'in içinde Player ya da Enemy kelimesi geçmiyor"],
+          kod: ['health_component.gd'],
+        },
+        {
+          ad: 'Veriyle düşman türü',
+          m: "Yengeç ve Dev için iki sahne ya da iki script yazma. Tek [[enemy.tscn]] ve iki [[EnemyKind]] kaynağı ([[.tres]]) yeter. FileSystem'de sağ tıkla → Yeni Oluştur → Kaynak… → EnemyKind. Alanlara yazacağın değerler yukarıdaki [[crab.tres]] ve [[brute.tres]] listelerinde.\n\nYengeç vurulunca uzağa savruluyor, Dev neredeyse hiç kıpırdamıyor. Bunu yapan tek şey [[knockback]] sayısı.",
+          k: ['İki tür sadece .tres dosyalarıyla ayrılıyor', 'Üçüncü türü koda dokunmadan ekledin'],
+          kod: ['enemy_kind.gd', 'enemy.gd'],
+        },
+        {
+          ad: 'Dalgalar',
+          m: "Üretici her dalgada daha çok düşman çıkarır. Dalga, bütün düşmanlar ölünce biter.\n\nDüşmanlar dört kapıdan geliyor. Kapılar [[Spawner]]'ın içindeki [[Marker2D]]'ler. Üretici sana yakın olan kapıyı seçmiyor, yani hiçbir düşman bir anda dibinde belirmiyor. Nereden geleceklerini bildiğin için de önceden yer seçebiliyorsun. İlerleyen dalgalarda düşmanlar biraz daha hızlı ve dayanıklı geliyor: [[speed_per_wave]] ve [[waves_per_extra_health]].",
+          k: [
+            'Düşmanlar oyuncunun üstünde doğmuyor',
+            'Dalga sayısı arttıkça zorlaşıyor',
+            'Üretici skor ya da arayüz bilmiyor',
+          ],
+          kod: ['wave_spawner.gd'],
+        },
+        {
+          ad: 'Skor, rekor ve his',
+          m: "Skoru, can yazısını, oyun sonunu ve yeniden başlamayı arena script'i bağlar. Rekoru [[user://]] altına kaydet. Kamerada **trauma** yöntemini kullan. Sarsıntı travmanın karesiyle arttığı için küçük vuruş hafif, büyük vuruş sert gelir.\n\nVurulan düşman bir an parlıyor, geri savruluyor ve ses çıkarıyor. Yedi ses [[assets/sounds]] içinde hazır. Ateş sesi en çok duyacağın ses, bu yüzden en kısığı o.",
+          k: [
+            'Rekor oyunu kapatıp açınca duruyor',
+            'Kayıt dosyasını silince oyun çökmüyor',
+            'Her vuruşun görsel ve işitsel karşılığı var',
+            "Profiler'da 100 düşmanla 60 FPS gördün",
+          ],
+          kod: ['arena.gd', 'save_data.gd', 'shake_camera.gd', 'burst.gd', 'crosshair.gd'],
+        },
+        {
+          ad: 'Fıçılar ve büyücü',
+          m: "Oyunu şimdi bir kere sadece daire çizerek oyna. Yengeç ve Dev sana yetişemiyor, uzun süre hiç tehlikeye girmiyorsun. İki ekleme bunu değiştiriyor.\n\n**Büyücü** yaklaşınca duruyor ve ateş ediyor. Artık uzakta durmak da güvenli değil. Yeni script yok: [[enemy.gd]] içindeki [[shoot_range]] 0'dan büyükse o düşman ateş ediyor. Ateşten önce 0.4 saniye şişiyor, mermisi de yavaş. Gören oyuncu kaçabiliyor.\n\n**Fıçı** iki işe yarıyor. Dururken arkasına saklanabiliyorsun, kırınca içinden kalp çıkıyor. Canın azken siperini kırıp kalbi almak sana kalmış bir karar. Kırılan fıçılardan her dalgada sadece biri geri geliyor.",
+          k: [
+            'Büyücü sadece mage.tres ile eklendi',
+            'Büyücünün mermisinden bakıp kaçabiliyorsun',
+            'Mermi koduna dokunmadan fıçılar kırılıyor',
+            'Fıçının arkasında dururken mermi sana değmiyor',
+          ],
+          kod: ['barrel.gd', 'heart.gd', 'enemy.gd'],
+        },
+        {
+          ad: 'Dalga arasında seçim',
+          m: 'Her dalgadan sonra oyun duruyor ve dört yükseltmeden üçü çıkıyor. [[Upgrade]] kaynağı sadece üç şey söylüyor: başlık, oyuncunun hangi sayısı, ne kadar, en fazla kaç kere. Yeni yükseltme eklemek için kod yazmıyorsun, [[.tres]] dosyası ekliyorsun.\n\n[[get_tree().paused]] bütün oyunu durduruyor. Panel de dursaydı düğmeye basamazdın. Bu yüzden panelin **Process Mode** ayarı Always. Düğmeler ilk 0.4 saniye kapalı, çünkü oyuncu o sırada hâlâ ateş etmek için tıklıyor.\n\n[[limit]] ölçerek eklendi. Sınır yokken hep bıçak seçen oyuncu hiç ölmüyordu, hep seri el seçende de bekleme süresi sıfırın altına iniyordu. Sen de hep aynı yükseltmeyi seçerek üç oyun oyna. Biri öbürlerinden çok ileri gidiyorsa herkes onu seçer, sayısını azalt.',
+          k: [
+            'Oyun dururken panel çalışıyor',
+            'Ateş ederken yanlışlıkla yükseltme seçilmiyor',
+            'Her yükseltmeyi seçtiğin bir oyun oldu, hiçbiri açık ara en iyisi değil',
+          ],
+          kod: ['upgrade.gd', 'upgrade_panel.gd', 'player.gd', 'arena.gd'],
+        },
+      ],
+      kod: {
+        'player.gd': R`
 class_name Player
 extends CharacterBody2D
 
@@ -339,7 +978,7 @@ func _shoot() -> void:
 		bullet.rotation += (i - (bullet_count - 1) / 2.0) * BLADE_SPREAD
 		bullet_fired.emit(bullet)
 `,
-    'bullet.gd': R`
+        'bullet.gd': R`
 class_name Bullet
 extends Area2D
 
@@ -363,7 +1002,7 @@ func _on_body_entered(body: Node2D) -> void:
 		health.take_damage(damage)
 	queue_free()
 `,
-    'health_component.gd': R`
+        'health_component.gd': R`
 class_name HealthComponent
 extends Node
 ## Hit points for any scene. Knows nothing about its owner.
@@ -410,7 +1049,7 @@ func heal(amount: int) -> void:
 func is_in_grace() -> bool:
 	return _grace_left > 0.0
 `,
-    'enemy_kind.gd': R`
+        'enemy_kind.gd': R`
 class_name EnemyKind
 extends Resource
 ## Pure data. Create one .tres file per enemy type.
@@ -425,7 +1064,7 @@ extends Resource
 ## Which picture on the dungeon sheet.
 @export var frame: int = 110
 `,
-    'enemy.gd': R`
+        'enemy.gd': R`
 class_name Enemy
 extends CharacterBody2D
 
@@ -535,7 +1174,7 @@ func _on_died() -> void:
 	defeated.emit(kind.score)
 	queue_free()
 `,
-    'wave_spawner.gd': R`
+        'wave_spawner.gd': R`
 class_name WaveSpawner
 extends Node
 ## Sends waves through its gates. The gates are the Marker2D children.
@@ -596,7 +1235,7 @@ func _pick_kind() -> EnemyKind:
 	# Harder kinds unlock one by one as waves go up.
 	return kinds[randi() % mini(wave, kinds.size())]
 `,
-    'arena.gd': R`
+        'arena.gd': R`
 extends Node2D
 
 const BARREL := preload("res://scenes/barrel.tscn")
@@ -736,7 +1375,7 @@ func _update_score(points: int) -> void:
 	_score += points
 	%ScoreLabel.text = "Skor %d" % _score
 `,
-    'barrel.gd': R`
+        'barrel.gd': R`
 class_name Barrel
 extends StaticBody2D
 ## Cover while it stands, a heart when it breaks.
@@ -758,7 +1397,7 @@ func _on_died() -> void:
 	broken.emit(position)
 	queue_free()
 `,
-    'heart.gd': R`
+        'heart.gd': R`
 class_name Heart
 extends Area2D
 
@@ -775,7 +1414,7 @@ func _on_body_entered(body: Node2D) -> void:
 		taken.emit()
 		queue_free()
 `,
-    'burst.gd': R`
+        'burst.gd': R`
 class_name Burst
 extends CPUParticles2D
 ## Plays once, then removes itself.
@@ -785,7 +1424,7 @@ func _ready() -> void:
 	finished.connect(queue_free)
 	emitting = true
 `,
-    'upgrade.gd': R`
+        'upgrade.gd': R`
 class_name Upgrade
 extends Resource
 ## One choice between waves: which number of the player changes, by how much, how many times.
@@ -795,7 +1434,7 @@ extends Resource
 @export var amount: float = 0.0
 @export var limit: int = 3
 `,
-    'upgrade_panel.gd': R`
+        'upgrade_panel.gd': R`
 class_name UpgradePanel
 extends PanelContainer
 ## Stops the game, offers three upgrades, starts the game again.
@@ -857,7 +1496,7 @@ func _set_disabled(is_disabled: bool) -> void:
 	for button in _buttons:
 		button.disabled = is_disabled
 `,
-    'crosshair.gd': R`
+        'crosshair.gd': R`
 class_name Crosshair
 extends Sprite2D
 ## Replaces the mouse arrow while the game runs.
@@ -872,7 +1511,7 @@ func _process(_delta: float) -> void:
 func _exit_tree() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 `,
-    'save_data.gd': R`
+        'save_data.gd': R`
 class_name SaveData
 extends RefCounted
 ## Reads and writes the best score. Never trusts the file blindly.
@@ -896,7 +1535,7 @@ static func save_best(best: int) -> void:
 		return
 	file.store_string(JSON.stringify({"version": 1, "best": best}))
 `,
-    'shake_camera.gd': R`
+        'shake_camera.gd': R`
 class_name ShakeCamera
 extends Camera2D
 
@@ -915,33 +1554,205 @@ func _process(delta: float) -> void:
 	var strength := _trauma * _trauma * max_offset
 	offset = Vector2(randf_range(-1.0, 1.0), randf_range(-1.0, 1.0)) * strength
 `,
-  },
-  ek: ['Her beş dalgada bir gelen, iki farklı saldırısı olan bir patron', 'Beşinci bir yükseltme: bir şeyi artırırken başka bir şeyi azaltsın', 'Kısa bir dash: kaçarken hasar almazsın ama ateş de edemezsin', 'Son düşmanda kısa ağır çekim (Engine.time_scale)'] },
+      },
+      ek: [
+        'Her beş dalgada bir gelen, iki farklı saldırısı olan bir patron',
+        'Beşinci bir yükseltme: bir şeyi artırırken başka bir şeyi azaltsın',
+        'Kısa bir dash: kaçarken hasar almazsın ama ateş de edemezsin',
+        'Son düşmanda kısa ağır çekim (Engine.time_scale)',
+      ],
+    },
 
-{ id: 'zindan', ad: 'Zindan (roguelike)', renk: '#3a6fd8', bolum: 'a',
-  ozet: 'Her oyunda yeniden üretilen beş kat, sıra tabanlı savaş, karanlıkta keşif. En altta bir elmas var, onu al.',
-  ogren: ['Oyun mantığını görüntüden ayırmak', 'Tohumlu rastgelelik ve üretim', 'AStarGrid2D ve görüş alanı', 'Kendi otomatik testlerini yazmak', 'Eşyalarla oyuncuya karar bırakmak'],
-  tus: [['move_left', 'A, Sol ok'], ['move_right', 'D, Sağ ok'], ['move_up', 'W, Yukarı ok'], ['move_down', 'S, Aşağı ok'], ['wait_turn', 'Boşluk'], ['use_potion', '1'], ['use_scroll', '2']],
-  sahne: { 'game.tscn': ['Game', 'Node2D', { script: 'game.gd' }, [
-    ['Board', 'Node2D', { script: 'board.gd', scale: [3, 3], physics_interpolation_mode: 2, not: 'Scale (3, 3), Physics Interpolation: Off' }, [['Camera', 'Camera2D', { position_smoothing_enabled: true, not: 'Position Smoothing açık' }]]],
-    ['HUD', 'CanvasLayer', {}, [['StatsLabel', 'Label', yazi({ position: [14, 8] })], ['PackLabel', 'Label', yazi({ offset_left: 460, offset_top: 8, offset_right: 946, offset_bottom: 40, horizontal_alignment: 2 })], ['LogLabel', 'Label', yazi({ offset_left: 14, offset_top: 400, offset_right: 946, offset_bottom: 530, vertical_alignment: 2 })], ['EndLabel', 'Label', yazi({ offset_top: 120, offset_right: 960, offset_bottom: 230, horizontal_alignment: 1 })]]],
-    ['Sounds', 'Node', {}, [['Hit', -6], ['Hurt', 0], ['Defeat', -4], ['Item', -2], ['Fire', 0], ['Stairs', -2], ['Lose', 0], ['Win', 0]].map(([a, db]) => [a, 'AudioStreamPlayer', { stream: { dosya: ZSES[a] }, volume_db: db, max_polyphony: 3, not: `Stream: ${ZSES[a]}, Volume dB ${db}, Max Polyphony 3` }])]]] },
-  kaynak: {
-    'bat.tres': ['monster_kind.gd', { title: 'Yarasa', health: 4, power: 2, first_floor: 1, wander_chance: 0.4, turns_per_step: 1, picture: 120 }],
-    'ghost.tres': ['monster_kind.gd', { title: 'Hayalet', health: 9, power: 2, first_floor: 1, wander_chance: 0.0, turns_per_step: 1, picture: 121 }],
-    'demon.tres': ['monster_kind.gd', { title: 'İblis', health: 17, power: 7, first_floor: 2, wander_chance: 0.0, turns_per_step: 2, picture: 110 }],
-  },
-  adim: [
-    { ad: 'Harita üret', m: 'Üretici ekranı, node\'u, tuşu bilmez. Tohum alır, harita döndürür. Aynı tohum her zaman aynı haritayı verir. "37 numaralı tohumda çıkmaz var" diye bir hata gelirse o haritayı hemen açıp bakarsın, kayıt dosyasına da bütün haritayı yazman gerekmez.\n\n[[can_see()]] 6. adımda lazım olacak, şimdilik geç.', k: ['Aynı tohum aynı haritayı veriyor', 'Bütün odalara ulaşılabiliyor', 'Odalar birbirine binmiyor'], kod: ['dungeon_map.gd', 'dungeon_generator.gd'] },
-    { ad: 'Önce testi yaz', m: 'Her değişiklikten sonra 200 haritayı elle gezemezsin, aşağıdaki script bunu oyunu açmadan yapar. Önce projeyi editörde bir kez aç ki Godot [[class_name]] adlarını tanısın. Sonra terminalde proje klasöründe: [[godot --headless -s tests/run_tests.gd]]. [[godot]] komutu bulunamazsa Godot.exe\'nin tam yolunu ver, PowerShell\'de şöyle: [[& "C:\\Program Files\\Godot\\Godot.exe" --headless -s tests/run_tests.gd]]', k: ['Testler geçiyor', 'Üreticiyi bilerek bozunca test yakalıyor', 'Kendin bir test daha ekledin'], kod: ['tests/run_tests.gd'] },
-    { ad: 'Kuralları yaz', m: 'Hareket, saldırı, eşya, merdiven ve canavar turu [[GameModel]] içinde. Onu node yapmadık ki sahne açmadan test edebilesin, kaydı da küçük kalsın.\n\nÖnce sadece yürümeyi, saldırıyı ve canavar turunu yaz. Görüş alanı 6. adımda, eşyalar 7. adımda geliyor.', k: ['Duvara yürümek tur harcamıyor', 'Canavarlar en kısa yoldan geliyor, üst üste binmiyor', 'Ölünce oyun yeni hamle kabul etmiyor'], kod: ['actor.gd', 'game_model.gd'] },
-    { ad: 'Görüntüyü bağla', m: 'Tahta sadece modele bakıp çizer, kural bilmez. Yarın [[_draw]] yerine TileMapLayer ve Sprite2D koyarsan kurallara dokunmazsın. F5 oyunu açsın diye FileSystem\'de [[game.tscn]] üstüne sağ tıkla → Ana Sahne olarak ayarla (Set as Main Scene).\n\nPencere ayarı: Proje Ayarları → Görüntüle → Pencere (Display → Window), boyut 960×540, Stretch Mode [[canvas_items]].\n\nModelde herkes bir anda kare değiştiriyor. Ekranda ise yeni kareye kayarak gidiyor, çünkü tahta her karakterin çizildiği yeri [[_shown]] içinde ayrı tutuyor. Vurunca öne atılmak ve uçan hasar sayısı da burada. Hepsi görüntü, kurallar bunlardan haberdar değil.', k: ['board.gd modeli hiç değiştirmiyor', 'Kuralı bozmadan kayma hızını değiştirebildin', 'Mesaj günlüğü son olayları gösteriyor'], kod: ['board.gd', 'game.gd'] },
-    { ad: 'Kaydet ve canavarları ayır', m: 'Harita tohumdan üretildiği için bütün katı kaydetmene gerek yok: tohum, kat, can, güç ve çantadakiler yetiyor. Oyun her katın başında kaydediyor. Ölünce kayıt siliniyor.\n\nÜç canavar da aynı kodla çalışıyor, onları ayıran şey [[MonsterKind]] dosyalarındaki sayılar:\n\n- **Yarasa** zayıf ama arada rastgele uçuyor, nereye gideceği belli olmuyor.\n- **Hayalet** dümdüz üstüne geliyor.\n- **İblis** çok sert vuruyor ama iki turda bir hareket ediyor. Vur, bir adım geri çekil, tekrar vur.', k: ['Oyunu kapatıp aynı kattan devam ettin', 'Bozuk kayıt dosyası oyunu çökertmiyor', 'İblisi hiç hasar almadan yendin', 'Dördüncü bir canavarı .tres dosyasıyla ekledin'], kod: ['monster_kind.gd', 'dungeon_save.gd'] },
-    { ad: 'Karanlık', m: 'Bütün harita baştan görünürse gidilecek yer bellidir: merdiven. Keşfedecek bir şey kalmaz.\n\n[[can_see()]] iki kare arasına bir çizgi çekiyor, arada duvar varsa görmüyorsun. [[visible_cells]] şu an gördüklerin, [[explored_cells]] daha önce gördüklerin. Eski yerler koyu çiziliyor, oradaki canavarlar çizilmiyor.\n\nCanavarlar da seni görene kadar uyuyor. Uyandıkları turda kıpırdamıyorlar, yani görmediğin bir şeyden hasar almıyorsun.', k: ['Köşeyi dönmeden arkası görünmüyor', 'Gezdiğin yerler koyu ama ekranda kalıyor', 'Hiç görmediğin bir canavar sana vurmuyor'], kod: ['dungeon_map.gd', 'game_model.gd'] },
-    { ad: 'Seçim bırakan eşyalar', m: 'İlk halinde iksir üstüne basınca içiliyordu ve karakter hiç güçlenmiyordu. Ölçtük: merdivene koşan oyuncu 3. kata, herkesle savaşan 2. kata iniyordu. Yani en iyi oyun, oyunu oynamamaktı.\n\n- **İksir** artık çantada. Ne zaman içeceğine sen karar veriyorsun, içmek de bir tur harcıyor.\n- **Ateş parşömeni** gördüğün bütün canavarları yakıyor. Tek canavara harcarsan kalabalıkta elin boş kalır.\n- **Sandık** her katta bir tane, canını ve gücünü kalıcı artırıyor. Onu aramak tehlikeli ama aramadan inersen alt katlar çok sert.\n\nSayıları değiştirdikten sonra iki şekilde de oyna: bir kere sadece merdiveni ara, bir kere her odayı gez. Gezmek daha iyi sonuç vermeli ama garanti olmamalı.', k: ['Bir iksiri tam zamanında içtiğin bir oyun oldu', 'Parşömeni kalabalığa sakladın', 'Koşarak inen oyuncu gezen oyuncudan daha çok ölüyor'], kod: ['game_model.gd', 'game.gd'] },
-  ],
-  kod: {
-    'dungeon_map.gd': R`
+    {
+      id: 'zindan',
+      ad: 'Zindan (roguelike)',
+      renk: '#3a6fd8',
+      bolum: 'a',
+      ozet: 'Her oyunda yeniden üretilen beş kat, sıra tabanlı savaş, karanlıkta keşif. En altta bir elmas var, onu al.',
+      ogren: [
+        'Oyun mantığını görüntüden ayırmak',
+        'Tohumlu rastgelelik ve üretim',
+        'AStarGrid2D ve görüş alanı',
+        'Kendi otomatik testlerini yazmak',
+        'Eşyalarla oyuncuya karar bırakmak',
+      ],
+      tus: [
+        ['move_left', 'A, Sol ok'],
+        ['move_right', 'D, Sağ ok'],
+        ['move_up', 'W, Yukarı ok'],
+        ['move_down', 'S, Aşağı ok'],
+        ['wait_turn', 'Boşluk'],
+        ['use_potion', '1'],
+        ['use_scroll', '2'],
+      ],
+      sahne: {
+        'game.tscn': [
+          'Game',
+          'Node2D',
+          { script: 'game.gd' },
+          [
+            [
+              'Board',
+              'Node2D',
+              {
+                script: 'board.gd',
+                scale: [3, 3],
+                physics_interpolation_mode: 2,
+                not: 'Scale (3, 3), Physics Interpolation: Off',
+              },
+              [['Camera', 'Camera2D', { position_smoothing_enabled: true, not: 'Position Smoothing açık' }]],
+            ],
+            [
+              'HUD',
+              'CanvasLayer',
+              {},
+              [
+                ['StatsLabel', 'Label', yazi({ position: [14, 8] })],
+                [
+                  'PackLabel',
+                  'Label',
+                  yazi({
+                    offset_left: 460,
+                    offset_top: 8,
+                    offset_right: 946,
+                    offset_bottom: 40,
+                    horizontal_alignment: 2,
+                  }),
+                ],
+                [
+                  'LogLabel',
+                  'Label',
+                  yazi({
+                    offset_left: 14,
+                    offset_top: 400,
+                    offset_right: 946,
+                    offset_bottom: 530,
+                    vertical_alignment: 2,
+                  }),
+                ],
+                [
+                  'EndLabel',
+                  'Label',
+                  yazi({ offset_top: 120, offset_right: 960, offset_bottom: 230, horizontal_alignment: 1 }),
+                ],
+              ],
+            ],
+            [
+              'Sounds',
+              'Node',
+              {},
+              [
+                ['Hit', -6],
+                ['Hurt', 0],
+                ['Defeat', -4],
+                ['Item', -2],
+                ['Fire', 0],
+                ['Stairs', -2],
+                ['Lose', 0],
+                ['Win', 0],
+              ].map(([a, db]) => [
+                a,
+                'AudioStreamPlayer',
+                {
+                  stream: { dosya: ZSES[a] },
+                  volume_db: db,
+                  max_polyphony: 3,
+                  not: `Stream: ${ZSES[a]}, Volume dB ${db}, Max Polyphony 3`,
+                },
+              ]),
+            ],
+          ],
+        ],
+      },
+      kaynak: {
+        'bat.tres': [
+          'monster_kind.gd',
+          { title: 'Yarasa', health: 4, power: 2, first_floor: 1, wander_chance: 0.4, turns_per_step: 1, picture: 120 },
+        ],
+        'ghost.tres': [
+          'monster_kind.gd',
+          {
+            title: 'Hayalet',
+            health: 9,
+            power: 2,
+            first_floor: 1,
+            wander_chance: 0.0,
+            turns_per_step: 1,
+            picture: 121,
+          },
+        ],
+        'demon.tres': [
+          'monster_kind.gd',
+          { title: 'İblis', health: 17, power: 7, first_floor: 2, wander_chance: 0.0, turns_per_step: 2, picture: 110 },
+        ],
+      },
+      adim: [
+        {
+          ad: 'Harita üret',
+          m: 'Üretici ekranı, node\'u, tuşu bilmez. Tohum alır, harita döndürür. Aynı tohum her zaman aynı haritayı verir. "37 numaralı tohumda çıkmaz var" diye bir hata gelirse o haritayı hemen açıp bakarsın, kayıt dosyasına da bütün haritayı yazman gerekmez.\n\n[[can_see()]] 6. adımda lazım olacak, şimdilik geç.',
+          k: ['Aynı tohum aynı haritayı veriyor', 'Bütün odalara ulaşılabiliyor', 'Odalar birbirine binmiyor'],
+          kod: ['dungeon_map.gd', 'dungeon_generator.gd'],
+        },
+        {
+          ad: 'Önce testi yaz',
+          m: 'Her değişiklikten sonra 200 haritayı elle gezemezsin, aşağıdaki script bunu oyunu açmadan yapar. Önce projeyi editörde bir kez aç ki Godot [[class_name]] adlarını tanısın. Sonra terminalde proje klasöründe: [[godot --headless -s tests/run_tests.gd]]. [[godot]] komutu bulunamazsa Godot.exe\'nin tam yolunu ver, PowerShell\'de şöyle: [[& "C:\\Program Files\\Godot\\Godot.exe" --headless -s tests/run_tests.gd]]',
+          k: ['Testler geçiyor', 'Üreticiyi bilerek bozunca test yakalıyor', 'Kendin bir test daha ekledin'],
+          kod: ['tests/run_tests.gd'],
+        },
+        {
+          ad: 'Kuralları yaz',
+          m: 'Hareket, saldırı, eşya, merdiven ve canavar turu [[GameModel]] içinde. Onu node yapmadık ki sahne açmadan test edebilesin, kaydı da küçük kalsın.\n\nÖnce sadece yürümeyi, saldırıyı ve canavar turunu yaz. Görüş alanı 6. adımda, eşyalar 7. adımda geliyor.',
+          k: [
+            'Duvara yürümek tur harcamıyor',
+            'Canavarlar en kısa yoldan geliyor, üst üste binmiyor',
+            'Ölünce oyun yeni hamle kabul etmiyor',
+          ],
+          kod: ['actor.gd', 'game_model.gd'],
+        },
+        {
+          ad: 'Görüntüyü bağla',
+          m: "Tahta sadece modele bakıp çizer, kural bilmez. Yarın [[_draw]] yerine TileMapLayer ve Sprite2D koyarsan kurallara dokunmazsın. F5 oyunu açsın diye FileSystem'de [[game.tscn]] üstüne sağ tıkla → Ana Sahne olarak ayarla (Set as Main Scene).\n\nPencere ayarı: Proje Ayarları → Görüntüle → Pencere (Display → Window), boyut 960×540, Stretch Mode [[canvas_items]].\n\nModelde herkes bir anda kare değiştiriyor. Ekranda ise yeni kareye kayarak gidiyor, çünkü tahta her karakterin çizildiği yeri [[_shown]] içinde ayrı tutuyor. Vurunca öne atılmak ve uçan hasar sayısı da burada. Hepsi görüntü, kurallar bunlardan haberdar değil.",
+          k: [
+            'board.gd modeli hiç değiştirmiyor',
+            'Kuralı bozmadan kayma hızını değiştirebildin',
+            'Mesaj günlüğü son olayları gösteriyor',
+          ],
+          kod: ['board.gd', 'game.gd'],
+        },
+        {
+          ad: 'Kaydet ve canavarları ayır',
+          m: 'Harita tohumdan üretildiği için bütün katı kaydetmene gerek yok: tohum, kat, can, güç ve çantadakiler yetiyor. Oyun her katın başında kaydediyor. Ölünce kayıt siliniyor.\n\nÜç canavar da aynı kodla çalışıyor, onları ayıran şey [[MonsterKind]] dosyalarındaki sayılar:\n\n- **Yarasa** zayıf ama arada rastgele uçuyor, nereye gideceği belli olmuyor.\n- **Hayalet** dümdüz üstüne geliyor.\n- **İblis** çok sert vuruyor ama iki turda bir hareket ediyor. Vur, bir adım geri çekil, tekrar vur.',
+          k: [
+            'Oyunu kapatıp aynı kattan devam ettin',
+            'Bozuk kayıt dosyası oyunu çökertmiyor',
+            'İblisi hiç hasar almadan yendin',
+            'Dördüncü bir canavarı .tres dosyasıyla ekledin',
+          ],
+          kod: ['monster_kind.gd', 'dungeon_save.gd'],
+        },
+        {
+          ad: 'Karanlık',
+          m: 'Bütün harita baştan görünürse gidilecek yer bellidir: merdiven. Keşfedecek bir şey kalmaz.\n\n[[can_see()]] iki kare arasına bir çizgi çekiyor, arada duvar varsa görmüyorsun. [[visible_cells]] şu an gördüklerin, [[explored_cells]] daha önce gördüklerin. Eski yerler koyu çiziliyor, oradaki canavarlar çizilmiyor.\n\nCanavarlar da seni görene kadar uyuyor. Uyandıkları turda kıpırdamıyorlar, yani görmediğin bir şeyden hasar almıyorsun.',
+          k: [
+            'Köşeyi dönmeden arkası görünmüyor',
+            'Gezdiğin yerler koyu ama ekranda kalıyor',
+            'Hiç görmediğin bir canavar sana vurmuyor',
+          ],
+          kod: ['dungeon_map.gd', 'game_model.gd'],
+        },
+        {
+          ad: 'Seçim bırakan eşyalar',
+          m: 'İlk halinde iksir üstüne basınca içiliyordu ve karakter hiç güçlenmiyordu. Ölçtük: merdivene koşan oyuncu 3. kata, herkesle savaşan 2. kata iniyordu. Yani en iyi oyun, oyunu oynamamaktı.\n\n- **İksir** artık çantada. Ne zaman içeceğine sen karar veriyorsun, içmek de bir tur harcıyor.\n- **Ateş parşömeni** gördüğün bütün canavarları yakıyor. Tek canavara harcarsan kalabalıkta elin boş kalır.\n- **Sandık** her katta bir tane, canını ve gücünü kalıcı artırıyor. Onu aramak tehlikeli ama aramadan inersen alt katlar çok sert.\n\nSayıları değiştirdikten sonra iki şekilde de oyna: bir kere sadece merdiveni ara, bir kere her odayı gez. Gezmek daha iyi sonuç vermeli ama garanti olmamalı.',
+          k: [
+            'Bir iksiri tam zamanında içtiğin bir oyun oldu',
+            'Parşömeni kalabalığa sakladın',
+            'Koşarak inen oyuncu gezen oyuncudan daha çok ölüyor',
+          ],
+          kod: ['game_model.gd', 'game.gd'],
+        },
+      ],
+      kod: {
+        'dungeon_map.gd': R`
 class_name DungeonMap
 extends RefCounted
 ## Plain data describing one floor.
@@ -969,7 +1780,7 @@ func can_see(from: Vector2i, to: Vector2i) -> bool:
 			return false
 	return true
 `,
-    'dungeon_generator.gd': R`
+        'dungeon_generator.gd': R`
 class_name DungeonGenerator
 extends RefCounted
 ## Places random rooms and joins each one to the previous with a corridor.
@@ -1018,7 +1829,7 @@ static func _carve_corridor(map: DungeonMap, from: Vector2i, to: Vector2i) -> vo
 		map.floor_cells[cell] = true
 		cell.y += signi(to.y - cell.y)
 `,
-    'tests/run_tests.gd': R`
+        'tests/run_tests.gd': R`
 extends SceneTree
 ## Run with: godot --headless -s tests/run_tests.gd
 
@@ -1071,7 +1882,7 @@ func _count_reachable(map: DungeonMap) -> int:
 				frontier.append(next)
 	return seen.size()
 `,
-    'monster_kind.gd': R`
+        'monster_kind.gd': R`
 class_name MonsterKind
 extends Resource
 ## Pure data. Create one .tres file per monster type.
@@ -1087,7 +1898,7 @@ extends Resource
 ## Which picture on the dungeon sheet.
 @export var picture: int = 121
 `,
-    'actor.gd': R`
+        'actor.gd': R`
 class_name Actor
 extends RefCounted
 ## The player or a monster. A monster also has a kind.
@@ -1106,7 +1917,7 @@ func _init(p_cell: Vector2i, p_health: int, p_power: int, p_kind: MonsterKind = 
 	power = p_power
 	kind = p_kind
 `,
-    'game_model.gd': R`
+        'game_model.gd': R`
 class_name GameModel
 extends RefCounted
 ## All rules of the game. Has no nodes, so it can be tested and saved easily.
@@ -1388,7 +2199,7 @@ func _look_around() -> void:
 				visible_cells[cell] = true
 				explored_cells[cell] = true
 `,
-    'board.gd': R`
+        'board.gd': R`
 class_name Board
 extends Node2D
 ## Draws a GameModel. Never changes it.
@@ -1501,7 +2312,7 @@ func _on_floor_changed() -> void:
 	$Camera.position = Vector2(model.player.cell * CELL) + Vector2.ONE * CELL / 2.0
 	$Camera.reset_smoothing()
 `,
-    'game.gd': R`
+        'game.gd': R`
 extends Node2D
 
 const DIRECTIONS := {
@@ -1599,7 +2410,7 @@ func _on_finished(has_won: bool) -> void:
 		%EndLabel.text = "%d. katta öldün.\nEnter: yeni zindan" % _model.depth
 		$Sounds/Lose.play()
 `,
-    'dungeon_save.gd': R`
+        'dungeon_save.gd': R`
 class_name DungeonSave
 extends RefCounted
 ## Keeps the run between sessions. Never trusts the file blindly.
@@ -1628,41 +2439,210 @@ static func erase() -> void:
 	if FileAccess.file_exists(PATH):
 		DirAccess.remove_absolute(PATH)
 `,
-  },
-  ek: ['Envanter dersindeki modülü bağla, taşıyabildiğin eşya sınırlı olsun', 'Kapı ve anahtar (kilit çözülebilir mi? testini yaz)', 'Menzilli canavar: can_see hazır, onu kullan', 'Aynı günde herkese aynı zindan: tarihi tohum yap'] },
+      },
+      ek: [
+        'Envanter dersindeki modülü bağla, taşıyabildiğin eşya sınırlı olsun',
+        'Kapı ve anahtar (kilit çözülebilir mi? testini yaz)',
+        'Menzilli canavar: can_see hazır, onu kullan',
+        'Aynı günde herkese aynı zindan: tarihi tohum yap',
+      ],
+    },
 
-{ id: 'bitir', ad: 'Bitir', renk: '#b8860b', bolum: 'o',
-  ozet: 'Platform, arena ya da koloniden birini seçiyorsun. Başı ve sonu olan, donmayan, çift tıklayınca açılan bir oyun oluyor.',
-  ogren: ['Bir oyunu bitmiş yapan parçalar', 'Profiler ile en yavaş kareyi bulmak', 'Tek komutla dışa aktarmak', 'Yeni özellik eklememek'],
-  sahne: {
-    'colony.tscn': ['Colony', 'Control', { script: 'colony.gd', offset_right: 1152, offset_bottom: 648, theme: TEMA, not: 'Ana sahne. Theme: düğme renkleri burada, bütün düğmelere geçiyor' }, [
-      gok(), ['VillageView', 'Node2D', { tek: true, script: 'village_view.gd', position: [0, 456], not: 'Benzersiz ad, konum (0, 456)' }],
-      ['Night', 'ColorRect', { tek: true, offset_right: 1152, offset_bottom: 648, mouse_filter: 2, color: { ham: 'Color(0.06, 0.07, 0.18, 1)' }, modulate: { ham: 'Color(1, 1, 1, 0)' }, not: 'Benzersiz ad, bütün ekran, Mouse Filter: Ignore, Modulate saydam' }],
-      ['Menu', 'VBoxContainer', { tek: true, position: [40, 40], 'theme_override_constants/separation': 12, not: 'Benzersiz ad' }, [['Title', 'Label', { text: 'Küçük koloni', ...yazi({}, ''), tek: false }], ['GoalLabel', 'Label', { text: 'Kış 30 gün sonra geliyor. O güne kadar nehrin üstüne köprüyü kur.\nHerkesi doyur, köyü büyüt, fareleri kapıda tut.', ...yazi({}, ''), tek: false }], ['RecordLabel', 'Label', yazi()], ['StartButton', 'Button', { tek: true, text: 'Başla', not: 'Benzersiz ad' }]]],
-      ['Play', 'Control', { tek: true, offset_right: 1152, offset_bottom: 420, not: 'Benzersiz ad' }, [
-        ['StatsPanel', 'PanelContainer', { offset_left: 24, offset_top: 14, offset_right: 1128, offset_bottom: 62 }, [['StatsLabel', 'Label', yazi()]]],
-        ['PlanPanel', 'PanelContainer', { offset_left: 24, offset_top: 74, offset_right: 480, offset_bottom: 340 }, [['Rows', 'VBoxContainer', {}, [
-          ['WeatherLabel', 'Label', yazi()], ['RaidLabel', 'Label', yazi()],
-          ...[['Farmers'], ['Guards']].map(([a]) => [a + 'Row', 'HBoxContainer', {}, [[a + 'Label', 'Label', yazi({ custom_minimum_size: [150, 0] }, 'Benzersiz ad, en az 150 geniş')], ...[['Minus', '-'], ['Plus', '+']].map(([b, t]) => [a + b, 'Button', { tek: true, text: t, custom_minimum_size: [56, 40], not: 'Benzersiz ad, en az 56×40' }])]]),
-          ['WoodLabel', 'Label', yazi()], ['ForecastLabel', 'Label', yazi()]]]]],
-        ['BuildGrid', 'GridContainer', { columns: 2, offset_left: 600, offset_top: 74, offset_right: 1128, offset_bottom: 226, not: 'Columns: 2' }, ['Home', 'Bakery', 'Tower', 'Bridge'].map(a => [a + 'Button', 'Button', { tek: true, custom_minimum_size: [262, 72], not: 'Benzersiz ad, en az 262×72' }])],
-        ['DayButton', 'Button', { tek: true, text: 'Günü bitir', offset_left: 600, offset_top: 238, offset_right: 1128, offset_bottom: 290, not: 'Benzersiz ad' }],
-        ['MessageLabel', 'Label', yazi({ offset_left: 600, offset_top: 302, offset_right: 1128, offset_bottom: 336 })]]],
-      ['Result', 'VBoxContainer', { tek: true, position: [40, 40], 'theme_override_constants/separation': 12, not: 'Benzersiz ad' }, [['ResultLabel', 'Label', yazi()], ['BestLabel', 'Label', yazi()], ['AgainButton', 'Button', { tek: true, text: 'Yeniden başla', not: 'Benzersiz ad' }]]],
-      ['PerfMeter', 'Label', { script: 'perf_meter.gd', ...yazi({ position: [820, 606] }, ''), tek: false }],
-      ['Sounds', 'Node', {}, [['Click', 'hit.wav', -14], ['Build', 'stomp.wav', -4], ['Good', 'coin.wav', -6], ['Bad', 'hurt.wav', -2], ['Win', 'win.wav', 0], ['Lose', 'death.wav', 0]].map(([a, dosya, db]) => [a, 'AudioStreamPlayer', { stream: { dosya }, volume_db: db, not: `Stream: ${dosya}, Volume dB ${db}` }])],
-    ]],
-  },
-  adim: [
-    { ad: 'Birini seç', m: R`
+    {
+      id: 'bitir',
+      ad: 'Bitir',
+      renk: '#b8860b',
+      bolum: 'o',
+      ozet: 'Platform, arena ya da koloniden birini seçiyorsun. Başı ve sonu olan, donmayan, çift tıklayınca açılan bir oyun oluyor.',
+      ogren: [
+        'Bir oyunu bitmiş yapan parçalar',
+        'Profiler ile en yavaş kareyi bulmak',
+        'Tek komutla dışa aktarmak',
+        'Yeni özellik eklememek',
+      ],
+      sahne: {
+        'colony.tscn': [
+          'Colony',
+          'Control',
+          {
+            script: 'colony.gd',
+            offset_right: 1152,
+            offset_bottom: 648,
+            theme: TEMA,
+            not: 'Ana sahne. Theme: düğme renkleri burada, bütün düğmelere geçiyor',
+          },
+          [
+            gok(),
+            [
+              'VillageView',
+              'Node2D',
+              { tek: true, script: 'village_view.gd', position: [0, 456], not: 'Benzersiz ad, konum (0, 456)' },
+            ],
+            [
+              'Night',
+              'ColorRect',
+              {
+                tek: true,
+                offset_right: 1152,
+                offset_bottom: 648,
+                mouse_filter: 2,
+                color: { ham: 'Color(0.06, 0.07, 0.18, 1)' },
+                modulate: { ham: 'Color(1, 1, 1, 0)' },
+                not: 'Benzersiz ad, bütün ekran, Mouse Filter: Ignore, Modulate saydam',
+              },
+            ],
+            [
+              'Menu',
+              'VBoxContainer',
+              { tek: true, position: [40, 40], 'theme_override_constants/separation': 12, not: 'Benzersiz ad' },
+              [
+                ['Title', 'Label', { text: 'Küçük koloni', ...yazi({}, ''), tek: false }],
+                [
+                  'GoalLabel',
+                  'Label',
+                  {
+                    text: 'Kış 30 gün sonra geliyor. O güne kadar nehrin üstüne köprüyü kur.\nHerkesi doyur, köyü büyüt, fareleri kapıda tut.',
+                    ...yazi({}, ''),
+                    tek: false,
+                  },
+                ],
+                ['RecordLabel', 'Label', yazi()],
+                ['StartButton', 'Button', { tek: true, text: 'Başla', not: 'Benzersiz ad' }],
+              ],
+            ],
+            [
+              'Play',
+              'Control',
+              { tek: true, offset_right: 1152, offset_bottom: 420, not: 'Benzersiz ad' },
+              [
+                [
+                  'StatsPanel',
+                  'PanelContainer',
+                  { offset_left: 24, offset_top: 14, offset_right: 1128, offset_bottom: 62 },
+                  [['StatsLabel', 'Label', yazi()]],
+                ],
+                [
+                  'PlanPanel',
+                  'PanelContainer',
+                  { offset_left: 24, offset_top: 74, offset_right: 480, offset_bottom: 340 },
+                  [
+                    [
+                      'Rows',
+                      'VBoxContainer',
+                      {},
+                      [
+                        ['WeatherLabel', 'Label', yazi()],
+                        ['RaidLabel', 'Label', yazi()],
+                        ...[['Farmers'], ['Guards']].map(([a]) => [
+                          a + 'Row',
+                          'HBoxContainer',
+                          {},
+                          [
+                            [
+                              a + 'Label',
+                              'Label',
+                              yazi({ custom_minimum_size: [150, 0] }, 'Benzersiz ad, en az 150 geniş'),
+                            ],
+                            ...[
+                              ['Minus', '-'],
+                              ['Plus', '+'],
+                            ].map(([b, t]) => [
+                              a + b,
+                              'Button',
+                              { tek: true, text: t, custom_minimum_size: [56, 40], not: 'Benzersiz ad, en az 56×40' },
+                            ]),
+                          ],
+                        ]),
+                        ['WoodLabel', 'Label', yazi()],
+                        ['ForecastLabel', 'Label', yazi()],
+                      ],
+                    ],
+                  ],
+                ],
+                [
+                  'BuildGrid',
+                  'GridContainer',
+                  {
+                    columns: 2,
+                    offset_left: 600,
+                    offset_top: 74,
+                    offset_right: 1128,
+                    offset_bottom: 226,
+                    not: 'Columns: 2',
+                  },
+                  ['Home', 'Bakery', 'Tower', 'Bridge'].map(a => [
+                    a + 'Button',
+                    'Button',
+                    { tek: true, custom_minimum_size: [262, 72], not: 'Benzersiz ad, en az 262×72' },
+                  ]),
+                ],
+                [
+                  'DayButton',
+                  'Button',
+                  {
+                    tek: true,
+                    text: 'Günü bitir',
+                    offset_left: 600,
+                    offset_top: 238,
+                    offset_right: 1128,
+                    offset_bottom: 290,
+                    not: 'Benzersiz ad',
+                  },
+                ],
+                [
+                  'MessageLabel',
+                  'Label',
+                  yazi({ offset_left: 600, offset_top: 302, offset_right: 1128, offset_bottom: 336 }),
+                ],
+              ],
+            ],
+            [
+              'Result',
+              'VBoxContainer',
+              { tek: true, position: [40, 40], 'theme_override_constants/separation': 12, not: 'Benzersiz ad' },
+              [
+                ['ResultLabel', 'Label', yazi()],
+                ['BestLabel', 'Label', yazi()],
+                ['AgainButton', 'Button', { tek: true, text: 'Yeniden başla', not: 'Benzersiz ad' }],
+              ],
+            ],
+            ['PerfMeter', 'Label', { script: 'perf_meter.gd', ...yazi({ position: [820, 606] }, ''), tek: false }],
+            [
+              'Sounds',
+              'Node',
+              {},
+              [
+                ['Click', 'hit.wav', -14],
+                ['Build', 'stomp.wav', -4],
+                ['Good', 'coin.wav', -6],
+                ['Bad', 'hurt.wav', -2],
+                ['Win', 'win.wav', 0],
+                ['Lose', 'death.wav', 0],
+              ].map(([a, dosya, db]) => [
+                a,
+                'AudioStreamPlayer',
+                { stream: { dosya }, volume_db: db, not: `Stream: ${dosya}, Volume dB ${db}` },
+              ]),
+            ],
+          ],
+        ],
+      },
+      adim: [
+        {
+          ad: 'Birini seç',
+          m: R`
 Üç adayın var:
 
 - **Platform oyunu:** Örneği "Platform oyunu" projesinde.
 - **Arena nişancı:** Örneği "Arena nişancı" projesinde.
 - **Küçük koloni:** Uygulamada oynadığın köyün büyütülmüş Godot hali, bütün kodu bu sayfada.
 
-En çok hangisini yeniden açmak istiyorsan onu seç, en havalı olanı değil. Sözünü [[README.md]] dosyasının ilk satırına yaz. Altına "olmayacaklar" listesini koy.`, k: ['Söz ve olmayacaklar listesi README.md içinde', 'Seçtiğin oyun F5 ile hatasız açılıyor'] },
-    { ad: 'Koloninin kuralları', m: R`
+En çok hangisini yeniden açmak istiyorsan onu seç, en havalı olanı değil. Sözünü [[README.md]] dosyasının ilk satırına yaz. Altına "olmayacaklar" listesini koy.`,
+          k: ['Söz ve olmayacaklar listesi README.md içinde', 'Seçtiğin oyun F5 ile hatasız açılıyor'],
+        },
+        {
+          ad: 'Koloninin kuralları',
+          m: R`
 Platform ya da arenayı seçtiysen bu adımı ve sonrakini geç.
 
 [[village.gd]] köyün bütün kurallarını tutuyor, ekranda ne göründüğünü bilmiyor. Üç iş var: tarla yemek veriyor, orman odun veriyor, bekçi fareleri durduruyor. Köprü bitince kazanıyorsun, 30 gün dolunca ya da köy aç kalınca kaybediyorsun.
@@ -1678,30 +2658,70 @@ Platform ya da arenayı seçtiysen bu adımı ve sonrakini geç.
 - **Bekçi koymayan** yaklaşık %55 kazanıyor.
 - **Hava ve fareye bakıp plan yapan** %85-90 kazanıyor.
 
-Fiyatlarla oynarsan bu dört oyuncuyu sen de dene. Aradaki fark kapanıyorsa kararların önemi azalmıştır.`, k: ['Ekrandaki tahmin ertesi gün hep doğru çıkıyor', 'Köprüye çok erken başlayıp kaybettiğin bir oyun oldu', 'Bir fiyatı değiştirip iki farklı planla yeniden denedin'], kod: ['village.gd'] },
-    { ad: 'Koloninin ekranı', m: R`
+Fiyatlarla oynarsan bu dört oyuncuyu sen de dene. Aradaki fark kapanıyorsa kararların önemi azalmıştır.`,
+          k: [
+            'Ekrandaki tahmin ertesi gün hep doğru çıkıyor',
+            'Köprüye çok erken başlayıp kaybettiğin bir oyun oldu',
+            'Bir fiyatı değiştirip iki farklı planla yeniden denedin',
+          ],
+          kod: ['village.gd'],
+        },
+        {
+          ad: 'Koloninin ekranı',
+          m: R`
 [[colony.tscn]]'yi kur ve ana sahne yap. Evleri, köylüleri ve nehri [[village_view.gd]] çiziyor, o da köye sadece bakıyor.
 
-Tarla sayısını artırınca bir köylü ormandan tarlaya yürüyor. Bekçiler solda, farelerin geldiği yerde duruyor. Baskın günü fareler sabahtan görünüyor, fırtınada yağmur yağıyor. Oyuncu yazıları okumadan da günün nasıl geçeceğini anlasın.`, k: ['Eksi ve artıya basınca köylüler yer değiştiriyor', 'Köprünün her parçası nehirde görünüyor', 'village_view.gd köyde hiçbir sayıyı değiştirmiyor'], kod: ['village_view.gd'] },
-    { ad: 'Başı ve sonu olsun', m: R`
+Tarla sayısını artırınca bir köylü ormandan tarlaya yürüyor. Bekçiler solda, farelerin geldiği yerde duruyor. Baskın günü fareler sabahtan görünüyor, fırtınada yağmur yağıyor. Oyuncu yazıları okumadan da günün nasıl geçeceğini anlasın.`,
+          k: [
+            'Eksi ve artıya basınca köylüler yer değiştiriyor',
+            'Köprünün her parçası nehirde görünüyor',
+            'village_view.gd köyde hiçbir sayıyı değiştirmiyor',
+          ],
+          kod: ['village_view.gd'],
+        },
+        {
+          ad: 'Başı ve sonu olsun',
+          m: R`
 Üç ekran lazım: **başlangıç**, **oyun**, **sonuç**. Sonuçtan yeniden oyuna dönülsün.
 
 Örnekte üçü de aynı sahnede duruyor, [[_show]] sadece birini görünür yapıyor. Yeniden başlayınca eski köyü temizlemeye çalışmıyoruz, yenisini kuruyoruz. Böylece dünden kalan bir sayı unutulmuyor.
 
-Sonuç ekranı en hızlı köprünü de yazıyor. [[colony_record.gd]] onu saklıyor, dosya yoksa ya da bozuksa oyun yine açılıyor.`, k: ['Oyunu fareyle baştan sona oynadın', 'Üç kez üst üste yeniden başlattın, her seferinde aynı sayılarla başladı', 'Hem kazanınca hem kaybedince sonuç ekranı geliyor'], kod: ['colony.gd', 'colony_record.gd'] },
-    { ad: 'Kapıyı kapat', m: R`
+Sonuç ekranı en hızlı köprünü de yazıyor. [[colony_record.gd]] onu saklıyor, dosya yoksa ya da bozuksa oyun yine açılıyor.`,
+          k: [
+            'Oyunu fareyle baştan sona oynadın',
+            'Üç kez üst üste yeniden başlattın, her seferinde aynı sayılarla başladı',
+            'Hem kazanınca hem kaybedince sonuç ekranı geliyor',
+          ],
+          kod: ['colony.gd', 'colony_record.gd'],
+        },
+        {
+          ad: 'Kapıyı kapat',
+          m: R`
 Bugünden sonra **yeni özellik yok**. Aklına gelen her şeyi olmayacaklar listesine yaz.
 
 Kalan işleri üçe ayır: oyunu bozanlar, oyuncuyu şaşırtanlar, güzel olurdu dediklerin. İlk grubu bitir, ikinciden üç tane seç, üçüncüye dokunma.
 
-Ses yoksa şimdi ekle: düğme, iyi haber, kötü haber. Üç ses yeter. Kenney'nin ücretsiz ses paketleri işini görür. Koloni örneğinde altı ses var, [[Sounds]] altında duruyorlar.`, k: ['Bilinen çökme kalmadı', 'Üç ses çalıyor', 'Listeye yazıp yapmadığın en az bir güzel fikir var'] },
-    { ad: 'Ölç, sonra hızlandır', m: R`
+Ses yoksa şimdi ekle: düğme, iyi haber, kötü haber. Üç ses yeter. Kenney'nin ücretsiz ses paketleri işini görür. Koloni örneğinde altı ses var, [[Sounds]] altında duruyorlar.`,
+          k: ['Bilinen çökme kalmadı', 'Üç ses çalıyor', 'Listeye yazıp yapmadığın en az bir güzel fikir var'],
+        },
+        {
+          ad: 'Ölç, sonra hızlandır',
+          m: R`
 [[perf_meter.gd]]'yi bir Label'a tak. Son bir saniyenin ortalama ve **en uzun** karesini yazıyor. En kalabalık yerde bak.
 
 En uzun kare 16,7 ms'yi geçiyorsa: Hata Ayıklayıcı (Debugger) → **Profiler** → Başlat (Start). Oyunu oynat, grafikte sivrilen yere tıkla. Altta o karede hangi fonksiyonun ne kadar sürdüğü yazar. En üsttekini düzelt, yeniden ölç.
 
-Geçmiyorsa hiçbir şeyi hızlandırma. Bu adım bitti.`, k: ['En kalabalık anda en uzun kareyi not ettin', 'Profiler\'da en pahalı fonksiyonun adını gördün', 'Bir şey değiştirdiysen öncesi ve sonrası yazılı'], kod: ['perf_meter.gd'] },
-    { ad: 'Dışarı çıkar', m: R`
+Geçmiyorsa hiçbir şeyi hızlandırma. Bu adım bitti.`,
+          k: [
+            'En kalabalık anda en uzun kareyi not ettin',
+            "Profiler'da en pahalı fonksiyonun adını gördün",
+            'Bir şey değiştirdiysen öncesi ve sonrası yazılı',
+          ],
+          kod: ['perf_meter.gd'],
+        },
+        {
+          ad: 'Dışarı çıkar',
+          m: R`
 Proje → Dışa Aktar'dan **Windows Desktop** ayarını ekle. İlk seferde "Oyununu dışarı çıkar" görevindeki adımlara bak.
 
 Ayar bir kez durunca pencereyi açmana gerek yok. Proje klasöründe terminal aç, [[build]] klasörünü oluştur ve şunu yaz:
@@ -1710,16 +2730,26 @@ Ayar bir kez durunca pencereyi açmana gerek yok. Proje klasöründe terminal a�
 
 Tırnak içindeki ad, dışa aktarma penceresindeki adla aynı olmalı. [[godot]] tanınmıyorsa Godot.exe'nin tam yolunu yaz.
 
-Ölçüm yazısını oyuncu görmesin: örnek, dışa aktarılan son sürümde kendini gizliyor.`, k: ['Oyun Godot kapalıyken açılıyor', 'Tek komutla yeni sürüm aldın', 'Ölçüm yazısı oyuncunun sürümünde görünmüyor'] },
-    { ad: 'Birine ver', m: R`
+Ölçüm yazısını oyuncu görmesin: örnek, dışa aktarılan son sürümde kendini gizliyor.`,
+          k: [
+            'Oyun Godot kapalıyken açılıyor',
+            'Tek komutla yeni sürüm aldın',
+            'Ölçüm yazısı oyuncunun sürümünde görünmüyor',
+          ],
+        },
+        {
+          ad: 'Birine ver',
+          m: R`
 Oyunu bir kişiye ver ve **ağzını açma**. İlk dakikada ne yaptığını yaz.
 
 Oyunu oynadıktan sonra ona "Bu oyun neyle ilgiliydi?" diye sor. Cevabı senin cümlene benziyorsa sözünü tutmuşsun. Benzemiyorsa ya oyunu ya cümleyi değiştir.
 
-En çok takıldığı **bir** yeri düzelt, sürümü [[1.0.0]] yap ve bırak. Bitti.`, k: ['Bir kişi yardımsız sona ulaştı', 'Oyunu kendi cümlesiyle anlattı', 'Sürüm 1.0.0'] },
-  ],
-  kod: {
-    'village.gd': R`
+En çok takıldığı **bir** yeri düzelt, sürümü [[1.0.0]] yap ve bırak. Bitti.`,
+          k: ['Bir kişi yardımsız sona ulaştı', 'Oyunu kendi cümlesiyle anlattı', 'Sürüm 1.0.0'],
+        },
+      ],
+      kod: {
+        'village.gd': R`
 class_name Village
 extends RefCounted
 ## Rules of the village. Knows nothing about buttons or labels.
@@ -1844,7 +2874,7 @@ func is_won() -> bool:
 func is_lost() -> bool:
 	return not is_won() and (people <= MIN_PEOPLE or day > LAST_DAY)
 `,
-    'village_view.gd': R`
+        'village_view.gd': R`
 class_name VillageView
 extends Node2D
 ## Draws the village. Reads the numbers, never changes them.
@@ -1957,7 +2987,7 @@ func _draw_picture(sheet: Texture2D, columns: int, cell: int, picture: int, at: 
 	var on_sheet := Vector2(picture % columns, picture / columns) * cell
 	draw_texture_rect_region(sheet, Rect2(at * SIZE, Vector2.ONE * SIZE), Rect2(on_sheet, Vector2.ONE * cell))
 `,
-    'colony.gd': R`
+        'colony.gd': R`
 class_name Colony
 extends Control
 ## Three screens and one village. Restarting means a new Village.
@@ -2135,7 +3165,7 @@ func _raid_text() -> String:
 func _weather(is_storm: bool) -> String:
 	return "fırtına" if is_storm else "güneş"
 `,
-    'colony_record.gd': R`
+        'colony_record.gd': R`
 class_name ColonyRecord
 extends RefCounted
 ## Remembers the earliest day the bridge was finished.
@@ -2161,7 +3191,7 @@ static func submit(day: int) -> bool:
 	file.set_value("record", "day", day)
 	return file.save(PATH) == OK
 `,
-    'perf_meter.gd': R`
+        'perf_meter.gd': R`
 class_name PerfMeter
 extends Label
 ## Average and longest frame of the last second. Hidden in release builds.
@@ -2196,20 +3226,72 @@ func _process(_delta: float) -> void:
 	_total = 0.0
 	_max = 0.0
 `,
-  },
-  ek: ['Tüccar: üç günde bir gelsin, yemeği odunla değiştirsin', 'Bölüm kaydı: köyü user:// altına yaz, ertesi gün devam et', 'Web sürümünü de al ve gizli bir itch.io sayfasına koy'] },
+      },
+      ek: [
+        'Tüccar: üç günde bir gelsin, yemeği odunla değiştirsin',
+        'Bölüm kaydı: köyü user:// altına yaz, ertesi gün devam et',
+        'Web sürümünü de al ve gizli bir itch.io sayfasına koy',
+      ],
+    },
 
-{ id: 'kendi', ad: 'Kendi oyunun', renk: '#b8860b', bolum: 'o',
-  ozet: 'Fikri senden çıkan küçük bir oyun. Bitecek ve başka biri de oynayabilecek.',
-  ogren: ['Kapsamı küçük tutmak', 'Bitirmek', 'Geri bildirimle düzeltmek', 'Dışa aktarma ve paylaşma'],
-  adim: [
-    { ad: 'Bir sayfalık tasarım', m: 'Üç cümle yaz: Oyuncu **ne yapıyor**, **neden zor**, **neden bir daha oynasın**? Sonra "ilk sürümde olmayacaklar" listesi yap, bu liste daha uzun olsun. Nereden başlayacağını bilmiyorsan uygulamadaki **Kendi oyunun** ekranında kurduğun mekanik birleşimini al.', k: ['Oyunu tek cümlede anlatabiliyorsun', 'Olmayacaklar listesi yazıldı'] },
-    { ad: 'Çirkin prototip', m: 'Sadece kutularla yap, ses ve menü ekleme. Şu an tek merak ettiğimiz **ana hareketin eğlenceli olup olmadığı**. Değilse daha çok özellik eklemek kurtarmaz. Hareketi değiştir ya da fikri bırak. Şimdi bırakırsan sadece bir haftan gider.', k: ['Bir arkadaşın kutularla oynadı ve bir kez daha denemek istedi'] },
-    { ad: 'Vertical slice', m: 'Oyunun **bir dakikasını** son haline getir: grafik, ses, menü, ölüm, yeniden başlama. Kalan her şeyin ne kadar süreceğini bu dilim söyler.', k: ['Bir dakikalık bölüm bitmiş bir oyun gibi görünüyor', 'Menü → oyun → sonuç → menü döngüsü çalışıyor', 'Ses seviyesi ayarı var ve kaydediliyor'] },
-    { ad: 'Çoğalt ve ayıkla', m: 'İçeriği veriyle ekle: yeni düşman = yeni [[.tres]], yeni bölüm = yeni sahne. Her çalışan adımda git kaydı at. Her hafta kodunu bir kez **okumak için** aç ve Refactor dersindeki kokuları ara.', k: ['Yeni içerik eklemek için script değiştirmen gerekmiyor', '200 satırı geçen script\'leri böldün', 'Bilinen çökme kalmadı'] },
-    { ad: 'İzle, sonra düzelt', m: 'En az üç kişiye ver ve **hiç konuşmadan** izle. Nerede durduklarını yaz. "Güzel olmuş" sözünden bir şey öğrenemezsin, ama iki kişi aynı yerde takılıyorsa orayı düzelt.', k: ['Üç kişi izlendi', 'En sık takılınan üç yer düzeltildi'] },
-    { ad: 'Dışa aktar', m: 'Proje → Dışa Aktar: şablonları indir, Windows ve Web ayarını ekle. Dışa aktarılan sürümü **başka bir bilgisayarda** dene. Dosya adlarında büyük/küçük harf farkı editörde çalışıp dışa aktarınca bozulabilir. İstersen itch.io\'ya önce gizli bir sayfa olarak yükle.', k: ['Dışa aktarılan oyun başka bir cihazda açıldı', 'user:// kaydı orada da çalışıyor'] },
-    { ad: 'Yabancı kod oku', m: 'github.com/godotengine/godot-demo-projects içindeki resmi örneklerden birini aç ve **üç geçişte** oku: önce scene tree ve signal\'ler, sonra tek bir olayın yolu, sonra kenar durumlar. Bir özelliğini değiştir ve çalıştır.', k: ['Bir projenin yapısını bir paragrafla anlattın', 'Yabancı bir projede bir davranışı değiştirdin', 'Beğendiğin bir fikri kendi oyununa taşıdın'] },
-  ], kod: {}, ek: [] },
-];
+    {
+      id: 'kendi',
+      ad: 'Kendi oyunun',
+      renk: '#b8860b',
+      bolum: 'o',
+      ozet: 'Fikri senden çıkan küçük bir oyun. Bitecek ve başka biri de oynayabilecek.',
+      ogren: ['Kapsamı küçük tutmak', 'Bitirmek', 'Geri bildirimle düzeltmek', 'Dışa aktarma ve paylaşma'],
+      adim: [
+        {
+          ad: 'Bir sayfalık tasarım',
+          m: 'Üç cümle yaz: Oyuncu **ne yapıyor**, **neden zor**, **neden bir daha oynasın**? Sonra "ilk sürümde olmayacaklar" listesi yap, bu liste daha uzun olsun. Nereden başlayacağını bilmiyorsan uygulamadaki **Kendi oyunun** ekranında kurduğun mekanik birleşimini al.',
+          k: ['Oyunu tek cümlede anlatabiliyorsun', 'Olmayacaklar listesi yazıldı'],
+        },
+        {
+          ad: 'Çirkin prototip',
+          m: 'Sadece kutularla yap, ses ve menü ekleme. Şu an tek merak ettiğimiz **ana hareketin eğlenceli olup olmadığı**. Değilse daha çok özellik eklemek kurtarmaz. Hareketi değiştir ya da fikri bırak. Şimdi bırakırsan sadece bir haftan gider.',
+          k: ['Bir arkadaşın kutularla oynadı ve bir kez daha denemek istedi'],
+        },
+        {
+          ad: 'Vertical slice',
+          m: 'Oyunun **bir dakikasını** son haline getir: grafik, ses, menü, ölüm, yeniden başlama. Kalan her şeyin ne kadar süreceğini bu dilim söyler.',
+          k: [
+            'Bir dakikalık bölüm bitmiş bir oyun gibi görünüyor',
+            'Menü → oyun → sonuç → menü döngüsü çalışıyor',
+            'Ses seviyesi ayarı var ve kaydediliyor',
+          ],
+        },
+        {
+          ad: 'Çoğalt ve ayıkla',
+          m: 'İçeriği veriyle ekle: yeni düşman = yeni [[.tres]], yeni bölüm = yeni sahne. Her çalışan adımda git kaydı at. Her hafta kodunu bir kez **okumak için** aç ve Refactor dersindeki kokuları ara.',
+          k: [
+            'Yeni içerik eklemek için script değiştirmen gerekmiyor',
+            "200 satırı geçen script'leri böldün",
+            'Bilinen çökme kalmadı',
+          ],
+        },
+        {
+          ad: 'İzle, sonra düzelt',
+          m: 'En az üç kişiye ver ve **hiç konuşmadan** izle. Nerede durduklarını yaz. "Güzel olmuş" sözünden bir şey öğrenemezsin, ama iki kişi aynı yerde takılıyorsa orayı düzelt.',
+          k: ['Üç kişi izlendi', 'En sık takılınan üç yer düzeltildi'],
+        },
+        {
+          ad: 'Dışa aktar',
+          m: "Proje → Dışa Aktar: şablonları indir, Windows ve Web ayarını ekle. Dışa aktarılan sürümü **başka bir bilgisayarda** dene. Dosya adlarında büyük/küçük harf farkı editörde çalışıp dışa aktarınca bozulabilir. İstersen itch.io'ya önce gizli bir sayfa olarak yükle.",
+          k: ['Dışa aktarılan oyun başka bir cihazda açıldı', 'user:// kaydı orada da çalışıyor'],
+        },
+        {
+          ad: 'Yabancı kod oku',
+          m: "github.com/godotengine/godot-demo-projects içindeki resmi örneklerden birini aç ve **üç geçişte** oku: önce scene tree ve signal'ler, sonra tek bir olayın yolu, sonra kenar durumlar. Bir özelliğini değiştir ve çalıştır.",
+          k: [
+            'Bir projenin yapısını bir paragrafla anlattın',
+            'Yabancı bir projede bir davranışı değiştirdin',
+            'Beğendiğin bir fikri kendi oyununa taşıdın',
+          ],
+        },
+      ],
+      kod: {},
+      ek: [],
+    },
+  ];
 })(typeof window !== 'undefined' ? window : globalThis);
