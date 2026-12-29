@@ -417,8 +417,8 @@ function renderLesson(L) {
   const not = [L.bos && (L.bos.ara || 'Boş sayfa görevi. Hazır kod yok, nasıl kuracağın sana kalmış.'), L.secmeli && 'Yan yolda bir ders. Atlarsan sonraki derslerde eksikliğini çekmezsin.', L.uzun && !GENIS.matches && 'Kodu uzun bir ders. Telefonda da olur ama bilgisayarda daha rahat edersin.'].filter(Boolean).map(x => `<p class="nott">${x}</p>`).join('') + (L.id === 'final' ? window.sozHtml(P) : '');
   main.innerHTML = YG.dersHtml({
     baslik: L.title, renk: CH_COL[L.ch] || 'var(--c-t)', geri: isX && !P.done[parent.id] ? 'ders-' + parent.id : geriYer, calis, not, bitti: !!P.done[L.id],
-    ustte: L.boss ? '<section class="band vis" id="vissec"><div id="vis"></div></section>' : '', soru: bil && !bilOk ? bilHtml(L) : '', ipucu: ipB, son: sonB,
-    menu: `${adimB}${defterB}${qaB}${bil && bilOk ? `<details class="konu band"><summary>Sence? <small>cevapladın, yine bak</small></summary><div class="bil" id="bil">${bilHtml(L, true)}</div></details>` : ''}<div class="acts"><button class="btn ghost" id="reset" type="button">${P.done[L.id] && !isX && !(K.G(P).st[L.id] & 2) ? 'Yıldız için baştan' : 'Baştan'}</button><button class="btn ghost" id="onceki" type="button" hidden>Önceki kodum</button></div><div class="confirm" id="cf" hidden></div><p class="bildirl"><a href="#bildir">${T('Bir şey bozuksa bildir')}</a></p>`,
+    ustte: L.boss ? '<section class="band vis" id="vissec"><div id="vis"></div></section>' : '', bil: !!bil, soru: bil && !bilOk ? bilHtml(L) : '', ipucu: ipB, son: sonB,
+    menu: `${adimB}${defterB}${qaB}${bil && bilOk ? `<details class="konu band"><summary>Sence? <small>cevapladın, yine bak</small></summary><div class="bil">${bilHtml(L, true)}</div></details>` : ''}<div class="acts"><button class="btn ghost" id="reset" type="button">${P.done[L.id] && !isX && !(K.G(P).st[L.id] & 2) ? 'Yıldız için baştan' : 'Baştan'}</button><button class="btn ghost" id="onceki" type="button" hidden>Önceki kodum</button></div><div class="confirm" id="cf" hidden></div><p class="bildirl"><a href="#bildir">${T('Bir şey bozuksa bildir')}</a></p>`,
     govde: sek ? `<div class="sekme" role="tablist">${sekB('g', 'Görev')}${sekB('k', 'Kod')}${!L.ust && visHtml ? sekB('d', 'Dene') : ''}</div>
       ${pane('g', (L.denetim ? gorevB + okuB : okuB + gorevB) + (L.ust ? visHtml : '') + dene2 + planB)}${pane('k', '<details class="ozgorev band" id="ozgorev"><summary></summary><div class="prose"></div></details>' + edB)}${visHtml && !L.ust ? pane('d', visHtml) : ''}`
       : `${!L.denetim ? okuB + gorevB : genis ? gorevB + okuB : gorevB}${L.kur ? '' : dene2}${planB}${L.kur ? visHtml + dene2 : ''}${L.ust ? visHtml : ''}${edB}${L.denetim && !genis ? okuB : ''}${L.ust || L.kur ? '' : visHtml}` });
@@ -439,7 +439,7 @@ function renderLesson(L) {
     save(); };
   let lastRes = null, visApi = null;
   if (L.oda) { ed.sona(); const k = $('.komutlar'); k.onmousedown = e => e.preventDefault(); k.onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.sil) ed.sil(); else ed.ekle(L.oda.kom[+b.dataset.p]); }; }
-  if (bil) bilBagla(L, nasYarim);
+  if (bil) bilBagla(L, nasYarim, bilOk);
   if (L.plan) planBagla(L, ed);
   if (L.vis && L.vis.ayar) L.vis.yaz = m => { const r = window.sabitYaz(ed.get(), m); ed.set(r.src); return r.eksik; };
   if (L.vis && L.vis.ab) L.vis.defter = {
@@ -577,23 +577,33 @@ function renderLesson(L) {
 }
 
 /* ---------- açılış bilmecesi: önce tahmin, sonra açıklama ve eldeki parça ---------- */
-function bilHtml(L, eski) {
+function bilHtml(L, eski, akis) { /* akis: örnek ayrı sayfada, burada tekrar gösterilmez */
   const N = (window.NASIL || {})[L.id], b = L.bilmece, c = (P.bil || {})[L.id], ok = c || P.done[L.id], op = b.o.map((o, i) => [o, i]); for (let i = 0; i < (L.id.length * 7 + L.id.charCodeAt(1)) % op.length; i++) op.push(op.shift());
   return `<h2>Sence?</h2><div class="prose">${b.s}</div>${b.kod ? `<pre class="kod">${editor.hl(b.kod)}</pre>` : ''}
     <div class="siklar metin">${op.map(([o, i]) => `<button type="button" data-i="${i}" ${ok ? 'disabled' : ''} class="${ok && !i ? 'ok' : ok && c === i + 1 ? 'no' : ''}">${o}</button>`).join('')}</div>
-    ${ok ? `<div class="aciklama"><div class="prose">${c === 1 ? '<p><b>Bildin.</b></p>' : c ? (b.n && b.n[c - 2] ? `<p class="neden">${b.n[c - 2]}</p>` : '<p><b>Böyle değilmiş.</b></p>') : ''}${b.a}</div></div>${N ? P.done[L.id] || eski ? YG.nasilHtml(N) : '' : b.parca ? `<div class="elde"><h3>Eline geçen parça</h3><pre class="kod">${editor.hl(b.parca)}</pre></div>` : ''}` : '<p class="muted"></p>'}`;
+    ${ok ? `<div class="aciklama"><div class="prose">${c === 1 ? '<p><b>Bildin.</b></p>' : c ? (b.n && b.n[c - 2] ? `<p class="neden">${b.n[c - 2]}</p>` : '<p><b>Böyle değilmiş.</b></p>') : ''}${b.a}</div></div>${N ? !akis && (P.done[L.id] || eski) ? YG.nasilHtml(N) : '' : b.parca ? `<div class="elde"><h3>Eline geçen parça</h3><pre class="kod">${editor.hl(b.parca)}</pre></div>` : ''}` : '<p class="muted"></p>'}`;
 }
-function bilBagla(L, yarim) {
+/* Bölümler arasında gezinti. gorevde: görev açık, bölümlere yalnızca geri okuyla dönülür; o sırada ilerleme kaydı değişmez. */
+function bilBagla(L, yarim, gorevde) {
   const h = $('#bil'); if (!h) return; /* bilmecesi olmayan ders */
-  const N = (window.NASIL || {})[L.id], bitti = () => { if (P.nas && P.nas[L.id]) { delete P.nas[L.id]; save(); } };
-  const adimda = i => { if ((P.nas || {})[L.id] === i) return; P.nas = Object.assign(P.nas || {}, { [L.id]: i }); save(); }; /* pencere ya da sayfa değişirse aynı adımdan sürer */
-  if (yarim) return YG.bildi(h, N, bitti, adimda, P.nas[L.id]);
-  if (!(P.bil || {})[L.id] && !P.done[L.id]) YG.konu(h, L, () => { h.innerHTML = bilHtml(L); }); /* önce konu anlatılır, sonra sorulur */
+  const N = (window.NASIL || {})[L.id], cevapli = () => !!((P.bil || {})[L.id] || P.done[L.id]); let don = null;
+  const adimda = i => { if (don || (P.nas || {})[L.id] === i) return; P.nas = Object.assign(P.nas || {}, { [L.id]: i }); save(); }; /* pencere ya da sayfa değişirse aynı adımdan sürer */
+  const goreve = () => { don = goreve; if (P.nas && P.nas[L.id]) { delete P.nas[L.id]; save(); } YG.goreve(h); YG.geri(gorevden); };
+  const gorevden = () => { YG.gorevden(h); if (GENIS.matches) YG.fon(L.ch, P); if (N) nasil(N.adim.length); else soru(); };
+  const konu = (sondan, ilk) => YG.konu(h, L, { bit: () => soru(), don, sondan, ilk });
+  const nasil = ilk => YG.nasil(h, N, { bit: goreve, adimda, ilk, geri: () => soru(), don });
+  const ileri = () => (N ? nasil(1) : goreve());
+  const soru = yeni => {
+    h.innerHTML = bilHtml(L, false, true); YG.geri(() => konu(true)); if (cevapli()) return YG.bildi(h, ileri, don, yeni);
+    YG.soruda(h);
+  };
   h.onclick = e => {
     const b = e.target.closest('.siklar button'); if (!b || b.disabled) return;
     P.bil = P.bil || {}; P.bil[L.id] = +b.dataset.i + 1; if (N) P.nas = Object.assign(P.nas || {}, { [L.id]: 1 }); save(); K.unlockAudio(); K.snd(b.dataset.i === '0' ? 'ok' : 'tik', 4);
-    h.innerHTML = bilHtml(L); return YG.bildi(h, N, bitti, adimda);
+    soru(true);
   };
+  YG.gorevKur(!gorevde);
+  if (gorevde) { don = goreve; YG.geri(gorevden); } else if (yarim) nasil(P.nas[L.id]); else konu(false, true); /* önce konu anlatılır, sonra sorulur */
 }
 /* ---------- boss planı: önce sen böl, sonra yaz ---------- */
 function planBagla(L, ed) {

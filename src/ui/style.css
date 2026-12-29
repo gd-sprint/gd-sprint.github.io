@@ -313,6 +313,7 @@ body:has(.yd-ust) #top{display:none}body:has(.yd-ust) main{padding-top:calc(60px
 .yd #vis:has(>.stage){display:flex;flex-wrap:wrap;gap:10px;align-items:center}.yd #vis:has(>.stage)>*{flex:0 0 100%}.yd #vis:has(>.stage)>.vnote{order:3;margin:0}.yd #vis:has(>.stage)>.gpad{flex:1 1 auto;margin:0}.yd #vis:has(>.stage)>.pad{flex:0 1 auto}.yd #vis:has(>.stage)>.pad .btn{min-height:56px}
 /* telefonda kısayollar hep kodun hemen üstünde durur, kod kaydıkça tepeye yapışır */
 @media(max-width:700px){.yd .edbar{top:calc(56px + var(--ust))}.yd .sek .edbar,.yd.sek .edbar{top:calc(118px + var(--ust))}.yd.yaz .edbar{top:var(--ust);padding-top:0}.yaz .yd-ust{visibility:visible;height:var(--ust);min-height:0;overflow:hidden;padding-block:0}.yaz .yd-ust>*{visibility:hidden}}
+.yd-ust #ydgeri{margin:0 -4px 0 -10px;color:var(--ink)}.bil [data-don]{justify-content:center;text-align:center}.bil>[data-don]{width:100%;margin:10px 0 0;min-height:52px}.bil>h2{outline:0}
 .konusu h2 small{font:500 16px var(--el);color:var(--muted);margin-left:6px}.konusu h2{outline:0}.konusu h4{font:600 18px var(--el);margin:22px 0 6px}.konusu .prose pre{margin:12px 0}
 @media(min-width:701px){.yd .edbar{top:calc(56px + var(--ust))}.yd .ekrun{display:none}.yd .sek .edbar{top:calc(118px + var(--ust))}}
 /* yan tutulan telefon: yükseklik az, sekmeler sayfayla kayar, yazarken üst ve alt çubuk çekilir */
