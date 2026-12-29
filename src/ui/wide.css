@@ -27,9 +27,9 @@ main>.ye-ilk{grid-area:1/1/-1/2;align-self:start;width:100%;max-width:none;margi
 
 /* ders: tahmin sorusu oyun dünyasının üstünde duran bir kart */
 .yd-ust{padding-inline:24px}.yd-fon{position:fixed;inset:56px 0 0;overflow:hidden}.yd-fon canvas{position:absolute;left:0;bottom:0;width:100%;image-rendering:pixelated}
-.genis:has(>#bil){position:relative;min-height:calc(100dvh - 60px);display:flex;flex-direction:column;align-items:center;max-width:none;padding:clamp(20px,7vh,84px) 32px 150px}
-.genis:has(>#bil)>:not(.yd-ust,.yd-fon,.yd-sayfa,.yd-son){position:relative;z-index:1;width:100%;max-width:820px;margin:0}
-.genis:has(>#bil)>h1{background:var(--cb);color:#fff;border-radius:20px 20px 0 0;padding:16px 32px 18px;font-size:28px}.genis:has(>#bil)>.yd-not{background:var(--yuz);padding:12px 32px 0}
+.genis:has(>#bil:not([hidden])){position:relative;min-height:calc(100dvh - 60px);display:flex;flex-direction:column;align-items:center;max-width:none;padding:clamp(20px,7vh,84px) 32px 150px}
+.genis:has(>#bil:not([hidden]))>:not(.yd-ust,.yd-fon,.yd-sayfa,.yd-son){position:relative;z-index:1;width:100%;max-width:820px;margin:0}
+.genis:has(>#bil:not([hidden]))>h1{background:var(--cb);color:#fff;border-radius:20px 20px 0 0;padding:16px 32px 18px;font-size:28px}.genis:has(>#bil:not([hidden]))>.yd-not{background:var(--yuz);padding:12px 32px 0}
 .genis>#bil.band{background:var(--yuz);border-radius:0 0 20px 20px;padding:24px 32px 30px;box-shadow:inset 0 -6px 0 var(--line)}.genis>#bil .prose{font-size:19px}
 .genis>#bil .siklar{counter-reset:sik}.genis>#bil .siklar button{display:flex;align-items:center;gap:14px}.genis>#bil .siklar button::before{counter-increment:sik;content:counter(sik);flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--soft);color:var(--muted);font:600 15px/1 var(--el)}
 
