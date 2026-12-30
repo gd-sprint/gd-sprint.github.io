@@ -73,6 +73,14 @@
   navigator.serviceWorker.addEventListener('controllerchange', () => {
     if (yenile) location.reload();
   });
+  /* Sayfa yenilendiyse eski sw.js zaten inmiş yeni sürümü vermiştir: o zaman şerit çıkmaz, yeni sw.js de sessizce geçer */
+  const guncelMi = () =>
+    new Promise(ok => {
+      const k = new MessageChannel();
+      k.port1.onmessage = e => ok(!!e.data);
+      setTimeout(ok, 2000, false);
+      navigator.serviceWorker.controller.postMessage('hangi', [k.port2]);
+    });
   addEventListener('load', async () => {
     if (root.IlkPaket) await root.IlkPaket.inince();
     let r;
@@ -95,11 +103,16 @@
         if (!r.waiting) return location.reload();
         /* öbür sekme yeni sürüme geçmiş */ yenile = true;
         r.waiting.postMessage('gec');
+        /* eski sw.js yerini hemen bırakmazsa da yenilenen sayfa yeni sürümle açılır */
+        setTimeout(() => location.reload(), 1500);
       };
       p.append(b);
       document.getElementById('top').after(p);
     };
-    if (r.waiting) haber(r.waiting);
+    if (r.waiting) {
+      if (navigator.serviceWorker.controller && (await guncelMi())) r.waiting && r.waiting.postMessage('gec');
+      else haber(r.waiting);
+    }
     r.addEventListener('updatefound', () => {
       const w = r.installing;
       w.addEventListener('statechange', () => {
