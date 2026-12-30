@@ -551,6 +551,7 @@
     suz(P, ALAN, ['done', 'code', 'hints', 'extra', 'step']);
     if (!sayi(P.t)) P.t = 0;
     if (!metin(P.last)) P.last = null;
+    if (P.sifir !== undefined && !(sayi(P.sifir) && P.sifir > 0)) delete P.sifir;
     if (P.oda && !(nesne(P.oda) && metin(P.oda.s) && sayi(P.oda.t))) delete P.oda;
     if (P.soz && !(nesne(P.soz) && metin(P.soz.s) && sayi(P.soz.t))) delete P.soz;
     if (P.deney !== undefined) {
@@ -728,8 +729,21 @@
         g.daily = h.daily;
     }
     x.t = Math.max(a.t || 0, b.t || 0);
+    if (a.sifir || b.sifir) x.sifir = Math.max(a.sifir || 0, b.sifir || 0);
     return x;
   }
+  /* Ayarlar'daki "İlerlemeyi sıfırla": boş bir kayıt verir, yalnızca ayarlar kalır.
+     sifir: sıfırlama anı. Sıfırlamadan habersiz bir sekme eski ilerlemeyi geri getirmesin. */
+  function sifirla(P, simdi) {
+    const y = { v: 1, done: {}, code: {}, hints: {}, extra: {}, step: {}, last: null, t: simdi, sifir: simdi },
+      g = G(P),
+      h = G(y);
+    if (P.ad) y.ad = P.ad;
+    for (const k of ['mute', 'ses', 'efekt', 'titre', 'tour']) if (g[k] !== undefined) h[k] = g[k];
+    return y;
+  }
+  /* Kendiliğinden birleşen iki kayıttan biri daha sonra sıfırlandıysa yalnızca o geçerlidir, değilse null */
+  const sifirli = (a, b) => ((a.sifir || 0) === (b.sifir || 0) ? null : (a.sifir || 0) > (b.sifir || 0) ? a : b);
 
   /* ---------- Kendi oyunun: ayrı derslerde yazılmış betikleri tek karakterde çalıştırır ----------
    Her betik kendi Sim'inde aynı durumdan bir kare ilerler; o karede kontrol kimdeyse (geri tepme > dash > duvar > zıplama)
@@ -1283,6 +1297,8 @@
     skin,
     merge,
     temizle,
+    sifirla,
+    sifirli,
     deney,
     deneyA,
     deneyYaz,

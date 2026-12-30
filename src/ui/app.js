@@ -63,7 +63,7 @@
       if (taban) {
         K.G(P);
         K.G(o);
-        P = K.merge(o, P, (o.t || 0) >= (P.t || 0), true);
+        P = K.sifirli(o, P) || K.merge(o, P, (o.t || 0) >= (P.t || 0), true);
       } else P = o;
     }
   } catch (e) {
@@ -112,6 +112,12 @@
     window.adGecir(o);
     K.G(P);
     K.G(o);
+    const son = K.sifirli(P, o);
+    if (son) {
+      if (son === o) yerlestir(o);
+      taban = m;
+      return son === o ? true : 'eski';
+    }
     const r = K.merge(P, o, yeniMi, true);
     for (const id in o.code)
       if (P.code[id] === t[id]) r.code[id] = o.code[id];
@@ -121,8 +127,15 @@
     return true;
   }
   window.addEventListener('storage', e => {
-    if (e.key !== KEY || !e.newValue || e.newValue === taban || !katil(e.newValue, false)) return;
-    const ders = /^(ders|zor|ekstra|bonus|pratik|oyunum|oda|gunluk|tekrar|serbest|dosya)/.test(window.YOL.simdi());
+    const sonSifir = P.sifir;
+    if (e.key !== KEY || !e.newValue || e.newValue === taban) return;
+    const k = katil(e.newValue, false);
+    if (!k) return;
+    /* haberi geç alan bir sekme sıfırlanan ilerlemeyi geri yazmış: sıfırlanmış kaydı yeniden koy */
+    if (k === 'eski') return yerelYaz();
+    const ders =
+      P.sifir === sonSifir &&
+      /^(ders|zor|ekstra|bonus|pratik|oyunum|oda|gunluk|tekrar|serbest|dosya)/.test(window.YOL.simdi());
     if (ders) updateTop();
     else {
       const y = scrollY;
@@ -215,6 +228,19 @@
         });
     }, 1500);
   }
+  function sifirla() {
+    yerlestir(K.sifirla(P, Date.now()));
+    save();
+    for (const k of [CKEY, 'gdkoc.hedef'])
+      try {
+        localStorage.removeItem(k);
+      } catch (e) {
+        /* kayıt kapalı */
+      }
+    /* ekranların elinde tuttuğu her şey de gitsin: ana sayfa baştan açılır */
+    history.replaceState(null, '', location.pathname + location.search);
+    location.reload();
+  }
   function setSync() {
     const el = $('#sync');
     if (el) el.textContent = kayitYazi();
@@ -273,7 +299,7 @@
             onceki = JSON.stringify(P);
           K.G(P);
           K.G(bulut);
-          yerlestir(K.merge(P, bulut, T0 >= (d.t || 0)));
+          yerlestir(K.sifirli(P, bulut) || K.merge(P, bulut, T0 >= (d.t || 0)));
           yerelYaz();
           if (JSON.stringify(P) !== JSON.stringify(d)) save();
           /* yazmakta olanın ekranını altından çekme: ders açıkken ve değişiklik yoksa yeniden çizme */
@@ -651,6 +677,7 @@ ${stepTxt}${L.oku ? '\n\nDERSTE OKUNAN KOD:\n' + L.oku.slice(0, 4500) : ''}${c.c
     },
     sync: setSync,
     yedek: { al: yedekAl, oku: yedekOku, koy: yedekKoy },
+    sifirla,
   });
   function findExtra(id) {
     for (const k in P.extra) {

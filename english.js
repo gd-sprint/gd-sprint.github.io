@@ -1163,6 +1163,13 @@ DIL.ekle({
   'Açık renk': 'Light',
   'Koyu renk': 'Dark',
   'Yedek al, geri yükle': 'Back up or restore',
+  'İlerlemeyi sıfırla': 'Reset progress',
+  'Bitirdiğin dersler, yazdığın kodlar, XP ve karakterlerin, Oyunum ve kurduğun odalar silinir. Ses ve görünüm ayarların kalır.':
+    'This deletes your finished lessons, your code, your XP and characters, My game and the rooms you built. Your sound and theme settings stay.',
+  'Bunu geri alamazsın. Sonra lazım olabilir diyorsan önce yedek al.':
+    "You can't undo this. If you might want it back later, save a backup first.",
+  'Önce yedek al': 'Back up first',
+  'Evet, hepsini sil': 'Yes, delete it all',
   'Sıradaki ders': 'Next lesson',
   'Önceki ders': 'Previous lesson',
   'Boss yenildi': 'Boss defeated',

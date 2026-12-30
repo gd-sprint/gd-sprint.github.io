@@ -1930,6 +1930,9 @@
         <div id="ykutu" hidden><label class="btn ghost" id="ydosyal">Dosya seç<input type="file" id="ydosya" class="sr" accept=".json,application/json,text/plain"></label><textarea id="ymetin" rows="3" aria-label="Yedek metni" placeholder="Ya da kopyaladığın yedeği buraya yapıştır"></textarea><button class="btn" id="ybak" type="button">Yedeğe bak</button></div>
         <div id="ysonuc" role="status"></div></div>
       <div class="ayg"><button type="button" class="ayk en tam" id="turac">${PX.simge('t111')}<b>${T('Tanıtımı yeniden göster')}</b></button>${link('bildir', 'd120', T('Hata bildir')).replace('en"', 'en tam"')}${link('gizlilik', 'd74', T('Gizlilik'))}${link('lisans', 't87', T('Lisans'))}</div>
+      <div class="ayg"><button type="button" class="ayk en tam" id="sifac" aria-expanded="false" aria-controls="sifpan">${PX.simge('d121')}<b>${T('İlerlemeyi sıfırla')}</b></button></div>
+      <div id="sifpan" class="confirm" role="group" aria-labelledby="sifac" hidden><p>${T('Bitirdiğin dersler, yazdığın kodlar, XP ve karakterlerin, Oyunum ve kurduğun odalar silinir. Ses ve görünüm ayarların kalır.')}</p><p>${T('Bunu geri alamazsın. Sonra lazım olabilir diyorsan önce yedek al.')}</p>
+        <div class="acts"><button type="button" class="btn ghost" id="sifyok">${T('Vazgeç')}</button><button type="button" class="btn ghost" id="sifyedek">${T('Önce yedek al')}</button><button type="button" class="btn" id="sifevet">${T('Evet, hepsini sil')}</button></div></div>
       <div id="kurulum"></div></section>`;
       if (root.Kurulum) root.Kurulum.koy($('#kurulum'));
       PX.simgeler(main);
@@ -1941,6 +1944,22 @@
         $('#yac').setAttribute('aria-expanded', v);
       };
       $('#yac').onclick = () => ac($('#ypan').hidden);
+      const sifAc = v => {
+        $('#sifpan').hidden = !v;
+        $('#sifac').setAttribute('aria-expanded', v);
+        if (v) $('#sifpan').scrollIntoView({ block: 'nearest' });
+      };
+      $('#sifac').onclick = () => sifAc($('#sifpan').hidden);
+      $('#sifyok').onclick = () => {
+        sifAc(false);
+        $('#sifac').focus();
+      };
+      $('#sifyedek').onclick = () => {
+        ac(true);
+        $('#yac').scrollIntoView({ block: 'start' });
+        $('#yindir').focus({ preventScroll: true });
+      };
+      $('#sifevet').onclick = ctx.sifirla;
       if (yedek) {
         ac(true);
         $('#yac').scrollIntoView({ block: 'center' });

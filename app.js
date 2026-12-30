@@ -1039,6 +1039,7 @@
     suz(P, ALAN, ['done', 'code', 'hints', 'extra', 'step']);
     if (!sayi(P.t)) P.t = 0;
     if (!metin(P.last)) P.last = null;
+    if (P.sifir !== undefined && !(sayi(P.sifir) && P.sifir > 0)) delete P.sifir;
     if (P.oda && !(nesne(P.oda) && metin(P.oda.s) && sayi(P.oda.t))) delete P.oda;
     if (P.soz && !(nesne(P.soz) && metin(P.soz.s) && sayi(P.soz.t))) delete P.soz;
     if (P.deney !== undefined) {
@@ -1216,8 +1217,21 @@
         g.daily = h.daily;
     }
     x.t = Math.max(a.t || 0, b.t || 0);
+    if (a.sifir || b.sifir) x.sifir = Math.max(a.sifir || 0, b.sifir || 0);
     return x;
   }
+  /* Ayarlar'daki "İlerlemeyi sıfırla": boş bir kayıt verir, yalnızca ayarlar kalır.
+     sifir: sıfırlama anı. Sıfırlamadan habersiz bir sekme eski ilerlemeyi geri getirmesin. */
+  function sifirla(P, simdi) {
+    const y = { v: 1, done: {}, code: {}, hints: {}, extra: {}, step: {}, last: null, t: simdi, sifir: simdi },
+      g = G(P),
+      h = G(y);
+    if (P.ad) y.ad = P.ad;
+    for (const k of ['mute', 'ses', 'efekt', 'titre', 'tour']) if (g[k] !== undefined) h[k] = g[k];
+    return y;
+  }
+  /* Kendiliğinden birleşen iki kayıttan biri daha sonra sıfırlandıysa yalnızca o geçerlidir, değilse null */
+  const sifirli = (a, b) => ((a.sifir || 0) === (b.sifir || 0) ? null : (a.sifir || 0) > (b.sifir || 0) ? a : b);
 
   /* ---------- Kendi oyunun: ayrı derslerde yazılmış betikleri tek karakterde çalıştırır ----------
    Her betik kendi Sim'inde aynı durumdan bir kare ilerler; o karede kontrol kimdeyse (geri tepme > dash > duvar > zıplama)
@@ -1771,6 +1785,8 @@
     skin,
     merge,
     temizle,
+    sifirla,
+    sifirli,
     deney,
     deneyA,
     deneyYaz,
@@ -10824,6 +10840,9 @@ func _oy_birak(n):
         <div id="ykutu" hidden><label class="btn ghost" id="ydosyal">Dosya seç<input type="file" id="ydosya" class="sr" accept=".json,application/json,text/plain"></label><textarea id="ymetin" rows="3" aria-label="Yedek metni" placeholder="Ya da kopyaladığın yedeği buraya yapıştır"></textarea><button class="btn" id="ybak" type="button">Yedeğe bak</button></div>
         <div id="ysonuc" role="status"></div></div>
       <div class="ayg"><button type="button" class="ayk en tam" id="turac">${PX.simge('t111')}<b>${T('Tanıtımı yeniden göster')}</b></button>${link('bildir', 'd120', T('Hata bildir')).replace('en"', 'en tam"')}${link('gizlilik', 'd74', T('Gizlilik'))}${link('lisans', 't87', T('Lisans'))}</div>
+      <div class="ayg"><button type="button" class="ayk en tam" id="sifac" aria-expanded="false" aria-controls="sifpan">${PX.simge('d121')}<b>${T('İlerlemeyi sıfırla')}</b></button></div>
+      <div id="sifpan" class="confirm" role="group" aria-labelledby="sifac" hidden><p>${T('Bitirdiğin dersler, yazdığın kodlar, XP ve karakterlerin, Oyunum ve kurduğun odalar silinir. Ses ve görünüm ayarların kalır.')}</p><p>${T('Bunu geri alamazsın. Sonra lazım olabilir diyorsan önce yedek al.')}</p>
+        <div class="acts"><button type="button" class="btn ghost" id="sifyok">${T('Vazgeç')}</button><button type="button" class="btn ghost" id="sifyedek">${T('Önce yedek al')}</button><button type="button" class="btn" id="sifevet">${T('Evet, hepsini sil')}</button></div></div>
       <div id="kurulum"></div></section>`;
       if (root.Kurulum) root.Kurulum.koy($('#kurulum'));
       PX.simgeler(main);
@@ -10835,6 +10854,22 @@ func _oy_birak(n):
         $('#yac').setAttribute('aria-expanded', v);
       };
       $('#yac').onclick = () => ac($('#ypan').hidden);
+      const sifAc = v => {
+        $('#sifpan').hidden = !v;
+        $('#sifac').setAttribute('aria-expanded', v);
+        if (v) $('#sifpan').scrollIntoView({ block: 'nearest' });
+      };
+      $('#sifac').onclick = () => sifAc($('#sifpan').hidden);
+      $('#sifyok').onclick = () => {
+        sifAc(false);
+        $('#sifac').focus();
+      };
+      $('#sifyedek').onclick = () => {
+        ac(true);
+        $('#yac').scrollIntoView({ block: 'start' });
+        $('#yindir').focus({ preventScroll: true });
+      };
+      $('#sifevet').onclick = ctx.sifirla;
       if (yedek) {
         ac(true);
         $('#yac').scrollIntoView({ block: 'center' });
@@ -17310,7 +17345,7 @@ func _oy_birak(n):
       if (taban) {
         K.G(P);
         K.G(o);
-        P = K.merge(o, P, (o.t || 0) >= (P.t || 0), true);
+        P = K.sifirli(o, P) || K.merge(o, P, (o.t || 0) >= (P.t || 0), true);
       } else P = o;
     }
   } catch (e) {
@@ -17359,6 +17394,12 @@ func _oy_birak(n):
     window.adGecir(o);
     K.G(P);
     K.G(o);
+    const son = K.sifirli(P, o);
+    if (son) {
+      if (son === o) yerlestir(o);
+      taban = m;
+      return son === o ? true : 'eski';
+    }
     const r = K.merge(P, o, yeniMi, true);
     for (const id in o.code)
       if (P.code[id] === t[id]) r.code[id] = o.code[id];
@@ -17368,8 +17409,15 @@ func _oy_birak(n):
     return true;
   }
   window.addEventListener('storage', e => {
-    if (e.key !== KEY || !e.newValue || e.newValue === taban || !katil(e.newValue, false)) return;
-    const ders = /^(ders|zor|ekstra|bonus|pratik|oyunum|oda|gunluk|tekrar|serbest|dosya)/.test(window.YOL.simdi());
+    const sonSifir = P.sifir;
+    if (e.key !== KEY || !e.newValue || e.newValue === taban) return;
+    const k = katil(e.newValue, false);
+    if (!k) return;
+    /* haberi geç alan bir sekme sıfırlanan ilerlemeyi geri yazmış: sıfırlanmış kaydı yeniden koy */
+    if (k === 'eski') return yerelYaz();
+    const ders =
+      P.sifir === sonSifir &&
+      /^(ders|zor|ekstra|bonus|pratik|oyunum|oda|gunluk|tekrar|serbest|dosya)/.test(window.YOL.simdi());
     if (ders) updateTop();
     else {
       const y = scrollY;
@@ -17462,6 +17510,19 @@ func _oy_birak(n):
         });
     }, 1500);
   }
+  function sifirla() {
+    yerlestir(K.sifirla(P, Date.now()));
+    save();
+    for (const k of [CKEY, 'gdkoc.hedef'])
+      try {
+        localStorage.removeItem(k);
+      } catch (e) {
+        /* kayıt kapalı */
+      }
+    /* ekranların elinde tuttuğu her şey de gitsin: ana sayfa baştan açılır */
+    history.replaceState(null, '', location.pathname + location.search);
+    location.reload();
+  }
   function setSync() {
     const el = $('#sync');
     if (el) el.textContent = kayitYazi();
@@ -17520,7 +17581,7 @@ func _oy_birak(n):
             onceki = JSON.stringify(P);
           K.G(P);
           K.G(bulut);
-          yerlestir(K.merge(P, bulut, T0 >= (d.t || 0)));
+          yerlestir(K.sifirli(P, bulut) || K.merge(P, bulut, T0 >= (d.t || 0)));
           yerelYaz();
           if (JSON.stringify(P) !== JSON.stringify(d)) save();
           /* yazmakta olanın ekranını altından çekme: ders açıkken ve değişiklik yoksa yeniden çizme */
@@ -17898,6 +17959,7 @@ ${stepTxt}${L.oku ? '\n\nDERSTE OKUNAN KOD:\n' + L.oku.slice(0, 4500) : ''}${c.c
     },
     sync: setSync,
     yedek: { al: yedekAl, oku: yedekOku, koy: yedekKoy },
+    sifirla,
   });
   function findExtra(id) {
     for (const k in P.extra) {
